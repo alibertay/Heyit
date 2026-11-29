@@ -233,6 +233,32 @@ impl Expr {
         }
     }
 
+    /// Substitute named parameters with expression values, folding constants.
+    /// Used by bounded custom-gate expansion; unknown names are preserved.
+    pub fn substitute(&self, bindings: &BTreeMap<String, Expr>) -> Result<Expr> {
+        match self {
+            Expr::Const { .. } => Ok(self.clone()),
+            Expr::Param { name } => Ok(bindings.get(name).cloned().unwrap_or_else(|| self.clone())),
+            Expr::Neg { arg } => arg.substitute(bindings)?.neg(),
+            Expr::Add { left, right } => {
+                left.substitute(bindings)?.add(right.substitute(bindings)?)
+            }
+            Expr::Sub { left, right } => {
+                left.substitute(bindings)?.sub(right.substitute(bindings)?)
+            }
+            Expr::Mul { left, right } => {
+                left.substitute(bindings)?.mul(right.substitute(bindings)?)
+            }
+            Expr::Div { left, right } => {
+                left.substitute(bindings)?.div(right.substitute(bindings)?)
+            }
+            Expr::Pow { left, right } => {
+                left.substitute(bindings)?.pow(right.substitute(bindings)?)
+            }
+            Expr::Func { func, arg } => Expr::func(*func, arg.substitute(bindings)?),
+        }
+    }
+
     pub fn validate(&self, declared: &BTreeSet<String>, limits: &Limits) -> Result<()> {
         if self.depth() > limits.max_expr_depth {
             return Err(RuntimeError::invalid(format!(

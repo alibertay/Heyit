@@ -15,6 +15,7 @@ pub const BIT_ORDER: &str = "char_at_len_minus_1_minus_k_is_clbit_k";
 pub enum ExecutionMode {
     IdealSimulation,
     NoisySimulation,
+    ApproximateSimulation,
     Hardware,
     Mock,
 }
@@ -483,7 +484,9 @@ impl Provenance {
                     ));
                 }
             }
-            ExecutionMode::IdealSimulation | ExecutionMode::NoisySimulation => {
+            ExecutionMode::IdealSimulation
+            | ExecutionMode::NoisySimulation
+            | ExecutionMode::ApproximateSimulation => {
                 if matches!(self.backend_kind, BackendKind::Hardware) {
                     return Err(RuntimeError::invalid(
                         "simulation provenance cannot name a hardware backend",

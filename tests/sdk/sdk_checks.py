@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from qrt import (
     Circuit,
@@ -78,6 +79,20 @@ def main() -> int:
     )
     bound_sample = rt.sample(parameterized, shots=100, seed=5, parameters={"theta": 0.7})
     assert sum(bound_sample.counts.values()) == 100
+
+    # N08: advanced noise backend through the same Rust core is explicit/opt-in.
+    tools = Path(__file__).resolve().parent.parent.parent / ".venv-tools"
+    if tools.exists():
+        noisy = rt.sample(
+            bell.measure_all(),
+            shots=100,
+            seed=4,
+            policy=Policy(backend="local-aer-noise", allow_approximation=True),
+            backend_options={"noise_model": "depolarizing", "p": "0.2"},
+        )
+        assert noisy.backend == "local-aer-noise"
+        assert noisy.provenance.mode == "noisy_simulation"
+        assert sum(noisy.counts.values()) == 100
 
     analysis = rt.analyze(bell)
     assert analysis["qubits"] == 2

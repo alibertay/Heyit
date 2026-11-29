@@ -79,7 +79,7 @@ pub struct QrtRuntime {
 impl QrtRuntime {
     pub fn new(limits: Limits) -> Result<Self> {
         let now = now_unix();
-        let registry = Registry::local(&limits, now)?;
+        let registry = Registry::local_v2(&limits, now)?;
         Ok(Self {
             planner: Planner::new(limits),
             limits,
@@ -92,7 +92,7 @@ impl QrtRuntime {
 
     pub fn with_store(limits: Limits, path: &Path) -> Result<Self> {
         let now = now_unix();
-        let registry = Registry::local(&limits, now)?;
+        let registry = Registry::local_v2(&limits, now)?;
         let store = Arc::new(Store::open(path)?);
         let recovery = store.recover()?;
         Ok(Self {

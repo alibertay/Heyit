@@ -715,7 +715,7 @@ impl Backend for MockBackend {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn build_outcome(
+pub(crate) fn build_outcome(
     caps: &BackendCapabilities,
     circuit: &Circuit,
     request: &ExecutionRequest,
@@ -726,7 +726,15 @@ fn build_outcome(
     notes: Vec<String>,
 ) -> Result<ExecutionOutcome> {
     let mode = match caps.kind {
-        BackendKind::Simulator => ExecutionMode::IdealSimulation,
+        BackendKind::Simulator => {
+            if caps.methods.iter().any(|m| m.as_str() == "aer-noise") {
+                ExecutionMode::NoisySimulation
+            } else if caps.methods.iter().any(|m| m.as_str() == "aer-mps") {
+                ExecutionMode::ApproximateSimulation
+            } else {
+                ExecutionMode::IdealSimulation
+            }
+        }
         BackendKind::Mock => ExecutionMode::Mock,
         BackendKind::Hardware => ExecutionMode::Hardware,
     };
@@ -802,6 +810,17 @@ impl Registry {
             Arc::new(LocalStabilizerBackend::new(*limits, snapshot_unix)?),
         ];
         Self::new(backends)
+    }
+
+    /// Local simulator registry including explicitly selectable advanced methods
+    /// (Qiskit Aer noise/MPS and, when available, the CUDA state-vector bridge).
+    /// Auto planning may list but will not silently select these without opt-in.
+    pub fn local_v2(limits: &Limits, snapshot_unix: u64) -> Result<Self> {
+        let mut registry = Self::local(limits, snapshot_unix)?;
+        for backend in crate::advanced::advanced_backends(limits, snapshot_unix)? {
+            registry.register(backend)?;
+        }
+        Ok(registry)
     }
 
     pub fn register(&mut self, backend: Arc<dyn Backend>) -> Result<()> {

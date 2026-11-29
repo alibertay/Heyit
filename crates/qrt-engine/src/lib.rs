@@ -1,12 +1,14 @@
 //! QRT execution engine: analysis, compilation, capabilities, backends, planner,
 //! lifecycle, durable store, runtime orchestration, workflow and local workers.
 
+pub mod advanced;
 pub mod analyze;
 pub mod backend;
 pub mod capabilities;
 pub mod compiler;
 pub mod cost;
 pub mod executor;
+pub mod gpu;
 pub mod lifecycle;
 pub mod planner;
 pub mod request;

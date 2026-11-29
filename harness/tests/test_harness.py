@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-RUN_PATH = ROOT / "harness" / "run.py"
+RUN_PATH = ROOT / "harness" / "run_v1.py"
 
 spec = importlib.util.spec_from_file_location("qrt_harness", RUN_PATH)
 harness = importlib.util.module_from_spec(spec)

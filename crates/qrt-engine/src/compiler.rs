@@ -24,6 +24,7 @@ pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
     let mut steps = Vec::new();
     let mut removed_noops = 0usize;
     let mut cancelled_pairs = 0usize;
+    let mut fused_pairs = 0usize;
     let mut removed_conditionals = 0usize;
 
     for instruction in &circuit.instructions {
@@ -38,6 +39,19 @@ pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
             }
         }
         if let Some(previous) = out.last() {
+            if let Some(fused) = fuse_pair(&previous.op, &instruction.op)? {
+                out.pop();
+                fused_pairs += 1;
+                if is_noop_op(&fused) {
+                    removed_noops += 1;
+                } else {
+                    out.push(Instruction {
+                        op: fused,
+                        span: instruction.span,
+                    });
+                }
+                continue;
+            }
             if are_inverses(&previous.op, &instruction.op) {
                 out.pop();
                 cancelled_pairs += 1;
@@ -62,6 +76,9 @@ pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
             "cancelled {cancelled_pairs} adjacent inverse gate pair(s)"
         ));
     }
+    if fused_pairs > 0 {
+        steps.push(format!("fused {fused_pairs} adjacent gate pair(s)"));
+    }
     if steps.is_empty() {
         steps.push("no changes".to_string());
     }
@@ -85,6 +102,143 @@ fn is_noop_op(op: &Op) -> bool {
     }
 }
 
+/// Safe, exact adjacent-gate fusion. Only algebraically identical matrices are
+/// combined; no single-qubit global phase is discarded.
+fn fuse_pair(a: &Op, b: &Op) -> Result<Option<Op>> {
+    let (
+        Op::Gate {
+            gate: ga,
+            targets: ta,
+            params: pa,
+        },
+        Op::Gate {
+            gate: gb,
+            targets: tb,
+            params: pb,
+        },
+    ) = (a, b)
+    else {
+        return Ok(None);
+    };
+    if matches!(ga, Gate::Rx | Gate::Ry | Gate::Rz) && ga == gb && ta == tb {
+        if let (Some(x), Some(y)) = (
+            pa.first().and_then(Expr::as_const),
+            pb.first().and_then(Expr::as_const),
+        ) {
+            let sum = x + y;
+            if !sum.is_finite() {
+                return Ok(None);
+            }
+            return Ok(Some(Op::gate(*ga, ta, vec![Expr::constant(sum)?])));
+        }
+    }
+    if matches!(ga, Gate::Cp) && ga == gb && ta.len() == 2 && tb.len() == 2 {
+        let same = (ta[0] == tb[0] && ta[1] == tb[1]) || (ta[0] == tb[1] && ta[1] == tb[0]);
+        if same {
+            if let (Some(x), Some(y)) = (
+                pa.first().and_then(Expr::as_const),
+                pb.first().and_then(Expr::as_const),
+            ) {
+                let sum = x + y;
+                if !sum.is_finite() {
+                    return Ok(None);
+                }
+                return Ok(Some(Op::gate(Gate::Cp, ta, vec![Expr::constant(sum)?])));
+            }
+        }
+    }
+    if ta == tb && ta.len() == 1 {
+        let fused_gate = match (ga, gb) {
+            (Gate::T, Gate::T) => Some(Gate::S),
+            (Gate::Tdg, Gate::Tdg) => Some(Gate::Sdg),
+            (Gate::S, Gate::S) => Some(Gate::Z),
+            (Gate::Sdg, Gate::Sdg) => Some(Gate::Z),
+            _ => None,
+        };
+        if let Some(gate) = fused_gate {
+            return Ok(Some(Op::gate(gate, ta, Vec::new())));
+        }
+    }
+    Ok(None)
+}
+
+/// Decompose every controlled-phase gate into CX/Rz gates. This is useful for
+/// targets that do not expose CP natively; the decomposition is exact up to a
+/// full-register global phase.
+pub fn decompose_controlled_phase(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
+    circuit.validate(limits)?;
+    let mut out = Circuit::new(circuit.qubits, circuit.clbits);
+    out.name = circuit.name.clone();
+    out.parameters = circuit.parameters.clone();
+    let mut count = 0usize;
+    for instruction in &circuit.instructions {
+        decompose_op_into(&instruction.op, None, &mut out, &mut count)?;
+    }
+    out.validate(limits)?;
+    let mut steps = Vec::new();
+    if count > 0 {
+        steps.push(format!(
+            "decomposed {count} controlled-phase gate(s) into CX/Rz"
+        ));
+    } else {
+        steps.push("no controlled-phase gates present".to_string());
+    }
+    Ok(Compiled {
+        circuit: out,
+        steps,
+    })
+}
+
+fn decompose_op_into(
+    op: &Op,
+    condition: Option<(usize, bool)>,
+    out: &mut Circuit,
+    count: &mut usize,
+) -> Result<()> {
+    fn wrap(op: Op, condition: Option<(usize, bool)>) -> Op {
+        match condition {
+            Some((clbit, value)) => Op::conditional(clbit, value, op),
+            None => op,
+        }
+    }
+    match op {
+        Op::Gate {
+            gate: Gate::Cp,
+            targets,
+            params,
+        } if targets.len() == 2 && params.len() == 1 => {
+            let half = params[0].clone().div(Expr::constant(2.0)?)?;
+            let negative = half.clone().neg()?;
+            out.push_op(wrap(
+                Op::gate(Gate::Rz, &[targets[1]], vec![half.clone()]),
+                condition,
+            ))?;
+            out.push_op(wrap(Op::gate(Gate::Cx, targets, Vec::new()), condition))?;
+            out.push_op(wrap(
+                Op::gate(Gate::Rz, &[targets[1]], vec![negative]),
+                condition,
+            ))?;
+            out.push_op(wrap(Op::gate(Gate::Cx, targets, Vec::new()), condition))?;
+            out.push_op(wrap(
+                Op::gate(Gate::Rz, &[targets[0]], vec![half]),
+                condition,
+            ))?;
+            *count += 1;
+            Ok(())
+        }
+        Op::Gate { .. } | Op::Barrier { .. } => out.push_op(wrap(op.clone(), condition)),
+        Op::If { clbit, value, then } => {
+            if condition.is_some() {
+                return Err(RuntimeError::unsupported(
+                    "nested conditionals cannot be decomposed",
+                ));
+            }
+            decompose_op_into(then, Some((*clbit, *value)), out, count)
+        }
+        Op::Measure { .. } | Op::Reset { .. } => out.push_op(wrap(op.clone(), condition)),
+    }
+}
+
 fn are_inverses(a: &Op, b: &Op) -> bool {
     let (
         Op::Gate {
@@ -101,7 +255,7 @@ fn are_inverses(a: &Op, b: &Op) -> bool {
     else {
         return false;
     };
-    let same_targets = if matches!(ga, Gate::Cz | Gate::Swap) {
+    let same_targets = if matches!(ga, Gate::Cz | Gate::Swap | Gate::Cp) {
         (ta.len() == 2 && tb.len() == 2 && ta[0] == tb[0] && ta[1] == tb[1])
             || (ta.len() == 2 && tb.len() == 2 && ta[0] == tb[1] && ta[1] == tb[0])
     } else {
@@ -120,6 +274,15 @@ fn are_inverses(a: &Op, b: &Op) -> bool {
         | (Gate::Swap, Gate::Swap) => ga == gb,
         (Gate::S, Gate::Sdg) | (Gate::Sdg, Gate::S) => true,
         (Gate::T, Gate::Tdg) | (Gate::Tdg, Gate::T) => true,
+        (Gate::Cp, Gate::Cp) => {
+            match (
+                pa.first().and_then(Expr::as_const),
+                pb.first().and_then(Expr::as_const),
+            ) {
+                (Some(x), Some(y)) => (x + y).abs() <= f64::EPSILON,
+                _ => false,
+            }
+        }
         (Gate::Rx | Gate::Ry | Gate::Rz, _) if ga == gb => {
             match (
                 pa.first().and_then(Expr::as_const),
@@ -237,6 +400,20 @@ pub fn lower_to(circuit: &Circuit, target: ConnectivityTarget, limits: &Limits) 
                                 }
                                 _ => out.add_gate(Gate::Cz, &[pa, pb])?,
                             }
+                        }
+                        Gate::Cp => {
+                            let la = targets[0];
+                            let lb = targets[1];
+                            let (pa, pb) = route_adjacent(
+                                la,
+                                lb,
+                                &mut physical_to_logical,
+                                &mut logical_to_physical,
+                                &mut out,
+                                &mut swaps_inserted,
+                            )?;
+                            routed_cx += 1;
+                            out.add_gate_expr(Gate::Cp, &[pa, pb], params.clone())?;
                         }
                         Gate::Cx => {
                             let la = targets[0];
@@ -546,5 +723,157 @@ mod tests {
         c.measure_all().unwrap();
         let lowered = lower_to(&c, ConnectivityTarget::Full, &limits()).unwrap();
         assert_eq!(lowered.circuit, c);
+    }
+
+    #[test]
+    fn safe_gate_fusion_preserves_semantics() {
+        let mut c = Circuit::new(2, 0);
+        c.add_rotation(Gate::Rx, 0, Expr::constant(0.3).unwrap())
+            .unwrap();
+        c.add_rotation(Gate::Rx, 0, Expr::constant(0.4).unwrap())
+            .unwrap();
+        c.add_gate(Gate::T, &[1]).unwrap();
+        c.add_gate(Gate::T, &[1]).unwrap();
+        c.add_gate_expr(Gate::Cp, &[0, 1], vec![Expr::constant(0.2).unwrap()])
+            .unwrap();
+        c.add_gate_expr(Gate::Cp, &[0, 1], vec![Expr::constant(0.25).unwrap()])
+            .unwrap();
+        let compiled = optimize(&c, &limits()).unwrap();
+        assert!(compiled.circuit.instructions.len() < c.instructions.len());
+        let before =
+            qrt_sim::unitary_state(&c, KernelMode::Reference, &limits(), &CancelToken::new())
+                .unwrap();
+        let after = qrt_sim::unitary_state(
+            &compiled.circuit,
+            KernelMode::Reference,
+            &limits(),
+            &CancelToken::new(),
+        )
+        .unwrap();
+        for (a, b) in before.data.iter().zip(&after.data) {
+            assert!((a.re - b.re).abs() < 1e-12 && (a.im - b.im).abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn controlled_phase_decomposition_matches_state_up_to_global_phase() {
+        for theta in [-2.1, -0.3, 0.0, 0.7, 2.9] {
+            let mut c = Circuit::new(2, 0);
+            c.add_gate(Gate::H, &[0]).unwrap();
+            c.add_gate(Gate::X, &[1]).unwrap();
+            c.add_gate_expr(Gate::Cp, &[0, 1], vec![Expr::constant(theta).unwrap()])
+                .unwrap();
+            let decomposed = decompose_controlled_phase(&c, &limits()).unwrap();
+            assert!(!decomposed
+                .circuit
+                .instructions
+                .iter()
+                .any(|i| { matches!(i.op, Op::Gate { gate: Gate::Cp, .. }) }));
+            let a =
+                qrt_sim::unitary_state(&c, KernelMode::Reference, &limits(), &CancelToken::new())
+                    .unwrap();
+            let b = qrt_sim::unitary_state(
+                &decomposed.circuit,
+                KernelMode::Reference,
+                &limits(),
+                &CancelToken::new(),
+            )
+            .unwrap();
+            let inner: qrt_sim::C64 = a
+                .data
+                .iter()
+                .zip(&b.data)
+                .fold(qrt_sim::C64::ZERO, |acc, (x, y)| acc + x.conj() * *y);
+            let mag = inner.norm_sqr().sqrt();
+            assert!(mag > 0.99);
+            let phase = qrt_sim::C64::new(inner.re / mag, inner.im / mag);
+            for (x, y) in a.data.iter().zip(&b.data) {
+                let rotated = *y * phase.conj();
+                assert!((x.re - rotated.re).abs() < 1e-10 && (x.im - rotated.im).abs() < 1e-10);
+            }
+        }
+    }
+
+    #[test]
+    fn randomized_compiler_differential_corpus() {
+        let mut rng = qrt_sim::Rng::from_seed(0xC0FFEE);
+        let gates = [
+            Gate::H,
+            Gate::X,
+            Gate::Y,
+            Gate::Z,
+            Gate::S,
+            Gate::Sdg,
+            Gate::T,
+            Gate::Tdg,
+            Gate::Rx,
+            Gate::Ry,
+            Gate::Rz,
+        ];
+        for case in 0..1000 {
+            let n = 1 + (rng.next_u64() as usize % 4);
+            let mut c = Circuit::new(n, 0);
+            let count = 1 + (rng.next_u64() as usize % 18);
+            for _ in 0..count {
+                let selector = rng.next_u64();
+                if n >= 2 && selector % 5 == 0 {
+                    let a = rng.next_u64() as usize % n;
+                    let mut b = rng.next_u64() as usize % n;
+                    if a == b {
+                        b = (b + 1) % n;
+                    }
+                    match selector % 3 {
+                        0 => c.add_gate(Gate::Cx, &[a, b]).unwrap(),
+                        1 => c.add_gate(Gate::Cz, &[a, b]).unwrap(),
+                        _ => c.add_gate(Gate::Swap, &[a, b]).unwrap(),
+                    }
+                } else if n >= 2 && selector % 7 == 0 {
+                    let a = rng.next_u64() as usize % n;
+                    let mut b = rng.next_u64() as usize % n;
+                    if a == b {
+                        b = (b + 1) % n;
+                    }
+                    let angle = (rng.next_f64() - 0.5) * 4.0;
+                    c.add_gate_expr(Gate::Cp, &[a, b], vec![Expr::constant(angle).unwrap()])
+                        .unwrap();
+                } else {
+                    let gate = gates[(selector as usize / 11) % gates.len()];
+                    let target = rng.next_u64() as usize % n;
+                    if gate.num_params() == 1 {
+                        let angle = (rng.next_f64() - 0.5) * 4.0;
+                        c.add_rotation(gate, target, Expr::constant(angle).unwrap())
+                            .unwrap();
+                    } else {
+                        c.add_gate(gate, &[target]).unwrap();
+                    }
+                }
+            }
+            let compiled = optimize(&c, &limits()).unwrap();
+            let before =
+                qrt_sim::unitary_state(&c, KernelMode::Reference, &limits(), &CancelToken::new())
+                    .unwrap();
+            let after = qrt_sim::unitary_state(
+                &compiled.circuit,
+                KernelMode::Reference,
+                &limits(),
+                &CancelToken::new(),
+            )
+            .unwrap();
+            let inner: qrt_sim::C64 = before
+                .data
+                .iter()
+                .zip(&after.data)
+                .fold(qrt_sim::C64::ZERO, |acc, (x, y)| acc + x.conj() * *y);
+            let mag = inner.norm_sqr().sqrt();
+            assert!(mag > 1e-6, "case {case}: lost overlap");
+            let phase = qrt_sim::C64::new(inner.re / mag, inner.im / mag);
+            for (x, y) in before.data.iter().zip(&after.data) {
+                let rotated = *y * phase.conj();
+                assert!(
+                    (x.re - rotated.re).abs() < 1e-10 && (x.im - rotated.im).abs() < 1e-10,
+                    "case {case}: compiler changed state"
+                );
+            }
+        }
     }
 }

@@ -128,6 +128,7 @@ class Runtime:
         seed: Optional[int] = ...,
         policy: Optional[Policy] = ...,
         parameters: Optional[Dict[str, float]] = ...,
+        backend_options: Optional[Dict[str, str]] = ...,
     ) -> SampleResult: ...
     def expect(
         self,
@@ -140,6 +141,7 @@ class Runtime:
         seed: Optional[int] = ...,
         policy: Optional[Policy] = ...,
         parameters: Optional[Dict[str, float]] = ...,
+        backend_options: Optional[Dict[str, str]] = ...,
     ) -> EstimateResult: ...
     def analyze(self, circuit: Circuit) -> Dict[str, Any]: ...
     def backends(self) -> List[Dict[str, Any]]: ...

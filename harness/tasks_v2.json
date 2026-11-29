@@ -1,0 +1,2388 @@
+[
+  {
+    "acceptance": [
+      "Sanitized doctor with actual versions/device flags",
+      "Report vs checkout discrepancy",
+      "No reset or owner-file loss"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py doctor",
+        "duration_ms": 1169,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "9c3321649f11f521c9cbc3be81fcc07665b895b88794f2aa7d3e627517584ec2",
+        "run_id": "20261129T142040Z-task-U01-175a2e38",
+        "started_utc": "2026-11-29T14:20:40Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142040Z-task-U01-175a2e38\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142040Z-task-U01-175a2e38\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/audit_check.py",
+        "duration_ms": 114,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "edfbc648d1c7adf9156210e3ee9257db055df32a7acddd8d9360ca1acf893537",
+        "run_id": "20261129T142040Z-task-U01-175a2e38",
+        "started_utc": "2026-11-29T14:20:41Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142040Z-task-U01-175a2e38\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142040Z-task-U01-175a2e38\\stdout.log"
+      }
+    ],
+    "id": "U01",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "H01"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Independent repo/environment audit"
+  },
+  {
+    "acceptance": [
+      "61 canonical tasks and original 64 crosswalk",
+      "Fail-closed missing/cycle/stale/skip tests",
+      "Interrupted task resumes"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U01"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_v2 -v",
+        "duration_ms": 1407,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "bbfb8e7c5dda106386b4798e675dbe876f02319e1639286a0da6221f69ffa9de",
+        "run_id": "20261129T142042Z-task-U02-3ed3af88",
+        "started_utc": "2026-11-29T14:20:42Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142042Z-task-U02-3ed3af88\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142042Z-task-U02-3ed3af88\\stdout.log"
+      }
+    ],
+    "id": "U02",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "H02"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Harness v2 ledger, state machine and final gate"
+  },
+  {
+    "acceptance": [
+      "Current-tree baseline evidence",
+      "Classified findings with file:line/repro/impact",
+      "Historical missing evidence not marked verified"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U02"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/audit_check.py",
+        "duration_ms": 107,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "edfbc648d1c7adf9156210e3ee9257db055df32a7acddd8d9360ca1acf893537",
+        "run_id": "20261129T142045Z-task-U03-ecd898a8",
+        "started_utc": "2026-11-29T14:20:45Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142045Z-task-U03-ecd898a8\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142045Z-task-U03-ecd898a8\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-core",
+        "duration_ms": 306,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f6ed4016016d48ed100fee17907b82dc5eb9b9c48a1b8af3093b35c09aa331c5",
+        "run_id": "20261129T142045Z-task-U03-ecd898a8",
+        "started_utc": "2026-11-29T14:20:45Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142045Z-task-U03-ecd898a8\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142045Z-task-U03-ecd898a8\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim",
+        "duration_ms": 414,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f18abd14708a915486708f2d1584a070c4cfe02fba31388161d40f6bb25b4ff3",
+        "run_id": "20261129T142045Z-task-U03-ecd898a8",
+        "started_utc": "2026-11-29T14:20:45Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142045Z-task-U03-ecd898a8\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142045Z-task-U03-ecd898a8\\stdout.log"
+      }
+    ],
+    "id": "U03",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "H01",
+      "H02",
+      "H03",
+      "H04"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Independent baseline audit of source, tests, evidence, unsafe/parser/ledger/statistics"
+  },
+  {
+    "acceptance": [
+      "Actual versions/imports/signatures recorded",
+      "Reproducible local lock",
+      "CPU build independent of optional stacks"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U03"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/tooling/check_toolchain.py",
+        "duration_ms": 5641,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f1bb2f66b9ea0d6a894859a13bbfd339a5ce4999ba00c6be2249223a10db8628",
+        "run_id": "20261129T142047Z-task-U04-26442edc",
+        "started_utc": "2026-11-29T14:20:47Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142047Z-task-U04-26442edc\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142047Z-task-U04-26442edc\\stdout.log"
+      },
+      {
+        "command": "cargo build -p qrt-cli --no-default-features",
+        "duration_ms": 136,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e576805fa07d48957770748ede313f98fde851f3ac02831ba93cd4e16bfa38b8",
+        "run_id": "20261129T142047Z-task-U04-26442edc",
+        "started_utc": "2026-11-29T14:20:53Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142047Z-task-U04-26442edc\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142047Z-task-U04-26442edc\\stdout.log"
+      }
+    ],
+    "id": "U04",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "H04"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Toolchain/SDK setup and locks: NumPy, Qiskit/Aer, Stim, Braket, IBM runtime, QIR, CUDA stack"
+  },
+  {
+    "acceptance": [
+      "High/critical findings closed with repro",
+      "Original mandatory checks retained"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U03"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test --workspace",
+        "duration_ms": 2484,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "50700ef850dc328ab15204fda9c2f89e2ac92e21d2d95b41bbb30fd75cb2cd56",
+        "run_id": "20261129T142054Z-task-U05-58815774",
+        "started_utc": "2026-11-29T14:20:54Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142054Z-task-U05-58815774\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142054Z-task-U05-58815774\\stdout.log"
+      },
+      {
+        "command": "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
+        "duration_ms": 1155,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "5b8a937538cbe27e5dddc97366001ebc33739c45a0266f323267fb5040e7533c",
+        "run_id": "20261129T142054Z-task-U05-58815774",
+        "started_utc": "2026-11-29T14:20:56Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142054Z-task-U05-58815774\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142054Z-task-U05-58815774\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+        "duration_ms": 1049,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e273e84fa4d6e2c8be36e10466e04647facc592b3c2ba06e09dd3ba656c7b65a",
+        "run_id": "20261129T142054Z-task-U05-58815774",
+        "started_utc": "2026-11-29T14:20:58Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142054Z-task-U05-58815774\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142054Z-task-U05-58815774\\stdout.log"
+      }
+    ],
+    "id": "U05",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "H01",
+      "I01",
+      "T02"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Fix all actionable baseline correctness/security findings"
+  },
+  {
+    "acceptance": [
+      ">=2000 unitary circuits and >=1000 Clifford",
+      ">=200 dynamic/reset cases",
+      "Phase-aligned L2 <=1e-10"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U04",
+      "U05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/oracle/oracle_v2.py --count 2000 --clifford-count 1000 --dynamic-count 200 --seed 20261128 --cli target/debug/qrt",
+        "duration_ms": 4339,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "ba5bab0e5a1ae5205c8ccface47acddfda8a467511a1720ff3245f4bb296920d",
+        "run_id": "20261129T142139Z-task-U06-b91b84ab",
+        "started_utc": "2026-11-29T14:21:39Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142139Z-task-U06-b91b84ab\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142139Z-task-U06-b91b84ab\\stdout.log"
+      }
+    ],
+    "id": "U06",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S04",
+      "T01"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Independent differential suite: NumPy, Qiskit, Aer, Stim"
+  },
+  {
+    "acceptance": [
+      "QFT n=1..8 vs independent DFT",
+      "Inverse identity",
+      "Controlled-phase regressions"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U06"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core algorithms::tests",
+        "duration_ms": 109,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "c8d7cb30c020eb3761c46b5abc9603bd0e84a8b8ee0782895de115e325b8c0cc",
+        "run_id": "20261129T142830Z-task-F01-fc711f65",
+        "started_utc": "2026-11-29T14:28:30Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142830Z-task-F01-fc711f65\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142830Z-task-F01-fc711f65\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/tooling/f01_qft.py",
+        "duration_ms": 3766,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "807a52ee8e3853751ad0d0bc5efa56196bd7352a5050d0eeaae274b5f52d96ff",
+        "run_id": "20261129T142830Z-task-F01-fc711f65",
+        "started_utc": "2026-11-29T14:28:30Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T142830Z-task-F01-fc711f65\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T142830Z-task-F01-fc711f65\\stdout.log"
+      }
+    ],
+    "id": "F01",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S01"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Controlled phase, controlled rotations, general n-QFT"
+  },
+  {
+    "acceptance": [
+      "Bounded expansion and recursion/cycle/overflow limits",
+      "Roundtrip semantic parity",
+      "Source-span diagnostics"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "F01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core qasm::tests",
+        "duration_ms": 118,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "35db4f18ce48a4aa94df91c1a5ee414e23a457b73724cf9d038eb67493fc7fb4",
+        "run_id": "20261129T151721Z-task-F02-9c3afe6b",
+        "started_utc": "2026-11-29T15:17:21Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T151721Z-task-F02-9c3afe6b\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T151721Z-task-F02-9c3afe6b\\stdout.log"
+      }
+    ],
+    "id": "F02",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "I03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Expand safe OpenQASM subset: constants, loops, custom gates, measurement/reset/conditionals"
+  },
+  {
+    "acceptance": [
+      "1000 randomized before/after comparisons",
+      "Topology/directional/bit-remap tests",
+      "No unsafe commutation"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "F01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine compiler::tests",
+        "duration_ms": 154,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "acd39f13e2b593ba4e681e79f67c4fcc7d3fdcc2012066d25fe6271df328390a",
+        "run_id": "20261129T151723Z-task-F03-1be30f3b",
+        "started_utc": "2026-11-29T15:17:23Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T151723Z-task-F03-1be30f3b\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T151723Z-task-F03-1be30f3b\\stdout.log"
+      }
+    ],
+    "id": "F03",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "C01",
+      "C02",
+      "C03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Compiler fusion, decomposition, layout/routing"
+  },
+  {
+    "acceptance": [
+      "Bell/GHZ/rotation/measurement QIR fixtures",
+      "Reject unsafe loops/intrinsics/LLVM",
+      "No JIT/untrusted code execution"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "F01",
+      "U04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/qir/qir_tests.py",
+        "duration_ms": 2206,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "167085fbda09c68972e90f48a5b6bbb2ad0c1caaa624d9ef6a5df0a13328c81f",
+        "run_id": "20261129T152343Z-task-F04-26f7ca3b",
+        "started_utc": "2026-11-29T15:23:43Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T152343Z-task-F04-26f7ca3b\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T152343Z-task-F04-26f7ca3b\\stdout.log"
+      }
+    ],
+    "id": "F04",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D06"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Real QIR ingestion through vetted parser"
+  },
+  {
+    "acceptance": [
+      "Historical fixtures load/migrate",
+      "Consistent unsupported-syntax errors",
+      "End-to-end from each format"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "F02",
+      "F03",
+      "F04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/f05_compat.py",
+        "duration_ms": 170,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "8f0a30685834c1c1213d1f04001c0cbf68ace09fedf3637690af01699767079c",
+        "run_id": "20261129T152346Z-task-F05-74522334",
+        "started_utc": "2026-11-29T15:23:46Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T152346Z-task-F05-74522334\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T152346Z-task-F05-74522334\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-core",
+        "duration_ms": 1513,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2054a29046916ed0e23afb1c0672fcf3eb20bd6c8db549cfcc2595f787cfbc54",
+        "run_id": "20261129T152346Z-task-F05-74522334",
+        "started_utc": "2026-11-29T15:23:47Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T152346Z-task-F05-74522334\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T152346Z-task-F05-74522334\\stdout.log"
+      }
+    ],
+    "id": "F05",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "I02",
+      "I04",
+      "I05"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Version formats/schemas/hash/docs compatibility"
+  },
+  {
+    "acceptance": [
+      "Raw repeated metrics",
+      "Parity first",
+      "Comparable timing scopes"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U06"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_competitive.py",
+        "duration_ms": 36327,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "439a832599953fdf762aada49a2cba0cd3c16a5e487bdc01925a44b1d8752872",
+        "run_id": "20261129T154738Z-task-N01-27a66704",
+        "started_utc": "2026-11-29T15:47:38Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154738Z-task-N01-27a66704\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154738Z-task-N01-27a66704\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim",
+        "duration_ms": 396,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "4a76e59a970b97adda511a66f34936b75fc60ccb9105a307ae124495d66f57c4",
+        "run_id": "20261129T154738Z-task-N01-27a66704",
+        "started_utc": "2026-11-29T15:48:14Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154738Z-task-N01-27a66704\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154738Z-task-N01-27a66704\\stdout.log"
+      }
+    ],
+    "id": "N01",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Competitive baseline: scalar/SSE2/Aer/Stim, reproducible runner"
+  },
+  {
+    "acceptance": [
+      "Feature detection and forced-dispatch tests",
+      "Differential parity",
+      "Unsafe/ABI review"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N01",
+      "F01"
+    ],
+    "evidence": [],
+    "id": "N02",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S05"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "CPU dispatch scalar/SSE2/AVX2/FMA with safe fallback"
+  },
+  {
+    "acceptance": [
+      "Serial/parallel parity",
+      "No oversubscription",
+      "Measured beneficial defaults"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N02",
+      "F03"
+    ],
+    "evidence": [],
+    "id": "N03",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S05",
+      "S07"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Specialized kernels, cache-aware parallel statevector and fusion"
+  },
+  {
+    "acceptance": [
+      "Stim/analytic parity incl. signs",
+      "100/500/1000q tractable cases",
+      "Reject non-Clifford"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N01"
+    ],
+    "evidence": [],
+    "id": "N04",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S06"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Optimize stabilizer storage/phase/sampling"
+  },
+  {
+    "acceptance": [
+      "No OOM at stated caps",
+      "Reservation vs observed peak",
+      "Cancellation reclaim"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N03",
+      "N04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim statevector::tests::memory_budget_is_enforced_before_allocation",
+        "duration_ms": 3255,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "0beb2cc3b5319f890d14506c49cb066fbc06dd9d531c160342b82e72f96fb0f7",
+        "run_id": "20261129T154015Z-task-N05-5b524719",
+        "started_utc": "2026-11-29T15:40:15Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154015Z-task-N05-5b524719\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154015Z-task-N05-5b524719\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine executor::tests::memory_exhaustion_fails_closed",
+        "duration_ms": 5472,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "760a64e0a7dc086951f2051ed1837e8446a5aa07ce6b82e28212c512c183da5a",
+        "run_id": "20261129T154015Z-task-N05-5b524719",
+        "started_utc": "2026-11-29T15:40:18Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154015Z-task-N05-5b524719\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154015Z-task-N05-5b524719\\stdout.log"
+      }
+    ],
+    "id": "N05",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S07"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Accurate resource estimator, reservations and headroom"
+  },
+  {
+    "acceptance": [
+      "Analytic bit/phase/depolarizing/amplitude damping",
+      "Trace/positivity checks",
+      "Explicit model/seed/provenance"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U06",
+      "F05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
+        "duration_ms": 4024,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "fb6f4af377d527d157426f10dfe3eed5ae13e4d08e9a21292e24b90229c4d523",
+        "run_id": "20261129T154025Z-task-N06-eeebe99f",
+        "started_utc": "2026-11-29T15:40:25Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154025Z-task-N06-eeebe99f\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154025Z-task-N06-eeebe99f\\stdout.log"
+      }
+    ],
+    "id": "N06",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "S08"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Noise/density/trajectory backend via vetted Aer"
+  },
+  {
+    "acceptance": [
+      "Exact small parity",
+      "Low/high entanglement stress",
+      "Explicit truncation metadata"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U06",
+      "F05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
+        "duration_ms": 4104,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "fb6f4af377d527d157426f10dfe3eed5ae13e4d08e9a21292e24b90229c4d523",
+        "run_id": "20261129T154030Z-task-N07-3bf14262",
+        "started_utc": "2026-11-29T15:40:30Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154030Z-task-N07-3bf14262\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154030Z-task-N07-3bf14262\\stdout.log"
+      }
+    ],
+    "id": "N07",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G04"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "MPS/tensor-network backend"
+  },
+  {
+    "acceptance": [
+      "Method selection and fail-closed",
+      "CLI/SDK/HTTP E2E",
+      "Provenance distinguishes engines"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N05",
+      "N06",
+      "N07"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
+        "duration_ms": 4064,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "fb6f4af377d527d157426f10dfe3eed5ae13e4d08e9a21292e24b90229c4d523",
+        "run_id": "20261129T155250Z-task-N08-a83516e0",
+        "started_utc": "2026-11-29T15:52:50Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T155250Z-task-N08-a83516e0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T155250Z-task-N08-a83516e0\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_e2e.py",
+        "duration_ms": 1592,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "aef0dec87200e17c4eb8c2997aff3f2be7dc442c7249df54e2c2d67bcbd8118f",
+        "run_id": "20261129T155250Z-task-N08-a83516e0",
+        "started_utc": "2026-11-29T15:52:54Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T155250Z-task-N08-a83516e0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T155250Z-task-N08-a83516e0\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+        "duration_ms": 9651,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "33f61aa6aa852a085339bdff5168381a7379de6614a336241308bb4b6a49bc2d",
+        "run_id": "20261129T155250Z-task-N08-a83516e0",
+        "started_utc": "2026-11-29T15:52:56Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T155250Z-task-N08-a83516e0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T155250Z-task-N08-a83516e0\\stdout.log"
+      }
+    ],
+    "id": "N08",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "B04",
+      "C04",
+      "P03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Integrate CPU/advanced methods into registry/compiler/planner"
+  },
+  {
+    "acceptance": [
+      "Paired raw comparisons",
+      "Regressions investigated",
+      "Portable assembly scope documented"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N08"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_competitive.py",
+        "duration_ms": 35987,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "711e42e36dc40adb5656df7673acccd2772e8b082dff2138c7ff70b0a90cbc61",
+        "run_id": "20261129T154816Z-task-N09-bb052e86",
+        "started_utc": "2026-11-29T15:48:16Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154816Z-task-N09-bb052e86\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154816Z-task-N09-bb052e86\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_benchmark.py",
+        "duration_ms": 98751,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f0d07c66fc62a1e3f90ccebec8d4d5559ecb823c4515d98bad5fb650aae0ea2c",
+        "run_id": "20261129T154816Z-task-N09-bb052e86",
+        "started_utc": "2026-11-29T15:48:52Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154816Z-task-N09-bb052e86\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154816Z-task-N09-bb052e86\\stdout.log"
+      }
+    ],
+    "id": "N09",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Repeat competitive benchmarks and retain measured defaults"
+  },
+  {
+    "acceptance": [
+      "Real device/driver probe",
+      "No host-driver modification",
+      "CPU-only build unaffected"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U04",
+      "N05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_probe.py",
+        "duration_ms": 3724,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "bd29114068702c0d8bac9277f8217430252b0cdb43393445c7ba48b06c8038eb",
+        "run_id": "20261129T154118Z-task-G11-d223e4ea",
+        "started_utc": "2026-11-29T15:41:19Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154118Z-task-G11-d223e4ea\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154118Z-task-G11-d223e4ea\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/tooling/check_toolchain.py",
+        "duration_ms": 5555,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f1bb2f66b9ea0d6a894859a13bbfd339a5ce4999ba00c6be2249223a10db8628",
+        "run_id": "20261129T154118Z-task-G11-d223e4ea",
+        "started_utc": "2026-11-29T15:41:22Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154118Z-task-G11-d223e4ea\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154118Z-task-G11-d223e4ea\\stdout.log"
+      }
+    ],
+    "id": "G11",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G01"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Probe CUDA device/stack and pin tested versions"
+  },
+  {
+    "acceptance": [
+      "Real production GPU path (CuPy/cuStateVec)",
+      "Offline contract/import tests",
+      "No CPU mislabeled GPU"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U04",
+      "F05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_probe.py",
+        "duration_ms": 3807,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "bd29114068702c0d8bac9277f8217430252b0cdb43393445c7ba48b06c8038eb",
+        "run_id": "20261129T154129Z-task-G12-90b35607",
+        "started_utc": "2026-11-29T15:41:29Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154129Z-task-G12-90b35607\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154129Z-task-G12-90b35607\\stdout.log"
+      }
+    ],
+    "id": "G12",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G02"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Implement real CUDA state-vector backend via isolated bridge"
+  },
+  {
+    "acceptance": [
+      "Checked VRAM preflight",
+      "Too-large reject",
+      "No leak; unsupported dynamic rejected"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "G12",
+      "N05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_parity.py",
+        "duration_ms": 40965,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2e7bc121a8969350ef5a1398a8ae6471a548bf65325962db54ab4cdbb38a8d0c",
+        "run_id": "20261129T154134Z-task-G13-e6933f64",
+        "started_utc": "2026-11-29T15:41:34Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154134Z-task-G13-e6933f64\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154134Z-task-G13-e6933f64\\stdout.log"
+      }
+    ],
+    "id": "G13",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G02"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "VRAM workspace, transfers, sampling/expectation, cancellation, cleanup"
+  },
+  {
+    "acceptance": [
+      "Actual device/kernel evidence",
+      "CPU/GPU f64 parity <=1e-9",
+      "OOM/cancel tests"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "G11",
+      "G13",
+      "U06"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_parity.py",
+        "duration_ms": 42150,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2e7bc121a8969350ef5a1398a8ae6471a548bf65325962db54ab4cdbb38a8d0c",
+        "run_id": "20261129T154216Z-task-G14-237f7b12",
+        "started_utc": "2026-11-29T15:42:16Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154216Z-task-G14-237f7b12\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154216Z-task-G14-237f7b12\\stdout.log"
+      }
+    ],
+    "id": "G14",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Actual local GPU parity/verification"
+  },
+  {
+    "acceptance": [
+      "Comparable timings incl transfer",
+      "No VRAM overcommit",
+      "Measured uncertainty"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "G14",
+      "N09"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_benchmark.py",
+        "duration_ms": 99053,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f57b638ff10797dd50220fcaf43047210dbcb549b5a30be9d5f8f4242ab836e4",
+        "run_id": "20261129T154259Z-task-G15-9c1bf526",
+        "started_utc": "2026-11-29T15:42:59Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T154259Z-task-G15-9c1bf526\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T154259Z-task-G15-9c1bf526\\stdout.log"
+      }
+    ],
+    "id": "G15",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "CPU/GPU crossover calibration and benchmark"
+  },
+  {
+    "acceptance": [
+      "Clean GPU setup smoke",
+      "CPU package unaffected",
+      "Real worker connectivity"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "G15"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_docs_check.py",
+        "duration_ms": 59,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "d77d221bf902b304534edc3eeb0ddb0cdaaee8305a8d8f5bd2ca80fdca6c59ee",
+        "run_id": "20261129T155032Z-task-G16-47c5cff1",
+        "started_utc": "2026-11-29T15:50:32Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T155032Z-task-G16-47c5cff1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T155032Z-task-G16-47c5cff1\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_probe.py",
+        "duration_ms": 3723,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "bd29114068702c0d8bac9277f8217430252b0cdb43393445c7ba48b06c8038eb",
+        "run_id": "20261129T155032Z-task-G16-47c5cff1",
+        "started_utc": "2026-11-29T15:50:32Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T155032Z-task-G16-47c5cff1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T155032Z-task-G16-47c5cff1\\stdout.log"
+      }
+    ],
+    "id": "G16",
+    "last_commit": null,
+    "last_tested_tree": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "G03"
+    ],
+    "status": "DONE",
+    "task_class": "implementation",
+    "title": "Ship GPU install/doctor/examples"
+  },
+  {
+    "acceptance": [
+      "Real SDK imports/version pins",
+      "Hostile reply validation",
+      "Credential references only"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U04",
+      "F05"
+    ],
+    "evidence": [],
+    "id": "Q11",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "B03",
+      "Q01"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Versioned provider bridge protocol and real SDK contracts"
+  },
+  {
+    "acceptance": [
+      "Actual QuantumCircuit/Target fixtures",
+      "Register/layout semantics",
+      "Reject unsupported features"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q11"
+    ],
+    "evidence": [],
+    "id": "Q12",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q02"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "IBM discovery, capabilities and IR->real Qiskit circuit/ISA"
+  },
+  {
+    "acceptance": [
+      "Offline intercepted real SDK boundary",
+      "Result/status/usage mapping",
+      "No fabricated idempotency"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q12"
+    ],
+    "evidence": [],
+    "id": "Q13",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q02"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "IBM submit/poll/cancel/result/usage/reconciliation via QiskitRuntimeService"
+  },
+  {
+    "acceptance": [
+      "Real SDK circuit/local simulator tests",
+      "QPU vs simulator distinction",
+      "No S3 creation"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q11"
+    ],
+    "evidence": [],
+    "id": "Q14",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Braket discovery, capabilities, actual circuit/OpenQASM objects"
+  },
+  {
+    "acceptance": [
+      "Stubbed botocore request-shape tests",
+      "Real result parsing",
+      "No fresh token after ambiguity"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q14"
+    ],
+    "evidence": [],
+    "id": "Q15",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Braket task create/status/result/cancel with region/ARN/S3 and client token"
+  },
+  {
+    "acceptance": [
+      "Offline success/fault injection",
+      "Hardware never silently simulates",
+      "Pricing unknown not zero"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q13",
+      "Q15"
+    ],
+    "evidence": [],
+    "id": "Q16",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "B01",
+      "B02",
+      "Q04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Provider conformance/reconciliation/cost policy/registry"
+  },
+  {
+    "acceptance": [
+      "Clean SDK install",
+      "doctor detects installed/configured",
+      "Typed not-configured"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q16"
+    ],
+    "evidence": [],
+    "id": "Q17",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Provider config/extras/CLI/SDK/HTTP integration and credential-free E2E"
+  },
+  {
+    "acceptance": [
+      "Dry-run/authorization/cost gates",
+      "Defaults refuse live",
+      "No provider calls in this run"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "Q17"
+    ],
+    "evidence": [],
+    "id": "Q18",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "User-run live certification harness and onboarding"
+  },
+  {
+    "acceptance": [
+      "NOT_RUN_NO_AUTHORIZATION",
+      "No fabricated receipt"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "NOT_RUN_NO_AUTHORIZATION"
+    ],
+    "checks": [],
+    "depends_on": [
+      "Q18"
+    ],
+    "evidence": [],
+    "id": "Q19",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": false,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "live-exempt",
+    "source_task_ids": [
+      "Q05"
+    ],
+    "status": "LIVE_EXEMPT",
+    "task_class": "live-exempt",
+    "title": "IBM live discovery/QPU certification"
+  },
+  {
+    "acceptance": [
+      "NOT_RUN_NO_AUTHORIZATION",
+      "No fabricated receipt"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "NOT_RUN_NO_AUTHORIZATION"
+    ],
+    "checks": [],
+    "depends_on": [
+      "Q18"
+    ],
+    "evidence": [],
+    "id": "Q20",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": false,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "live-exempt",
+    "source_task_ids": [
+      "Q06"
+    ],
+    "status": "LIVE_EXEMPT",
+    "task_class": "live-exempt",
+    "title": "Braket live discovery/QPU certification"
+  },
+  {
+    "acceptance": [
+      "Kill at all lifecycle boundaries",
+      "Queued jobs resume",
+      "No lost/duplicate terminal"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U05"
+    ],
+    "evidence": [],
+    "id": "R01",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "X01",
+      "X02"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Durable queue rehydration, restart recovery"
+  },
+  {
+    "acceptance": [
+      ">=2 real PIDs",
+      "Crash isolation",
+      "Stale attempt fencing"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R01"
+    ],
+    "evidence": [],
+    "id": "R02",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Supervised separate OS worker processes"
+  },
+  {
+    "acceptance": [
+      "Clock/fault tests",
+      "Coordinator restart",
+      "No reservation leak"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R02"
+    ],
+    "evidence": [],
+    "id": "R03",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "P04",
+      "X03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Coordinator leases, heartbeats, fencing epochs, quotas"
+  },
+  {
+    "acceptance": [
+      "Real TLS handshake",
+      "Reject unknown cert/plaintext/replay",
+      "Secure loopback default"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R03"
+    ],
+    "evidence": [],
+    "id": "R04",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Remote worker protocol over TLS/mTLS"
+  },
+  {
+    "acceptance": [
+      "Coordinator + >=2 real TCP/TLS nodes",
+      "Separate state/processes",
+      "No shared-memory fake"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R04"
+    ],
+    "evidence": [],
+    "id": "R05",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Independent network worker nodes and typed remote jobs"
+  },
+  {
+    "acceptance": [
+      "Real fault injection",
+      "Late/stale fenced",
+      "Replay-safe rescheduling"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R05"
+    ],
+    "evidence": [],
+    "id": "R06",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D04",
+      "X04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Worker/network/coordinator fault tolerance"
+  },
+  {
+    "acceptance": [
+      "CPU+GPU worker scheduling",
+      "Parity",
+      "Unavailable reject"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R06",
+      "G16"
+    ],
+    "evidence": [],
+    "id": "R07",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Planner routes CPU/GPU distributed jobs with transfer/location"
+  },
+  {
+    "acceptance": [
+      "Two-node launch/shutdown",
+      "Restore backup",
+      "Actual topology labeled"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "R07"
+    ],
+    "evidence": [],
+    "id": "R08",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Deployment package, health/metrics, backup/migration"
+  },
+  {
+    "acceptance": [
+      "Coverage protocol \u00a76",
+      "Endpoint/degenerate cases",
+      "No naive repeated Wald"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "U06",
+      "N08"
+    ],
+    "evidence": [],
+    "id": "A11",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "A01",
+      "A02",
+      "S02",
+      "S03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Verify Hoeffding estimator and add valid fixed/anytime alternatives"
+  },
+  {
+    "acceptance": [
+      "Real controller",
+      "Global alpha/error budget",
+      "Caps/partial outcomes"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A11"
+    ],
+    "evidence": [],
+    "id": "A12",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "A03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Variance-aware adaptive weighted-Pauli allocation"
+  },
+  {
+    "acceptance": [
+      "Paired seeds",
+      "Coverage/attainment/shots",
+      "Negative results preserved"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A12",
+      "N09"
+    ],
+    "evidence": [],
+    "id": "A13",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "A05"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Benchmark adaptive estimators on held-out workloads"
+  },
+  {
+    "acceptance": [
+      "Train/validation/holdout split",
+      "Actual vs synthetic separated",
+      "Unknown not zero"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N09",
+      "G15",
+      "Q16"
+    ],
+    "evidence": [],
+    "id": "A14",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "P02"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Calibrated cost/time/uncertainty model"
+  },
+  {
+    "acceptance": [
+      "Hard feasibility first",
+      "Stable hashes/tie-break",
+      "Replay/local execution"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A14"
+    ],
+    "evidence": [],
+    "id": "A15",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "P01",
+      "P03",
+      "P05"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Pareto/uncertainty-aware planner"
+  },
+  {
+    "acceptance": [
+      "Runnable strategy and trace",
+      "Deterministic exploration",
+      "Baseline default if unpromoted"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A15"
+    ],
+    "evidence": [],
+    "id": "A16",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "A06"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Experimental online prediction/contextual bandit with kill switch"
+  },
+  {
+    "acceptance": [
+      "Controlled local/synthetic evaluation",
+      "Rank/quality error",
+      "No generic fidelity promise"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A16",
+      "Q16",
+      "N06"
+    ],
+    "evidence": [],
+    "id": "A17",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "Q07"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Noise-aware routing proxy and calibration-age policy"
+  },
+  {
+    "acceptance": [
+      "Cycle/unbounded rejection",
+      "Exact classical reference",
+      "No silent mode mixing"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A12",
+      "A15",
+      "R07"
+    ],
+    "evidence": [],
+    "id": "A18",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "A04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "End-to-end VQE + sweep/QAOA typed workflow DAG"
+  },
+  {
+    "acceptance": [
+      "Raw data/scripts/tables",
+      "Actual vs synthetic separated",
+      "Promotion gates"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "A13",
+      "A16",
+      "A17",
+      "A18"
+    ],
+    "evidence": [],
+    "id": "A19",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Reproducible research report and preregistered decisions"
+  },
+  {
+    "acceptance": [
+      "Same core across entry points",
+      "No GIL deadlock",
+      "External execution never default"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "F05",
+      "N08",
+      "G16",
+      "Q17",
+      "R08",
+      "A18"
+    ],
+    "evidence": [],
+    "id": "E01",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D01",
+      "D02",
+      "X05"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Unify CLI/SDK/HTTP and feature discovery"
+  },
+  {
+    "acceptance": [
+      "Cross-tenant isolation",
+      "Token rotation/payload caps",
+      "No custom auth crypto"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "E01"
+    ],
+    "evidence": [],
+    "id": "E02",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D04"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Secure multi-user HTTP TLS/auth/ownership/quotas"
+  },
+  {
+    "acceptance": [
+      "Docs commands run in clean env",
+      "Provider examples dry-run",
+      "Live steps future-authorized"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "E01",
+      "Q18"
+    ],
+    "evidence": [],
+    "id": "E03",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "D05"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "User docs, compatibility, onboarding, tutorials, migration"
+  },
+  {
+    "acceptance": [
+      "Bounded fuzz/sanitizers/static checks",
+      "No unresolved high/critical",
+      "Dependency advisory/SBOM"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "E02",
+      "R06"
+    ],
+    "evidence": [],
+    "id": "E04",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T02"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Adversarial/fault/fuzz suite and independent security audit"
+  },
+  {
+    "acceptance": [
+      "Full \u00a76 methodology",
+      "Historical measurements preserved",
+      "Actual GPU/distributed/provider offline"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "N09",
+      "G15",
+      "A19",
+      "E01"
+    ],
+    "evidence": [],
+    "id": "E05",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T03"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Final benchmarks and scientific certification"
+  },
+  {
+    "acceptance": [
+      "Clean-room install per package",
+      "CPU build sans optional SDKs",
+      "No public publish"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "evidence": [],
+    "id": "E06",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T05"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Release binaries/extras/wheel/source/launcher/checksums/SBOM"
+  },
+  {
+    "acceptance": [
+      "Inspect code/evidence/docs",
+      "New regressions for findings",
+      "Rerun final tree"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "E06"
+    ],
+    "evidence": [],
+    "id": "E07",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T06"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Fresh reviewer pass and fix findings"
+  },
+  {
+    "acceptance": [
+      "Exact counts/statuses/tree hash",
+      "Live exemptions recorded",
+      "No other deferrals"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "checks": [],
+    "depends_on": [
+      "E07",
+      "Q19",
+      "Q20"
+    ],
+    "evidence": [],
+    "id": "E08",
+    "last_commit": null,
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "T06"
+    ],
+    "status": "TODO",
+    "task_class": "implementation",
+    "title": "Final certification and handoff"
+  }
+]

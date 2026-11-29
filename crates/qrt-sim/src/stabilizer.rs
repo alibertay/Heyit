@@ -81,7 +81,7 @@ impl StabilizerState {
                 self.cx(targets[1], targets[0]);
                 self.cx(targets[0], targets[1]);
             }
-            Gate::T | Gate::Tdg | Gate::Rx | Gate::Ry | Gate::Rz => {
+            Gate::T | Gate::Tdg | Gate::Rx | Gate::Ry | Gate::Rz | Gate::Cp => {
                 return Err(RuntimeError::unsupported(
                     "non-Clifford gate reached the stabilizer backend",
                 ))

@@ -1,6 +1,7 @@
 //! QRT core: domain types, typed circuit IR, QASM subset, validation, result
 //! contracts and canonical hashing. This crate contains no backend or IO logic.
 
+pub mod algorithms;
 pub mod cancel;
 pub mod circuit;
 pub mod error;
@@ -13,6 +14,7 @@ pub mod result;
 pub mod types;
 pub mod util;
 
+pub use algorithms::{inverse_qft_circuit, qft_circuit};
 pub use cancel::CancelToken;
 pub use circuit::{Circuit, Gate, Instruction, Op, ParameterDef, IR_VERSION};
 pub use error::{ErrorKind, Result, RuntimeError, Span};

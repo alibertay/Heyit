@@ -238,6 +238,13 @@ enum RegKind {
     Clbit,
 }
 
+#[derive(Debug, Clone)]
+struct GateDef {
+    formal_params: Vec<String>,
+    formal_targets: Vec<String>,
+    body: Vec<Instruction>,
+}
+
 struct Parser<'a> {
     tokens: Vec<Token>,
     pos: usize,
@@ -249,6 +256,9 @@ struct Parser<'a> {
     qubits: usize,
     clbits: usize,
     expr_depth: usize,
+    loop_vars: BTreeMap<String, i64>,
+    formal_params: BTreeSet<String>,
+    gate_defs: BTreeMap<String, GateDef>,
 }
 
 /// Parse the supported OpenQASM 3.0 subset with default resource limits.
@@ -276,6 +286,9 @@ pub fn parse_qasm_with_limits(source: &str, limits: &Limits) -> Result<Circuit> 
         qubits: 0,
         clbits: 0,
         expr_depth: 0,
+        loop_vars: BTreeMap::new(),
+        formal_params: BTreeSet::new(),
+        gate_defs: BTreeMap::new(),
     };
     parser.parse_program()
 }
@@ -418,16 +431,24 @@ impl Parser<'_> {
             "qubit" => self.parse_declaration(RegKind::Qubit),
             "bit" => self.parse_declaration(RegKind::Clbit),
             "gate" | "def" | "for" | "while" | "switch" | "box" | "let" | "const" | "extern"
-            | "pragma" | "cal" | "output" => Err(RuntimeError::unsupported(format!(
-                "{name} declarations are outside the supported QASM subset"
-            ))
-            .with_span(token.span)),
+            | "pragma" | "cal" | "output" => {
+                if name == "gate" {
+                    self.parse_gate_definition()
+                } else if name == "for" {
+                    self.parse_for_loop()
+                } else {
+                    Err(RuntimeError::unsupported(format!(
+                        "{name} declarations are outside the supported QASM subset"
+                    ))
+                    .with_span(token.span))
+                }
+            }
             "reset" => self.parse_reset(None),
             "measure" => self.parse_measure_statement(),
             "barrier" => self.parse_barrier(None),
             "if" => self.parse_if(),
             _ => {
-                if Gate::parse(&name).is_some() {
+                if Gate::parse(&name).is_some() || self.gate_defs.contains_key(&name) {
                     self.parse_gate_statement()
                 } else if self.clbit_regs.contains_key(&name) {
                     self.parse_measure_assignment()
@@ -437,6 +458,239 @@ impl Parser<'_> {
                 }
             }
         }
+    }
+
+    fn parse_gate_definition(&mut self) -> Result<()> {
+        let start = self.bump().span;
+        let name = self.expect_ident()?;
+        if Gate::parse(&name).is_some()
+            || self.qubit_regs.contains_key(&name)
+            || self.clbit_regs.contains_key(&name)
+            || self.parameters.contains_key(&name)
+            || self.gate_defs.contains_key(&name)
+        {
+            return Err(RuntimeError::invalid(format!(
+                "gate name '{name}' conflicts with an existing identifier"
+            ))
+            .with_span(start));
+        }
+        let mut formal_params = Vec::new();
+        if self.peek_is_punct('(') {
+            self.bump();
+            if !self.peek_is_punct(')') {
+                loop {
+                    let param = self.expect_ident()?;
+                    if formal_params.contains(&param) {
+                        return Err(
+                            RuntimeError::invalid("duplicate gate parameter").with_span(start)
+                        );
+                    }
+                    formal_params.push(param);
+                    if self.peek_is_punct(',') {
+                        self.bump();
+                    } else {
+                        break;
+                    }
+                }
+            }
+            self.expect_punct(')')?;
+        }
+        let mut formal_targets = Vec::new();
+        loop {
+            let target = self.expect_ident()?;
+            if formal_targets.contains(&target) {
+                return Err(RuntimeError::invalid("duplicate gate target").with_span(start));
+            }
+            formal_targets.push(target);
+            if self.peek_is_punct(',') {
+                self.bump();
+            } else {
+                break;
+            }
+        }
+        self.expect_punct('{')?;
+        let body_start = self.pos;
+        let body_end = self.find_matching_brace(body_start, start)?;
+        let mut body_tokens = self.tokens[body_start..body_end].to_vec();
+        body_tokens.push(Token {
+            kind: TokKind::Eof,
+            span: self.tokens[body_end].span,
+        });
+        self.pos = body_end + 1;
+
+        let mut body_parser = Parser {
+            tokens: body_tokens,
+            pos: 0,
+            limits: self.limits,
+            qubit_regs: formal_targets
+                .iter()
+                .enumerate()
+                .map(|(i, t)| (t.clone(), (i, 1)))
+                .collect(),
+            clbit_regs: BTreeMap::new(),
+            parameters: BTreeMap::new(),
+            instructions: Vec::new(),
+            qubits: formal_targets.len(),
+            clbits: 0,
+            expr_depth: 0,
+            loop_vars: BTreeMap::new(),
+            formal_params: formal_params.iter().cloned().collect(),
+            gate_defs: self.gate_defs.clone(),
+        };
+        while !matches!(body_parser.peek().kind, TokKind::Eof) {
+            body_parser.parse_top_level()?;
+        }
+        if body_parser.qubits != formal_targets.len() || !body_parser.parameters.is_empty() {
+            return Err(RuntimeError::unsupported(
+                "custom gate bodies may not declare registers or parameters",
+            )
+            .with_span(start));
+        }
+        if body_parser.gate_defs.len() != self.gate_defs.len() {
+            return Err(
+                RuntimeError::unsupported("nested gate definitions are not supported")
+                    .with_span(start),
+            );
+        }
+        for instruction in &body_parser.instructions {
+            match instruction.op {
+                Op::Gate { .. } | Op::Barrier { .. } => {}
+                _ => {
+                    return Err(RuntimeError::unsupported(
+                        "custom gate bodies may contain only unitary gates and barriers",
+                    )
+                    .with_span(start))
+                }
+            }
+        }
+        self.gate_defs.insert(
+            name,
+            GateDef {
+                formal_params,
+                formal_targets,
+                body: body_parser.instructions,
+            },
+        );
+        Ok(())
+    }
+
+    fn parse_for_loop(&mut self) -> Result<()> {
+        let start = self.bump().span;
+        let variable = self.expect_ident()?;
+        if !is_identifier(&variable) {
+            return Err(RuntimeError::invalid("invalid loop variable name").with_span(start));
+        }
+        if self.loop_vars.contains_key(&variable)
+            || self.qubit_regs.contains_key(&variable)
+            || self.clbit_regs.contains_key(&variable)
+            || self.parameters.contains_key(&variable)
+        {
+            return Err(
+                RuntimeError::invalid("loop variable conflicts with an identifier")
+                    .with_span(start),
+            );
+        }
+        let keyword = self.expect_ident()?;
+        if keyword != "in" {
+            return Err(RuntimeError::invalid("expected 'in' in for loop").with_span(start));
+        }
+        self.expect_punct('[')?;
+        let start_value = self.parse_nonnegative_integer()?;
+        self.expect_punct(':')?;
+        let first = self.parse_integer()?;
+        let (step_value, end_value) = if self.peek_is_punct(':') {
+            self.bump();
+            (first, self.parse_integer()?)
+        } else {
+            (1i64, first)
+        };
+        self.expect_punct(']')?;
+        if step_value <= 0 {
+            return Err(
+                RuntimeError::unsupported("only positive static loop steps are supported")
+                    .with_span(start),
+            );
+        }
+        let iterations = if end_value < start_value {
+            0
+        } else {
+            ((end_value - start_value) / step_value + 1) as u64
+        };
+        if iterations > self.limits.max_instructions as u64 {
+            return Err(RuntimeError::budget(format!(
+                "loop expands to {iterations} iterations, exceeding the instruction limit"
+            ))
+            .with_span(start));
+        }
+        self.expect_punct('{')?;
+        let body_start = self.pos;
+        let body_end = self.find_matching_brace(body_start, start)?;
+        let values: Vec<i64> = (0..iterations)
+            .map(|index| start_value + (index as i64) * step_value)
+            .collect();
+        for value in values {
+            self.loop_vars.insert(variable.clone(), value);
+            self.pos = body_start;
+            while self.pos < body_end {
+                self.parse_top_level()?;
+            }
+            if self.pos != body_end {
+                return Err(RuntimeError::internal(
+                    "loop body did not consume exactly its token range",
+                ));
+            }
+        }
+        self.loop_vars.remove(&variable);
+        self.pos = body_end + 1;
+        Ok(())
+    }
+
+    fn parse_nonnegative_integer(&mut self) -> Result<i64> {
+        let value = self.parse_integer()?;
+        if value < 0 {
+            return Err(RuntimeError::invalid("loop bound must be non-negative"));
+        }
+        Ok(value)
+    }
+
+    fn parse_integer(&mut self) -> Result<i64> {
+        let token = self.bump();
+        match token.kind {
+            TokKind::Number(v)
+                if v.fract() == 0.0 && v >= i64::MIN as f64 && v <= i64::MAX as f64 =>
+            {
+                Ok(v as i64)
+            }
+            TokKind::Ident(name) if self.loop_vars.contains_key(&name) => Ok(self.loop_vars[&name]),
+            TokKind::Punct('-') => {
+                let token = self.bump();
+                match token.kind {
+                    TokKind::Number(v) if v.fract() == 0.0 && v >= 0.0 && v <= i64::MAX as f64 => {
+                        Ok(-(v as i64))
+                    }
+                    _ => Err(RuntimeError::invalid("expected an integer after '-'")
+                        .with_span(token.span)),
+                }
+            }
+            _ => Err(RuntimeError::invalid("expected an integer literal").with_span(token.span)),
+        }
+    }
+
+    fn find_matching_brace(&self, start: usize, span: Span) -> Result<usize> {
+        let mut depth = 1i32;
+        for (index, token) in self.tokens.iter().enumerate().skip(start) {
+            match token.kind {
+                TokKind::Punct('{') => depth += 1,
+                TokKind::Punct('}') => {
+                    depth -= 1;
+                    if depth == 0 {
+                        return Ok(index);
+                    }
+                }
+                _ => {}
+            }
+        }
+        Err(RuntimeError::invalid("unterminated block").with_span(span))
     }
 
     fn parse_input(&mut self) -> Result<()> {
@@ -510,6 +764,7 @@ impl Parser<'_> {
         if self.qubit_regs.contains_key(&name)
             || self.clbit_regs.contains_key(&name)
             || self.parameters.contains_key(&name)
+            || self.gate_defs.contains_key(&name)
         {
             return Err(
                 RuntimeError::invalid(format!("identifier '{name}' is already declared"))
@@ -554,6 +809,9 @@ impl Parser<'_> {
     fn parse_gate_statement(&mut self) -> Result<()> {
         let start = self.peek().span;
         let name = self.expect_ident()?;
+        if let Some(gate_def) = self.gate_defs.get(&name).cloned() {
+            return self.parse_custom_gate_call(&name, &gate_def, start);
+        }
         let gate = Gate::parse(&name).ok_or_else(|| {
             RuntimeError::unsupported(format!("gate '{name}' is not supported")).with_span(start)
         })?;
@@ -587,6 +845,121 @@ impl Parser<'_> {
         let operands = self.parse_operand_list(RegKind::Qubit)?;
         self.expect_punct(';')?;
         self.emit_gate(gate, params, operands, start)
+    }
+
+    fn parse_custom_gate_call(&mut self, name: &str, gate_def: &GateDef, span: Span) -> Result<()> {
+        let params = if self.peek_is_punct('(') {
+            self.bump();
+            let mut params = Vec::new();
+            if !self.peek_is_punct(')') {
+                loop {
+                    params.push(self.parse_expr(0)?);
+                    if self.peek_is_punct(',') {
+                        self.bump();
+                    } else {
+                        break;
+                    }
+                }
+            }
+            self.expect_punct(')')?;
+            params
+        } else {
+            Vec::new()
+        };
+        if params.len() != gate_def.formal_params.len() {
+            return Err(RuntimeError::invalid(format!(
+                "custom gate '{name}' expects {} parameter(s), found {}",
+                gate_def.formal_params.len(),
+                params.len()
+            ))
+            .with_span(span));
+        }
+        let operands = self.parse_operand_list(RegKind::Qubit)?;
+        self.expect_punct(';')?;
+        if operands.len() != gate_def.formal_targets.len() {
+            return Err(RuntimeError::invalid(format!(
+                "custom gate '{name}' expects {} qubit operand(s), found {}",
+                gate_def.formal_targets.len(),
+                operands.len()
+            ))
+            .with_span(span));
+        }
+        let mut expanded_operands = Vec::with_capacity(operands.len());
+        for operand in &operands {
+            expanded_operands.push(self.expand_operand(operand, RegKind::Qubit)?);
+        }
+        let width = expanded_operands
+            .first()
+            .map(Vec::len)
+            .ok_or_else(|| RuntimeError::invalid("custom gate has no operands").with_span(span))?;
+        if expanded_operands
+            .iter()
+            .any(|operand| operand.len() != width)
+        {
+            return Err(RuntimeError::unsupported(
+                "custom gate operands must be all scalars or equal-width registers",
+            )
+            .with_span(span));
+        }
+        let bindings: BTreeMap<String, Expr> = gate_def
+            .formal_params
+            .iter()
+            .cloned()
+            .zip(params.iter().cloned())
+            .collect();
+        for instance in 0..width {
+            let target_map: BTreeMap<usize, usize> = gate_def
+                .formal_targets
+                .iter()
+                .enumerate()
+                .map(|(index, _)| (index, expanded_operands[index][instance]))
+                .collect();
+            for instruction in &gate_def.body {
+                let op = match &instruction.op {
+                    Op::Gate {
+                        gate,
+                        targets,
+                        params,
+                    } => {
+                        let mapped_targets = targets
+                            .iter()
+                            .map(|target| {
+                                target_map.get(target).copied().ok_or_else(|| {
+                                    RuntimeError::internal(
+                                        "custom gate body references an unknown formal target",
+                                    )
+                                })
+                            })
+                            .collect::<Result<Vec<_>>>()?;
+                        let mapped_params = params
+                            .iter()
+                            .map(|expr| expr.substitute(&bindings))
+                            .collect::<Result<Vec<_>>>()?;
+                        Op::gate(*gate, &mapped_targets, mapped_params)
+                    }
+                    Op::Barrier { qubits } => {
+                        let mapped = qubits
+                            .iter()
+                            .map(|qubit| {
+                                target_map.get(qubit).copied().ok_or_else(|| {
+                                    RuntimeError::internal(
+                                        "custom gate barrier references an unknown formal target",
+                                    )
+                                })
+                            })
+                            .collect::<Result<Vec<_>>>()?;
+                        Op::barrier(&mapped)
+                    }
+                    _ => {
+                        return Err(RuntimeError::internal(
+                            "unsupported instruction stored in a custom gate body",
+                        ))
+                    }
+                };
+                self.push_inst(op, span)?;
+            }
+        }
+        Ok(())
     }
 
     fn emit_gate(
@@ -899,9 +1272,19 @@ impl Parser<'_> {
         let register = self.expect_ident()?;
         let index = if self.peek_is_punct('[') {
             self.bump();
-            let index = match self.bump().kind {
+            let index_token = self.bump();
+            let index = match index_token.kind {
                 TokKind::Number(v) if v >= 0.0 && v.fract() == 0.0 && v <= usize::MAX as f64 => {
                     v as usize
+                }
+                TokKind::Ident(name) => {
+                    match self.loop_vars.get(&name) {
+                        Some(value) if *value >= 0 => *value as usize,
+                        _ => return Err(RuntimeError::invalid(
+                            "register index must be a non-negative integer or active loop variable",
+                        )
+                        .with_span(index_token.span)),
+                    }
                 }
                 _ => {
                     return Err(RuntimeError::invalid(
@@ -1019,6 +1402,12 @@ impl Parser<'_> {
                     let arg = self.parse_expr(0)?;
                     self.expect_punct(')')?;
                     return Expr::func(func, arg).map_err(|e| e.with_span(token.span));
+                }
+                if let Some(value) = self.loop_vars.get(&name) {
+                    return Expr::constant(*value as f64).map_err(|e| e.with_span(token.span));
+                }
+                if self.formal_params.contains(&name) {
+                    return Expr::param(name).map_err(|e| e.with_span(token.span));
                 }
                 if self.parameters.contains_key(&name) {
                     return Expr::param(name).map_err(|e| e.with_span(token.span));
@@ -1156,6 +1545,7 @@ fn is_identifier(name: &str) -> bool {
             | "cx"
             | "cz"
             | "swap"
+            | "cp"
             | "id"
     )
 }
@@ -1288,17 +1678,102 @@ reset q[1];
 
     #[test]
     fn unsupported_constructs_fail_with_spans() {
-        let src = "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nfor i in [0:1] { x q[0]; }\n";
+        let src = "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[2] q;\nfor i in [0:100000000] { x q[0]; }\n";
         let err = parse_qasm(src).unwrap_err();
-        assert_eq!(err.kind, crate::error::ErrorKind::Unsupported);
-        assert_eq!(err.span.unwrap().line, 3);
+        assert_eq!(err.kind, crate::error::ErrorKind::Budget);
+        assert_eq!(err.span.unwrap().line, 4);
         let src = "OPENQASM 3.0;\ninclude \"/etc/passwd\";\n";
         let err = parse_qasm(src).unwrap_err();
         assert_eq!(err.kind, crate::error::ErrorKind::Unsupported);
-        let src = "OPENQASM 3.0;\ngate foo a { x a; }\n";
-        assert!(parse_qasm(src).is_err());
+        let src = "OPENQASM 3.0;\ngate foo a { reset a; }\n";
+        let err = parse_qasm(src).unwrap_err();
+        assert_eq!(err.kind, crate::error::ErrorKind::Unsupported);
         let src = "OPENQASM 3.1;\n";
         assert!(parse_qasm(src).is_err());
+    }
+
+    #[test]
+    fn bounded_static_loops_expand() {
+        let src = r#"OPENQASM 3.0;
+qubit[3] q;
+for i in [0:2] {
+  x q[i];
+}
+"#;
+        let circuit = parse_qasm(src).unwrap();
+        assert_eq!(circuit.instructions.len(), 3);
+        for (index, q) in (0..3).enumerate() {
+            match circuit.instructions[index].op {
+                Op::Gate {
+                    gate: Gate::X,
+                    ref targets,
+                    ..
+                } => assert_eq!(targets, &[q]),
+                _ => panic!("expected X"),
+            }
+        }
+        let src = r#"OPENQASM 3.0;
+qubit[2] q;
+for i in [0:1] {
+  rz(i * 0.25) q[i];
+}
+"#;
+        let circuit = parse_qasm(src).unwrap();
+        let angles: Vec<f64> = circuit
+            .instructions
+            .iter()
+            .map(|instruction| match &instruction.op {
+                Op::Gate { params, .. } => params[0].as_const().unwrap(),
+                _ => panic!("expected rotation"),
+            })
+            .collect();
+        assert_eq!(angles, vec![0.0, 0.25]);
+    }
+
+    #[test]
+    fn custom_gates_expand_safely() {
+        let src = r#"OPENQASM 3.0;
+gate entangle a, b {
+  h a;
+  cx a, b;
+}
+gate rot(theta) a {
+  rz(theta) a;
+}
+qubit[3] q;
+entangle q[0], q[1];
+entangle q[1], q[2];
+rot(pi / 2) q[0];
+"#;
+        let circuit = parse_qasm(src).unwrap();
+        assert_eq!(circuit.instructions.len(), 5);
+        assert_eq!(circuit.qubits, 3);
+        let exported = export_qasm(&circuit).unwrap();
+        let reparsed = parse_qasm(&exported).unwrap();
+        assert_eq!(hash_circuit(&circuit), hash_circuit(&reparsed));
+        let src = r#"OPENQASM 3.0;
+gate single a { h a; }
+qubit[2] q;
+single q;
+"#;
+        assert!(parse_qasm(src).is_ok());
+        let src = r#"OPENQASM 3.0;
+gate bad a { reset a; }
+qubit[2] q;
+"#;
+        assert!(parse_qasm(src).is_err());
+    }
+
+    #[test]
+    fn unsafe_custom_gate_bodies_and_recursion_are_rejected() {
+        for src in [
+            "OPENQASM 3.0; gate bad a { measure a -> c[0]; }",
+            "OPENQASM 3.0; gate bad a { reset a; }",
+            "OPENQASM 3.0; gate bad a { if (c[0] == 1) x a; }",
+            "OPENQASM 3.0; gate bad a { bad a; }",
+        ] {
+            assert!(parse_qasm(src).is_err(), "source should fail: {src}");
+        }
     }
 
     #[test]

@@ -407,7 +407,7 @@ pub fn gate_matrix_1q(gate: Gate, angle: Option<f64>) -> Result<Matrix2> {
             [C64::from_polar(1.0, -theta / 2.0), zero],
             [zero, C64::from_polar(1.0, theta / 2.0)],
         ],
-        Gate::Cx | Gate::Cz | Gate::Swap => {
+        Gate::Cx | Gate::Cz | Gate::Swap | Gate::Cp => {
             return Err(RuntimeError::internal("two-qubit gate passed to 1q matrix"))
         }
     };
@@ -415,13 +415,22 @@ pub fn gate_matrix_1q(gate: Gate, angle: Option<f64>) -> Result<Matrix2> {
 }
 
 pub fn gate_matrix_2q(gate: Gate, angle: Option<f64>) -> Result<Matrix4> {
-    if angle.is_some() {
+    if gate.num_params() == 0 && angle.is_some() {
         return Err(RuntimeError::invalid(
             "two-qubit gates do not accept angles",
         ));
     }
-    if gate.num_params() != 0 {
-        return Err(RuntimeError::invalid("rotation gate passed to 2q matrix"));
+    if gate.num_params() == 1 && angle.is_none() {
+        return Err(RuntimeError::invalid(
+            "controlled-phase gate requires an angle",
+        ));
+    }
+    if let Some(value) = angle {
+        if !value.is_finite() {
+            return Err(RuntimeError::invalid(
+                "controlled-phase angle must be finite",
+            ));
+        }
     }
     let mut matrix = [[C64::ZERO; 4]; 4];
     match gate {
@@ -442,6 +451,12 @@ pub fn gate_matrix_2q(gate: Gate, angle: Option<f64>) -> Result<Matrix4> {
             matrix[1][2] = C64::ONE;
             matrix[2][1] = C64::ONE;
             matrix[3][3] = C64::ONE;
+        }
+        Gate::Cp => {
+            matrix[0][0] = C64::ONE;
+            matrix[1][1] = C64::ONE;
+            matrix[2][2] = C64::ONE;
+            matrix[3][3] = C64::from_polar(1.0, angle.unwrap_or(0.0));
         }
         Gate::Id
         | Gate::X

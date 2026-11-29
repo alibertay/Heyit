@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "command_timeout_seconds": 3600,
+  "default_memory_mb": 512,
+  "seed_sets": [42, 1234, 20261128],
+  "profiles": {
+    "quick": {
+      "timeout_seconds": 1200,
+      "commands": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "test", "-p", "qrt-core"],
+        ["cargo", "test", "-p", "qrt-sim"],
+        ["cargo", "test", "-p", "qrt-engine"],
+        ["cargo", "test", "-p", "qrt-cli"],
+        ["python", "-m", "unittest", "discover", "-s", "harness/tests", "-v"]
+      ]
+    },
+    "full": {
+      "timeout_seconds": 3600,
+      "commands": [
+        ["cargo", "test", "--workspace"],
+        ["cargo", "clippy", "--workspace", "--exclude", "qrt-python", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "check", "-p", "qrt-python"],
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["python", "tests/oracle/oracle.py", "--count", "1000", "--seed", "20261128", "--cli", "target/debug/qrt"],
+        ["python", "tests/e2e/test_cli.py"],
+        ["python", "tests/security/security_suite.py"]
+      ]
+    },
+    "oracle": {
+      "timeout_seconds": 2400,
+      "commands": [
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["python", "tests/oracle/oracle.py", "--count", "1000", "--seed", "20261128", "--cli", "target/debug/qrt"]
+      ]
+    },
+    "security": {
+      "timeout_seconds": 1800,
+      "commands": [
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["python", "tests/security/security_suite.py"]
+      ]
+    },
+    "e2e": {
+      "timeout_seconds": 1800,
+      "commands": [
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["python", "tests/e2e/test_cli.py"],
+        ["python", "tests/e2e/test_http.py"],
+        ["python", "tests/e2e/test_workers.py"]
+      ]
+    },
+    "distributed": {
+      "timeout_seconds": 1800,
+      "commands": [
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["python", "tests/e2e/test_workers.py"]
+      ]
+    },
+    "provider-contract": {
+      "timeout_seconds": 1200,
+      "allow_blocked": true,
+      "commands": [
+        ["cargo", "test", "-p", "qrt-engine", "backend::tests::mock_conformance_is_explicitly_labelled"],
+        ["cargo", "test", "-p", "qrt-engine", "backend::tests::lost_acknowledgement_stores_result_for_reconciliation"],
+        ["python", "harness/check_files.py", "Q01"],
+        ["python", "tests/provider_contract/contract_test.py"]
+      ]
+    },
+    "gpu": {
+      "timeout_seconds": 1200,
+      "allow_blocked": true,
+      "commands": [
+        ["cargo", "check", "-p", "qrt-sim", "--no-default-features"],
+        ["python", "harness/check_files.py", "probe-gpu"]
+      ]
+    },
+    "bench": {
+      "timeout_seconds": 2400,
+      "commands": [
+        ["cargo", "run", "--release", "-q", "-p", "qrt-cli", "--", "benchmark", "--suite", "quick", "--output", "artifacts/benchmarks/raw/quick.json"]
+      ]
+    },
+    "python": {
+      "timeout_seconds": 2400,
+      "commands": [
+        ["python", "tests/sdk/test_sdk.py"]
+      ]
+    },
+    "packaging": {
+      "timeout_seconds": 1800,
+      "commands": [
+        ["python", "scripts/package_release.py"]
+      ]
+    },
+    "release": {
+      "timeout_seconds": 5400,
+      "mandatory_ledger": true,
+      "commands": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "test", "--workspace"],
+        ["cargo", "clippy", "--workspace", "--exclude", "qrt-python", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "check", "-p", "qrt-python"],
+        ["cargo", "build", "--release", "-p", "qrt-cli"],
+        ["python", "tests/oracle/oracle.py", "--count", "1000", "--seed", "20261128", "--cli", "target/debug/qrt"],
+        ["python", "tests/e2e/test_cli.py"],
+        ["python", "tests/e2e/test_http.py"],
+        ["python", "tests/e2e/test_workers.py"],
+        ["python", "tests/security/security_suite.py"],
+        ["python", "tests/sdk/test_sdk.py"],
+        ["python", "scripts/package_release.py"],
+        ["python", "harness/run.py", "report"]
+      ]
+    }
+  }
+}

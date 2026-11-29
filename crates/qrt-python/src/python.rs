@@ -196,6 +196,17 @@ impl PyCircuit {
     fn swap(&self, first: usize, second: usize) -> PyResult<Self> {
         self.two_qubit(qrt_core::Gate::Swap, first, second)
     }
+    fn cp(&self, control: usize, target: usize, angle: f64) -> PyResult<Self> {
+        let mut inner = self.inner.clone();
+        inner
+            .add_gate_expr(
+                qrt_core::Gate::Cp,
+                &[control, target],
+                vec![qrt_core::Expr::constant(angle).map_err(to_py_err)?],
+            )
+            .map_err(to_py_err)?;
+        Ok(Self { inner })
+    }
     fn measure(&self, qubit: usize, clbit: usize) -> PyResult<Self> {
         let mut inner = self.inner.clone();
         inner.measure(qubit, clbit).map_err(to_py_err)?;
@@ -548,6 +559,23 @@ fn expectation_to_result(
     }
 }
 
+fn parse_backend_options(
+    parameters: Option<&Bound<'_, PyDict>>,
+) -> PyResult<BTreeMap<String, String>> {
+    let mut values = BTreeMap::new();
+    if let Some(dict) = parameters {
+        for (key, value) in dict.iter() {
+            let name: String = key.extract()?;
+            let val: String = value.extract()?;
+            if name.is_empty() || name.len() > 128 || val.len() > 1024 {
+                return Err(QrtInvalidInput::new_err("invalid backend option"));
+            }
+            values.insert(name, val);
+        }
+    }
+    Ok(values)
+}
+
 fn circuit_parameters(parameters: Option<&Bound<'_, PyDict>>) -> PyResult<BTreeMap<String, f64>> {
     let mut values = BTreeMap::new();
     if let Some(dict) = parameters {
@@ -607,7 +635,7 @@ impl PyRuntime {
         })
     }
 
-    #[pyo3(signature = (circuit, shots=1024, seed=None, policy=None, parameters=None))]
+    #[pyo3(signature = (circuit, shots=1024, seed=None, policy=None, parameters=None, backend_options=None))]
     fn sample(
         &self,
         py: Python<'_>,
@@ -616,9 +644,11 @@ impl PyRuntime {
         seed: Option<u64>,
         policy: Option<&PyPolicy>,
         parameters: Option<&Bound<'_, PyDict>>,
+        backend_options: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<PySampleResult> {
         let parameters = circuit_parameters(parameters)?;
-        let request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
+        let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
+        request.backend_options = parse_backend_options(backend_options)?;
         let circuit_inner = circuit.inner.clone();
         let report = py
             .allow_threads(|| self.inner.run(&circuit_inner, &request))
@@ -634,7 +664,7 @@ impl PyRuntime {
         }
     }
 
-    #[pyo3(signature = (circuit, observable, shots=None, abs_error=None, confidence=0.95, max_shots=50_000, seed=None, policy=None, parameters=None))]
+    #[pyo3(signature = (circuit, observable, shots=None, abs_error=None, confidence=0.95, max_shots=50_000, seed=None, policy=None, parameters=None, backend_options=None))]
     fn expect(
         &self,
         py: Python<'_>,
@@ -647,6 +677,7 @@ impl PyRuntime {
         seed: Option<u64>,
         policy: Option<&PyPolicy>,
         parameters: Option<&Bound<'_, PyDict>>,
+        backend_options: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<PyEstimateResult> {
         let label = if let Ok(pauli) = observable.extract::<PyRef<'_, PyPauli>>() {
             pauli.label.clone()
@@ -681,6 +712,7 @@ impl PyRuntime {
                 estimation,
             },
         )?;
+        request.backend_options = parse_backend_options(backend_options)?;
         if request.policy.max_shots.is_none() {
             request.policy.max_shots = Some(max_shots);
         }

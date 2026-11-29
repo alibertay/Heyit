@@ -248,6 +248,8 @@ pub struct ExecutionRequest {
     pub backend: BackendSelection,
     #[serde(default)]
     pub bindings: BTreeMap<String, f64>,
+    #[serde(default)]
+    pub backend_options: BTreeMap<String, String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
 }
@@ -260,6 +262,7 @@ impl ExecutionRequest {
             seed: None,
             backend: BackendSelection::Auto,
             bindings: BTreeMap::new(),
+            backend_options: BTreeMap::new(),
             note: None,
         }
     }

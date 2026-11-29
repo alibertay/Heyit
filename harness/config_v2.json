@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "command_timeout_seconds": 3600,
+  "seed_sets": [42, 1234, 20261128],
+  "profiles": {
+    "quick": {
+      "timeout_seconds": 1800,
+      "commands": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "test", "-p", "qrt-core"],
+        ["cargo", "test", "-p", "qrt-sim"],
+        ["cargo", "test", "-p", "qrt-engine"],
+        ["cargo", "test", "-p", "qrt-cli"],
+        ["python", "-m", "unittest", "discover", "-s", "harness/tests_v2", "-v"]
+      ]
+    },
+    "full": {
+      "timeout_seconds": 5400,
+      "commands": [
+        ["cargo", "test", "--workspace"],
+        ["cargo", "clippy", "--workspace", "--exclude", "qrt-python", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "check", "-p", "qrt-python"],
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["@PYTOOLS@", "tests/oracle/oracle_v2.py", "--count", "300", "--seed", "20261128", "--cli", "target/debug/qrt"],
+        ["python", "tests/e2e/test_cli.py"],
+        ["python", "tests/security/security_suite.py"]
+      ]
+    },
+    "oracle": {
+      "timeout_seconds": 3600,
+      "commands": [
+        ["cargo", "build", "-p", "qrt-cli"],
+        ["@PYTOOLS@", "tests/oracle/oracle_v2.py", "--count", "2000", "--seed", "20261128", "--cli", "target/debug/qrt"]
+      ]
+    },
+    "fuzz": {
+      "timeout_seconds": 1800,
+      "commands": [["python", "tests/security/fuzz_v2.py"]]
+    },
+    "cpu-bench": {
+      "timeout_seconds": 3600,
+      "commands": [["cargo", "run", "--release", "-q", "-p", "qrt-cli", "--", "benchmark", "--suite", "full", "--output", "artifacts/benchmarks/raw/full_v2.json"]]
+    },
+    "gpu-build": {
+      "timeout_seconds": 1800,
+      "commands": [
+        ["cargo", "check", "-p", "qrt-sim", "--no-default-features"],
+        ["@PYTOOLS@", "tests/gpu/gpu_probe.py"]
+      ]
+    },
+    "gpu-live-local": {
+      "timeout_seconds": 3600,
+      "commands": [
+        ["@PYTOOLS@", "tests/gpu/gpu_parity.py"],
+        ["@PYTOOLS@", "tests/gpu/gpu_benchmark.py"]
+      ]
+    },
+    "advanced-sim": {
+      "timeout_seconds": 2400,
+      "commands": [["@PYTOOLS@", "tests/advanced/advanced_sim_tests.py"]]
+    },
+    "provider-contract": {
+      "timeout_seconds": 3600,
+      "commands": [
+        ["@PYTOOLS@", "tests/providers/provider_offline_tests.py"],
+        ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]
+      ]
+    },
+    "provider-packaging": {
+      "timeout_seconds": 1800,
+      "commands": [["python", "scripts/package_providers.py"]]
+    },
+    "adaptive-research": {
+      "timeout_seconds": 5400,
+      "commands": [["@PYTOOLS@", "tests/research/adaptive_v2.py"]]
+    },
+    "distributed": {
+      "timeout_seconds": 3600,
+      "commands": [["python", "tests/distributed/tls_topology.py"]]
+    },
+    "fault-injection": {
+      "timeout_seconds": 2400,
+      "commands": [["cargo", "test", "-p", "qrt-engine", "fault"], ["python", "tests/distributed/fault_injection.py"]]
+    },
+    "security": {
+      "timeout_seconds": 2400,
+      "commands": [["python", "tests/security/security_suite.py"], ["python", "tests/security/security_v2.py"]]
+    },
+    "python": {
+      "timeout_seconds": 3600,
+      "commands": [["python", "tests/sdk/test_sdk.py"]]
+    },
+    "e2e": {
+      "timeout_seconds": 2400,
+      "commands": [
+        ["python", "tests/e2e/test_cli.py"],
+        ["python", "tests/e2e/test_http.py"],
+        ["python", "tests/e2e/test_workers.py"]
+      ]
+    },
+    "packaging": {
+      "timeout_seconds": 2400,
+      "commands": [["python", "scripts/package_release.py"]]
+    },
+    "release-v1": {
+      "timeout_seconds": 10800,
+      "mandatory_ledger": true,
+      "allow_blocked": false,
+      "commands": [
+        ["cargo", "fmt", "--all", "--", "--check"],
+        ["cargo", "test", "--workspace"],
+        ["cargo", "clippy", "--workspace", "--exclude", "qrt-python", "--all-targets", "--", "-D", "warnings"],
+        ["cargo", "check", "-p", "qrt-python"],
+        ["cargo", "build", "--release", "-p", "qrt-cli"],
+        ["@PYTOOLS@", "tests/oracle/oracle_v2.py", "--count", "2000", "--seed", "20261128", "--cli", "target/debug/qrt"],
+        ["@PYTOOLS@", "tests/gpu/gpu_parity.py"],
+        ["@PYTOOLS@", "tests/advanced/advanced_sim_tests.py"],
+        ["@PYTOOLS@", "tests/providers/provider_offline_tests.py"],
+        ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"],
+        ["python", "tests/distributed/tls_topology.py"],
+        ["python", "tests/e2e/test_cli.py"],
+        ["python", "tests/e2e/test_http.py"],
+        ["python", "tests/security/security_suite.py"],
+        ["python", "tests/security/security_v2.py"],
+        ["python", "tests/sdk/test_sdk.py"],
+        ["@PYTOOLS@", "tests/research/adaptive_v2.py"],
+        ["python", "scripts/package_release.py"],
+        ["python", "harness/run.py", "report"]
+      ]
+    }
+  }
+}

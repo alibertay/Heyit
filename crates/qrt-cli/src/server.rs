@@ -55,6 +55,10 @@ struct SubmitBody {
     #[serde(default)]
     parameters: BTreeMap<String, f64>,
     #[serde(default)]
+    backend_options: BTreeMap<String, String>,
+    #[serde(default)]
+    allow_approximation: bool,
+    #[serde(default)]
     measure_all: bool,
 }
 
@@ -419,7 +423,7 @@ fn build_request(body: &SubmitBody) -> Result<(Circuit, ExecutionRequest)> {
         max_memory_bytes: body.max_memory_bytes,
         max_shots: body.max_shots,
         max_provider_cost_microusd: Some(body.max_provider_cost_microusd.unwrap_or(0)),
-        allow_approximation: false,
+        allow_approximation: body.allow_approximation,
         objective: qrt_engine::request::PlanObjective::MinTime,
     };
     let mut req = ExecutionRequest::new(DesiredResult::Counts {
@@ -429,6 +433,7 @@ fn build_request(body: &SubmitBody) -> Result<(Circuit, ExecutionRequest)> {
     req.seed = body.seed;
     req.backend = backend;
     req.bindings = body.parameters.clone();
+    req.backend_options = body.backend_options.clone();
     Ok((circuit, req))
 }
 
@@ -471,6 +476,8 @@ mod tests {
             max_wall_seconds: None,
             max_provider_cost_microusd: None,
             parameters: BTreeMap::new(),
+            backend_options: BTreeMap::new(),
+            allow_approximation: false,
             measure_all: false,
         };
         assert!(build_request(&body).is_err());

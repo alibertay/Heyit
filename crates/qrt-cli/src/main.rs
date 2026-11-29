@@ -1,4 +1,5 @@
 mod bench;
+mod qir;
 mod server;
 
 use std::collections::BTreeMap;
@@ -91,6 +92,11 @@ enum Commands {
         #[arg(long)]
         input: PathBuf,
     },
+    #[command(hide = true)]
+    OracleCounts {
+        #[arg(long)]
+        input: PathBuf,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -104,6 +110,11 @@ struct QasmCommand {
     source: String,
     #[arg(long = "param", value_name = "NAME=VALUE")]
     params: Vec<String>,
+    #[arg(
+        long,
+        help = "Treat the source as QIR .ll/.bc and import the supported subset"
+    )]
+    qir: bool,
 }
 
 #[derive(Debug, Args, Clone)]
@@ -128,6 +139,8 @@ struct PolicyCommand {
     max_provider_cost_usd: String,
     #[arg(long)]
     allow_approximation: bool,
+    #[arg(long = "backend-option", value_name = "KEY=VALUE")]
+    backend_options: Vec<String>,
     #[arg(long, default_value = "min-time")]
     objective: String,
 }
@@ -250,6 +263,7 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
         Commands::Jobs { command } => cmd_jobs(cli, command),
         Commands::Benchmark { suite, output } => bench::run(cli.json, suite, output),
         Commands::OracleStatevectors { input } => cmd_oracle_statevectors(input),
+        Commands::OracleCounts { input } => cmd_oracle_counts(input),
         Commands::Serve {
             listen,
             workers,
@@ -438,6 +452,23 @@ fn build_request(
     request.policy = build_policy(args)?;
     request.bindings = parse_params(params)?;
     request.seed = args.seed;
+    for raw in &args.backend_options {
+        let (key, value) = raw
+            .split_once('=')
+            .ok_or_else(|| RuntimeError::invalid("--backend-option must be KEY=VALUE"))?;
+        if key.is_empty() || key.len() > 128 || value.len() > 1024 {
+            return Err(RuntimeError::invalid("backend option key/value is invalid"));
+        }
+        if request
+            .backend_options
+            .insert(key.to_string(), value.to_string())
+            .is_some()
+        {
+            return Err(RuntimeError::invalid(format!(
+                "backend option '{key}' was provided more than once"
+            )));
+        }
+    }
     request.backend = if args.backend == "auto" {
         BackendSelection::Auto
     } else {
@@ -449,7 +480,14 @@ fn build_request(
 }
 
 fn load_circuit(cmd: &QasmCommand, limits: &Limits) -> Result<Circuit> {
-    let source = read_qasm(&cmd.source, limits)?;
+    let source = if cmd.qir {
+        if cmd.source == "-" {
+            return Err(RuntimeError::invalid("QIR input must be a file path"));
+        }
+        qir::import_qir_to_qasm(&cmd.source, limits.max_source_bytes)?
+    } else {
+        read_qasm(&cmd.source, limits)?
+    };
     qrt_core::qasm::parse_qasm_with_limits(&source, limits)
 }
 
@@ -792,6 +830,47 @@ struct OracleRequest {
     qasm: String,
 }
 
+#[derive(serde::Deserialize)]
+struct OracleCountsRequest {
+    id: String,
+    qasm: String,
+    shots: u64,
+    seed: u64,
+}
+
+fn cmd_oracle_counts(input: &PathBuf) -> Result<CommandOutput> {
+    use qrt_core::CancelToken;
+    let text = std::fs::read_to_string(input)?;
+    let requests: Vec<OracleCountsRequest> = serde_json::from_str(&text)?;
+    if requests.len() > 100_000 {
+        return Err(RuntimeError::budget("oracle counts batch is too large"));
+    }
+    let limits = Limits::default();
+    let cancel = CancelToken::new();
+    let mut outputs = Vec::with_capacity(requests.len());
+    for request in requests {
+        let circuit = qrt_core::qasm::parse_qasm_with_limits(&request.qasm, &limits)?;
+        let counts = qrt_sim::sample_statevector(
+            &circuit,
+            request.shots,
+            request.seed,
+            qrt_sim::KernelMode::Optimized,
+            &limits,
+            &cancel,
+        )?;
+        outputs.push(json!({
+            "id": request.id,
+            "counts": counts.counts,
+            "shots": counts.shots,
+            "num_bits": counts.num_bits
+        }));
+    }
+    Ok(CommandOutput {
+        human: "internal oracle counts batch completed\n".to_string(),
+        json: json!({"counts": outputs}),
+    })
+}
+
 fn cmd_oracle_statevectors(input: &PathBuf) -> Result<CommandOutput> {
     use qrt_core::CancelToken;
     let text = std::fs::read_to_string(input)?;
@@ -924,6 +1003,7 @@ mod tests {
             max_shots: None,
             max_provider_cost_usd: "0".to_string(),
             allow_approximation: false,
+            backend_options: Vec::new(),
             objective: "min-time".to_string(),
         };
         assert!(build_policy(&args).is_err());

@@ -300,7 +300,15 @@ impl Planner {
             .max(1.0) as u64;
         let cost_microusd = selected.1.estimated_cost_microusd.unwrap_or(0);
         let mode = match caps.kind {
-            BackendKind::Simulator => ExecutionMode::IdealSimulation,
+            BackendKind::Simulator => {
+                if caps.methods.iter().any(|m| m.as_str() == "aer-noise") {
+                    ExecutionMode::NoisySimulation
+                } else if caps.methods.iter().any(|m| m.as_str() == "aer-mps") {
+                    ExecutionMode::ApproximateSimulation
+                } else {
+                    ExecutionMode::IdealSimulation
+                }
+            }
             BackendKind::Mock => ExecutionMode::Mock,
             BackendKind::Hardware => ExecutionMode::Hardware,
         };

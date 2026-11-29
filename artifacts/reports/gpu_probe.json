@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "device": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cupy_version": "14.2.0",
+    "precision": "complex128",
+    "backend": "local-gpu-statevector",
+    "memory": [
+      7446986752,
+      8585216000
+    ]
+  },
+  "counts": {
+    "00": 266,
+    "11": 246
+  },
+  "statevector_check": true
+}

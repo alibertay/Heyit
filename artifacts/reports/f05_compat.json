@@ -1,0 +1,11 @@
+{
+  "schema": "qrt-f05/1",
+  "ok": true,
+  "checks": [
+    "v1-qasm-examples-load",
+    "support-matrix-docs",
+    "cp-loop-custom-parse",
+    "ir-version-fixtures-recorded"
+  ],
+  "failures": []
+}

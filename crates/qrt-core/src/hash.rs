@@ -148,6 +148,7 @@ fn gate_tag(gate: Gate) -> u8 {
         Gate::Cx => 13,
         Gate::Cz => 14,
         Gate::Swap => 15,
+        Gate::Cp => 16,
     }
 }
 

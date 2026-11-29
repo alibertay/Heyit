@@ -103,7 +103,10 @@ impl CostModel {
             BackendMethod::ReferenceStateVector
             | BackendMethod::OptimizedStateVector
             | BackendMethod::MockStateVector
-            | BackendMethod::ProviderStateVector => {
+            | BackendMethod::ProviderStateVector
+            | BackendMethod::AerNoise
+            | BackendMethod::AerMps
+            | BackendMethod::CudaStateVector => {
                 let state = limits.state_vector_bytes(n);
                 let factor = if matches!(method, BackendMethod::ReferenceStateVector) {
                     2.5

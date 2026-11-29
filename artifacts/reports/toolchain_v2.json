@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "python": "3.13.1",
+  "packages": {
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-ibm-runtime": "0.52.1",
+    "amazon-braket-sdk": "1.128.2",
+    "amazon-braket-default-simulator": "1.43.2",
+    "stim": "1.16.0",
+    "pyqir": "0.12.8",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cupy-cuda13x": "14.2.0"
+  },
+  "imports": {
+    "qiskit": true,
+    "qiskit.transpiler": true,
+    "qiskit.quantum_info": true,
+    "qiskit_aer": true,
+    "qiskit_ibm_runtime": true,
+    "qiskit_ibm_runtime.options": true,
+    "braket.circuits": true,
+    "braket.devices": true,
+    "braket.aws": true,
+    "braket.ir.openqasm": true,
+    "stim": true,
+    "pyqir": true,
+    "pyqir.rt": true,
+    "cupy": true
+  },
+  "api_boundaries": {
+    "qiskit": {
+      "QuantumCircuit": true,
+      "qasm3": true,
+      "transpile": true
+    },
+    "qiskit.transpiler": {
+      "Target": true
+    },
+    "qiskit.quantum_info": {
+      "Statevector": true,
+      "SparsePauliOp": true,
+      "DensityMatrix": true
+    },
+    "qiskit_aer": {
+      "AerSimulator": true,
+      "AerError": true
+    },
+    "qiskit_ibm_runtime": {
+      "QiskitRuntimeService": true,
+      "SamplerV2": true,
+      "EstimatorV2": true,
+      "RuntimeJobV2": true
+    },
+    "qiskit_ibm_runtime.options": {
+      "SamplerOptions": true
+    },
+    "braket.circuits": {
+      "Circuit": true,
+      "Gate": true,
+      "Observable": true
+    },
+    "braket.devices": {
+      "LocalSimulator": true
+    },
+    "braket.aws": {
+      "AwsDevice": true,
+      "AwsQuantumTask": true,
+      "AwsSession": true,
+      "AwsQuantumTaskBatch": true
+    },
+    "braket.ir.openqasm": {
+      "Program": true
+    },
+    "stim": {
+      "Circuit": true,
+      "TableauSimulator": true
+    },
+    "pyqir": {
+      "Module": true,
+      "IntType": true,
+      "qubit": true,
+      "result": true,
+      "BasicQisBuilder": true,
+      "qir_module": true,
+      "is_entry_point": true
+    },
+    "pyqir.rt": {
+      "initialize": true,
+      "array_record_output": true,
+      "result_record_output": true
+    },
+    "cupy": {
+      "cuda": true
+    },
+    "qiskit.qasm3.loads": true,
+    "qiskit.qasm3.dumps": true
+  },
+  "gpu": {
+    "cuda_available": true,
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "mem_info": [
+      7451181056,
+      8585216000
+    ],
+    "cupy_version": "14.2.0"
+  },
+  "aer_methods": [
+    "automatic",
+    "density_matrix",
+    "extended_stabilizer",
+    "matrix_product_state",
+    "stabilizer",
+    "statevector",
+    "superop",
+    "unitary"
+  ],
+  "failures": []
+}

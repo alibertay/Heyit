@@ -29,6 +29,7 @@ pub enum Gate {
     Cx,
     Cz,
     Swap,
+    Cp,
 }
 
 impl Gate {
@@ -49,6 +50,7 @@ impl Gate {
             Self::Cx => "cx",
             Self::Cz => "cz",
             Self::Swap => "swap",
+            Self::Cp => "cp",
         }
     }
 
@@ -69,20 +71,21 @@ impl Gate {
             "cx" => Self::Cx,
             "cz" => Self::Cz,
             "swap" => Self::Swap,
+            "cp" => Self::Cp,
             _ => return None,
         })
     }
 
     pub fn arity(self) -> usize {
         match self {
-            Self::Cx | Self::Cz | Self::Swap => 2,
+            Self::Cx | Self::Cz | Self::Swap | Self::Cp => 2,
             _ => 1,
         }
     }
 
     pub fn num_params(self) -> usize {
         match self {
-            Self::Rx | Self::Ry | Self::Rz => 1,
+            Self::Rx | Self::Ry | Self::Rz | Self::Cp => 1,
             _ => 0,
         }
     }
@@ -91,7 +94,10 @@ impl Gate {
     /// stabilizer backend. Rotations are never approximated as Clifford, even when
     /// an angle happens to be a multiple of pi/2.
     pub fn is_clifford(self) -> bool {
-        !matches!(self, Self::T | Self::Tdg | Self::Rx | Self::Ry | Self::Rz)
+        !matches!(
+            self,
+            Self::T | Self::Tdg | Self::Rx | Self::Ry | Self::Rz | Self::Cp
+        )
     }
 
     pub fn is_two_qubit(self) -> bool {
@@ -672,12 +678,14 @@ mod tests {
             Gate::Cx,
             Gate::Cz,
             Gate::Swap,
+            Gate::Cp,
         ] {
             assert_eq!(Gate::parse(gate.name()), Some(gate));
         }
         assert!(Gate::H.is_clifford());
         assert!(!Gate::T.is_clifford());
         assert!(!Gate::Rx.is_clifford());
+        assert!(!Gate::Cp.is_clifford());
     }
 
     #[test]

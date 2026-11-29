@@ -30,3 +30,6 @@ artifacts/tmp/
 .qrt/
 dist/
 tmp-plan.json
+
+.venv-tools/
+

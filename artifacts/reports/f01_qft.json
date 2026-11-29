@@ -1,0 +1,15 @@
+{
+  "schema": "qrt-f01/1",
+  "ok": true,
+  "qft_qubits": [
+    1,
+    8
+  ],
+  "max_qft_error": 1.2114831871750295e-13,
+  "max_inverse_error": 1.211900232802719e-13,
+  "max_qft_then_inverse_identity_error": 1.782858929598334e-15,
+  "cp_checks": 40,
+  "cp_failures": 0,
+  "convention": "little-endian qubit index; DFT F[y,x]=exp(2*pi*i*x*y/N)/sqrt(N) up to global phase",
+  "failures": []
+}

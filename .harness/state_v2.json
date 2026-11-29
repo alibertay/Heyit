@@ -1,0 +1,54 @@
+{
+  "last_doctor": {
+    "arch": "AMD64",
+    "available_memory_bytes": 12780240896,
+    "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
+    "cpu_count": 16,
+    "git": "git version 2.45.1.windows.1",
+    "git_commit": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "git_dirty": true,
+    "gpu": {
+      "available": false,
+      "detail": "No GPU execution was probed or claimed by the harness; GPU tasks are separately gated."
+    },
+    "gpu_probe": "1\nNVIDIA GeForce RTX 4060 Laptop GPU\n(7451181056, 8585216000)",
+    "gpu_probe_ok": true,
+    "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 610.91, 8188 MiB",
+    "os": "Windows",
+    "os_release": "11",
+    "python": "3.13.1",
+    "repo_root": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime",
+    "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+    "timestamp_utc": "2026-11-29T14:20:40Z",
+    "tool_python": "3.13.1\n{'qiskit': True, 'qiskit_aer': True, 'qiskit_ibm_runtime': True, 'braket': True, 'pyqir': True, 'stim': True, 'numpy': True, 'scipy': True, 'cupy': True}",
+    "tool_venv": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+    "total_memory_bytes": 33620348928,
+    "wsl_present": true,
+    "wsl_status_bytes": 324
+  },
+  "last_doctor_ok": true,
+  "last_ledger_validation": {
+    "errors": [],
+    "ok": true
+  },
+  "last_report": {
+    "blocked_chains": {},
+    "done": 23,
+    "errors": [],
+    "live_exempt": 2,
+    "mandatory_blocked": 0,
+    "mandatory_done": 23,
+    "mandatory_failed": 0,
+    "mandatory_total": 59,
+    "ok": true,
+    "research_decisions": {},
+    "source_commit": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "warnings": []
+  },
+  "last_task": {
+    "id": "N08",
+    "overall": "PASS",
+    "run_id": "20261129T155250Z-task-N08-a83516e0"
+  },
+  "updated_utc": "2026-11-29T15:53:07Z"
+}

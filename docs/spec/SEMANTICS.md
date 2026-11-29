@@ -97,3 +97,10 @@ The stabilizer path tracks only stabilizer generators, updates them under
 Clifford conjugation, and uses GF(2) elimination for deterministic measurement
 signs; it rejects T/Tdg/arbitrary rotations. Non-Clifford approximation is never
 silent.
+
+## v2 controlled phase, QFT and expanded QASM
+
+- cp(lambda) has matrix diag(1,1,1,exp(i*lambda)) in the (control,target) local basis; it is not classified as Clifford even for special angles.
+- qrt_core::qft_circuit(n) uses H, CP(pi/2^(j-k)) and final bit-reversal swaps; inverse_qft_circuit(n) reverses those operations. Verified against F[y,x]=exp(2*pi*i*x*y/2^n)/sqrt(2^n) for n=1..8 up to global phase (max matrix error ~1.2e-13).
+- Static loops must have literal or active-loop-integer bounds, positive step and stay under instruction caps. Custom gate expansion is bounded and only unitary gates/barriers are allowed in bodies.
+

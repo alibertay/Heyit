@@ -1,0 +1,14 @@
+{
+  "schema": "qrt-advanced-tests/1",
+  "ok": true,
+  "checks": [
+    "ideal-baseline",
+    "depolarizing-noise",
+    "bit-flip-analytic",
+    "mps-ghz",
+    "explicit-opt-in",
+    "auto-does-not-select-advanced",
+    "invalid-noise-model-rejected"
+  ],
+  "failures": []
+}

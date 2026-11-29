@@ -1,0 +1,9 @@
+{
+  "schema": "qrt-advanced-e2e/1",
+  "ok": true,
+  "checks": [
+    "advanced-discovery",
+    "http-advanced-job"
+  ],
+  "failures": []
+}

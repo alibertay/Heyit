@@ -18,6 +18,9 @@ pub enum BackendMethod {
     Stabilizer,
     MockStateVector,
     ProviderStateVector,
+    AerNoise,
+    AerMps,
+    CudaStateVector,
 }
 
 impl BackendMethod {
@@ -28,6 +31,9 @@ impl BackendMethod {
             Self::Stabilizer => "stabilizer",
             Self::MockStateVector => "mock-statevector",
             Self::ProviderStateVector => "provider-statevector",
+            Self::AerNoise => "aer-noise",
+            Self::AerMps => "aer-mps",
+            Self::CudaStateVector => "cuda-statevector",
         }
     }
 }
@@ -368,6 +374,7 @@ pub fn all_gates() -> Vec<Gate> {
         Gate::Cx,
         Gate::Cz,
         Gate::Swap,
+        Gate::Cp,
     ]
 }
 

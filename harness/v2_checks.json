@@ -1,0 +1,296 @@
+{
+  "U01": {
+    "commands": [
+      [
+        "python",
+        "harness/run.py",
+        "doctor"
+      ],
+      [
+        "python",
+        "tests/tooling/audit_check.py"
+      ]
+    ]
+  },
+  "U02": {
+    "commands": [
+      [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_v2",
+        "-v"
+      ]
+    ]
+  },
+  "U03": {
+    "commands": [
+      [
+        "python",
+        "tests/tooling/audit_check.py"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim"
+      ]
+    ]
+  },
+  "U04": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/tooling/check_toolchain.py"
+      ],
+      [
+        "cargo",
+        "build",
+        "-p",
+        "qrt-cli",
+        "--no-default-features"
+      ]
+    ]
+  },
+  "U05": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "--workspace"
+      ],
+      [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--exclude",
+        "qrt-python",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "python",
+        "tests/security/security_suite.py"
+      ]
+    ]
+  },
+  "U06": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/oracle/oracle_v2.py",
+        "--count",
+        "2000",
+        "--clifford-count",
+        "1000",
+        "--dynamic-count",
+        "200",
+        "--seed",
+        "20261128",
+        "--cli",
+        "target/debug/qrt"
+      ]
+    ]
+  },
+  "F01": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "algorithms::tests"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/tooling/f01_qft.py"
+      ]
+    ]
+  },
+  "F02": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "qasm::tests"
+      ]
+    ]
+  },
+  "F03": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "compiler::tests"
+      ]
+    ]
+  },
+  "F04": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/qir/qir_tests.py"
+      ]
+    ]
+  },
+  "F05": {
+    "commands": [
+      [
+        "python",
+        "tests/tooling/f05_compat.py"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core"
+      ]
+    ]
+  },
+  "N06": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/advanced/advanced_sim_tests.py"
+      ]
+    ]
+  },
+  "N07": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/advanced/advanced_sim_tests.py"
+      ]
+    ]
+  },
+  "N08": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/advanced/advanced_sim_tests.py"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/advanced/advanced_e2e.py"
+      ],
+      [
+        "python",
+        "tests/sdk/test_sdk.py"
+      ]
+    ]
+  },
+  "G11": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_probe.py"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/tooling/check_toolchain.py"
+      ]
+    ]
+  },
+  "G12": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_probe.py"
+      ]
+    ]
+  },
+  "G13": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_parity.py"
+      ]
+    ]
+  },
+  "G14": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_parity.py"
+      ]
+    ]
+  },
+  "G15": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_benchmark.py"
+      ]
+    ]
+  },
+  "N05": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::memory_budget_is_enforced_before_allocation"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "executor::tests::memory_exhaustion_fails_closed"
+      ]
+    ]
+  },
+  "N01": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/bench/cpu_competitive.py"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim"
+      ]
+    ]
+  },
+  "N09": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/bench/cpu_competitive.py"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_benchmark.py"
+      ]
+    ]
+  },
+  "G16": {
+    "commands": [
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_docs_check.py"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/gpu/gpu_probe.py"
+      ]
+    ]
+  }
+}
