@@ -1,0 +1,18 @@
+[package]
+name = "qrt-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "QRT native state-vector, hand-written assembly kernel, sampling, stabilizer simulator"
+
+[dependencies]
+qrt-core = { path = "../qrt-core" }
+serde.workspace = true
+serde_json.workspace = true
+
+[features]
+# Enables the hand-written x86-64 assembly state-vector kernel (SSE2 baseline).
+# The crate remains fully functional without it on any architecture.
+default = ["asm-kernel"]
+asm-kernel = []

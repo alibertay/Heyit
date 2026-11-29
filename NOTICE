@@ -1,0 +1,9 @@
+QRT — Local Quantum Runtime
+Copyright 2026 QRT Contributors
+
+This product is a new implementation. The roadmap and architecture notes were
+provided by the project owner. Third-party Rust crates are used under their
+respective licenses; see docs/DEPENDENCIES.md and the generated SBOM for the
+pinned inventory. No upstream quantum simulator source code was copied.
+
+"QRT" and "Quantum Runtime" are working names, not trademarks.

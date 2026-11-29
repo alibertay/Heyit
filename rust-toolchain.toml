@@ -1,0 +1,7 @@
+[toolchain]
+# Pinned to the stable channel verified for this environment: rustc 1.85.0
+# (4d91de4e4 2025-02-17), cargo 1.85.0. The exact observed version is recorded
+# in every harness environment/evidence file.
+channel = "stable"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

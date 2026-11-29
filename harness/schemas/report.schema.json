@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qrt.local/schemas/report.schema.json",
+  "title": "QRT verification run report (schema 1)",
+  "type": "object",
+  "required": ["ok", "profile", "overall", "run_id", "commands"],
+  "properties": {
+    "ok": {"type": "boolean"},
+    "profile": {"type": "string"},
+    "overall": {"enum": ["PASS", "FAIL", "BLOCKED_EXTERNAL"]},
+    "run_id": {"type": "string"},
+    "commands": {"type": "array"},
+    "ledger_problems": {"type": "array", "items": {"type": "string"}},
+    "evidence_path": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,22 @@
+[package]
+name = "qrt-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "PyO3 bindings for the QRT runtime; optional Python build"
+
+[lib]
+name = "_qrt"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+qrt-core = { path = "../qrt-core" }
+qrt-sim = { path = "../qrt-sim" }
+qrt-engine = { path = "../qrt-engine" }
+serde_json.workspace = true
+pyo3 = { workspace = true, optional = true }
+
+[features]
+default = []
+python = ["dep:pyo3"]

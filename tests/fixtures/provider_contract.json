@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "sanitized": true,
+  "warning": "Offline contract fixtures only. No tokens, account ids, buckets, fabricated receipts or live endpoints.",
+  "providers": [
+    {
+      "id": "ibm-quantum",
+      "status": "blocked_external",
+      "sdk": "not-installed",
+      "request_shape": {
+        "bridge_version": 1,
+        "circuit_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "attempt_id": "att-example",
+        "shots": 1024,
+        "result_kind": "counts",
+        "credential_ref": "env:IBM_QUANTUM_TOKEN",
+        "device_allowlist": ["example-device"],
+        "spend_cap_microusd": 0
+      },
+      "response_kind": "submission_unknown",
+      "detail": "Adapter and authorized SDK are absent. No external job id is fabricated."
+    },
+    {
+      "id": "aws-braket",
+      "status": "blocked_external",
+      "sdk": "not-installed",
+      "request_shape": {
+        "bridge_version": 1,
+        "circuit_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "attempt_id": "att-example",
+        "shots": 1024,
+        "result_kind": "counts",
+        "credential_ref": "env:AWS_PROFILE",
+        "device_allowlist": ["example-device-arn"],
+        "spend_cap_microusd": 0,
+        "region_ref": "configured"
+      },
+      "response_kind": "submission_unknown",
+      "detail": "Adapter and authorized SDK are absent. No bucket/account creation and no fabricated task id."
+    }
+  ]
+}

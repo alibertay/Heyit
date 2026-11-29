@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "oracle": "independent-numpy",
+  "count": 1000,
+  "seed": 20261128,
+  "cli": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe",
+  "max_l2_error": 5.266250202865052e-16,
+  "max_component_error": 4.742874840267547e-16,
+  "qft_analytic_checks": 2,
+  "qiskit": {
+    "status": "blocked",
+    "detail": "Qiskit is not installed (ModuleNotFoundError); NumPy oracle is the mandatory independent check."
+  },
+  "tolerances": {
+    "phase_aligned_l2": 1e-09,
+    "max_component": 1e-09
+  },
+  "failures": [],
+  "generated_utc": "2026-11-29T10:34:50Z"
+}

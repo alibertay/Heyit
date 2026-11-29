@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qrt.local/schemas/evidence.schema.json",
+  "title": "QRT harness evidence entry (schema 1)",
+  "type": "object",
+  "required": ["run_id", "command", "status", "started_utc", "duration_ms", "log_sha256"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "command": {"type": "string", "minLength": 1},
+    "exit_code": {"type": ["integer", "null"]},
+    "status": {"enum": ["pass", "fail", "timeout", "blocked"]},
+    "started_utc": {"type": "string"},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "stdout_path": {"type": "string"},
+    "stderr_path": {"type": "string"},
+    "environment": {"type": "object"}
+  },
+  "additionalProperties": false
+}

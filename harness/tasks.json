@@ -1,0 +1,3222 @@
+[
+  {
+    "acceptance": [
+      "Doctor report records tested toolchain and resource facts",
+      "CPU cargo check succeeds",
+      "Original roadmap and owner files preserved"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "check",
+        "-p",
+        "qrt-core"
+      ],
+      [
+        "python",
+        "harness/check_files.py",
+        "H01"
+      ]
+    ],
+    "depends_on": [],
+    "evidence": [
+      {
+        "command": "cargo check -p qrt-core",
+        "duration_ms": 1418,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "83d3ce41f74eba797a6af8cbe6398eca19a927b7107f77efb5d7ca0e0393a06a",
+        "run_id": "20261129T103055Z-check-H01-cf9834b8",
+        "started_utc": "2026-11-29T10:30:55Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103055Z-check-H01-cf9834b8\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103055Z-check-H01-cf9834b8\\stdout.log"
+      },
+      {
+        "command": "cargo check -p qrt-core",
+        "duration_ms": 98,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "fd04102cf0c84f5347672a7b737b094e4201db26cb1b7c7555def919fd5bd304",
+        "run_id": "20261129T103246Z-check-H01-f29f6534",
+        "started_utc": "2026-11-29T10:32:46Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103246Z-check-H01-f29f6534\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103246Z-check-H01-f29f6534\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py H01",
+        "duration_ms": 71,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f328a0cb5f323d64c53d28f0b0f9c6ea64cc96af6083c8890b1785509ff9c0b4",
+        "run_id": "20261129T103246Z-check-H01-f29f6534",
+        "started_utc": "2026-11-29T10:32:46Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103246Z-check-H01-f29f6534\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103246Z-check-H01-f29f6534\\stdout.log"
+      }
+    ],
+    "id": "H01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Inspect environment and create workspace"
+  },
+  {
+    "acceptance": [
+      "Harness self-tests cover invalid DAG, timeout, failing check and checkpoint integrity",
+      "verify profiles fail closed",
+      "resume emits exact next action"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests"
+      ]
+    ],
+    "depends_on": [
+      "H01"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests",
+        "duration_ms": 886,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "8a94000d7c62fa59670be97f46a4785d52bb5006a4dff7ff59ccd961be9a051d",
+        "run_id": "20261129T103057Z-check-H02-e4a201f7",
+        "started_utc": "2026-11-29T10:30:57Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103057Z-check-H02-e4a201f7\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103057Z-check-H02-e4a201f7\\stdout.log"
+      }
+    ],
+    "id": "H02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Engineering harness, ledger, profiles and resume"
+  },
+  {
+    "acceptance": [
+      "docs/spec covers IR, bit order, results, planner, lifecycle and security",
+      "ADRs record alternatives and reversal conditions",
+      "Apache-2.0 proposed for new code only"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "H03"
+      ]
+    ],
+    "depends_on": [
+      "H02"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py H03",
+        "duration_ms": 67,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "ae47c233e400a9c160fd9eb896e169af4e2df3a25ee5d38bc42203d585c96ba7",
+        "run_id": "20261129T103310Z-check-H03-c5e7822c",
+        "started_utc": "2026-11-29T10:33:10Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103310Z-check-H03-c5e7822c\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103310Z-check-H03-c5e7822c\\stdout.log"
+      }
+    ],
+    "id": "H03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Semantic specs, architecture ADRs, license/security docs"
+  },
+  {
+    "acceptance": [
+      "Local CI mirror runs",
+      "CPU build independent of CUDA/Python/provider credentials",
+      "Advisory database availability documented"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "H04"
+      ]
+    ],
+    "depends_on": [
+      "H02"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py H04",
+        "duration_ms": 70,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "ec51bdda8891559e9fed75c11b06f912dda3cdc5e89b6111a6b7e694ecf8f928",
+        "run_id": "20261129T103311Z-check-H04-f17d5942",
+        "started_utc": "2026-11-29T10:33:11Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103311Z-check-H04-f17d5942\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103311Z-check-H04-f17d5942\\stdout.log"
+      }
+    ],
+    "id": "H04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Local CI, dependency inventory, lockfiles and reproducible build docs"
+  },
+  {
+    "acceptance": [
+      "Invalid indices/arity/nonfinite angles fail",
+      "Bit order tests",
+      "Checked limits"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "circuit::tests"
+      ]
+    ],
+    "depends_on": [
+      "H03"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core circuit::tests",
+        "duration_ms": 1889,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "a1b73c7ace9df0e2b3ae1f4d2d4d8f108ce016d9989c4af56e14c115a2077d5c",
+        "run_id": "20261129T103059Z-check-I01-04e06811",
+        "started_utc": "2026-11-29T10:30:59Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103059Z-check-I01-04e06811\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103059Z-check-I01-04e06811\\stdout.log"
+      }
+    ],
+    "id": "I01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Typed circuit IR and validation"
+  },
+  {
+    "acceptance": [
+      "Roundtrip and golden hash",
+      "Unknown major version rejected",
+      "Malformed JSON rejected"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "hash::tests"
+      ]
+    ],
+    "depends_on": [
+      "I01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core hash::tests",
+        "duration_ms": 106,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "5e10e1fd7c62a7aa753d0b8f281a0f5f6fdc5ab5ccafa8cb8866df143de672e4",
+        "run_id": "20261129T103101Z-check-I02-d1c1d1b0",
+        "started_utc": "2026-11-29T10:31:01Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103101Z-check-I02-d1c1d1b0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103101Z-check-I02-d1c1d1b0\\stdout.log"
+      }
+    ],
+    "id": "I02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Canonical serialization and stable hash"
+  },
+  {
+    "acceptance": [
+      "Bell/GHZ/rotation examples parse",
+      "Unsupported syntax reports line/column",
+      "No arbitrary include loading"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "qasm::tests::parses_bell_and_measure_assignment"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "qasm::tests::unsupported_constructs_fail_with_spans"
+      ]
+    ],
+    "depends_on": [
+      "I01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core qasm::tests::parses_bell_and_measure_assignment",
+        "duration_ms": 104,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f2fd5478c1c65c8469ef1d0c9f5cda80e123ce859c9ae05e926d56fcc354592c",
+        "run_id": "20261129T103102Z-check-I03-11376060",
+        "started_utc": "2026-11-29T10:31:02Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103102Z-check-I03-11376060\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103102Z-check-I03-11376060\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-core qasm::tests::unsupported_constructs_fail_with_spans",
+        "duration_ms": 108,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "167bc40ac59341db6ca0b8d7b5cb38734406a1cba2448073b8e68ee86283fa8a",
+        "run_id": "20261129T103102Z-check-I03-11376060",
+        "started_utc": "2026-11-29T10:31:02Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103102Z-check-I03-11376060\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103102Z-check-I03-11376060\\stdout.log"
+      }
+    ],
+    "id": "I03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "OpenQASM 3 supported subset parser"
+  },
+  {
+    "acceptance": [
+      "IR<->QASM roundtrip preserves hash/semantics",
+      "Missing/extra bindings defined",
+      "Unsupported constructs fail explicitly"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "qasm::tests::export_roundtrip_preserves_hash"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "circuit::tests::binding_rules"
+      ]
+    ],
+    "depends_on": [
+      "I03",
+      "I02"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core qasm::tests::export_roundtrip_preserves_hash",
+        "duration_ms": 105,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "6cb0339521811ae9c7168745687dc9320a4ee43050e6aa1b628a91936b4c03ef",
+        "run_id": "20261129T103102Z-check-I04-e23f0c98",
+        "started_utc": "2026-11-29T10:31:02Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103102Z-check-I04-e23f0c98\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103102Z-check-I04-e23f0c98\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-core circuit::tests::binding_rules",
+        "duration_ms": 99,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "3c1fabfa6cc2c7a99e3c7db500aa31d9b55491b01cfe7e660a341755d90bef0e",
+        "run_id": "20261129T103102Z-check-I04-e23f0c98",
+        "started_utc": "2026-11-29T10:31:02Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103102Z-check-I04-e23f0c98\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103102Z-check-I04-e23f0c98\\stdout.log"
+      }
+    ],
+    "id": "I04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "QASM exporter and parameter binding"
+  },
+  {
+    "acceptance": [
+      "Counts/Expectation/StateVector validation",
+      "Provenance truthfulness rules",
+      "Golden JSON shape tests"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "result::tests"
+      ]
+    ],
+    "depends_on": [
+      "I01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core result::tests",
+        "duration_ms": 99,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "306975e89af953a3e7148af188d2ff498cf1ed47a1f36d0a822d0674a59a739d",
+        "run_id": "20261129T103103Z-check-I05-20836fb4",
+        "started_utc": "2026-11-29T10:31:03Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103103Z-check-I05-20836fb4\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103103Z-check-I05-20836fb4\\stdout.log"
+      }
+    ],
+    "id": "I05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Typed result and observable contracts"
+  },
+  {
+    "acceptance": [
+      "Analytic gate matrices and asymmetric indices",
+      "Bell/GHZ and normalization",
+      "No full matrix allocation"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::bell_state_amplitudes"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::asymmetric_control_target"
+      ]
+    ],
+    "depends_on": [
+      "I01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim statevector::tests::bell_state_amplitudes",
+        "duration_ms": 4060,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "827db2e128c85cddb831e6b6e2ca94ff2969cfd187c2ce89a25a12e472113b9a",
+        "run_id": "20261129T103103Z-check-S01-0bc3102c",
+        "started_utc": "2026-11-29T10:31:03Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103103Z-check-S01-0bc3102c\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103103Z-check-S01-0bc3102c\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim statevector::tests::asymmetric_control_target",
+        "duration_ms": 103,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e6fec45fb584b481885e0d2507280c7a059485ed626925a437aa385832e730f6",
+        "run_id": "20261129T103103Z-check-S01-0bc3102c",
+        "started_utc": "2026-11-29T10:31:07Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103103Z-check-S01-0bc3102c\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103103Z-check-S01-0bc3102c\\stdout.log"
+      }
+    ],
+    "id": "S01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Reference state-vector kernel"
+  },
+  {
+    "acceptance": [
+      "Counts sum and zero-probability omission",
+      "Fixed-version deterministic seed stream",
+      "Pauli expectation checks"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "sampling::tests::bell_counts_only_correlated"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "sampling::tests::zero_probability_outcomes_are_absent"
+      ]
+    ],
+    "depends_on": [
+      "S01",
+      "I05"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim sampling::tests::bell_counts_only_correlated",
+        "duration_ms": 103,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2884f1f3ebc2d4dbafe7210507d181ba5633c5aafe68367fda2cbb4c4526820a",
+        "run_id": "20261129T103108Z-check-S02-51c99058",
+        "started_utc": "2026-11-29T10:31:08Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103108Z-check-S02-51c99058\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103108Z-check-S02-51c99058\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim sampling::tests::zero_probability_outcomes_are_absent",
+        "duration_ms": 105,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "42984912f5367f0f15bccb2b5cfcd9ef2f09ba4d34c616811a0c723e5a187183",
+        "run_id": "20261129T103108Z-check-S02-51c99058",
+        "started_utc": "2026-11-29T10:31:08Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103108Z-check-S02-51c99058\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103108Z-check-S02-51c99058\\stdout.log"
+      }
+    ],
+    "id": "S02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Terminal sampling and deterministic RNG"
+  },
+  {
+    "acceptance": [
+      "Teleportation-style feed-forward semantics",
+      "Reset tests",
+      "Trajectory path tested"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::measurement_collapse_and_correlation"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "sampling::tests::mid_circuit_circuit_uses_trajectory_path"
+      ]
+    ],
+    "depends_on": [
+      "S02"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim statevector::tests::measurement_collapse_and_correlation",
+        "duration_ms": 98,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "b7ace25a8851500ab9d0dcab9e26ae24f52969f59ef6564cf42ee0c962f8a609",
+        "run_id": "20261129T103108Z-check-S03-04f1a510",
+        "started_utc": "2026-11-29T10:31:08Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103108Z-check-S03-04f1a510\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103108Z-check-S03-04f1a510\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim sampling::tests::mid_circuit_circuit_uses_trajectory_path",
+        "duration_ms": 101,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "646e5a8e82829bc54d18f26111da5dddfa16594ee0992ab21dca148bcd2df903",
+        "run_id": "20261129T103108Z-check-S03-04f1a510",
+        "started_utc": "2026-11-29T10:31:08Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103108Z-check-S03-04f1a510\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103108Z-check-S03-04f1a510\\stdout.log"
+      }
+    ],
+    "id": "S03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Mid-circuit measurement, reset and conditional control"
+  },
+  {
+    "acceptance": [
+      "Oracle does not reuse Rust kernel",
+      "Deterministic corpus with pinned seed",
+      "Mismatch thresholds published; Qiskit status reported separately"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "S04"
+      ],
+      [
+        "python",
+        "tests/oracle/oracle.py",
+        "--count",
+        "100",
+        "--seed",
+        "20261128",
+        "--cli",
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe"
+      ]
+    ],
+    "depends_on": [
+      "S01",
+      "H04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py S04",
+        "duration_ms": 70,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "b8a3ace38e2b1c72d0eaf0232951e937905fc815e36e738b4402a185dead5fb5",
+        "run_id": "20261129T103311Z-check-S04-563b4225",
+        "started_utc": "2026-11-29T10:33:11Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103311Z-check-S04-563b4225\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103311Z-check-S04-563b4225\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/oracle/oracle.py --count 100 --seed 20261128 --cli C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe",
+        "duration_ms": 260,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "0bfcf9b296a37bc9a62af899be77451fe6d9542963a04559230a5c4c26bfc12f",
+        "run_id": "20261129T103311Z-check-S04-563b4225",
+        "started_utc": "2026-11-29T10:33:11Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103311Z-check-S04-563b4225\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103311Z-check-S04-563b4225\\stdout.log"
+      }
+    ],
+    "id": "S04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Independent Python NumPy oracle"
+  },
+  {
+    "acceptance": [
+      "Differential parity with reference for all strides",
+      "Serial/parallel behaviour",
+      "No unsafe beyond documented assembly boundary"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "asm_kernel::tests::assembly_matches_scalar_reference_for_every_stride"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::optimized_and_reference_match"
+      ]
+    ],
+    "depends_on": [
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim asm_kernel::tests::assembly_matches_scalar_reference_for_every_stride",
+        "duration_ms": 103,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2b8a7be6a28e4d7ad19bcd162ccb6f6ceb642e720edb7965a23ecb1bdb4fb637",
+        "run_id": "20261129T103109Z-check-S05-d6a9c26d",
+        "started_utc": "2026-11-29T10:31:09Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103109Z-check-S05-d6a9c26d\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103109Z-check-S05-d6a9c26d\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim statevector::tests::optimized_and_reference_match",
+        "duration_ms": 99,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "1635a6df490214615feb664ba99a8e83d3b6e0a09968a8a2632d936e5ab79807",
+        "run_id": "20261129T103109Z-check-S05-d6a9c26d",
+        "started_utc": "2026-11-29T10:31:09Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103109Z-check-S05-d6a9c26d\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103109Z-check-S05-d6a9c26d\\stdout.log"
+      }
+    ],
+    "id": "S05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Optimized CPU kernel and assembly hot loop"
+  },
+  {
+    "acceptance": [
+      "Seeded parity tests incl. phases",
+      "100-qubit analytically verifiable GHZ",
+      "Non-Clifford fail closed"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "stabilizer::tests"
+      ]
+    ],
+    "depends_on": [
+      "S01",
+      "S04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim stabilizer::tests",
+        "duration_ms": 313,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "080f6a34a6b686c8e2b5f88d304c70e8837d2621ed918444f5d5f47216c308d8",
+        "run_id": "20261129T103110Z-check-S06-3cc2c0cc",
+        "started_utc": "2026-11-29T10:31:10Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103110Z-check-S06-3cc2c0cc\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103110Z-check-S06-3cc2c0cc\\stdout.log"
+      }
+    ],
+    "id": "S06",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Exact Clifford stabilizer backend"
+  },
+  {
+    "acceptance": [
+      "Oversized qubit counts rejected before allocation",
+      "Reservations never exceed budget",
+      "Cancellation releases work"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::memory_budget_is_enforced_before_allocation"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "executor::tests::memory_exhaustion_fails_closed"
+      ]
+    ],
+    "depends_on": [
+      "S05",
+      "S06"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim statevector::tests::memory_budget_is_enforced_before_allocation",
+        "duration_ms": 104,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "829529ab94b79adc7971cbb197074561e139ba397b9c066b2993986231e4d154",
+        "run_id": "20261129T103111Z-check-S07-26f9fbd5",
+        "started_utc": "2026-11-29T10:31:11Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103111Z-check-S07-26f9fbd5\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103111Z-check-S07-26f9fbd5\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine executor::tests::memory_exhaustion_fails_closed",
+        "duration_ms": 5284,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "eeac080e09250c0cf6524a56b7b1237ae2c496eb224fbb1d7e3719c24251a691",
+        "run_id": "20261129T103111Z-check-S07-26f9fbd5",
+        "started_utc": "2026-11-29T10:31:11Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103111Z-check-S07-26f9fbd5\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103111Z-check-S07-26f9fbd5\\stdout.log"
+      }
+    ],
+    "id": "S07",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Resource estimators, reservations and cancellation"
+  },
+  {
+    "acceptance": [
+      "Explicit noise model and seed",
+      "No calibrated-hardware claims",
+      "Optional environment only"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Optional density/noise simulator is not implemented in v1; no vetted noise engine was integrated, and no calibrated-hardware claim may be made."
+    ],
+    "checks": [],
+    "depends_on": [
+      "S05",
+      "S06"
+    ],
+    "evidence": [],
+    "id": "S08",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "DEFERRED_EXPERIMENTAL",
+    "title": "Noise/density simulator adapter"
+  },
+  {
+    "acceptance": [
+      "Exact gate/depth counts",
+      "Clifford and dynamic classification",
+      "Measurement/control statistics"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "analyze::tests"
+      ]
+    ],
+    "depends_on": [
+      "I02"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine analyze::tests",
+        "duration_ms": 129,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "9bdbd8a21a580f87b1d8dc746a0c2aeda3bce56c07d9d6f12e9e69c5a5902523",
+        "run_id": "20261129T103116Z-check-C01-68ba8836",
+        "started_utc": "2026-11-29T10:31:16Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103116Z-check-C01-68ba8836\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103116Z-check-C01-68ba8836\\stdout.log"
+      }
+    ],
+    "id": "C01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Circuit analysis"
+  },
+  {
+    "acceptance": [
+      "Inverse/no-op cancellation semantics preserved",
+      "No unsafe transform across measurement/control",
+      "Differential tests"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "compiler::tests"
+      ]
+    ],
+    "depends_on": [
+      "I02",
+      "S04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine compiler::tests",
+        "duration_ms": 131,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "ced9d0747498d28b6a868619250890f14149dd4e4ea6cef55f14ceb86c57fa28",
+        "run_id": "20261129T103117Z-check-C02-be1ae6da",
+        "started_utc": "2026-11-29T10:31:17Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103117Z-check-C02-be1ae6da\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103117Z-check-C02-be1ae6da\\stdout.log"
+      }
+    ],
+    "id": "C02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Verified compiler passes"
+  },
+  {
+    "acceptance": [
+      "Nonadjacent CX routing",
+      "Direction/layout remap",
+      "Counts distribution preserved after lowering"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "compiler::tests::line_lowering_preserves_count_distribution_and_adjacency"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "compiler::tests::directional_lowering_emits_monotone_cx"
+      ]
+    ],
+    "depends_on": [
+      "C02"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine compiler::tests::line_lowering_preserves_count_distribution_and_adjacency",
+        "duration_ms": 120,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "11c847b43a3bdfafba7901c352bf3f822f82ccb22ed98cb7cf6a645613de1eee",
+        "run_id": "20261129T103117Z-check-C03-d8ce94a4",
+        "started_utc": "2026-11-29T10:31:17Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103117Z-check-C03-d8ce94a4\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103117Z-check-C03-d8ce94a4\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine compiler::tests::directional_lowering_emits_monotone_cx",
+        "duration_ms": 119,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "1bd6dd8c196f7fe0734fd6cb2a6f1f0f130aad932d34029b03ab52ce503d08cf",
+        "run_id": "20261129T103117Z-check-C03-d8ce94a4",
+        "started_utc": "2026-11-29T10:31:17Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103117Z-check-C03-d8ce94a4\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103117Z-check-C03-d8ce94a4\\stdout.log"
+      }
+    ],
+    "id": "C03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Backend lowering and line routing"
+  },
+  {
+    "acceptance": [
+      "Unknown fields rejected",
+      "Stale snapshot invalidation",
+      "No assumed zero prices or gate support"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "capabilities::tests"
+      ]
+    ],
+    "depends_on": [
+      "I05",
+      "C01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine capabilities::tests",
+        "duration_ms": 121,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "8eebd3a0e13ad6210c719fe305a40d23804b6a1cd11e3b304363a729408bd924",
+        "run_id": "20261129T103118Z-check-C04-48c7bcd5",
+        "started_utc": "2026-11-29T10:31:18Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103118Z-check-C04-48c7bcd5\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103118Z-check-C04-48c7bcd5\\stdout.log"
+      }
+    ],
+    "id": "C04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Capability snapshot schema and expiry"
+  },
+  {
+    "acceptance": [
+      "Conformance suite for local adapters",
+      "Provider details isolated",
+      "All failure states typed"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::local_backends_conform"
+      ],
+      [
+        "python",
+        "harness/check_files.py",
+        "B01"
+      ]
+    ],
+    "depends_on": [
+      "C04",
+      "I05"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine backend::tests::local_backends_conform",
+        "duration_ms": 133,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "fccd168936b57ef1e0061238c07e6c6236aca1e29b6873726ba358b710c6e942",
+        "run_id": "20261129T103312Z-check-B01-96215d43",
+        "started_utc": "2026-11-29T10:33:12Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103312Z-check-B01-96215d43\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103312Z-check-B01-96215d43\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py B01",
+        "duration_ms": 65,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "b124c03ab34e9e0dfe16a1c969a53aa1b8946f528ca1eca442f8de52787d70a1",
+        "run_id": "20261129T103312Z-check-B01-96215d43",
+        "started_utc": "2026-11-29T10:33:12Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103312Z-check-B01-96215d43\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103312Z-check-B01-96215d43\\stdout.log"
+      }
+    ],
+    "id": "B01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Backend trait and conformance"
+  },
+  {
+    "acceptance": [
+      "Same circuits through both eligible backends",
+      "Bit order/cancellation parity",
+      "No external calls"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::local_backends_conform"
+      ]
+    ],
+    "depends_on": [
+      "B01",
+      "S07"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine backend::tests::local_backends_conform",
+        "duration_ms": 119,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "0f0a1b199e540a4ab7bfa0c7baf794400af1e7d27390db0246ca2159d2bf8d43",
+        "run_id": "20261129T103119Z-check-B02-c0ad2959",
+        "started_utc": "2026-11-29T10:31:19Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103119Z-check-B02-c0ad2959\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103119Z-check-B02-c0ad2959\\stdout.log"
+      }
+    ],
+    "id": "B02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Local state-vector and stabilizer adapters"
+  },
+  {
+    "acceptance": [
+      "Virtual queue/timeout/price/noise behaviour",
+      "Lost acknowledgement path",
+      "Explicit mock label"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::lost_acknowledgement_stores_result_for_reconciliation"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::mock_conformance_is_explicitly_labelled"
+      ]
+    ],
+    "depends_on": [
+      "B01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine backend::tests::lost_acknowledgement_stores_result_for_reconciliation",
+        "duration_ms": 122,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "1ad6da21e380db8513bab8dbbea73ac6c91c155c69a08793f1d4f18ed55d4fb3",
+        "run_id": "20261129T103119Z-check-B03-db9c4078",
+        "started_utc": "2026-11-29T10:31:19Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103119Z-check-B03-db9c4078\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103119Z-check-B03-db9c4078\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine backend::tests::mock_conformance_is_explicitly_labelled",
+        "duration_ms": 127,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "6745fbcc91394dd06fc85d5de9ff30d30da3855a151feba078342b4540cd40a2",
+        "run_id": "20261129T103119Z-check-B03-db9c4078",
+        "started_utc": "2026-11-29T10:31:20Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103119Z-check-B03-db9c4078\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103119Z-check-B03-db9c4078\\stdout.log"
+      }
+    ],
+    "id": "B03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Fault-injectable mock backend"
+  },
+  {
+    "acceptance": [
+      "Local backends discoverable",
+      "Unavailable GPU/QPU not eligible",
+      "Secret-safe doctor output"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::registry_is_sorted_and_unique"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests::stale_capabilities_are_never_selected"
+      ]
+    ],
+    "depends_on": [
+      "B02",
+      "C04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine backend::tests::registry_is_sorted_and_unique",
+        "duration_ms": 121,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "45a70e048a2c30da533573482434faaedbba5c25fe25f436782b2002918fb64e",
+        "run_id": "20261129T103120Z-check-B04-48ac0927",
+        "started_utc": "2026-11-29T10:31:20Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103120Z-check-B04-48ac0927\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103120Z-check-B04-48ac0927\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine planner::tests::stale_capabilities_are_never_selected",
+        "duration_ms": 118,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "3fca2fa95debee134929ec117556e8fdff748763cb50c637103c214d3fe6f1df",
+        "run_id": "20261129T103120Z-check-B04-48ac0927",
+        "started_utc": "2026-11-29T10:31:20Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103120Z-check-B04-48ac0927\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103120Z-check-B04-48ac0927\\stdout.log"
+      }
+    ],
+    "id": "B04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Backend registry and discovery"
+  },
+  {
+    "acceptance": [
+      "Hardware never routes to simulator",
+      "Missing cost fails closed",
+      "No eligible backend typed error"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests::hardware_mode_never_uses_a_simulator"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests::allowlist_is_a_hard_constraint"
+      ]
+    ],
+    "depends_on": [
+      "C01",
+      "B04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine planner::tests::hardware_mode_never_uses_a_simulator",
+        "duration_ms": 125,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f0dfffa875d5a641fcaa9447cd17c516ab8ec09cc4a58e399910f477297a4742",
+        "run_id": "20261129T103121Z-check-P01-771379a2",
+        "started_utc": "2026-11-29T10:31:21Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103121Z-check-P01-771379a2\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103121Z-check-P01-771379a2\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine planner::tests::allowlist_is_a_hard_constraint",
+        "duration_ms": 122,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "81db1c3812f8e2598fa2642fbeea506398002396c619259999007aac286ac360",
+        "run_id": "20261129T103121Z-check-P01-771379a2",
+        "started_utc": "2026-11-29T10:31:21Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103121Z-check-P01-771379a2\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103121Z-check-P01-771379a2\\stdout.log"
+      }
+    ],
+    "id": "P01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Hard-constraint backend filter"
+  },
+  {
+    "acceptance": [
+      "Deterministic estimates with explicit units",
+      "Unknown values stay unknown",
+      "Calibration and holdout separation documented"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "cost::tests"
+      ]
+    ],
+    "depends_on": [
+      "P01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine cost::tests",
+        "duration_ms": 119,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e70fb6563c4e39027b8e6a52e5ef7a727ba8ed8c45ee8ee24a734ed9df44d45d",
+        "run_id": "20261129T103121Z-check-P02-a976dc34",
+        "started_utc": "2026-11-29T10:31:21Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103121Z-check-P02-a976dc34\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103121Z-check-P02-a976dc34\\stdout.log"
+      }
+    ],
+    "id": "P02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Transparent heuristic cost model"
+  },
+  {
+    "acceptance": [
+      "Candidate selection/rejection explained",
+      "Stable plan hash",
+      "Plan revalidation and TTL"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests"
+      ]
+    ],
+    "depends_on": [
+      "P02"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine planner::tests",
+        "duration_ms": 117,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "332a5ac18361647cf873f8e593904aa4f0c5ac50a0adcf8ce7698c1f96a9e6f4",
+        "run_id": "20261129T103122Z-check-P03-2ed0a05c",
+        "started_utc": "2026-11-29T10:31:22Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103122Z-check-P03-2ed0a05c\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103122Z-check-P03-2ed0a05c\\stdout.log"
+      }
+    ],
+    "id": "P03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Deterministic baseline planner"
+  },
+  {
+    "acceptance": [
+      "Concurrency stress no overcommit/deadlock",
+      "Fair FIFO queue",
+      "Cancel queued and running work"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "executor::tests"
+      ]
+    ],
+    "depends_on": [
+      "P03",
+      "B02"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine executor::tests",
+        "duration_ms": 243,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "85cec65ceb0cb1f57c8500526c7f9210d15ade7304157693e80c4ee490ff8b17",
+        "run_id": "20261129T103122Z-check-P04-b6695a6b",
+        "started_utc": "2026-11-29T10:31:22Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103122Z-check-P04-b6695a6b\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103122Z-check-P04-b6695a6b\\stdout.log"
+      }
+    ],
+    "id": "P04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Bounded queue and reservations"
+  },
+  {
+    "acceptance": [
+      "Reproducible replay experiment",
+      "Holdout and failure analysis",
+      "Promotion decision against section 8 thresholds"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "P05"
+      ]
+    ],
+    "depends_on": [
+      "P03"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py P05",
+        "duration_ms": 69,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "b9597447d71dc230beac23ac8afe25d81054140676704b9f5e7a64363c08639c",
+        "run_id": "20261129T103348Z-check-P05-7e4025ec",
+        "started_utc": "2026-11-29T10:33:48Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103348Z-check-P05-7e4025ec\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103348Z-check-P05-7e4025ec\\stdout.log"
+      }
+    ],
+    "id": "P05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "research",
+    "status": "DONE",
+    "title": "Uncertainty-aware planner experiment"
+  },
+  {
+    "acceptance": [
+      "Transition table incl. cancellation races",
+      "Immutable events",
+      "Invalid transitions rejected"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "lifecycle::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests::result_commit_is_idempotent_and_fenced"
+      ]
+    ],
+    "depends_on": [
+      "P04",
+      "B01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine lifecycle::tests",
+        "duration_ms": 122,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "8a0da9bc50332defea47c14d1ba022b351c04b919865bd998d2783965b52ddb8",
+        "run_id": "20261129T103123Z-check-X01-08a445f9",
+        "started_utc": "2026-11-29T10:31:23Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103123Z-check-X01-08a445f9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103123Z-check-X01-08a445f9\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine store::tests::result_commit_is_idempotent_and_fenced",
+        "duration_ms": 123,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "598c253bc27630236dac30f65646404c60914c1885db11eb288151526637efcf",
+        "run_id": "20261129T103123Z-check-X01-08a445f9",
+        "started_utc": "2026-11-29T10:31:23Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103123Z-check-X01-08a445f9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103123Z-check-X01-08a445f9\\stdout.log"
+      }
+    ],
+    "id": "X01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Typed job lifecycle and runtime API"
+  },
+  {
+    "acceptance": [
+      "Kill/restart recovery tests",
+      "Idempotent result commit",
+      "No corrupted terminal results"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests"
+      ]
+    ],
+    "depends_on": [
+      "X01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine store::tests",
+        "duration_ms": 133,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "a357913567482c1a1390c608398609c12c3108c6077083999f4e4f5789f694b1",
+        "run_id": "20261129T103124Z-check-X02-9f9986e2",
+        "started_utc": "2026-11-29T10:31:24Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103124Z-check-X02-9f9986e2\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103124Z-check-X02-9f9986e2\\stdout.log"
+      }
+    ],
+    "id": "X02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Durable SQLite ledger and recovery"
+  },
+  {
+    "acceptance": [
+      "Lost acknowledgement never retried blindly",
+      "Duplicate/stale attempt fenced",
+      "Late costs visible"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests::reconciliation_path"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "runtime::tests::lost_acknowledgement_is_reconciled_not_retried"
+      ]
+    ],
+    "depends_on": [
+      "X02",
+      "B03"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine store::tests::reconciliation_path",
+        "duration_ms": 121,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "fec9b9d8725c6586020a21727cb206ad8e462d71a88a36191ef284b9e54d93f1",
+        "run_id": "20261129T103124Z-check-X03-1ba52b4b",
+        "started_utc": "2026-11-29T10:31:24Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103124Z-check-X03-1ba52b4b\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103124Z-check-X03-1ba52b4b\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine runtime::tests::lost_acknowledgement_is_reconciled_not_retried",
+        "duration_ms": 136,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "a1fd75b981e86b6fb6fbd96073f720f3d818f65ece9a90e08cede342f84257bc",
+        "run_id": "20261129T103124Z-check-X03-1ba52b4b",
+        "started_utc": "2026-11-29T10:31:24Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103124Z-check-X03-1ba52b4b\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103124Z-check-X03-1ba52b4b\\stdout.log"
+      }
+    ],
+    "id": "X03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Ambiguous submit and reconciliation"
+  },
+  {
+    "acceptance": [
+      "Deterministic fake-clock tests",
+      "Bounded worker time",
+      "Reservation accounting correct"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "runtime::tests::deadline_is_enforced_and_job_marked_timed_out"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "executor::tests::shutdown_cancels_in_flight_work"
+      ]
+    ],
+    "depends_on": [
+      "X03"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine runtime::tests::deadline_is_enforced_and_job_marked_timed_out",
+        "duration_ms": 783,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "321a1b2ff609cd44d3efeb8eb75d019840107852f9611a208295c6ce1d46124e",
+        "run_id": "20261129T103125Z-check-X04-dad40897",
+        "started_utc": "2026-11-29T10:31:25Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103125Z-check-X04-dad40897\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103125Z-check-X04-dad40897\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine executor::tests::shutdown_cancels_in_flight_work",
+        "duration_ms": 239,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "be19175495c1eb8ef1c386834765e6039bd9e30b7797318e69eccc27d40636aa",
+        "run_id": "20261129T103125Z-check-X04-dad40897",
+        "started_utc": "2026-11-29T10:31:26Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103125Z-check-X04-dad40897\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103125Z-check-X04-dad40897\\stdout.log"
+      }
+    ],
+    "id": "X04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Timeout and cancellation propagation"
+  },
+  {
+    "acceptance": [
+      "Bell run E2E",
+      "Unsupported QASM and resource cap typed errors",
+      "Plan performs no execution",
+      "Job status and cancel"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/e2e/test_cli.py"
+      ]
+    ],
+    "depends_on": [
+      "X04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_cli.py",
+        "duration_ms": 1232,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "c110542bb155cb4642f3e1190fbb3af8cf8ce3bab08a5aeb8b80caf26986ba41",
+        "run_id": "20261129T103126Z-check-X05-720611ab",
+        "started_utc": "2026-11-29T10:31:26Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103126Z-check-X05-720611ab\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103126Z-check-X05-720611ab\\stdout.log"
+      }
+    ],
+    "id": "X05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "CLI, JSON contracts and exit codes"
+  },
+  {
+    "acceptance": [
+      "X/Y/Z eigenstates",
+      "Bell XX/ZZ/YY signs",
+      "Weighted sums and basis mapping"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "sampling::tests::exact_expectations_match_bell_signs"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "sampling::tests::fixed_shot_interval_covers_exact_bell_values"
+      ]
+    ],
+    "depends_on": [
+      "S02",
+      "I05"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim sampling::tests::exact_expectations_match_bell_signs",
+        "duration_ms": 109,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "7661006d68e619223bedc7ff08d55887cec8f25c42dc732343de112775e29b43",
+        "run_id": "20261129T103128Z-check-A01-7190c4f1",
+        "started_utc": "2026-11-29T10:31:28Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103128Z-check-A01-7190c4f1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103128Z-check-A01-7190c4f1\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-sim sampling::tests::fixed_shot_interval_covers_exact_bell_values",
+        "duration_ms": 101,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "244259fef6e99b2bedff7ec63c0eb5c2edfcb6702db2b2e48fb0b52bbe285e47",
+        "run_id": "20261129T103128Z-check-A01-7190c4f1",
+        "started_utc": "2026-11-29T10:31:28Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103128Z-check-A01-7190c4f1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103128Z-check-A01-7190c4f1\\stdout.log"
+      }
+    ],
+    "id": "A01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Pauli estimator and exact expectation"
+  },
+  {
+    "acceptance": [
+      "Mathematical derivation documented",
+      "Coverage simulation and max-shots handling",
+      "No naive repeated Wald intervals"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "estimator::tests"
+      ]
+    ],
+    "depends_on": [
+      "A01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-sim estimator::tests",
+        "duration_ms": 204,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e97e5adbddc7aa74054504262f02a19380f298e9bec4c86fc76aa604bbd3555a",
+        "run_id": "20261129T103128Z-check-A02-43f73574",
+        "started_utc": "2026-11-29T10:31:28Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103128Z-check-A02-43f73574\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103128Z-check-A02-43f73574\\stdout.log"
+      }
+    ],
+    "id": "A02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Adaptive confidence intervals and stopping"
+  },
+  {
+    "acceptance": [
+      "Early stop when target proven",
+      "Partial/unmet results labelled",
+      "No budget overshoot under concurrency"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "runtime::tests::adaptive_expectation_path_and_reservation"
+      ]
+    ],
+    "depends_on": [
+      "A02",
+      "X04"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine runtime::tests::adaptive_expectation_path_and_reservation",
+        "duration_ms": 120,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e173fe1120586934d9ac265536ab673c05b5a2b94eee1304bb4b75bb5b99145d",
+        "run_id": "20261129T103129Z-check-A03-5f1a76f4",
+        "started_utc": "2026-11-29T10:31:29Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103129Z-check-A03-5f1a76f4\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103129Z-check-A03-5f1a76f4\\stdout.log"
+      }
+    ],
+    "id": "A03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Adaptive batch execution controller"
+  },
+  {
+    "acceptance": [
+      "Cycles rejected",
+      "Deterministic VQE compared to exact reference",
+      "Typed host tasks only"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "workflow::tests"
+      ]
+    ],
+    "depends_on": [
+      "A03"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine workflow::tests",
+        "duration_ms": 126,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "95e783c9494a054d0ba0816d3b2fffe13c6a7ab67715cf9d8611b25fae798e10",
+        "run_id": "20261129T103129Z-check-A04-b8f3e706",
+        "started_utc": "2026-11-29T10:31:29Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103129Z-check-A04-b8f3e706\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103129Z-check-A04-b8f3e706\\stdout.log"
+      }
+    ],
+    "id": "A04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Typed hybrid workflow DAG and VQE example"
+  },
+  {
+    "acceptance": [
+      "Equal-quality comparison on held-out workloads",
+      "Coverage and shots/cost/latency reported",
+      "Negative results preserved"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "A05"
+      ]
+    ],
+    "depends_on": [
+      "A03"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py A05",
+        "duration_ms": 62,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "d27796001005fd2b222c02b451eeb8eec6101bc065a9391339b593fbd2d1f869",
+        "run_id": "20261129T103312Z-check-A05-fc676be3",
+        "started_utc": "2026-11-29T10:33:12Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103312Z-check-A05-fc676be3\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103312Z-check-A05-fc676be3\\stdout.log"
+      }
+    ],
+    "id": "A05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "research",
+    "status": "DONE",
+    "title": "Adaptive versus fixed-shot research"
+  },
+  {
+    "acceptance": [
+      "Hard constraints always respected",
+      "Cold start/bounded exploration/drift handling",
+      "Disabled by default unless promoted"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Online planner learning requires authorized multi-backend traces and a promotion protocol; two deterministic local simulators cannot support a meaningful bandit study."
+    ],
+    "checks": [],
+    "depends_on": [
+      "A04",
+      "P05"
+    ],
+    "evidence": [],
+    "id": "A06",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "research",
+    "status": "DEFERRED_EXPERIMENTAL",
+    "title": "Online planner learning experiment"
+  },
+  {
+    "acceptance": [
+      "CPU build unaffected",
+      "Doctor handles missing SDK safely",
+      "FFI isolation design documented"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "G01"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::optional_discovery_never_claims_unverified_capabilities"
+      ]
+    ],
+    "depends_on": [
+      "B01",
+      "S07"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py G01",
+        "duration_ms": 63,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "c280b6e0b44ca29ff87e7a2bd44fe82c78f39fc61fe7fa0b532796598bc76b88",
+        "run_id": "20261129T103313Z-check-G01-1831cddb",
+        "started_utc": "2026-11-29T10:33:13Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103313Z-check-G01-1831cddb\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103313Z-check-G01-1831cddb\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine backend::tests::optional_discovery_never_claims_unverified_capabilities",
+        "duration_ms": 1047,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2a18da7dff35660e53709ba8974da72c44705b3e88565ee3b87e96f9c931fa14",
+        "run_id": "20261129T103313Z-check-G01-1831cddb",
+        "started_utc": "2026-11-29T10:33:13Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103313Z-check-G01-1831cddb\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103313Z-check-G01-1831cddb\\stdout.log"
+      }
+    ],
+    "id": "G01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "extended",
+    "status": "DONE",
+    "title": "Safe CUDA/cuQuantum detection and design"
+  },
+  {
+    "acceptance": [
+      "Compiles only with SDK",
+      "Bridge contract fixtures and CPU parity design",
+      "Missing library returns unavailable"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "No authorized CUDA/cuQuantum SDK or GPU device is available; an isolated GPU adapter and contract tests cannot be built or verified in this environment."
+    ],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "G02"
+      ]
+    ],
+    "depends_on": [
+      "G01",
+      "S04"
+    ],
+    "evidence": [],
+    "id": "G02",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "GPU state-vector adapter"
+  },
+  {
+    "acceptance": [
+      "Device/driver/SDK recorded",
+      "F64/F32 timings separated",
+      "Honest BLOCKED_EXTERNAL when unavailable"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Actual local GPU verification requires authorized GPU hardware, driver, CUDA/cuQuantum SDK and timing run; unavailable."
+    ],
+    "checks": [],
+    "depends_on": [
+      "G02"
+    ],
+    "evidence": [],
+    "id": "G03",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "live",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "Actual local GPU verification"
+  },
+  {
+    "acceptance": [
+      "Exact small-circuit parity",
+      "Approximation opt-in and metadata",
+      "Experimental deferral allowed"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Tensor-network/MPS engine integration was not attempted; exact small-circuit parity would require a vetted external engine and explicit truncation metadata."
+    ],
+    "checks": [],
+    "depends_on": [
+      "B01",
+      "S04"
+    ],
+    "evidence": [],
+    "id": "G04",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "DEFERRED_EXPERIMENTAL",
+    "title": "Tensor-network/MPS adapter experiment"
+  },
+  {
+    "acceptance": [
+      "Offline contract tests",
+      "Credential references only",
+      "Sanitized fixtures"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "Q01"
+      ],
+      [
+        "python",
+        "tests/provider_contract/contract_test.py"
+      ]
+    ],
+    "depends_on": [
+      "B01",
+      "X03"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py Q01",
+        "duration_ms": 62,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "9280f628559fbee84601f5a55f614567a63a1fd7a9ba48fc32d5c4c5f1a4e0f4",
+        "run_id": "20261129T103314Z-check-Q01-c08ecbeb",
+        "started_utc": "2026-11-29T10:33:14Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103314Z-check-Q01-c08ecbeb\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103314Z-check-Q01-c08ecbeb\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/provider_contract/contract_test.py",
+        "duration_ms": 122,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "27531f94299d330d5b49f7c2d70b6b63c05f17809465de8c1bcf2d8897e4deff",
+        "run_id": "20261129T103314Z-check-Q01-c08ecbeb",
+        "started_utc": "2026-11-29T10:33:14Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103314Z-check-Q01-c08ecbeb\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103314Z-check-Q01-c08ecbeb\\stdout.log"
+      }
+    ],
+    "id": "Q01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "extended",
+    "status": "DONE",
+    "title": "Provider bridge protocol and contracts"
+  },
+  {
+    "acceptance": [
+      "Lowering and sampler/status mapping",
+      "Mocked SDK contract tests",
+      "No fictitious job ids"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "IBM Quantum official SDK is not installed, no live authorization exists, and offline adapter construction was not feasible without the pinned SDK."
+    ],
+    "checks": [],
+    "depends_on": [
+      "Q01",
+      "C03"
+    ],
+    "evidence": [],
+    "id": "Q02",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "IBM Quantum adapter"
+  },
+  {
+    "acceptance": [
+      "Device/task/shots/result mapping",
+      "No bucket/account creation",
+      "Unknown charge fails closed"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "AWS Braket official SDK is not installed, no live authorization exists, and no bucket/account/storage configuration may be created."
+    ],
+    "checks": [],
+    "depends_on": [
+      "Q01",
+      "C03"
+    ],
+    "evidence": [],
+    "id": "Q03",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "Amazon Braket adapter"
+  },
+  {
+    "acceptance": [
+      "Capability diff and rejection reasons",
+      "Semantics remain distinct",
+      "Adapter failure does not poison local mode"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Provider-independent conformance depends on blocked IBM/Braket adapters; local mock contract tests pass but provider semantics cannot be verified."
+    ],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests::mock_conformance_is_explicitly_labelled"
+      ]
+    ],
+    "depends_on": [
+      "Q02",
+      "Q03"
+    ],
+    "evidence": [],
+    "id": "Q04",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "Provider-independent conformance and cost policy"
+  },
+  {
+    "acceptance": [
+      "Only with explicit authorization and spending cap",
+      "Real sanitized receipts",
+      "Else BLOCKED_EXTERNAL"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Actual IBM QPU certification requires explicit live authorization, credentials and a spending cap; none were supplied."
+    ],
+    "checks": [],
+    "depends_on": [
+      "Q02",
+      "Q04"
+    ],
+    "evidence": [],
+    "id": "Q05",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "live",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "Actual IBM QPU certification"
+  },
+  {
+    "acceptance": [
+      "Same live gates as IBM",
+      "No fabricated data",
+      "Else BLOCKED_EXTERNAL"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Actual Braket QPU certification requires explicit live authorization, credentials and a spending cap; none were supplied."
+    ],
+    "checks": [],
+    "depends_on": [
+      "Q03",
+      "Q04"
+    ],
+    "evidence": [],
+    "id": "Q06",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "live",
+    "status": "BLOCKED_EXTERNAL",
+    "title": "Actual Braket QPU certification"
+  },
+  {
+    "acceptance": [
+      "Compare proxy to available truth",
+      "Calibration age and uncertainty reported",
+      "No generic fidelity promise"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "Q07"
+      ]
+    ],
+    "depends_on": [
+      "Q04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py Q07",
+        "duration_ms": 67,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "32f2d83891c904924888cb3dd94c744bab91b6c4d4f4d2c7c193cc0d41af0935",
+        "run_id": "20261129T103315Z-check-Q07-9a7677f8",
+        "started_utc": "2026-11-29T10:33:15Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103315Z-check-Q07-9a7677f8\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103315Z-check-Q07-9a7677f8\\stdout.log"
+      }
+    ],
+    "id": "Q07",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "research",
+    "status": "DONE",
+    "title": "Noise-aware routing proxy research"
+  },
+  {
+    "acceptance": [
+      "Wheel builds/installs in isolated environment",
+      "Bell/expectation/invalid policy tests",
+      "GIL released around native execution"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/sdk/test_sdk.py"
+      ]
+    ],
+    "depends_on": [
+      "X05",
+      "A03"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+        "duration_ms": 8844,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2d465f7f40ed008129e48647e082727e98de6b899f2a22dedb4019df046ad90b",
+        "run_id": "20261129T103131Z-check-D01-4260c70d",
+        "started_utc": "2026-11-29T10:31:31Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103131Z-check-D01-4260c70d\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103131Z-check-D01-4260c70d\\stdout.log"
+      }
+    ],
+    "id": "D01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "PyO3/maturin Python SDK"
+  },
+  {
+    "acceptance": [
+      "Loopback integration tests",
+      "Versioned endpoints and request limits",
+      "Unauthenticated non-loopback binding denied"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/e2e/test_http.py"
+      ]
+    ],
+    "depends_on": [
+      "X04",
+      "A04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_http.py",
+        "duration_ms": 460,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "7c5aec880c5ae54cb600fea5f4d5b061297b3cb1a97cabdb95a988da71e32bad",
+        "run_id": "20261129T103141Z-check-D02-d6f39c78",
+        "started_utc": "2026-11-29T10:31:41Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103141Z-check-D02-d6f39c78\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103141Z-check-D02-d6f39c78\\stdout.log"
+      }
+    ],
+    "id": "D02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Local HTTP service"
+  },
+  {
+    "acceptance": [
+      "Worker crash/restart recovery",
+      "Stale attempt fencing",
+      "Two-worker local demonstration"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/e2e/test_workers.py"
+      ]
+    ],
+    "depends_on": [
+      "D02",
+      "P04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_workers.py",
+        "duration_ms": 2088,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "53e2cdac8af805ed28fecb57705c2077434a14c6d80f182a920d78a703ca41cd",
+        "run_id": "20261129T103142Z-check-D03-dd7f7b11",
+        "started_utc": "2026-11-29T10:31:42Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103142Z-check-D03-dd7f7b11\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103142Z-check-D03-dd7f7b11\\stdout.log"
+      }
+    ],
+    "id": "D03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Local multi-worker orchestration"
+  },
+  {
+    "acceptance": [
+      "TLS/auth design and failure model",
+      "Reject unauthorized workers",
+      "Remain disabled if security incomplete"
+    ],
+    "attempts": 0,
+    "blockers": [
+      "Remote worker mode requires TLS/auth and a completed local worker security model; remote mode remains disabled by design."
+    ],
+    "checks": [],
+    "depends_on": [
+      "D03"
+    ],
+    "evidence": [],
+    "id": "D04",
+    "last_commit": null,
+    "next_action": null,
+    "scope": "extended",
+    "status": "DEFERRED_EXPERIMENTAL",
+    "title": "Remote classical worker mode"
+  },
+  {
+    "acceptance": [
+      "Bell/GHZ/VQE/planner/budget/cancellation examples execute",
+      "Clean install instructions",
+      "Verified actual outputs"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "D05"
+      ]
+    ],
+    "depends_on": [
+      "D01",
+      "D02",
+      "A04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py D05",
+        "duration_ms": 73,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "4f7ac3fee2128b0f83b36005e1939b1534fd2a938258a6baa354d8c57b2258e4",
+        "run_id": "20261129T103315Z-check-D05-d9be6117",
+        "started_utc": "2026-11-29T10:33:15Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103315Z-check-D05-d9be6117\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103315Z-check-D05-d9be6117\\stdout.log"
+      }
+    ],
+    "id": "D05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Examples and tutorials"
+  },
+  {
+    "acceptance": [
+      "Spec and feasibility documented",
+      "Only explicit subset or deferral",
+      "No full QIR claim"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "D06"
+      ]
+    ],
+    "depends_on": [
+      "I04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py D06",
+        "duration_ms": 74,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "f17138c77767d3b0d159a29af17b839d0b9af9a6d17cf6d971b3f88c8ce8413a",
+        "run_id": "20261129T103316Z-check-D06-cdfca7d6",
+        "started_utc": "2026-11-29T10:33:16Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103316Z-check-D06-cdfca7d6\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103316Z-check-D06-cdfca7d6\\stdout.log"
+      }
+    ],
+    "id": "D06",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "research",
+    "status": "DONE",
+    "title": "QIR ingestion feasibility"
+  },
+  {
+    "acceptance": [
+      "Thresholds from section 7",
+      "Failures minimized and recorded",
+      "No unresolved semantic mismatch"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/oracle/oracle.py",
+        "--count",
+        "1000",
+        "--seed",
+        "20261128",
+        "--cli",
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe"
+      ]
+    ],
+    "depends_on": [
+      "S05",
+      "S06",
+      "C02"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/oracle/oracle.py --count 1000 --seed 20261128 --cli C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe",
+        "duration_ms": 431,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "7e499f54a3e1a64eb47a3feed33c2484d94344bb73cbe565742fc750d06b231a",
+        "run_id": "20261129T103145Z-check-T01-d54d6ce1",
+        "started_utc": "2026-11-29T10:31:45Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103145Z-check-T01-d54d6ce1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103145Z-check-T01-d54d6ce1\\stdout.log"
+      }
+    ],
+    "id": "T01",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Full oracle, property and fuzz corpus"
+  },
+  {
+    "acceptance": [
+      "Safety invariants hold",
+      "Adversarial inputs bounded",
+      "No unmitigated critical/high issue"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/security/security_suite.py"
+      ]
+    ],
+    "depends_on": [
+      "X04",
+      "D03"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+        "duration_ms": 1029,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e273e84fa4d6e2c8be36e10466e04647facc592b3c2ba06e09dd3ba656c7b65a",
+        "run_id": "20261129T103146Z-check-T02-3382fdc0",
+        "started_utc": "2026-11-29T10:31:46Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103146Z-check-T02-3382fdc0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103146Z-check-T02-3382fdc0\\stdout.log"
+      }
+    ],
+    "id": "T02",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Fault injection and security suite"
+  },
+  {
+    "acceptance": [
+      "Actual measurements with raw data",
+      "Negative results preserved",
+      "No requirement to beat Qiskit"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "run",
+        "-q",
+        "-p",
+        "qrt-cli",
+        "--",
+        "benchmark",
+        "--suite",
+        "quick",
+        "--output",
+        "artifacts/benchmarks/raw/quick.json"
+      ],
+      [
+        "python",
+        "harness/check_files.py",
+        "T03"
+      ]
+    ],
+    "depends_on": [
+      "P03",
+      "A03",
+      "T01"
+    ],
+    "evidence": [
+      {
+        "command": "cargo run -q -p qrt-cli -- benchmark --suite quick --output artifacts/benchmarks/raw/quick.json",
+        "duration_ms": 8086,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "b2b2ddc3a4617e0fca4ae2da584d19a449cf13afbfad87642076bc09f6b9601b",
+        "run_id": "20261129T103316Z-check-T03-de323b12",
+        "started_utc": "2026-11-29T10:33:16Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103316Z-check-T03-de323b12\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103316Z-check-T03-de323b12\\stdout.log"
+      },
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py T03",
+        "duration_ms": 70,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2541e49b131c92d042591d91218849b69fb9ae5ae2995c0c44adce7be6ccae24",
+        "run_id": "20261129T103316Z-check-T03-de323b12",
+        "started_utc": "2026-11-29T10:33:24Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103316Z-check-T03-de323b12\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103316Z-check-T03-de323b12\\stdout.log"
+      }
+    ],
+    "id": "T03",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Benchmark harness and reproducible reports"
+  },
+  {
+    "acceptance": [
+      "Plots/tables, uncertainty, hashes and limitations",
+      "Baseline retained if no supported win",
+      "Next falsifiable experiment"
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "T04"
+      ]
+    ],
+    "depends_on": [
+      "T03",
+      "A05",
+      "A06"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py T04",
+        "duration_ms": 67,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "ae79f6d8a761679acac85a79859a5f5e84956490338c4feec016bc1e224d5cc3",
+        "run_id": "20261129T103325Z-check-T04-8defce67",
+        "started_utc": "2026-11-29T10:33:25Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103325Z-check-T04-8defce67\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103325Z-check-T04-8defce67\\stdout.log"
+      }
+    ],
+    "id": "T04",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "research",
+    "status": "DONE",
+    "title": "Research synthesis and promotion decision"
+  },
+  {
+    "acceptance": [
+      "Fresh package build and smoke test",
+      "Checksums and SBOM/inventory",
+      "No public release"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "scripts/package_release.py"
+      ]
+    ],
+    "depends_on": [
+      "D05",
+      "T01",
+      "T02",
+      "T03",
+      "H04"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/package_release.py",
+        "duration_ms": 13796,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "a191bfe81511135ef4f9ecbe99781cd4fc89c8d7e64a9b1f22f454a2796666bb",
+        "run_id": "20261129T103156Z-check-T05-211992c2",
+        "started_utc": "2026-11-29T10:31:56Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103156Z-check-T05-211992c2\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103156Z-check-T05-211992c2\\stdout.log"
+      }
+    ],
+    "id": "T05",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Release packaging and clean-room install"
+  },
+  {
+    "acceptance": [
+      "Final-tree evidence",
+      "All mandatory gates PASS or honestly blocked",
+      "Final status exact, no denominator inflation"
+    ],
+    "attempts": 3,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/check_files.py",
+        "T06"
+      ]
+    ],
+    "depends_on": [
+      "T05"
+    ],
+    "evidence": [
+      {
+        "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py T06",
+        "duration_ms": 60,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "1500c6e1f40efb0019f072d4b657aed26de924e0619a3d404c9a9e698551aa0c",
+        "run_id": "20261129T103645Z-check-T06-c0bb636e",
+        "started_utc": "2026-11-29T10:36:45Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261129T103645Z-check-T06-c0bb636e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103645Z-check-T06-c0bb636e\\stdout.log"
+      }
+    ],
+    "id": "T06",
+    "last_commit": "HEAD",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "DONE",
+    "title": "Independent final review and certification"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "last_check": {
+    "overall": "PASS",
+    "run_id": "20261129T103645Z-check-T06-c0bb636e",
+    "task": "T06"
+  },
+  "last_ledger_validation": {
+    "blocked_chains": {
+      "G02": [
+        "No authorized CUDA/cuQuantum SDK or GPU device is available; an isolated GPU adapter and contract tests cannot be built or verified in this environment."
+      ],
+      "G03": [
+        "dependency G02 is BLOCKED_EXTERNAL",
+        "Actual local GPU verification requires authorized GPU hardware, driver, CUDA/cuQuantum SDK and timing run; unavailable."
+      ],
+      "Q02": [
+        "IBM Quantum official SDK is not installed, no live authorization exists, and offline adapter construction was not feasible without the pinned SDK."
+      ],
+      "Q03": [
+        "AWS Braket official SDK is not installed, no live authorization exists, and no bucket/account/storage configuration may be created."
+      ],
+      "Q04": [
+        "dependency Q02 is BLOCKED_EXTERNAL",
+        "dependency Q03 is BLOCKED_EXTERNAL",
+        "Provider-independent conformance depends on blocked IBM/Braket adapters; local mock contract tests pass but provider semantics cannot be verified."
+      ],
+      "Q05": [
+        "dependency Q02 is BLOCKED_EXTERNAL",
+        "dependency Q04 is BLOCKED_EXTERNAL",
+        "Actual IBM QPU certification requires explicit live authorization, credentials and a spending cap; none were supplied."
+      ],
+      "Q06": [
+        "dependency Q03 is BLOCKED_EXTERNAL",
+        "dependency Q04 is BLOCKED_EXTERNAL",
+        "Actual Braket QPU certification requires explicit live authorization, credentials and a spending cap; none were supplied."
+      ],
+      "Q07": [
+        "dependency Q04 is BLOCKED_EXTERNAL"
+      ],
+      "T04": [
+        "dependency A06 is DEFERRED_EXPERIMENTAL"
+      ]
+    },
+    "errors": [],
+    "ok": true,
+    "task_count": 64,
+    "warnings": []
+  },
+  "last_next": {
+    "acceptance": [
+      "Final-tree evidence",
+      "All mandatory gates PASS or honestly blocked",
+      "Final status exact, no denominator inflation"
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "dependencies": [
+      "T05"
+    ],
+    "evidence": [
+      {
+        "command": "python harness/check_files.py T06",
+        "duration_ms": 0,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 127,
+        "log_sha256": "ac4dc68a5b492d6823e9db0385881dc2f4210d495c59fca9ae0ba0483f5f8f5f",
+        "run_id": "20261129T103210Z-check-T06-2391033c",
+        "started_utc": "2026-11-29T10:32:10Z",
+        "status": "fail",
+        "stderr_path": "artifacts\\runs\\20261129T103210Z-check-T06-2391033c\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261129T103210Z-check-T06-2391033c\\stdout.log"
+      }
+    ],
+    "id": "T06",
+    "next_action": null,
+    "scope": "mandatory-local",
+    "status": "TODO",
+    "title": "Independent final review and certification"
+  },
+  "last_report": {
+    "blocked": 7,
+    "blocked_chains": {
+      "G02": [
+        "No authorized CUDA/cuQuantum SDK or GPU device is available; an isolated GPU adapter and contract tests cannot be built or verified in this environment."
+      ],
+      "G03": [
+        "dependency G02 is BLOCKED_EXTERNAL",
+        "Actual local GPU verification requires authorized GPU hardware, driver, CUDA/cuQuantum SDK and timing run; unavailable."
+      ],
+      "Q02": [
+        "IBM Quantum official SDK is not installed, no live authorization exists, and offline adapter construction was not feasible without the pinned SDK."
+      ],
+      "Q03": [
+        "AWS Braket official SDK is not installed, no live authorization exists, and no bucket/account/storage configuration may be created."
+      ],
+      "Q04": [
+        "dependency Q02 is BLOCKED_EXTERNAL",
+        "dependency Q03 is BLOCKED_EXTERNAL",
+        "Provider-independent conformance depends on blocked IBM/Braket adapters; local mock contract tests pass but provider semantics cannot be verified."
+      ],
+      "Q05": [
+        "dependency Q02 is BLOCKED_EXTERNAL",
+        "dependency Q04 is BLOCKED_EXTERNAL",
+        "Actual IBM QPU certification requires explicit live authorization, credentials and a spending cap; none were supplied."
+      ],
+      "Q06": [
+        "dependency Q03 is BLOCKED_EXTERNAL",
+        "dependency Q04 is BLOCKED_EXTERNAL",
+        "Actual Braket QPU certification requires explicit live authorization, credentials and a spending cap; none were supplied."
+      ]
+    },
+    "deferred": 4,
+    "done": 53,
+    "errors": [],
+    "failed": 0,
+    "ok": true,
+    "task_count": 64,
+    "todo": 0,
+    "warnings": []
+  },
+  "last_verify": {
+    "blocked_commands": [
+      "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py probe-gpu"
+    ],
+    "failed_commands": [],
+    "ok": true,
+    "overall": "BLOCKED_EXTERNAL",
+    "profile": "gpu",
+    "run_id": "20261129T103544Z-verify-gpu-dad148a8",
+    "timed_out_commands": []
+  },
+  "updated_utc": "2026-11-29T10:36:45Z"
+}

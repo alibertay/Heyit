@@ -1,0 +1,103 @@
+{
+  "schema": "qrt-research/adaptive-comparison/1",
+  "generated_utc": "2026-11-29T10:25:03Z",
+  "config": {
+    "epsilon": 0.1,
+    "confidence": 0.9,
+    "max_shots": 2048,
+    "reps": 30,
+    "fixed_n": 600,
+    "seed": 20261128,
+    "cli": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe"
+  },
+  "notes": [
+    "Adaptive intervals come from actual CLI executions and the predeclared-look Hoeffding union bound.",
+    "Fixed-N coverage is an independent Bernoulli simulation at the analytic Hoeffding radius.",
+    "The union bound is conservative; equal-quality shot savings are not expected and are not claimed.",
+    "No hardware or provider cost is included."
+  ],
+  "results": [
+    {
+      "scenario": "bell-zz",
+      "truth": 1.0,
+      "adaptive": {
+        "reps": 30,
+        "coverage": 1.0,
+        "mean_shots": 1600.0,
+        "min_shots": 1600,
+        "max_shots": 1600,
+        "target_met_rate": 1.0,
+        "stop_reasons": [
+          "target_reached"
+        ]
+      },
+      "fixed_n_baseline": {
+        "shots": 600,
+        "radius": 0.09992884591137821,
+        "coverage_simulated": 1.0
+      }
+    },
+    {
+      "scenario": "h-z",
+      "truth": 0.0,
+      "adaptive": {
+        "reps": 30,
+        "coverage": 1.0,
+        "mean_shots": 1600.0,
+        "min_shots": 1600,
+        "max_shots": 1600,
+        "target_met_rate": 1.0,
+        "stop_reasons": [
+          "target_reached"
+        ]
+      },
+      "fixed_n_baseline": {
+        "shots": 600,
+        "radius": 0.09992884591137821,
+        "coverage_simulated": 1.0
+      }
+    },
+    {
+      "scenario": "p01-z",
+      "truth": 0.98,
+      "adaptive": {
+        "reps": 30,
+        "coverage": 1.0,
+        "mean_shots": 1600.0,
+        "min_shots": 1600,
+        "max_shots": 1600,
+        "target_met_rate": 1.0,
+        "stop_reasons": [
+          "target_reached"
+        ]
+      },
+      "fixed_n_baseline": {
+        "shots": 600,
+        "radius": 0.09992884591137821,
+        "coverage_simulated": 1.0
+      }
+    },
+    {
+      "scenario": "bell-weighted",
+      "truth": 1.0,
+      "adaptive": {
+        "reps": 30,
+        "coverage": 1.0,
+        "mean_shots": 1600.0,
+        "min_shots": 1600,
+        "max_shots": 1600,
+        "target_met_rate": 1.0,
+        "stop_reasons": [
+          "target_reached"
+        ]
+      },
+      "fixed_n_baseline": {
+        "shots": 600,
+        "radius": 0.09992884591137821,
+        "coverage_simulated": 1.0
+      }
+    }
+  ],
+  "conclusion": "BASELINE_RETAINED",
+  "rationale": "The measured adaptive schedule uses at or above the fixed-N count for the same epsilon/confidence in these scenarios and provides no evidence of sample savings. Coverage remains the primary validity criterion."
+}

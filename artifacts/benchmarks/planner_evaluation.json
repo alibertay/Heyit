@@ -1,0 +1,94 @@
+{
+  "schema": "qrt-research/planner-evaluation/1",
+  "generated_utc": "2026-11-29T10:25:27Z",
+  "planner_source": "actual CLI planner estimates",
+  "noise_model": "seeded lognormal multiplicative latency noise, sigma=0.45",
+  "reps": 300,
+  "seed": 20261128,
+  "results": [
+    {
+      "workload": "bell-2q",
+      "candidates": 2,
+      "candidate_details": [
+        {
+          "backend": "local-stabilizer",
+          "eligible": true,
+          "estimated_cost_microusd": 0,
+          "estimated_total_seconds": 0.00108,
+          "method": "stabilizer",
+          "rejection_reason": null
+        },
+        {
+          "backend": "local-statevector",
+          "eligible": true,
+          "estimated_cost_microusd": 0,
+          "estimated_total_seconds": 0.001024096,
+          "method": "optimized_state_vector",
+          "rejection_reason": null
+        }
+      ],
+      "reps": 300,
+      "baseline_mean_regret_seconds": 0.0002647430348499331,
+      "risk_inflated_mean_regret_seconds": 0.0002647430348499331,
+      "relative_improvement": 0.0,
+      "baseline_oracle_win_rate": 0.52,
+      "risk_inflated_oracle_win_rate": 0.52
+    },
+    {
+      "workload": "ghz-16q",
+      "candidates": 2,
+      "candidate_details": [
+        {
+          "backend": "local-stabilizer",
+          "eligible": true,
+          "estimated_cost_microusd": 0,
+          "estimated_total_seconds": 0.041960000000000004,
+          "method": "stabilizer",
+          "rejection_reason": null
+        },
+        {
+          "backend": "local-statevector",
+          "eligible": true,
+          "estimated_cost_microusd": 0,
+          "estimated_total_seconds": 0.013774912,
+          "method": "optimized_state_vector",
+          "rejection_reason": null
+        }
+      ],
+      "reps": 300,
+      "baseline_mean_regret_seconds": 0.0004055004710754162,
+      "risk_inflated_mean_regret_seconds": 0.0004055004710754162,
+      "relative_improvement": 0.0,
+      "baseline_oracle_win_rate": 0.9666666666666667,
+      "risk_inflated_oracle_win_rate": 0.9666666666666667
+    },
+    {
+      "workload": "ghz-32q",
+      "candidates": 1,
+      "note": "only one eligible backend; no selection uncertainty",
+      "baseline_mean_regret_seconds": 0.0,
+      "risk_inflated_mean_regret_seconds": 0.0
+    },
+    {
+      "workload": "ghz-100q",
+      "candidates": 1,
+      "note": "only one eligible backend; no selection uncertainty",
+      "baseline_mean_regret_seconds": 0.0,
+      "risk_inflated_mean_regret_seconds": 0.0
+    },
+    {
+      "workload": "rz-12q",
+      "candidates": 1,
+      "note": "only one eligible backend; no selection uncertainty",
+      "baseline_mean_regret_seconds": 0.0,
+      "risk_inflated_mean_regret_seconds": 0.0
+    }
+  ],
+  "conclusion": "BASELINE_RETAINED",
+  "limitations": [
+    "Only local CPU simulators were eligible; no provider queue/cost data exists.",
+    "The risk inflation factor is a synthetic experimental parameter, not a validated uncertainty model.",
+    "Synthetic noise is not a hardware benchmark.",
+    "No hard-constraint violations were allowed or observed."
+  ]
+}
