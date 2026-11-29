@@ -1,7 +1,7 @@
 # QRT Handoff
 
 Final local state: **LOCAL_RELEASE_READY** (mandatory local scope).
-Final release verification: `20261129T103354Z-verify-release-90f5247f` — PASS.
+Final release verification: `20261129T103718Z-verify-release-600e1dc2` — PASS.
 Ledger: 53 DONE, 7 BLOCKED_EXTERNAL, 4 DEFERRED_EXPERIMENTAL, 0 FAILED, 0 TODO.
 
 This is a local candidate, not a public release, tag or deployment. GPU, IBM and

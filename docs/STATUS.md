@@ -1,6 +1,6 @@
 # QRT Status
 
-Generated (UTC): 2026-11-29T10:36:45Z
+Generated (UTC): 2026-11-29T10:37:58Z
 
 Derived strictly from `harness/tasks.json` evidence. A task is DONE only
 when its recorded checks passed; blocked and deferred work is shown

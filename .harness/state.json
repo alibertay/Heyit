@@ -1,7 +1,7 @@
 {
   "last_check": {
     "overall": "PASS",
-    "run_id": "20261129T103645Z-check-T06-c0bb636e",
+    "run_id": "20261129T103758Z-check-T06-0a7f9a12",
     "task": "T06"
   },
   "last_ledger_validation": {
@@ -124,15 +124,13 @@
     "warnings": []
   },
   "last_verify": {
-    "blocked_commands": [
-      "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/check_files.py probe-gpu"
-    ],
+    "blocked_commands": [],
     "failed_commands": [],
     "ok": true,
-    "overall": "BLOCKED_EXTERNAL",
-    "profile": "gpu",
-    "run_id": "20261129T103544Z-verify-gpu-dad148a8",
+    "overall": "PASS",
+    "profile": "release",
+    "run_id": "20261129T103718Z-verify-release-600e1dc2",
     "timed_out_commands": []
   },
-  "updated_utc": "2026-11-29T10:36:45Z"
+  "updated_utc": "2026-11-29T10:37:58Z"
 }

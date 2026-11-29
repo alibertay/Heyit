@@ -3,7 +3,7 @@
 Final local state: **LOCAL_RELEASE_READY** for the mandatory local scope.
 Machine-readable companion: `artifacts/reports/certification.json`.
 
-- Final release verification run: `20261129T103354Z-verify-release-90f5247f`
+- Final release verification run: `20261129T103718Z-verify-release-600e1dc2`
 - Result: PASS (13/13 commands, mandatory ledger gate satisfied)
 - Ledger: 64 tasks = 53 DONE, 7 BLOCKED_EXTERNAL, 4 DEFERRED_EXPERIMENTAL,
   0 FAILED, 0 TODO. Blocked/deferred tasks are not counted as passes.
