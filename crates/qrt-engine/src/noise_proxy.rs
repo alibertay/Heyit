@@ -567,6 +567,29 @@ mod tests {
         circuit
     }
 
+    fn advanced_python() -> Option<std::path::PathBuf> {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .and_then(|path| path.parent())?;
+        let candidates = if cfg!(windows) {
+            vec![root.join(".venv-tools").join("Scripts").join("python.exe")]
+        } else {
+            vec![root.join(".venv-tools").join("bin").join("python")]
+        };
+        candidates
+            .into_iter()
+            .find(|path| path.is_file())
+            .filter(|path| {
+                std::process::Command::new(path)
+                    .args(["-c", "import qiskit_aer, numpy"])
+                    .stdout(std::process::Stdio::null())
+                    .stderr(std::process::Stdio::null())
+                    .status()
+                    .map(|status| status.success())
+                    .unwrap_or(false)
+            })
+    }
+
     #[test]
     fn proxy_rejects_invalid_models_and_unknown_snapshots() {
         let circuit = Circuit::new(1, 0);
@@ -637,19 +660,22 @@ mod tests {
 
     #[test]
     fn aer_depolarizing_proxy_matches_reference_when_bridge_is_available() {
+        let Some(python) = advanced_python() else {
+            return;
+        };
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
             .and_then(|path| path.parent())
             .unwrap_or_else(|| std::path::Path::new("."));
-        let python = root.join(".venv-tools").join("Scripts").join("python.exe");
         let worker = root
             .join("python")
             .join("qrt_advanced")
             .join("advanced_worker.py");
-        if python.exists() && worker.exists() {
-            std::env::set_var("QRT_ADVANCED_PYTHON", &python);
-            std::env::set_var("QRT_ADVANCED_WORKER", &worker);
+        if !worker.exists() {
+            return;
         }
+        std::env::set_var("QRT_ADVANCED_PYTHON", &python);
+        std::env::set_var("QRT_ADVANCED_WORKER", &worker);
         let backend = AdvancedBackend::new(AdvancedKind::Noise, limits(), crate::time::now_unix());
         if !backend.availability().available {
             return;
@@ -707,19 +733,22 @@ mod tests {
 
     #[test]
     fn mps_proxy_is_labelled_approximate_or_typed_unavailable() {
+        let Some(python) = advanced_python() else {
+            return;
+        };
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
             .and_then(|path| path.parent())
             .unwrap_or_else(|| std::path::Path::new("."));
-        let python = root.join(".venv-tools").join("Scripts").join("python.exe");
         let worker = root
             .join("python")
             .join("qrt_advanced")
             .join("advanced_worker.py");
-        if python.exists() && worker.exists() {
-            std::env::set_var("QRT_ADVANCED_PYTHON", &python);
-            std::env::set_var("QRT_ADVANCED_WORKER", &worker);
+        if !worker.exists() {
+            return;
         }
+        std::env::set_var("QRT_ADVANCED_PYTHON", &python);
+        std::env::set_var("QRT_ADVANCED_WORKER", &worker);
         let backend = AdvancedBackend::new(AdvancedKind::Mps, limits(), crate::time::now_unix());
         if !backend.availability().available {
             let err = estimate_with_mps_proxy(

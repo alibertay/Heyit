@@ -1814,7 +1814,23 @@ mod tests {
     }
 
     fn bridge_available() -> bool {
-        bridge_script().is_some()
+        if bridge_script().is_none() {
+            return false;
+        }
+        // These are optional integration tests. The bridge itself is stdlib-only,
+        // but offline IBM/Braket execution needs the pinned SDKs. Skip when the
+        // selected interpreter cannot import both; the dedicated tools test job
+        // exercises the full pinned environment.
+        Command::new(bridge_python())
+            .args([
+                "-c",
+                "import importlib.util,sys;sys.exit(0 if importlib.util.find_spec('qiskit') and importlib.util.find_spec('braket') else 1)",
+            ])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .map(|status| status.success())
+            .unwrap_or(false)
     }
 
     fn bell() -> Circuit {
