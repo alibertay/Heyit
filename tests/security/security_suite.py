@@ -104,7 +104,9 @@ def main() -> int:
         raise SystemExit("build qrt first")
     checks = []
     rng = random.Random(20261128)
-    with tempfile.TemporaryDirectory(prefix="qrt-security-", dir=str(ROOT / "artifacts" / "tmp")) as temp:
+    temp_root = ROOT / "artifacts" / "tmp"
+    temp_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="qrt-security-", dir=str(temp_root)) as temp:
         temp = Path(temp)
         bell = temp / "bell.qasm"
         bell.write_text(BELL, encoding="utf-8")
