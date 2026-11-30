@@ -1,0 +1,74 @@
+{
+  "schema": "qrt-final-history/1",
+  "created_utc": "2026-11-30T08:57:10Z",
+  "policy": "Copy-once snapshot of evidence that predates the E05 final run. Existing snapshots are never overwritten.",
+  "copied": [],
+  "skipped": [
+    {
+      "name": "v1_quick.json",
+      "reason": "already preserved",
+      "source": "artifacts\\benchmarks\\raw\\quick.json"
+    },
+    {
+      "name": "v1_oracle_full.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\oracle_full.json"
+    },
+    {
+      "name": "v1_oracle_quick.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\oracle_quick.json"
+    },
+    {
+      "name": "v1_certification.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\certification.json"
+    },
+    {
+      "name": "pre_e05_oracle_v2.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\oracle_v2.json"
+    },
+    {
+      "name": "pre_e05_cpu_competitive_v2.json",
+      "reason": "already preserved",
+      "source": "artifacts\\benchmarks\\raw\\cpu_competitive_v2.json"
+    },
+    {
+      "name": "pre_e05_gpu_v2.json",
+      "reason": "already preserved",
+      "source": "artifacts\\benchmarks\\raw\\gpu_v2.json"
+    },
+    {
+      "name": "pre_e05_cpu_dispatch.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\cpu_dispatch.json"
+    },
+    {
+      "name": "pre_e05_cpu_scaling.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\cpu_scaling.json"
+    },
+    {
+      "name": "pre_e05_stabilizer_perf.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\stabilizer_perf.json"
+    },
+    {
+      "name": "pre_e05_distributed_tls_topology.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\distributed_tls_topology.json"
+    },
+    {
+      "name": "pre_e05_gpu_parity.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\gpu_parity.json"
+    },
+    {
+      "name": "pre_e05_adaptive_research_summary.json",
+      "reason": "already preserved",
+      "source": "artifacts\\reports\\adaptive_research_summary.json"
+    }
+  ],
+  "source_tree_hash": "be60865fd50b03e0d5039badc37e0acc48ac22f34f2701a601a846e603e2fe1b"
+}

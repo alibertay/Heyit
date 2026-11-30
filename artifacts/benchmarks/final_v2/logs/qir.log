@@ -1,0 +1,13 @@
+{
+  "schema": "qrt-qir-tests/1",
+  "ok": true,
+  "checks": [
+    "pyqir-ll-bc-parity",
+    "unsupported-intrinsic-rejected",
+    "malformed-rejected",
+    "control-flow-rejected",
+    "dynamic-allocation-rejected"
+  ],
+  "pyqir_version": "0.12.8",
+  "failures": []
+}

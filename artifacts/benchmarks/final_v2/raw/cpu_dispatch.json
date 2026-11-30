@@ -1,0 +1,187 @@
+{
+  "schema": "qrt-cpu-dispatch-evidence/1",
+  "generated_unix": 1796029034,
+  "platform": {
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "versions": {
+    "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+    "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
+    "python": "Python 3.13.1"
+  },
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-sim",
+        "--example",
+        "cpu_bench"
+      ],
+      "exit_code": 0,
+      "duration_ms": 113.36,
+      "stdout_tail": "",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.07s\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\examples\\cpu_bench.exe",
+        "--mode",
+        "dispatch"
+      ],
+      "exit_code": 0,
+      "duration_ms": 12.42,
+      "stdout_tail": "{\"checked_modes\":[\"scalar\",\"sse2\",\"avx2\",\"asm_sse2\",\"optimized\"],\"differential_cases\":232,\"dispatch\":{\"architecture\":\"x86_64\",\"available_kernels\":[\"scalar\",\"sse2\",\"avx2\",\"asm_sse2\"],\"default_kernel\":\"avx2\",\"features\":{\"asm_kernel_build\":true,\"avx2\":true,\"fma\":true,\"sse2\":true},\"os\":\"windows\",\"portable_fallback\":true,\"reference_kernel\":true},\"f64_tolerance\":1e-12,\"forced_dispatch_refusal\":{\"asm_refused\":true,\"avx2_refused\":true,\"optimized_falls_back_to_scalar\":true,\"sse2_refused\":true},\"max_abs_error\":1.1102230246251565e-16,\"pass\":true,\"schema\":\"qrt-cpu-dispatch/1\"}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "differential": {
+    "checked_modes": [
+      "scalar",
+      "sse2",
+      "avx2",
+      "asm_sse2",
+      "optimized"
+    ],
+    "differential_cases": 232,
+    "dispatch": {
+      "architecture": "x86_64",
+      "available_kernels": [
+        "scalar",
+        "sse2",
+        "avx2",
+        "asm_sse2"
+      ],
+      "default_kernel": "avx2",
+      "features": {
+        "asm_kernel_build": true,
+        "avx2": true,
+        "fma": true,
+        "sse2": true
+      },
+      "os": "windows",
+      "portable_fallback": true,
+      "reference_kernel": true
+    },
+    "f64_tolerance": 1e-12,
+    "forced_dispatch_refusal": {
+      "asm_refused": true,
+      "avx2_refused": true,
+      "optimized_falls_back_to_scalar": true,
+      "sse2_refused": true
+    },
+    "max_abs_error": 1.1102230246251565e-16,
+    "pass": true,
+    "schema": "qrt-cpu-dispatch/1"
+  },
+  "miri": {
+    "command": [
+      "cargo",
+      "miri",
+      "--version"
+    ],
+    "exit_code": 1,
+    "duration_ms": 471.013,
+    "stdout_tail": "",
+    "stderr_tail": "error: the 'miri' component which provides the command 'cargo-miri.exe' is not available for the 'stable-x86_64-pc-windows-msvc' toolchain\n"
+  },
+  "sanitizer_note": "MSVC rustc 1.85 on Windows does not provide stable AddressSanitizer/ThreadSanitizer for this target; Miri cannot execute global_asm! or target-feature intrinsics. The unsafe boundary is therefore reviewed and covered by release differential tests against the scalar reference, plus a scalar fallback on every architecture.",
+  "tests": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::dispatch_report_is_runtime_and_self_consistent"
+      ],
+      "exit_code": 0,
+      "duration_ms": 115.573,
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::dispatch_report_is_runtime_and_self_consistent ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "name": "dispatch_report"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::forced_dispatch_refuses_unsupported_kernels"
+      ],
+      "exit_code": 0,
+      "duration_ms": 119.188,
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::forced_dispatch_refuses_unsupported_kernels ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "name": "forced_refusal"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets"
+      ],
+      "exit_code": 0,
+      "duration_ms": 115.025,
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "name": "stride_target_differential"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::two_three_and_four_qubit_gates_match_composed_reference"
+      ],
+      "exit_code": 0,
+      "duration_ms": 112.966,
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::two_three_and_four_qubit_gates_match_composed_reference ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "name": "two_three_four_qubit_differential"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::generic_two_qubit_matches_specialized_kernel"
+      ],
+      "exit_code": 0,
+      "duration_ms": 114.117,
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::generic_two_qubit_matches_specialized_kernel ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "name": "generic_two_qubit"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::thread_override_is_checked_and_bounded"
+      ],
+      "exit_code": 0,
+      "duration_ms": 115.006,
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::thread_override_is_checked_and_bounded ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "name": "thread_override"
+    }
+  ],
+  "pass": true
+}

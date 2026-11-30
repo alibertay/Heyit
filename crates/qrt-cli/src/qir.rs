@@ -40,6 +40,12 @@ fn importer_script() -> Option<PathBuf> {
     .find(|candidate| candidate.exists())
 }
 
+/// True when both the pinned Python tool environment and importer script are
+/// discoverable. This performs no subprocess or network call.
+pub fn importer_available() -> bool {
+    tools_python().is_some() && importer_script().is_some()
+}
+
 /// Convert QIR `.ll`/`.bc` into the supported QASM subset through the pinned
 /// PyQIR bridge. QIR remains untrusted data: no code execution or JIT occurs.
 pub fn import_qir_to_qasm(input: &str, max_output_bytes: usize) -> Result<String> {

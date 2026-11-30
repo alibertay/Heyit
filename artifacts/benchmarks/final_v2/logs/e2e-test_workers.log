@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "checks": [
+    "two-workers-12-jobs",
+    "cancel-endpoint",
+    "restart-no-duplicate-terminal",
+    "restart-states:queued,submission_unknown"
+  ]
+}

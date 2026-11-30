@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "suite": "e01-api-parity",
+  "checks": [
+    "cli-version-schema",
+    "cli-features-schema",
+    "cli-plan-schema",
+    "cli-typed-error-schema",
+    "http-version-parity",
+    "cli-http-feature-parity",
+    "cli-http-plan-parity",
+    "cli-http-error-parity",
+    "cli-http-backend-discovery-parity"
+  ],
+  "schemas": [
+    "qrt-auth-config.schema.json",
+    "qrt-cli-envelope.schema.json",
+    "qrt-error.schema.json",
+    "qrt-features.schema.json",
+    "qrt-plan.schema.json",
+    "qrt-server-envelope.schema.json",
+    "qrt-version.schema.json"
+  ],
+  "binary": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe",
+  "live_calls_made": false,
+  "network_used": false
+}

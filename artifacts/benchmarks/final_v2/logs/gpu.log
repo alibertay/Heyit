@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "parity_cases": 21,
+  "max_phase_l2": 4.967249742063608e-16,
+  "max_component_error": 2.220513810852149e-16,
+  "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+  "counts": {
+    "counts": {
+      "00": 480,
+      "11": 520
+    },
+    "total": 1000,
+    "backend": "local-gpu-statevector",
+    "notes": [
+      "method=cuda-statevector",
+      "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+      "GPU metadata={\"backend\":\"local-gpu-statevector\",\"cupy_version\":\"14.2.0\",\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\",\"memory\":[7446986752,8585216000],\"precision\":\"complex128\"}",
+      "real CuPy/CUDA execution; no CPU fallback"
+    ],
+    "correlated": true
+  },
+  "refusals": [
+    {
+      "case": "dynamic-circuit",
+      "exit_code": 8,
+      "typed": true,
+      "error": {
+        "code": "QRT-E-BACKEND-UNAVAILABLE",
+        "details": {
+          "backend": "local-gpu-statevector"
+        },
+        "kind": "backend_unavailable",
+        "message": "requested backend 'local-gpu-statevector' is not eligible: backend does not support classical conditionals"
+      }
+    },
+    {
+      "case": "25-qubit-cap",
+      "exit_code": 8,
+      "typed": true,
+      "error": {
+        "code": "QRT-E-BACKEND-UNAVAILABLE",
+        "details": {
+          "backend": "local-gpu-statevector"
+        },
+        "kind": "backend_unavailable",
+        "message": "requested backend 'local-gpu-statevector' is not eligible: 25 qubits exceed backend limit 24"
+      }
+    }
+  ],
+  "benchmark": [
+    {
+      "qubits": 8,
+      "cpu_median_seconds": 0.012541599979158491,
+      "gpu_median_seconds": 2.4284899000194855,
+      "measured_gpu_speedup": 0.005164361597327566
+    },
+    {
+      "qubits": 12,
+      "cpu_median_seconds": 0.012994000047910959,
+      "gpu_median_seconds": 2.581560000020545,
+      "measured_gpu_speedup": 0.0050333906815288225
+    },
+    {
+      "qubits": 16,
+      "cpu_median_seconds": 0.018961200024932623,
+      "gpu_median_seconds": 2.5061885000322945,
+      "measured_gpu_speedup": 0.007565751747998321
+    },
+    {
+      "qubits": 20,
+      "cpu_median_seconds": 0.19344760000240058,
+      "gpu_median_seconds": 2.5660511000314727,
+      "measured_gpu_speedup": 0.07538727502348957
+    }
+  ]
+}

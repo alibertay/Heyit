@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrt.invalid/schemas/qrt-error.schema.json",
+  "title": "QRT typed error",
+  "type": "object",
+  "required": ["kind", "code", "message"],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "invalid_input",
+        "unsupported",
+        "budget",
+        "timeout",
+        "cancelled",
+        "unknown_submission",
+        "backend_unavailable",
+        "storage",
+        "io",
+        "security",
+        "internal"
+      ]
+    },
+    "code": {"type": "string", "pattern": "^QRT-E-[A-Z-]+$"},
+    "message": {"type": "string"},
+    "span": {
+      "type": "object",
+      "required": ["line", "column", "offset"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 1},
+        "offset": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "details": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

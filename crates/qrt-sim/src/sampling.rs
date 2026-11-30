@@ -618,6 +618,57 @@ mod tests {
     }
 
     #[test]
+    fn same_seed_reproduces_terminal_and_trajectory_counts() {
+        let terminal = bell_with_measurements();
+        let first = sample_statevector(
+            &terminal,
+            5000,
+            123,
+            KernelMode::Reference,
+            &limits(),
+            &CancelToken::new(),
+        )
+        .unwrap();
+        let second = sample_statevector(
+            &terminal,
+            5000,
+            123,
+            KernelMode::Reference,
+            &limits(),
+            &CancelToken::new(),
+        )
+        .unwrap();
+        assert_eq!(first.counts, second.counts);
+
+        let mut dynamic = Circuit::new(2, 2);
+        dynamic.add_gate(Gate::H, &[0]).unwrap();
+        dynamic.measure(0, 0).unwrap();
+        dynamic
+            .push_op(Op::conditional(0, true, Op::gate(Gate::X, &[1], vec![])))
+            .unwrap();
+        dynamic.measure(1, 1).unwrap();
+        let first = sample_statevector(
+            &dynamic,
+            500,
+            7,
+            KernelMode::Reference,
+            &limits(),
+            &CancelToken::new(),
+        )
+        .unwrap();
+        let second = sample_statevector(
+            &dynamic,
+            500,
+            7,
+            KernelMode::Reference,
+            &limits(),
+            &CancelToken::new(),
+        )
+        .unwrap();
+        assert_eq!(first.counts, second.counts);
+    }
+
+    #[test]
     fn terminal_distribution_matches_sampling() {
         let c = bell_with_measurements();
         let dist =

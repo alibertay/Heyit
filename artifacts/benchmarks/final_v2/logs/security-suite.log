@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checks": [
+    "oversized-qasm",
+    "qubit-allocation-cap",
+    "expression-depth-cap",
+    "nonfinite-angle",
+    "duplicate-operand",
+    "include-path-denied",
+    "shot-limits",
+    "memory-cap",
+    "typed-injection-inputs",
+    "doctor-secret-redaction",
+    "offline-no-network",
+    "malformed-input-fuzz",
+    "http-auth-and-body-cap"
+  ]
+}

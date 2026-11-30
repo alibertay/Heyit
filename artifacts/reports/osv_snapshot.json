@@ -1,0 +1,35 @@
+{
+  "retrieved_utc": "2026-11-30T07:47:26Z",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "components": 205,
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2026-0459",
+      "modified": "2026-11-17T13:41:05.770775Z",
+      "package": "libsqlite3-sys",
+      "version": "0.30.1",
+      "ecosystem": "crates.io"
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "modified": "2025-12-05T19:07:59.622592Z",
+      "package": "rustls-pemfile",
+      "version": "1.0.4",
+      "ecosystem": "crates.io"
+    },
+    {
+      "id": "GHSA-r6v5-fh4h-64xc",
+      "modified": "2026-09-10T03:50:35.583241Z",
+      "package": "time",
+      "version": "0.3.39",
+      "ecosystem": "crates.io"
+    },
+    {
+      "id": "RUSTSEC-2026-0009",
+      "modified": "2026-02-06T09:17:04.230802Z",
+      "package": "time",
+      "version": "0.3.39",
+      "ecosystem": "crates.io"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "last_doctor": {
     "arch": "AMD64",
-    "available_memory_bytes": 12780240896,
+    "available_memory_bytes": 12121772032,
     "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
     "cpu_count": 16,
     "git": "git version 2.45.1.windows.1",
-    "git_commit": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "git_commit": "fcee57319328da4b5d53ce200a2400762b9fa2d2",
     "git_dirty": true,
     "gpu": {
       "available": false,
@@ -19,7 +19,7 @@
     "python": "3.13.1",
     "repo_root": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime",
     "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
-    "timestamp_utc": "2026-11-29T14:20:40Z",
+    "timestamp_utc": "2026-11-30T08:55:02Z",
     "tool_python": "3.13.1\n{'qiskit': True, 'qiskit_aer': True, 'qiskit_ibm_runtime': True, 'braket': True, 'pyqir': True, 'stim': True, 'numpy': True, 'scipy': True, 'cupy': True}",
     "tool_venv": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
     "total_memory_bytes": 33620348928,
@@ -30,6 +30,34 @@
   "last_ledger_validation": {
     "errors": [],
     "ok": true
+  },
+  "last_next": {
+    "acceptance": [
+      "Coverage protocol \u00a76",
+      "Endpoint/degenerate cases",
+      "No naive repeated Wald"
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "depends_on": [
+      "U06",
+      "N08"
+    ],
+    "evidence": [],
+    "id": "A11",
+    "last_tested_tree": null,
+    "mandatory": true,
+    "next_action": null,
+    "research_decision": null,
+    "scope": "mandatory",
+    "source_task_ids": [
+      "A01",
+      "A02",
+      "S02",
+      "S03"
+    ],
+    "status": "TODO",
+    "title": "Verify Hoeffding estimator and add valid fixed/anytime alternatives"
   },
   "last_report": {
     "blocked_chains": {},
@@ -46,9 +74,15 @@
     "warnings": []
   },
   "last_task": {
-    "id": "N08",
+    "id": "A19",
     "overall": "PASS",
-    "run_id": "20261129T155250Z-task-N08-a83516e0"
+    "run_id": "20261130T080701Z-task-A19-686d01db"
   },
-  "updated_utc": "2026-11-29T15:53:07Z"
+  "last_verify": {
+    "ok": true,
+    "overall": "PASS",
+    "profile": "fault-injection",
+    "run_id": "20261130T065710Z-verify-fault-injection-1c6de529"
+  },
+  "updated_utc": "2026-11-30T08:55:03Z"
 }

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "suite": "providers-q11-q18",
+  "tests_run": 39,
+  "failures": 0,
+  "live_calls_made": false,
+  "network_used": false,
+  "python": "3.13.1",
+  "task": "Q16",
+  "checks": [
+    "provider-independent-fault-matrix",
+    "cost-unknown-stale-exceeded",
+    "hardware-only-never-simulates",
+    "registered-provider-backend-offline-only"
+  ],
+  "offline_verified": true
+}

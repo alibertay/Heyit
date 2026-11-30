@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "suite": "e04-fuzz-smoke",
+  "seed": 20261128,
+  "bounded": true,
+  "qasm": {
+    "iterations": 120,
+    "accepted": 3,
+    "failures": []
+  },
+  "http_json": {
+    "iterations": 80,
+    "raw_cases": 8,
+    "failures": []
+  },
+  "qir": {
+    "available": true,
+    "iterations": 30,
+    "failures": []
+  },
+  "provider_config": {
+    "iterations": 20,
+    "failures": []
+  },
+  "corpus_sha256": "544a9d77cf5eec51c8802591a870ebe4f8e5a1d90b0d8bd8b8c273b5a43daf6c",
+  "duration_seconds": 9.46,
+  "limitations": [
+    "Windows host: libFuzzer/ASAN/UBSAN and cargo-fuzz are not available in this toolchain; this is a bounded deterministic smoke harness, not exhaustive fuzzing.",
+    "QIR corpus coverage depends on the optional pinned PyQIR tool environment; absence is recorded rather than silently skipped."
+  ],
+  "live_calls_made": false,
+  "network_used": false
+}

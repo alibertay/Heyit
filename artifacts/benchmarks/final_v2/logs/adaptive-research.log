@@ -1,0 +1,59 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src\lib.rs (target\debug\deps\qrt_engine-dd27270e6650ebc5.exe)
+
+running 32 tests
+test adaptive::tests::allocation_is_exact_deterministic_and_starves_no_term ... ok
+test adaptive::tests::cancellation_and_bad_config_fail_typed ... ok
+test adaptive::tests::zero_operator_is_exact_without_draws ... ok
+test adaptive_cost::tests::stale_training_data_is_not_used ... ok
+test adaptive_cost::tests::ood_family_uses_method_fit_with_explicit_status ... ok
+test adaptive_cost::tests::fit_uses_only_train_actual_rows_and_marks_unknown ... ok
+test adaptive_eval::tests::protocol_hash_detects_tuned_parameters ... ok
+test adaptive_planner::tests::bandit_is_disabled_by_default_and_never_uses_billable_arms ... ok
+test adaptive_planner::tests::drift_detection_and_invalid_rewards_are_typed ... ok
+test adaptive_planner::tests::exact_approximation_requires_opt_in ... ok
+test adaptive_planner::tests::hard_constraints_filter_before_ranking_and_infeasible_is_typed ... ok
+test adaptive::tests::max_shots_and_deterministic_replay_are_reported ... ok
+test adaptive_planner::tests::pareto_plan_executes_on_a_real_local_registry ... ok
+test adaptive_workflow::tests::budgets_cancellation_and_checkpoint_mismatch_fail_closed ... ok
+test adaptive_workflow::tests::exact_vqe_gradient_matches_reference_and_improves ... ok
+test adaptive::tests::statevector_engine_replays_exactly_with_same_seed ... ok
+test adaptive_planner::tests::selection_is_deterministic_and_hash_is_stable ... ok
+test adaptive_planner::tests::enabled_ucb_reduces_regret_against_baseline_and_recovers_state ... ok
+test planner::tests::adaptive_expectation_plan_reserves_max_shots ... ok
+test cost::tests::adaptive_reservation_uses_max_shots ... ok
+test request::tests::adaptive_bounds_are_validated ... ok
+test backend::tests::adaptive_engine_backend_options_are_explicit_and_typed ... ok
+test runtime::tests::adaptive_expectation_path_and_reservation ... ok
+test adaptive_cost::tests::calibrate_from_actual_artifact_if_present ... ok
+test adaptive_workflow::tests::qaoa_sweep_reaches_a_positive_cut_and_is_typed ... ok
+test adaptive_workflow::tests::artifact_roundtrip_is_atomic_and_valid_json ... ok
+test adaptive_workflow::tests::adaptive_sweep_vqe_agrees_with_exact_reference_within_interval ... ok
+test adaptive::tests::prespecified_look_union_bound_covers ... ok
+test adaptive_workflow::tests::checkpoint_resume_reproduces_uninterrupted_result ... ok
+test adaptive::tests::anytime_sequence_covers_repeated_looks ... ok
+test adaptive_eval::tests::statevector_holdout_calibration_writes_artifact ... ok
+test adaptive_eval::tests::synthetic_holdout_protocol_calibrates_and_writes_artifact ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 95 filtered out; finished in 38.56s
+
+[adaptive] cargo test -p qrt-engine adaptive (run 1/1)
+{
+  "summary": "artifacts\\reports\\adaptive_research_summary.json",
+  "coverage_checks": {
+    "synthetic_coverage_floor": 0.9955,
+    "statevector_coverage_floor": 0.9955
+  },
+  "cost_holdout": {
+    "split": "holdout",
+    "samples": 11,
+    "mean_absolute_error_seconds": 0.0092107303030303,
+    "median_absolute_percentage_error": 0.06633142554669659,
+    "interval_coverage": 0.9090909090909091
+  },
+  "variance_workloads": 8,
+  "bandit_relative_improvement": 0.6950608446671439,
+  "noise_proxy_delta": 0.0017999999999999128,
+  "vqe_best": -0.46551724137931033,
+  "qaoa_best": -1.0000000000000004
+}

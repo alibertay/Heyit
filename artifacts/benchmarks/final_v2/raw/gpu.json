@@ -1,0 +1,189 @@
+{
+  "schema": "qrt-final-gpu/1",
+  "generated_unix": 1796029056,
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.5.5",
+    "device": {
+      "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 610.91",
+      "exit_code": 0
+    }
+  },
+  "parity": {
+    "seed": 20261128,
+    "qubits": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cases_per_size": 3,
+    "gates_per_case": 8,
+    "tolerance": {
+      "phase_l2_f64": 1e-09,
+      "max_component": 1e-09
+    },
+    "max_phase_l2": 4.967249742063608e-16,
+    "max_component_error": 2.220513810852149e-16,
+    "failures": [],
+    "cases": 21,
+    "device_note": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "counts": {
+    "counts": {
+      "00": 480,
+      "11": 520
+    },
+    "total": 1000,
+    "backend": "local-gpu-statevector",
+    "notes": [
+      "method=cuda-statevector",
+      "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+      "GPU metadata={\"backend\":\"local-gpu-statevector\",\"cupy_version\":\"14.2.0\",\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\",\"memory\":[7446986752,8585216000],\"precision\":\"complex128\"}",
+      "real CuPy/CUDA execution; no CPU fallback"
+    ],
+    "correlated": true
+  },
+  "refusals": [
+    {
+      "case": "dynamic-circuit",
+      "exit_code": 8,
+      "typed": true,
+      "error": {
+        "code": "QRT-E-BACKEND-UNAVAILABLE",
+        "details": {
+          "backend": "local-gpu-statevector"
+        },
+        "kind": "backend_unavailable",
+        "message": "requested backend 'local-gpu-statevector' is not eligible: backend does not support classical conditionals"
+      }
+    },
+    {
+      "case": "25-qubit-cap",
+      "exit_code": 8,
+      "typed": true,
+      "error": {
+        "code": "QRT-E-BACKEND-UNAVAILABLE",
+        "details": {
+          "backend": "local-gpu-statevector"
+        },
+        "kind": "backend_unavailable",
+        "message": "requested backend 'local-gpu-statevector' is not eligible: 25 qubits exceed backend limit 24"
+      }
+    }
+  ],
+  "benchmark": [
+    {
+      "qubits": 8,
+      "depth": 8,
+      "shots": 100,
+      "reps": 5,
+      "cpu_seconds": [
+        0.015410599997267127,
+        0.012541599979158491,
+        0.01403820002451539,
+        0.011069999949540943,
+        0.011633400048594922
+      ],
+      "gpu_seconds": [
+        2.3730342999915592,
+        2.4940309999510646,
+        2.4284899000194855,
+        2.4638174999854527,
+        2.415428799984511
+      ],
+      "cpu_median_seconds": 0.012541599979158491,
+      "gpu_median_seconds": 2.4284899000194855,
+      "measured_gpu_speedup": 0.005164361597327566,
+      "cpu_p95_seconds": 0.015410599997267127,
+      "gpu_p95_seconds": 2.4940309999510646
+    },
+    {
+      "qubits": 12,
+      "depth": 8,
+      "shots": 100,
+      "reps": 5,
+      "cpu_seconds": [
+        0.014073500002268702,
+        0.012855599983595312,
+        0.01429170003393665,
+        0.012790000007953495,
+        0.012994000047910959
+      ],
+      "gpu_seconds": [
+        2.6317565999925137,
+        2.5266831999761052,
+        2.654386300011538,
+        2.581560000020545,
+        2.530339500051923
+      ],
+      "cpu_median_seconds": 0.012994000047910959,
+      "gpu_median_seconds": 2.581560000020545,
+      "measured_gpu_speedup": 0.0050333906815288225,
+      "cpu_p95_seconds": 0.01429170003393665,
+      "gpu_p95_seconds": 2.654386300011538
+    },
+    {
+      "qubits": 16,
+      "depth": 4,
+      "shots": 100,
+      "reps": 5,
+      "cpu_seconds": [
+        0.018961200024932623,
+        0.021907799993641675,
+        0.01829779997933656,
+        0.020200699975248426,
+        0.018828700005542487
+      ],
+      "gpu_seconds": [
+        2.3525567000033334,
+        2.372732099960558,
+        2.5061885000322945,
+        2.8294143000384793,
+        2.59147149999626
+      ],
+      "cpu_median_seconds": 0.018961200024932623,
+      "gpu_median_seconds": 2.5061885000322945,
+      "measured_gpu_speedup": 0.007565751747998321,
+      "cpu_p95_seconds": 0.021907799993641675,
+      "gpu_p95_seconds": 2.8294143000384793
+    },
+    {
+      "qubits": 20,
+      "depth": 4,
+      "shots": 100,
+      "reps": 3,
+      "cpu_seconds": [
+        0.19111010001506656,
+        0.19344760000240058,
+        0.2087920000194572
+      ],
+      "gpu_seconds": [
+        2.7506613999721594,
+        2.5660511000314727,
+        2.5302181000006385
+      ],
+      "cpu_median_seconds": 0.19344760000240058,
+      "gpu_median_seconds": 2.5660511000314727,
+      "measured_gpu_speedup": 0.07538727502348957,
+      "cpu_p95_seconds": 0.2087920000194572,
+      "gpu_p95_seconds": 2.7506613999721594
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "Bridge timings include Python process startup, JSON I/O, H2D/D2H transfer and synchronization.",
+    "GPU and CPU both use complex128; f32, multi-GPU, mid-kernel cancellation and VRAM-ceiling OOM are not verified.",
+    "Laptop power/thermal state is uncontrolled; the measured crossover is not a general claim.",
+    "No provider/QPU or paid resource is involved."
+  ],
+  "checks": {
+    "parity_ok": true,
+    "counts_ok": true,
+    "refusals_ok": true,
+    "benchmark_rows": 4
+  }
+}

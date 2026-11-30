@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "provider": "ibm-quantum",
+  "device": "offline-ibm-5q-line-fixture",
+  "device_kind": "qpu",
+  "num_qubits": 5,
+  "basis_gates": ["id", "rz", "sx", "x", "cx"],
+  "coupling_map": [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [1, 0],
+    [2, 1],
+    [3, 2],
+    [4, 3]
+  ],
+  "max_shots": 100000,
+  "precision": "f32",
+  "supports_mid_circuit": false,
+  "supports_reset": true,
+  "supports_conditionals": false,
+  "region": "us-east-1",
+  "cost": {
+    "fixed_microusd": null,
+    "per_shot_microusd": null,
+    "source": "offline_fixture_no_price_no_charge",
+    "quoted_unix": null
+  },
+  "queue": {
+    "known": false,
+    "estimate_seconds": null,
+    "source": "offline_fixture_unknown_queue"
+  },
+  "notes": [
+    "Sanitized offline target fixture. Not a real IBM backend name, calibration or price quote.",
+    "No account, token, instance or network endpoint is present."
+  ]
+}

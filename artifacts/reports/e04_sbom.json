@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "output": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\release\\sbom.cdx.json",
+  "components": 205,
+  "cargo_components": 135,
+  "python_components": 70,
+  "sha256": "a0304af889bc281dea786f4b02095e5325284c4f046daa37d47320d68c83a4e2",
+  "license_findings": {
+    "unknown_license_metadata": 70,
+    "disallowed": []
+  }
+}

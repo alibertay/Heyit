@@ -1,0 +1,45 @@
+{
+  "schema": "qrt-final-thresholds/2",
+  "methodology": {
+    "baseline_preserved": "artifacts/benchmarks/final_v2/historical/v1_quick.json",
+    "seeds": [42, 20261128],
+    "warmups": "component-specific; recorded per artifact",
+    "timed_repetitions": "5 for fast workloads, 3 for expensive workloads, 7 for kernel mode comparisons",
+    "regression_ratio": 1.10,
+    "confidence": "descriptive medians/p95; no strong distributional claim at these sample sizes"
+  },
+  "oracle": {
+    "min_unitary_cases": 2000,
+    "min_clifford_cases": 1000,
+    "min_dynamic_cases": 200,
+    "max_phase_l2_numpy_qiskit": 1e-10,
+    "max_phase_l2_stim_complex64": 1e-5,
+    "max_dynamic_tvd": 0.12
+  },
+  "cpu_dispatch": {
+    "max_abs_error_f64": 1e-12
+  },
+  "cpu_scaling": {
+    "checksum_must_match": true
+  },
+  "stabilizer": {
+    "large_qubits": [100, 500, 1000],
+    "chi_square_p_min": 1e-6,
+    "max_peak_rss_bytes_1000q": 67108864,
+    "max_median_ms_1000q": 1500.0
+  },
+  "gpu": {
+    "parity_cases": 21,
+    "max_phase_l2_f64": 1e-9,
+    "max_component_error": 1e-9,
+    "require_nvidia_device_label": true
+  },
+  "adaptive": {
+    "min_coverage_floor": 0.92,
+    "noise_proxy_tolerance_max": 0.02
+  },
+  "release": {
+    "no_public_publish": true,
+    "cpu_build_without_optional_sdks": true
+  }
+}

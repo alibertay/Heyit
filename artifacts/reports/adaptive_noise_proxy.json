@@ -1,0 +1,22 @@
+{
+  "absolute_difference": 0.0017999999999999128,
+  "analytic_reference": 0.81,
+  "backend": "local-aer-noise",
+  "interval": {
+    "confidence": 0.95,
+    "lower": 0.7925935441736015,
+    "upper": 0.8310064558263984
+  },
+  "is_proxy": true,
+  "label": "proxy_simulated_noise_not_hardware",
+  "noise_model": "depolarizing",
+  "parameter": 0.1,
+  "proxy_value": 0.8118,
+  "schema": "qrt-research/noise-proxy/1",
+  "scope": "single-qubit Ry(pi/2) with X basis rotation under Aer depolarizing_error(p=0.1,1); not hardware",
+  "seed": 2026,
+  "shots_per_term": 20000,
+  "status": "measured_local_proxy",
+  "tolerance": 0.02,
+  "total_shots": 20000
+}

@@ -62,6 +62,7 @@ pub enum Connectivity {
     Full,
     Line,
     LineDirectional,
+    Graph,
 }
 
 /// Cost metadata. `None` means unknown, never zero. Units are integer

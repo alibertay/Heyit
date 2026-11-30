@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checks": [
+    "version",
+    "analyze",
+    "plan-is-read-only",
+    "run-bell",
+    "jobs-get-list",
+    "estimates",
+    "statevector",
+    "typed-errors",
+    "no-network-local",
+    "backends"
+  ],
+  "binary": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe"
+}

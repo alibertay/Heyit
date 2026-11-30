@@ -1,0 +1,141 @@
+test_bad_sizes_rejected (__main__.Q11ProtocolTests.test_bad_sizes_rejected) ... ok
+test_credential_isolation_in_subprocess (__main__.Q11ProtocolTests.test_credential_isolation_in_subprocess) ... ok
+test_hostile_replies_rejected (__main__.Q11ProtocolTests.test_hostile_replies_rejected) ... ok
+test_real_sdk_symbols_and_versions_are_pinned (__main__.Q11ProtocolTests.test_real_sdk_symbols_and_versions_are_pinned) ... ok
+test_redaction_removes_credential_values_and_tokens (__main__.Q11ProtocolTests.test_redaction_removes_credential_values_and_tokens) ... ok
+test_secret_bearing_field_names_are_rejected (__main__.Q11ProtocolTests.test_secret_bearing_field_names_are_rejected) ... ok
+test_unknown_fields_and_bad_enums_rejected (__main__.Q11ProtocolTests.test_unknown_fields_and_bad_enums_rejected) ... ok
+test_valid_request_roundtrip_and_doctor (__main__.Q11ProtocolTests.test_valid_request_roundtrip_and_doctor) ... ok
+test_measurement_mapping_mismatch_rejected (__main__.Q12IbmDiscoveryTests.test_measurement_mapping_mismatch_rejected) ... ok
+test_parameter_binding_exact_and_missing_binding_rejected (__main__.Q12IbmDiscoveryTests.test_parameter_binding_exact_and_missing_binding_rejected) ... ok
+test_target_fixture_builds_real_target_and_capabilities (__main__.Q12IbmDiscoveryTests.test_target_fixture_builds_real_target_and_capabilities) ... ok
+test_transpile_layout_and_register_mapping_exact (__main__.Q12IbmDiscoveryTests.test_transpile_layout_and_register_mapping_exact) ... ok
+test_unsupported_features_rejected (__main__.Q12IbmDiscoveryTests.test_unsupported_features_rejected) ... ok
+test_bridge_refuses_resubmission_of_unknown_attempt (__main__.Q13IbmLifecycleTests.test_bridge_refuses_resubmission_of_unknown_attempt) ... ok
+test_expired_or_missing_credentials_are_typed (__main__.Q13IbmLifecycleTests.test_expired_or_missing_credentials_are_typed) ... ok
+test_lost_ack_and_timeout_are_never_retried (__main__.Q13IbmLifecycleTests.test_lost_ack_and_timeout_are_never_retried) ... ok
+test_production_boundary_reaches_patched_sdk_symbols (__main__.Q13IbmLifecycleTests.test_production_boundary_reaches_patched_sdk_symbols) ... ok
+test_sampler_v2_bitarray_result_normalization (__main__.Q13IbmLifecycleTests.test_sampler_v2_bitarray_result_normalization) ... ok
+test_submit_poll_cancel_result_usage_with_injected_boundary (__main__.Q13IbmLifecycleTests.test_submit_poll_cancel_result_usage_with_injected_boundary) ... ok
+test_capabilities_and_qpu_simulator_distinction (__main__.Q14BraketDiscoveryTests.test_capabilities_and_qpu_simulator_distinction) ... ok
+test_local_simulator_parity_and_output_ordering (__main__.Q14BraketDiscoveryTests.test_local_simulator_parity_and_output_ordering) ... ok
+test_no_default_s3_creation_and_unsupported_gate_rejected (__main__.Q14BraketDiscoveryTests.test_no_default_s3_creation_and_unsupported_gate_rejected) ... ok
+test_real_circuit_and_program_objects (__main__.Q14BraketDiscoveryTests.test_real_circuit_and_program_objects) ... ok
+test_ambiguous_connection_failure_never_retries_or_mints_token (__main__.Q15BraketTaskTests.test_ambiguous_connection_failure_never_retries_or_mints_token) ... ok
+test_cancel_through_actual_task (__main__.Q15BraketTaskTests.test_cancel_through_actual_task) ... ok
+test_expired_aws_token_classified_as_auth_failure (__main__.Q15BraketTaskTests.test_expired_aws_token_classified_as_auth_failure) ... ok
+test_result_parsing_through_actual_aws_quantum_task (__main__.Q15BraketTaskTests.test_result_parsing_through_actual_aws_quantum_task) ... ok
+test_s3_destination_validation_rejects_escape_and_mismatch (__main__.Q15BraketTaskTests.test_s3_destination_validation_rejects_escape_and_mismatch) ... ok
+test_stubbed_create_request_shape_and_explicit_client_token (__main__.Q15BraketTaskTests.test_stubbed_create_request_shape_and_explicit_client_token) ... ok
+test_throttle_retries_reuse_the_same_token (__main__.Q15BraketTaskTests.test_throttle_retries_reuse_the_same_token) ... ok
+test_conformance_matrix_cost_policy_and_hardware_only (__main__.Q16ConformanceTests.test_conformance_matrix_cost_policy_and_hardware_only) ... ok
+test_hardware_only_never_simulates_and_unknown_is_not_zero (__main__.Q16ConformanceTests.test_hardware_only_never_simulates_and_unknown_is_not_zero) ... ok
+test_ibm_submission_failure_does_not_fall_back_to_simulation (__main__.Q16ConformanceTests.test_ibm_submission_failure_does_not_fall_back_to_simulation) ... ok
+test_cli_doctor_plan_and_offline_run_without_credentials (__main__.Q17IntegrationTests.test_cli_doctor_plan_and_offline_run_without_credentials) ... ok
+test_cli_not_configured_is_typed (__main__.Q17IntegrationTests.test_cli_not_configured_is_typed) ... ok
+test_http_provider_status_and_offline_run (__main__.Q17IntegrationTests.test_http_provider_status_and_offline_run) ... C:\Users\Ali Bertay SOLAK\AppData\Local\Programs\Python\Python313\Lib\unittest\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Ali Bertay SOLAK\AppData\Local\Programs\Python\Python313\Lib\unittest\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_sdk_methods_if_extension_is_installed (__main__.Q17IntegrationTests.test_sdk_methods_if_extension_is_installed) ... skipped 'QRT native extension not installed in this interpreter'
+test_authorization_gate_rejects_missing_credential_and_expiry (__main__.Q18LiveHarnessTests.test_authorization_gate_rejects_missing_credential_and_expiry) ... ok
+test_live_harness_defaults_to_refuse_live (__main__.Q18LiveHarnessTests.test_live_harness_defaults_to_refuse_live) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 29.687s
+
+OK (skipped=1)
+{
+  "schema_version": 1,
+  "kind": "qrt-provider-live-certification",
+  "ok": true,
+  "provider": "ibm-quantum",
+  "phase": "offline",
+  "status": "OFFLINE_DRY_RUN_COMPLETED",
+  "run_utc": "2026-11-30T09:00:59Z",
+  "checks": {
+    "offline_fixture": true,
+    "network_attempted": false
+  },
+  "authorization": {
+    "present": false,
+    "owner": null,
+    "credential_env": null,
+    "device_allowlist": [],
+    "max_cost_microusd": null,
+    "expires_unix": null
+  },
+  "safety": {
+    "credential_values_emitted": false,
+    "live_calls_made": false,
+    "agent_must_not_run_live": true,
+    "paid_access_default": "refused"
+  },
+  "result": {
+    "capabilities": {
+      "device": "offline-ibm-5q-line-fixture",
+      "device_kind": "qpu",
+      "gates": [
+        "id",
+        "sdg",
+        "cx",
+        "s",
+        "ry",
+        "z",
+        "y",
+        "cz",
+        "x",
+        "rx",
+        "h",
+        "swap",
+        "t",
+        "rz",
+        "cp",
+        "tdg"
+      ],
+      "max_shots": 100000
+    },
+    "plan_execution": "dry_run_no_auth_no_network",
+    "offline_execution": "offline_fixture_simulation_not_hardware",
+    "counts": {
+      "counts": {
+        "00": 4,
+        "11": 6
+      },
+      "shots": 10,
+      "num_bits": 2,
+      "bit_order": "char_at_len_minus_1_minus_k_is_clbit_k"
+    }
+  }
+}
+{
+  "schema_version": 1,
+  "kind": "qrt-provider-live-certification",
+  "ok": false,
+  "provider": "ibm-quantum",
+  "phase": "submit",
+  "status": "REFUSED",
+  "run_utc": "2026-11-30T09:00:59Z",
+  "checks": {
+    "refused": true,
+    "code": "AUTHORIZATION_REQUIRED"
+  },
+  "authorization": {
+    "present": false,
+    "owner": null,
+    "credential_env": null,
+    "device_allowlist": [],
+    "max_cost_microusd": null,
+    "expires_unix": null
+  },
+  "safety": {
+    "credential_values_emitted": false,
+    "live_calls_made": false,
+    "agent_must_not_run_live": true,
+    "paid_access_default": "refused"
+  },
+  "result": null
+}

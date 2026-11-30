@@ -1,0 +1,12 @@
+bell-counts-2q-100: median 0.020448s (min 0.020189s, max 0.027053s)
+bell-counts-2q-1000: median 0.023388s (min 0.021489s, max 0.025315s)
+ghz-counts-8q-500: median 0.023133s (min 0.020760s, max 0.023795s)
+ghz-counts-12q-500: median 0.023576s (min 0.023037s, max 0.036043s)
+stabilizer-ghz-16q-10: median 0.023462s (min 0.021183s, max 0.031982s)
+stabilizer-ghz-32q-10: median 0.024672s (min 0.022587s, max 0.038857s)
+estimate-exact-bell-zz: median 0.014090s (min 0.012504s, max 0.020871s)
+estimate-adaptive-bell-zz-512: median 0.012693s (min 0.012232s, max 0.018174s)
+noise-bell-2q-100: median 1.351488s (min 1.333554s, max 1.434584s)
+mps-ghz-4q-100: median 1.338522s (min 1.317994s, max 1.441762s)
+gpu-counts-8q-100: median 1.859074s (min 1.805366s, max 1.924768s)
+wrote artifacts\reports\adaptive_cost_traces.json with 55 trace rows

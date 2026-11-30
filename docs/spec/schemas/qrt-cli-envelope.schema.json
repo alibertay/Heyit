@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrt.invalid/schemas/qrt-cli-envelope.schema.json",
+  "title": "QRT CLI JSON envelope",
+  "type": "object",
+  "required": ["ok", "schema"],
+  "properties": {
+    "ok": {"type": "boolean"},
+    "schema": {"const": "qrt-cli/1"},
+    "data": {"type": "object"},
+    "error": {"$ref": "qrt-error.schema.json"}
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {"required": ["ok", "schema", "data"], "properties": {"ok": {"const": true}}},
+    {"required": ["ok", "schema", "error"], "properties": {"ok": {"const": false}}}
+  ]
+}

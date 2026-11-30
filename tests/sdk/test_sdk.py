@@ -22,6 +22,7 @@ def source_is_newer_than_wheel(wheel: Path) -> bool:
         ROOT / "crates" / "qrt-sim" / "src",
         ROOT / "crates" / "qrt-engine" / "src",
         ROOT / "python" / "qrt",
+        ROOT / "python" / "qrt_providers",
         ROOT / "pyproject.toml",
     ]
     newest = wheel.stat().st_mtime
@@ -94,16 +95,35 @@ def main() -> int:
             print(checks.stderr, file=sys.stderr)
         if checks.returncode != 0:
             return checks.returncode
-        print(
+        evidence = {
+            "ok": True,
+            "suite": "provider-sdk",
+            "checks": json.loads(checks.stdout).get("checks", []),
+            "wheel": wheel.name,
+            "wheel_sha256": __import__("hashlib").sha256(wheel.read_bytes()).hexdigest(),
+            "duration_seconds": round(time.time() - start, 2),
+            "live_calls_made": False,
+            "network_used": False,
+        }
+        reports = ROOT / "artifacts" / "reports"
+        reports.mkdir(parents=True, exist_ok=True)
+        (reports / "providers_sdk.json").write_text(
+            json.dumps(evidence, indent=2), encoding="utf-8"
+        )
+        (reports / "e01_sdk.json").write_text(
             json.dumps(
                 {
-                    "ok": True,
-                    "wheel": wheel.name,
-                    "wheel_sha256": __import__("hashlib").sha256(wheel.read_bytes()).hexdigest(),
-                    "duration_seconds": round(time.time() - start, 2),
-                }
-            )
+                    **evidence,
+                    "suite": "e01-python-sdk",
+                    "checks": evidence["checks"],
+                    "gil_release": "parallel-no-gil-deadlock",
+                    "durable_jobs": "durable-jobs-submit-wait-cancel",
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
         )
+        print(json.dumps(evidence))
         return 0
     finally:
         shutil.rmtree(venv, ignore_errors=True)

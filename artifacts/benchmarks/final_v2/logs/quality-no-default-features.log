@@ -1,0 +1,77 @@
+   Compiling qrt-sim v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-sim)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.83s
+     Running unittests src\lib.rs (target\debug\deps\qrt_sim-7872267c56214218.exe)
+
+running 63 tests
+test asm_kernel::tests::assembly_matches_scalar_reference_for_every_stride ... ok
+test complex::tests::multiplication_follows_complex_arithmetic ... ok
+test asm_kernel::tests::identity_matrix_is_a_no_op ... ok
+test estimator::tests::invalid_configurations_fail ... ok
+test estimator::tests::deterministic_replay_for_fixed_seed ... ok
+test complex::tests::layout_is_interleaved_re_im ... ok
+test estimator::tests::max_shots_unmet_is_reported ... ok
+test rng::tests::different_seeds_differ ... ok
+test rng::tests::known_stream_prefix_is_stable ... ok
+test rng::tests::same_seed_same_stream ... ok
+test sampling::tests::adaptive_statevector_reports_union_bound_interval ... ok
+test estimator::tests::zero_operator_is_exact ... ok
+test estimator::tests::deterministic_target_reached_and_interval_contains_truth ... ok
+test sampling::tests::cancellation_is_observed ... ok
+test sampling::tests::counts_constructor_rejects_invalid_mapping ... ok
+test sampling::tests::exact_expectations_match_bell_signs ... ok
+test sampling::tests::missing_measurement_is_explicit_error ... ok
+test sampling::tests::fixed_shot_interval_covers_exact_bell_values ... ok
+test sampling::tests::terminal_distribution_matches_sampling ... ok
+test sampling::tests::weighted_exact_expectation ... ok
+test sampling::tests::zero_probability_outcomes_are_absent ... ok
+test stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling ... ok
+test stabilizer::tests::deterministic_single_qubit_measurement ... ok
+test stabilizer::tests::non_clifford_is_rejected ... ok
+test sampling::tests::bell_counts_only_correlated ... ok
+test stabilizer::tests::reset_and_conditional_control ... ok
+test statevector::tests::asymmetric_control_target ... ok
+test statevector::tests::avx2_and_reference_match ... ok
+test statevector::tests::bell_state_amplitudes ... ok
+test stabilizer::tests::nontrivial_clifford_signs_are_deterministic ... ok
+test statevector::tests::cancelled_tokens_stop_statevector_gates ... ok
+test rng::tests::floats_are_bounded ... ok
+test statevector::tests::dispatch_report_is_runtime_and_self_consistent ... ok
+test sampling::tests::mid_circuit_circuit_uses_trajectory_path ... ok
+test statevector::tests::forced_dispatch_refuses_unsupported_kernels ... ok
+test stabilizer::tests::bell_counts_are_correlated ... ok
+test statevector::tests::gates_are_self_inverse_or_inverse_pairs ... ok
+test statevector::tests::generic_local_operator_validates_targets_and_arity ... ok
+test statevector::tests::ghz_three_qubits ... ok
+test statevector::tests::generic_two_qubit_matches_specialized_kernel ... ok
+test statevector::tests::memory_budget_is_enforced_before_allocation ... ok
+test statevector::tests::measurement_collapse_and_correlation ... ok
+test statevector::tests::optimized_and_reference_match ... ok
+test statevector::tests::reset_clears_entanglement_on_measured_qubit ... ok
+test statevector::tests::reset_handles_all_one_component ... ok
+test statevector::tests::rotation_inverse_for_gate_on_second_qubit ... ok
+test statevector::tests::rotations_are_inverses ... ok
+test statevector::tests::s_maps_x_to_y ... ok
+test statevector::tests::thread_override_is_checked_and_bounded ... ok
+test statevector::tests::state_vector_result_schema_roundtrip ... ok
+test statevector::tests::unitary_requirement_rejects_measurement ... ok
+test statevector::tests::two_three_and_four_qubit_gates_match_composed_reference ... ok
+test statevector::tests::x_uses_little_endian_bit_index ... ok
+test statevector::tests::y_and_phase_gate_matrices ... ok
+test statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets ... ok
+test stabilizer::tests::ghz_hundred_qubits_is_analytically_verifiable ... ok
+test sampling::tests::same_seed_reproduces_terminal_and_trajectory_counts ... ok
+test stabilizer::tests::sg_adg_and_swap_update_phases ... ok
+test stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly ... ok
+test estimator::tests::coverage_is_consistent_for_representative_distributions ... ok
+test statevector::tests::bounded_parallel_statevector_matches_serial ... ok
+test statevector::tests::bounded_parallel_two_qubit_matches_serial ... ok
+test stabilizer::tests::ghz_500_and_1000_qubits_are_tractable ... ok
+
+test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
+
+   Doc-tests qrt_sim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

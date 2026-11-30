@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "qrt-provider-live-certification",
+  "ok": false,
+  "provider": "ibm-quantum",
+  "phase": "submit",
+  "status": "REFUSED",
+  "run_utc": "2026-11-29T17:12:13Z",
+  "checks": {
+    "refused": true,
+    "code": "AUTHORIZATION_REQUIRED"
+  },
+  "authorization": {
+    "present": false,
+    "owner": null,
+    "credential_env": null,
+    "device_allowlist": [],
+    "max_cost_microusd": null,
+    "expires_unix": null
+  },
+  "safety": {
+    "credential_values_emitted": false,
+    "live_calls_made": false,
+    "agent_must_not_run_live": true,
+    "paid_access_default": "refused"
+  },
+  "result": null
+}

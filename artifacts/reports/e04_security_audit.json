@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "suite": "e04-security-audit",
+  "review_type": "self-review by implementing agent (not an independent third party)",
+  "checks": {
+    "fuzz": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/fuzz_v2.py",
+      "exit_code": 0,
+      "duration_seconds": 8.86,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"qasm\": {\n    \"iterations\": 120,\n    \"accepted\": 3,\n    \"failures\": []\n  },\n  \"http_json\": {\n    \"iterations\": 80,\n    \"raw_cases\": 8,\n    \"failures\": []\n  },\n  \"qir\": {\n    \"available\": true,\n    \"iterations\": 30,\n    \"failures\": []\n  },\n  \"provider_config\": {\n    \"iterations\": 20,\n    \"failures\": []\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    "sbom": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/security/generate_sbom.py",
+      "exit_code": 0,
+      "duration_seconds": 0.29,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"output\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\sbom.cdx.json\",\n  \"components\": 205,\n  \"cargo_components\": 135,\n  \"python_components\": 70,\n  \"sha256\": \"aee0b6da70124e5fc2ac3c515f8d67f9cb27b7dd262d18feeddddfe8080f0cb3\",\n  \"license_findings\": {\n    \"unknown_license_metadata\": 70,\n    \"disallowed\": []\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    "advisories": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/security/osv_check.py --timeout 30",
+      "exit_code": 0,
+      "duration_seconds": 2.38,
+      "stdout_tail": "ified\": \"2026-09-10T03:50:35.583241Z\",\n      \"package\": \"time\",\n      \"version\": \"0.3.39\",\n      \"ecosystem\": \"crates.io\",\n      \"severity\": \"MODERATE\",\n      \"summary\": \"time vulnerable to stack exhaustion Denial of Service attack\",\n      \"aliases\": [\n        \"CVE-2026-25727\",\n        \"RUSTSEC-2026-0009\"\n      ],\n      \"withdrawn\": null\n    },\n    {\n      \"id\": \"RUSTSEC-2026-0009\",\n      \"modified\": \"2026-02-06T09:17:04.230802Z\",\n      \"package\": \"time\",\n      \"version\": \"0.3.39\",\n      \"ecosystem\": \"crates.io\",\n      \"severity\": \"UNKNOWN\",\n      \"summary\": \"Denial of Service via Stack Exhaustion\",\n      \"aliases\": [\n        \"CVE-2026-25727\",\n        \"GHSA-r6v5-fh4h-64xc\"\n      ],\n      \"withdrawn\": null\n    }\n  ],\n  \"high_critical\": [],\n  \"unknown_severity\": [\n    {\n      \"id\": \"RUSTSEC-2026-0459\",\n      \"modified\": \"2026-11-17T13:41:05.770775Z\",\n      \"package\": \"libsqlite3-sys\",\n      \"version\": \"0.30.1\",\n      \"ecosystem\": \"crates.io\",\n      \"severity\": \"UNKNOWN\",\n      \"summary\": \"`libsqlite3-sys` via C SQLite CVE-2026-119375\",\n      \"aliases\": [\n        \"BIT-sqlite-2026-119375\",\n        \"CVE-2026-119375\",\n        \"GHSA-72w2-rjgg-q729\",\n        \"RUSTSEC-2026-0502\"\n      ],\n      \"withdrawn\": null\n    },\n    {\n      \"id\": \"RUSTSEC-2025-0134\",\n      \"modified\": \"2025-12-05T19:07:59.622592Z\",\n      \"package\": \"rustls-pemfile\",\n      \"version\": \"1.0.4\",\n      \"ecosystem\": \"crates.io\",\n      \"severity\": \"UNKNOWN\",\n      \"summary\": \"rustls-pemfile is unmaintained\",\n      \"aliases\": [],\n      \"withdrawn\": null\n    },\n    {\n      \"id\": \"RUSTSEC-2026-0009\",\n      \"modified\": \"2026-02-06T09:17:04.230802Z\",\n      \"package\": \"time\",\n      \"version\": \"0.3.39\",\n      \"ecosystem\": \"crates.io\",\n      \"severity\": \"UNKNOWN\",\n      \"summary\": \"Denial of Service via Stack Exhaustion\",\n      \"aliases\": [\n        \"CVE-2026-25727\",\n        \"GHSA-r6v5-fh4h-64xc\"\n      ],\n      \"withdrawn\": null\n    }\n  ],\n  \"limitation\": null,\n  \"duration_seconds\": 2.24,\n  \"live_calls_made\": false\n}\n",
+      "stderr_tail": ""
+    },
+    "unsafe": {
+      "occurrences": [
+        {
+          "file": "crates/qrt-sim/src/asm_kernel.rs",
+          "line": 23,
+          "text": "unsafe extern \"C\" {"
+        },
+        {
+          "file": "crates/qrt-sim/src/asm_kernel.rs",
+          "line": 146,
+          "text": "unsafe {"
+        },
+        {
+          "file": "crates/qrt-sim/src/complex.rs",
+          "line": 135,
+          "text": "let raw = unsafe { std::slice::from_raw_parts(pair.as_ptr() as *const f64, 4) };"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 349,
+          "text": "unsafe fn apply_1q_avx2_block("
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 368,
+          "text": "unsafe fn cmul(m: (__m256d, __m256d), x: __m256d) -> __m256d {"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 408,
+          "text": "unsafe fn apply_1q_sse2_block("
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 416,
+          "text": "unsafe fn cmul(m_re: __m128d, m_im: __m128d, sign_mask: __m128d, x: __m128d) -> __m128d {"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 503,
+          "text": "unsafe { apply_1q_sse2_block(data, stride, matrix, cancel) }"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 517,
+          "text": "unsafe { apply_1q_avx2_block(data, stride, matrix, cancel) }"
+        }
+      ],
+      "files": [
+        "crates/qrt-sim/src/asm_kernel.rs",
+        "crates/qrt-sim/src/complex.rs",
+        "crates/qrt-sim/src/statevector.rs"
+      ],
+      "unexpected": [],
+      "allowlist": [
+        "crates/qrt-sim/src/asm_kernel.rs",
+        "crates/qrt-sim/src/complex.rs",
+        "crates/qrt-sim/src/statevector.rs"
+      ],
+      "review": "Reviewed: SIMD AVX2/SSE2 blocks use checked strides/masks with scalar differential tests; the x86-64 assembly leaf function documents its pointer/stride contract and is parity-tested; the test-only C64 unsafe slice is layout-asserted. No new FFI is introduced by E01/E02."
+    },
+    "secret_scan": {
+      "hits": [],
+      "clean": true
+    },
+    "security_suite": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+      "exit_code": 0,
+      "duration_seconds": 0.92,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"oversized-qasm\",\n    \"qubit-allocation-cap\",\n    \"expression-depth-cap\",\n    \"nonfinite-angle\",\n    \"duplicate-operand\",\n    \"include-path-denied\",\n    \"shot-limits\",\n    \"memory-cap\",\n    \"typed-injection-inputs\",\n    \"doctor-secret-redaction\",\n    \"offline-no-network\",\n    \"malformed-input-fuzz\",\n    \"http-auth-and-body-cap\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    "multiuser_tls": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/test_http_multiuser.py",
+      "exit_code": 0,
+      "duration_seconds": 1.45,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"tls-ready\",\n    \"unauthorized\",\n    \"features-and-version\",\n    \"tenant-isolation\",\n    \"worker-trust-separation\",\n    \"replay-protection\",\n    \"tenant-quotas\",\n    \"token-rotation\",\n    \"tls-client-verification\",\n    \"tls-downgrade-refused\",\n    \"log-redaction\",\n    \"nonloopback-without-tls-auth\",\n    \"nonloopback-without-auth\",\n    \"auth-config-digests-only\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    "api_parity": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
+      "exit_code": 0,
+      "duration_seconds": 1.02,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"cli-version-schema\",\n    \"cli-features-schema\",\n    \"cli-plan-schema\",\n    \"cli-typed-error-schema\",\n    \"http-version-parity\",\n    \"cli-http-feature-parity\",\n    \"cli-http-plan-parity\",\n    \"cli-http-error-parity\",\n    \"cli-http-backend-discovery-parity\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    "providers_offline": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/providers/provider_offline_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 28.87,
+      "stdout_tail": "{\n  \"schema_version\": 1,\n  \"kind\": \"qrt-provider-live-certification\",\n  \"ok\": true,\n  \"provider\": \"ibm-quantum\",\n  \"phase\": \"offline\",\n  \"status\": \"OFFLINE_DRY_RUN_COMPLETED\",\n  \"run_utc\": \"2026-11-30T07:48:05Z\",\n  \"checks\": {\n    \"offline_fixture\": true,\n    \"network_attempted\": false\n  },\n  \"authorization\": {\n    \"present\": false,\n    \"owner\": null,\n    \"credential_env\": null,\n    \"device_allowlist\": [],\n    \"max_cost_microusd\": null,\n    \"expires_unix\": null\n  },\n  \"safety\": {\n    \"credential_values_emitted\": false,\n    \"live_calls_made\": false,\n    \"agent_must_not_run_live\": true,\n    \"paid_access_default\": \"refused\"\n  },\n  \"result\": {\n    \"capabilities\": {\n      \"device\": \"offline-ibm-5q-line-fixture\",\n      \"device_kind\": \"qpu\",\n      \"gates\": [\n        \"id\",\n        \"sdg\",\n        \"s\",\n        \"h\",\n        \"tdg\",\n        \"z\",\n        \"rz\",\n        \"cp\",\n        \"rx\",\n        \"y\",\n        \"t\",\n        \"x\",\n        \"ry\",\n        \"cz\",\n        \"cx\",\n        \"swap\"\n      ],\n      \"max_shots\": 100000\n    },\n    \"plan_execution\": \"dry_run_no_auth_no_network\",\n    \"offline_execution\": \"offline_fixture_simulation_not_hardware\",\n    \"counts\": {\n      \"counts\": {\n        \"00\": 4,\n        \"11\": 6\n      },\n      \"shots\": 10,\n      \"num_bits\": 2,\n      \"bit_order\": \"char_at_len_minus_1_minus_k_is_clbit_k\"\n    }\n  }\n}\n{\n  \"schema_version\": 1,\n  \"kind\": \"qrt-provider-live-certification\",\n  \"ok\": false,\n  \"provider\": \"ibm-quantum\",\n  \"phase\": \"submit\",\n  \"status\": \"REFUSED\",\n  \"run_utc\": \"2026-11-30T07:48:05Z\",\n  \"checks\": {\n    \"refused\": true,\n    \"code\": \"AUTHORIZATION_REQUIRED\"\n  },\n  \"authorization\": {\n    \"present\": false,\n    \"owner\": null,\n    \"credential_env\": null,\n    \"device_allowlist\": [],\n    \"max_cost_microusd\": null,\n    \"expires_unix\": null\n  },\n  \"safety\": {\n    \"credential_values_emitted\": false,\n    \"live_calls_made\": false,\n    \"agent_must_not_run_live\": true,\n    \"paid_access_default\": \"refused\"\n  },\n  \"result\": null\n}\n",
+      "stderr_tail": "le_retries_reuse_the_same_token) ... ok\ntest_conformance_matrix_cost_policy_and_hardware_only (__main__.Q16ConformanceTests.test_conformance_matrix_cost_policy_and_hardware_only) ... ok\ntest_hardware_only_never_simulates_and_unknown_is_not_zero (__main__.Q16ConformanceTests.test_hardware_only_never_simulates_and_unknown_is_not_zero) ... ok\ntest_ibm_submission_failure_does_not_fall_back_to_simulation (__main__.Q16ConformanceTests.test_ibm_submission_failure_does_not_fall_back_to_simulation) ... ok\ntest_cli_doctor_plan_and_offline_run_without_credentials (__main__.Q17IntegrationTests.test_cli_doctor_plan_and_offline_run_without_credentials) ... ok\ntest_cli_not_configured_is_typed (__main__.Q17IntegrationTests.test_cli_not_configured_is_typed) ... ok\ntest_http_provider_status_and_offline_run (__main__.Q17IntegrationTests.test_http_provider_status_and_offline_run) ... C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>\n  if method() is not None:\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nC:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>\n  if method() is not None:\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_sdk_methods_if_extension_is_installed (__main__.Q17IntegrationTests.test_sdk_methods_if_extension_is_installed) ... skipped 'QRT native extension not installed in this interpreter'\ntest_authorization_gate_rejects_missing_credential_and_expiry (__main__.Q18LiveHarnessTests.test_authorization_gate_rejects_missing_credential_and_expiry) ... ok\ntest_live_harness_defaults_to_refuse_live (__main__.Q18LiveHarnessTests.test_live_harness_defaults_to_refuse_live) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 28.075s\n\nOK (skipped=1)\n"
+    },
+    "provider_egress_trap": {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/providers/provider_egress_trap.py",
+      "exit_code": 0,
+      "duration_seconds": 11.33,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"suite\": \"provider-egress-trap\",\n  \"checks\": [\n    \"ibm-doctor-no-network\",\n    \"braket-doctor-no-network\",\n    \"ibm-quantum-plan-offline-no-network\",\n    \"aws-braket-plan-offline-no-network\",\n    \"live-submit-refused-before-network\"\n  ],\n  \"blocked_network_attempts\": 0,\n  \"credential_values_emitted\": false,\n  \"live_calls_made\": false,\n  \"python\": \"3.13.1\"\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "findings": [
+    {
+      "id": "E04-ADV-SQLITE",
+      "severity": "medium",
+      "status": "accepted-limitation",
+      "detail": "Bundled SQLite advisory CVE-2026-119375 (CVSS4 local vector, UI:P). QRT does not accept user SQL; all statements are fixed internal queries with bound parameters. Dependency upgrade is deferred to the release packaging owner."
+    },
+    {
+      "id": "E04-ADV-PEMFILE-UNMAINTAINED",
+      "severity": "low",
+      "status": "accepted-limitation",
+      "detail": "rustls-pemfile 1.0.4 is unmaintained (RUSTSEC-2025-0134) but has no known vulnerability in this usage; PEM inputs are operator-supplied TLS material, not remote request data."
+    },
+    {
+      "id": "E04-ADV-TIME-MODERATE",
+      "severity": "medium",
+      "status": "accepted-limitation",
+      "detail": "time 0.3.39 advisory fixed in 0.3.47, which requires Rust 1.88 while the pinned toolchain is 1.85; the crate is used for development PKI date construction, not untrusted time parsing."
+    }
+  ],
+  "open_high_critical": [],
+  "limitations": [
+    "Dependency advisory check uses live OSV with a local snapshot fallback; the snapshot timestamp is recorded.",
+    "Python tool dependencies in requirements-tools.lock lack license metadata; SBOM marks these unknown rather than guessing.",
+    "QIR corpus coverage depends on the optional pinned PyQIR tool environment; absence is recorded rather than silently skipped.",
+    "Windows host: ASAN/UBSAN, libFuzzer/cargo-fuzz and Miri are not available in the pinned stable Rust 1.85 toolchain; bounded deterministic fuzzing and differential tests are used instead.",
+    "Windows host: libFuzzer/ASAN/UBSAN and cargo-fuzz are not available in this toolchain; this is a bounded deterministic smoke harness, not exhaustive fuzzing.",
+    "time 0.3.39 moderate stack-exhaustion advisory cannot be remediated on Rust 1.85 (fixed release requires 1.88)."
+  ],
+  "duration_seconds": 61.48,
+  "live_calls_made": false,
+  "network_used": true
+}

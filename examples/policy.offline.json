@@ -1,0 +1,10 @@
+{
+  "mode": "simulation",
+  "backend_allowlist": [],
+  "max_wall_seconds": 30,
+  "max_memory_bytes": 134217728,
+  "max_shots": 100000,
+  "max_provider_cost_microusd": 0,
+  "allow_approximation": false,
+  "objective": "min_time"
+}

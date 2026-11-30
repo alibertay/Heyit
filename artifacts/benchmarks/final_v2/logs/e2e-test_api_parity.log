@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "checks": [
+    "cli-version-schema",
+    "cli-features-schema",
+    "cli-plan-schema",
+    "cli-typed-error-schema",
+    "http-version-parity",
+    "cli-http-feature-parity",
+    "cli-http-plan-parity",
+    "cli-http-error-parity",
+    "cli-http-backend-discovery-parity"
+  ]
+}

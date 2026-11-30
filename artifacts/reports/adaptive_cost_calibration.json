@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "model_version": "qrt-calibrated-adaptive-cost-v1",
+  "generated_by": "qrt-engine adaptive_cost",
+  "provenance": "Wall-clock CLI invocations on the local host; process startup included. No provider, cloud or paid resource was used. Local provider fee is zero; electricity/equipment cost is not included. GPU/Aer rows are present only when the real local bridge executed.; fits=11; method_fits=10; cost_fits=11; samples=55; max_age_seconds=315360000",
+  "train_samples": 33,
+  "validation_samples": 11,
+  "holdout_samples": 11,
+  "non_actual_traces": 0,
+  "groups": [
+    {
+      "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.031057299999999954,
+      "median_absolute_percentage_error": 0.023418479184910555,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.07703971666666654,
+      "median_absolute_percentage_error": 0.05407720970297557,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.04193783333333323,
+      "median_absolute_percentage_error": 0.023134040591807885,
+      "interval_coverage": 0.5
+    },
+    {
+      "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0024096333333333327,
+      "median_absolute_percentage_error": 0.1059814107759349,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0038380166666666625,
+      "median_absolute_percentage_error": 0.15471675166275686,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|bell-counts-2q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0014629000000000014,
+      "median_absolute_percentage_error": 0.07017864286391196,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0015699833333333354,
+      "median_absolute_percentage_error": 0.0719680175260857,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0006566333333333325,
+      "median_absolute_percentage_error": 0.04928152068401444,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0035165000000000014,
+      "median_absolute_percentage_error": 0.2777939551649189,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0029112166666666692,
+      "median_absolute_percentage_error": 0.12064758825248441,
+      "interval_coverage": 1.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0013656499999999995,
+      "median_absolute_percentage_error": 0.06443072365182023,
+      "interval_coverage": 1.0
+    }
+  ],
+  "validation": {
+    "split": "validation",
+    "samples": 11,
+    "mean_absolute_error_seconds": 0.02129206666666662,
+    "median_absolute_percentage_error": 0.06253002175694389,
+    "interval_coverage": 0.8181818181818182
+  },
+  "holdout": {
+    "split": "holdout",
+    "samples": 11,
+    "mean_absolute_error_seconds": 0.0092107303030303,
+    "median_absolute_percentage_error": 0.06633142554669659,
+    "interval_coverage": 0.9090909090909091
+  },
+  "unknown_policy": "Unknown cost/method is never zero. Provider prices are absent unless a measured trace explicitly carries them."
+}

@@ -1,0 +1,350 @@
+{
+  "environment": {
+    "arch": "x86_64",
+    "asm_kernel": true,
+    "available_parallelism": 16,
+    "compiler_version": "qrt-compiler-0.1.0",
+    "os": "windows",
+    "profile_note": "Run with the harness `bench` profile (release build) for reportable numbers.",
+    "rng": "qrt-xoshiro256starstar-splitmix64-v1",
+    "runtime_version": "0.1.0"
+  },
+  "generated_utc": "2026-11-29T10:34:56Z",
+  "limitations": [
+    "Heuristic planner estimates are not asserted to be accurate by this suite.",
+    "No GPU or hardware measurements are included.",
+    "Laptop power/thermal state is uncontrolled; cross-run comparisons require care.",
+    "Median/p95 for tiny repetition counts are descriptive, not high-confidence estimates."
+  ],
+  "runs": [
+    {
+      "category": "gate_kernel",
+      "config": {
+        "depth": 8,
+        "kernel": "optimized",
+        "qubits": 4
+      },
+      "median_seconds": 6.8e-6,
+      "metadata": {
+        "preflight_state_bytes": 66048
+      },
+      "name": "statevector_prepare_4q",
+      "p95_seconds": 8.5e-6,
+      "samples_seconds": [
+        8.5e-6,
+        6.7e-6,
+        6.7e-6,
+        6.9e-6,
+        7e-6,
+        6.9e-6,
+        6.7e-6,
+        6.7e-6,
+        6.6e-6,
+        7.4e-6
+      ]
+    },
+    {
+      "category": "sampling",
+      "config": {
+        "qubits": 4,
+        "shots": 16
+      },
+      "median_seconds": 0.000026,
+      "metadata": {
+        "notes": "terminal-measurement fast path when eligible"
+      },
+      "name": "statevector_sample_4q",
+      "p95_seconds": 0.0000373,
+      "samples_seconds": [
+        0.0000264,
+        0.000026,
+        0.0000373,
+        0.0000238,
+        0.000021
+      ]
+    },
+    {
+      "category": "gate_kernel",
+      "config": {
+        "depth": 8,
+        "kernel": "optimized",
+        "qubits": 8
+      },
+      "median_seconds": 0.0000663,
+      "metadata": {
+        "preflight_state_bytes": 73728
+      },
+      "name": "statevector_prepare_8q",
+      "p95_seconds": 0.0000749,
+      "samples_seconds": [
+        0.0000663,
+        0.0000749,
+        0.0000664,
+        0.0000662,
+        0.0000662,
+        0.0000663,
+        0.0000662,
+        0.0000664,
+        0.0000702,
+        0.0000658
+      ]
+    },
+    {
+      "category": "sampling",
+      "config": {
+        "qubits": 8,
+        "shots": 256
+      },
+      "median_seconds": 0.0001239,
+      "metadata": {
+        "notes": "terminal-measurement fast path when eligible"
+      },
+      "name": "statevector_sample_8q",
+      "p95_seconds": 0.0001643,
+      "samples_seconds": [
+        0.0001355,
+        0.0001643,
+        0.0001239,
+        0.0001074,
+        0.0001063
+      ]
+    },
+    {
+      "category": "gate_kernel",
+      "config": {
+        "depth": 8,
+        "kernel": "optimized",
+        "qubits": 12
+      },
+      "median_seconds": 0.0014369,
+      "metadata": {
+        "preflight_state_bytes": 196608
+      },
+      "name": "statevector_prepare_12q",
+      "p95_seconds": 0.0018976,
+      "samples_seconds": [
+        0.0018976,
+        0.0016717,
+        0.0014489,
+        0.0014267,
+        0.0014259,
+        0.0014235,
+        0.0014471,
+        0.0014137,
+        0.0014117,
+        0.001454
+      ]
+    },
+    {
+      "category": "sampling",
+      "config": {
+        "qubits": 12,
+        "shots": 4096
+      },
+      "median_seconds": 0.0022633,
+      "metadata": {
+        "notes": "terminal-measurement fast path when eligible"
+      },
+      "name": "statevector_sample_12q",
+      "p95_seconds": 0.0022793,
+      "samples_seconds": [
+        0.0022793,
+        0.0022766,
+        0.0022633,
+        0.0022504,
+        0.0022511
+      ]
+    },
+    {
+      "category": "gate_kernel",
+      "config": {
+        "depth": 4,
+        "kernel": "optimized",
+        "qubits": 16
+      },
+      "median_seconds": 0.0166613,
+      "metadata": {
+        "preflight_state_bytes": 2162688
+      },
+      "name": "statevector_prepare_16q",
+      "p95_seconds": 0.0180832,
+      "samples_seconds": [
+        0.0152388,
+        0.0180832,
+        0.0166613
+      ]
+    },
+    {
+      "category": "sampling",
+      "config": {
+        "qubits": 16,
+        "shots": 10000
+      },
+      "median_seconds": 0.0189213,
+      "metadata": {
+        "notes": "terminal-measurement fast path when eligible"
+      },
+      "name": "statevector_sample_16q",
+      "p95_seconds": 0.0211424,
+      "samples_seconds": [
+        0.019487,
+        0.0180147,
+        0.0189213,
+        0.0211424,
+        0.018188
+      ]
+    },
+    {
+      "category": "stabilizer",
+      "config": {
+        "qubits": 16,
+        "shots": 10
+      },
+      "median_seconds": 0.0003429,
+      "metadata": {
+        "notes": "exact Clifford path"
+      },
+      "name": "stabilizer_ghz_16q",
+      "p95_seconds": 0.0003505,
+      "samples_seconds": [
+        0.0003397,
+        0.0003505,
+        0.0003398,
+        0.0003471,
+        0.0003429
+      ]
+    },
+    {
+      "category": "stabilizer",
+      "config": {
+        "qubits": 32,
+        "shots": 10
+      },
+      "median_seconds": 0.001644,
+      "metadata": {
+        "notes": "exact Clifford path"
+      },
+      "name": "stabilizer_ghz_32q",
+      "p95_seconds": 0.0019721,
+      "samples_seconds": [
+        0.0016427,
+        0.001644,
+        0.0019721,
+        0.0016512,
+        0.0016417
+      ]
+    },
+    {
+      "category": "stabilizer",
+      "config": {
+        "qubits": 64,
+        "shots": 10
+      },
+      "median_seconds": 0.0090523,
+      "metadata": {
+        "notes": "exact Clifford path"
+      },
+      "name": "stabilizer_ghz_64q",
+      "p95_seconds": 0.0109976,
+      "samples_seconds": [
+        0.0109976,
+        0.0091175,
+        0.0090287,
+        0.0090523,
+        0.0089534
+      ]
+    },
+    {
+      "category": "stabilizer",
+      "config": {
+        "qubits": 100,
+        "shots": 10
+      },
+      "median_seconds": 0.0376271,
+      "metadata": {
+        "notes": "exact Clifford path"
+      },
+      "name": "stabilizer_ghz_100q",
+      "p95_seconds": 0.0422402,
+      "samples_seconds": [
+        0.0420656,
+        0.0422402,
+        0.0376271,
+        0.0323005,
+        0.0310477
+      ]
+    },
+    {
+      "category": "end_to_end",
+      "config": {
+        "seed": 42,
+        "shots": 1000
+      },
+      "median_seconds": 0.0002416,
+      "metadata": {
+        "includes": "parse was excluded; run includes plan, execute, serialize-ready result"
+      },
+      "name": "end_to_end_bell_run",
+      "p95_seconds": 0.0002806,
+      "samples_seconds": [
+        0.0002806,
+        0.0002531,
+        0.0001822,
+        0.0002453,
+        0.0002058,
+        0.0002384,
+        0.000191,
+        0.0002464,
+        0.0001823,
+        0.0002448
+      ]
+    },
+    {
+      "category": "planner",
+      "config": {
+        "plans": 20
+      },
+      "median_seconds": 0.0002591,
+      "metadata": {
+        "notes": "pure planning; no jobs or dispatches"
+      },
+      "name": "planner_20_plans",
+      "p95_seconds": 0.0002595,
+      "samples_seconds": [
+        0.0002595,
+        0.0002595,
+        0.0002591,
+        0.0002583,
+        0.0002588
+      ]
+    },
+    {
+      "category": "adaptive",
+      "config": {
+        "confidence": 0.9,
+        "epsilon": 0.1,
+        "max_shots": 4096
+      },
+      "median_seconds": 0.00014635,
+      "metadata": {
+        "notes": "Hoeffding prespecified looks; no variance adaptation"
+      },
+      "name": "adaptive_expectation_z",
+      "p95_seconds": 0.0002325,
+      "samples_seconds": [
+        0.000141,
+        0.000117,
+        0.0001152,
+        0.0001456,
+        0.000192,
+        0.0001935,
+        0.0001699,
+        0.0001453,
+        0.0002325,
+        0.0001471
+      ]
+    }
+  ],
+  "schema": "qrt-bench/1",
+  "suite": "quick"
+}

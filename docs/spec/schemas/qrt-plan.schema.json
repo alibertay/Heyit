@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrt.invalid/schemas/qrt-plan.schema.json",
+  "title": "QRT plan response",
+  "type": "object",
+  "required": ["plan", "plan_hash", "explanation"],
+  "properties": {
+    "plan": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "backend",
+        "method",
+        "mode",
+        "result_kind",
+        "input_hash",
+        "request_fingerprint",
+        "compiled_hash",
+        "seed",
+        "decision_reason",
+        "alternatives",
+        "expires_unix",
+        "runtime_version"
+      ],
+      "properties": {
+        "schema_version": {"type": "integer"},
+        "backend": {"type": "string"},
+        "method": {"type": "string"},
+        "mode": {"type": "string"},
+        "result_kind": {"type": "string"},
+        "input_hash": {"type": "string"},
+        "request_fingerprint": {"type": "string"},
+        "compiled_hash": {"type": "string"},
+        "seed": {"type": ["integer", "null"]},
+        "decision_reason": {"type": "string"},
+        "alternatives": {"type": "array"},
+        "expires_unix": {"type": "integer"},
+        "runtime_version": {"type": "string"}
+      }
+    },
+    "plan_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "compiled_hash": {"type": ["string", "null"]},
+    "explanation": {"type": "string"},
+    "compilation": {"type": "array"}
+  },
+  "additionalProperties": true
+}

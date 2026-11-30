@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "qrt-provider-live-certification",
+  "ok": true,
+  "provider": "ibm-quantum",
+  "phase": "offline",
+  "status": "OFFLINE_DRY_RUN_COMPLETED",
+  "run_utc": "2026-11-29T17:12:10Z",
+  "checks": {
+    "offline_fixture": true,
+    "network_attempted": false
+  },
+  "authorization": {
+    "present": false,
+    "owner": null,
+    "credential_env": null,
+    "device_allowlist": [],
+    "max_cost_microusd": null,
+    "expires_unix": null
+  },
+  "safety": {
+    "credential_values_emitted": false,
+    "live_calls_made": false,
+    "agent_must_not_run_live": true,
+    "paid_access_default": "refused"
+  },
+  "result": {
+    "capabilities": {
+      "device": "offline-ibm-5q-line-fixture",
+      "device_kind": "qpu",
+      "gates": [
+        "tdg",
+        "h",
+        "id",
+        "t",
+        "sdg",
+        "x",
+        "ry",
+        "z",
+        "cp",
+        "cx",
+        "swap",
+        "cz",
+        "rx",
+        "rz",
+        "s",
+        "y"
+      ],
+      "max_shots": 100000
+    },
+    "plan_execution": "dry_run_no_auth_no_network",
+    "offline_execution": "offline_fixture_simulation_not_hardware",
+    "counts": {
+      "counts": {
+        "00": 4,
+        "11": 6
+      },
+      "shots": 10,
+      "num_bits": 2,
+      "bit_order": "char_at_len_minus_1_minus_k_is_clbit_k"
+    }
+  }
+}

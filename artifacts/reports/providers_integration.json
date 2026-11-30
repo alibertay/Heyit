@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "suite": "providers-q11-q18",
+  "tests_run": 39,
+  "failures": 0,
+  "live_calls_made": false,
+  "network_used": false,
+  "python": "3.13.1",
+  "task": "Q17",
+  "checks": [
+    "cli-doctor-plan-offline-submit-dry-run",
+    "http-status-plan-offline",
+    "sdk-provider-methods",
+    "not-configured-typed",
+    "credential-free-e2e"
+  ],
+  "offline_verified": true,
+  "sdk_provider_methods": "skipped_not_installed_in_this_interpreter",
+  "sdk_evidence": "artifacts/reports/providers_sdk.json"
+}

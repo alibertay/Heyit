@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "split": "holdout",
+  "protocol": {
+    "epsilon": 0.3,
+    "confidence": 0.95,
+    "min_shots": 32,
+    "max_shots": 512,
+    "max_looks": 6,
+    "pilot_shots": 8,
+    "min_term_shots": 4,
+    "fixed_n_shots": 128,
+    "seed": 20261129,
+    "replications": 2000,
+    "config_hash": "8e0e2866ee0e3bcfd92c0dc9c1ed73969c98d9bb05d1b27a497804a6e305ccc2"
+  },
+  "environments": [
+    "rustc 1.85",
+    "native qrt-core/qrt-sim statevector"
+  ],
+  "workloads": [
+    {
+      "workload": "p=0.5",
+      "truth": 0.0,
+      "truth_source": "analytic independent Bernoulli model",
+      "strategies": [
+        {
+          "strategy": "original_prespecified_hoeffding",
+          "replications": 2000,
+          "coverage": 0.999,
+          "coverage_wilson_lower_99": 0.9955307007964588,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.5754518532503424,
+          "mean_absolute_error": 0.0721875,
+          "mean_bias": 0.00059375,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_predeclared_looks_weighted_pauli"
+          ]
+        },
+        {
+          "strategy": "fixed_n_per_term",
+          "replications": 2000,
+          "coverage": 0.9955,
+          "coverage_wilson_lower_99": 0.9904386225191107,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.4801613956599415,
+          "mean_absolute_error": 0.070984375,
+          "mean_bias": -0.001640625,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_fixed_n_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "prespecified_looks_per_term",
+          "replications": 2000,
+          "coverage": 0.999,
+          "coverage_wilson_lower_99": 0.9955307007964588,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.5754518532503424,
+          "mean_absolute_error": 0.070515625,
+          "mean_bias": -0.002109375,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_prespecified_looks_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 0.6331079983932125,
+          "mean_absolute_error": 0.035416015625,
+          "mean_bias": -0.000837890625,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "variance_aware_anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 0.636980490887846,
+          "mean_absolute_error": 0.036115079365079523,
+          "mean_bias": -0.0005238095238095223,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        }
+      ]
+    },
+    {
+      "workload": "p=0.99",
+      "truth": 0.98,
+      "truth_source": "analytic independent Bernoulli model",
+      "strategies": [
+        {
+          "strategy": "original_prespecified_hoeffding",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.3082103016251712,
+          "mean_absolute_error": 0.014303749999999912,
+          "mean_bias": -0.0004843749999999822,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_predeclared_looks_weighted_pauli"
+          ]
+        },
+        {
+          "strategy": "fixed_n_per_term",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.26041663532997045,
+          "mean_absolute_error": 0.014427187499999909,
+          "mean_bias": -0.00033593749999998225,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_fixed_n_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "prespecified_looks_per_term",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.30838998912517124,
+          "mean_absolute_error": 0.014233437499999913,
+          "mean_bias": -0.0006640624999999823,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_prespecified_looks_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 0.33671220232160415,
+          "mean_absolute_error": 0.00701945312499995,
+          "mean_bias": -0.00015820312499998222,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "variance_aware_anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 0.3386251660788374,
+          "mean_absolute_error": 0.007026031746031788,
+          "mean_bias": -0.0001349206349206291,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        }
+      ]
+    },
+    {
+      "workload": "weighted-disparate",
+      "truth": -0.060000000000000026,
+      "truth_source": "analytic independent Bernoulli model",
+      "strategies": [
+        {
+          "strategy": "original_prespecified_hoeffding",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.5754518532503424,
+          "mean_absolute_error": 0.049942031249999914,
+          "mean_bias": 0.00138828125000002,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_predeclared_looks_weighted_pauli"
+          ]
+        },
+        {
+          "strategy": "fixed_n_per_term",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 384.0,
+          "median_shots": 384.0,
+          "max_shots": 384,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.504497357782547,
+          "mean_absolute_error": 0.050566875000000025,
+          "mean_bias": -0.0011671874999999794,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_fixed_n_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "prespecified_looks_per_term",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.5044004078997074,
+          "mean_absolute_error": 0.04380421052631578,
+          "mean_bias": -0.000768421052631558,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_prespecified_looks_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 1.096098134965642,
+          "mean_absolute_error": 0.042536140350877195,
+          "mean_bias": -0.0025456140350876987,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "variance_aware_anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 1.0116647454539884,
+          "mean_absolute_error": 0.04096983189640034,
+          "mean_bias": -0.000514459918647657,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        }
+      ]
+    },
+    {
+      "workload": "deterministic",
+      "truth": -1.0,
+      "truth_source": "analytic independent Bernoulli model",
+      "strategies": [
+        {
+          "strategy": "original_prespecified_hoeffding",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.2877259266251712,
+          "mean_absolute_error": 0.0,
+          "mean_bias": 0.0,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_predeclared_looks_weighted_pauli"
+          ]
+        },
+        {
+          "strategy": "fixed_n_per_term",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.24008069782997074,
+          "mean_absolute_error": 0.0,
+          "mean_bias": 0.0,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_fixed_n_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "prespecified_looks_per_term",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "median_shots": 128.0,
+          "max_shots": 128,
+          "target_attainment": 1.0,
+          "mean_interval_width": 0.2877259266251712,
+          "mean_absolute_error": 0.0,
+          "mean_bias": 0.0,
+          "unmet_targets": 0,
+          "methods": [
+            "hoeffding_prespecified_looks_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 0.31655399919660626,
+          "mean_absolute_error": 0.0,
+          "mean_bias": 0.0,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        },
+        {
+          "strategy": "variance_aware_anytime_confidence_sequence",
+          "replications": 2000,
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "median_shots": 512.0,
+          "max_shots": 512,
+          "target_attainment": 0.0,
+          "mean_interval_width": 0.318490245443923,
+          "mean_absolute_error": 0.0,
+          "mean_bias": 0.0,
+          "unmet_targets": 2000,
+          "methods": [
+            "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Holdout parameters were frozen before any replay; no threshold or scenario was selected from holdout outcomes.",
+    "Coverage lower bounds use a one-sided Wilson interval at z=2.326 and describe Monte Carlo uncertainty only.",
+    "Synthetic Bernoulli outcomes are a statistical protocol check, not a hardware experiment."
+  ]
+}

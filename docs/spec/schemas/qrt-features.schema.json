@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrt.invalid/schemas/qrt-features.schema.json",
+  "title": "QRT feature discovery report",
+  "type": "object",
+  "required": [
+    "schema",
+    "api_version",
+    "runtime_version",
+    "ir_version",
+    "envelopes",
+    "inputs",
+    "methods",
+    "backends",
+    "providers",
+    "jobs",
+    "server",
+    "policy",
+    "external_execution",
+    "limits"
+  ],
+  "properties": {
+    "schema": {"const": "qrt-features/1"},
+    "api_version": {"type": "string"},
+    "runtime_version": {"type": "string"},
+    "ir_version": {"type": "integer", "minimum": 1},
+    "envelopes": {
+      "type": "object",
+      "required": ["cli", "http"],
+      "properties": {
+        "cli": {"const": "qrt-cli/1"},
+        "http": {"const": "qrt-server/1"}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["qasm", "qir", "json_ir"],
+      "properties": {
+        "qasm": {"type": "object", "required": ["supported"]},
+        "qir": {"type": "object", "required": ["supported", "formats"]},
+        "json_ir": {"type": "object", "required": ["supported"]}
+      }
+    },
+    "methods": {
+      "type": "object",
+      "required": ["statevector", "stabilizer", "noise", "mps", "gpu"],
+      "additionalProperties": {"type": "boolean"}
+    },
+    "backends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "available", "methods", "results", "max_qubits", "max_shots"],
+        "properties": {
+          "id": {"type": "string"},
+          "available": {"type": "boolean"},
+          "methods": {"type": "array", "items": {"type": "string"}},
+          "results": {"type": "array", "items": {"type": "string"}},
+          "max_qubits": {"type": "integer"},
+          "max_shots": {"type": "integer"}
+        }
+      }
+    },
+    "providers": {"type": "array"},
+    "jobs": {
+      "type": "object",
+      "required": ["durable_jobs", "cancellation", "asynchronous_service", "result_retrieval"]
+    },
+    "server": {
+      "type": "object",
+      "required": ["default_bind", "non_loopback_requires_tls_and_auth"]
+    },
+    "policy": {
+      "type": "object",
+      "required": ["default_mode", "modes", "default_max_provider_cost_microusd"]
+    },
+    "external_execution": {
+      "type": "object",
+      "required": [
+        "enabled_by_default",
+        "live_provider_submit_default",
+        "requires_explicit_authorization",
+        "no_network_in_local_default"
+      ],
+      "properties": {
+        "enabled_by_default": {"const": false},
+        "live_provider_submit_default": {"const": "dry_run"},
+        "requires_explicit_authorization": {"const": true},
+        "no_network_in_local_default": {"const": true}
+      }
+    },
+    "limits": {"type": "object"}
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "qrt-final-competitive/1",
+  "output": "artifacts\\benchmarks\\final_v2\\raw\\competitive_cpu.json",
+  "statevector": [
+    {
+      "qubits": 8,
+      "qrt_median_s": 0.010942300024908036,
+      "aer_median_s": 0.005357599991839379,
+      "qrt_over_aer": 2.042388390618037
+    },
+    {
+      "qubits": 12,
+      "qrt_median_s": 0.015838999999687076,
+      "aer_median_s": 0.010395299992524087,
+      "qrt_over_aer": 1.5236693516375568
+    },
+    {
+      "qubits": 16,
+      "qrt_median_s": 0.03022319998126477,
+      "aer_median_s": 0.009385900048073381,
+      "qrt_over_aer": 3.2200641202724727
+    },
+    {
+      "qubits": 20,
+      "qrt_median_s": 0.19891740003367886,
+      "aer_median_s": 0.06632550002541393,
+      "qrt_over_aer": 2.9991089393590658
+    }
+  ],
+  "stabilizer": [
+    {
+      "qubits": 16,
+      "qrt_median_s": 0.014243800018448383,
+      "stim_median_s": 1.4599994756281376e-05,
+      "qrt_over_stim": 975.6030913860604
+    },
+    {
+      "qubits": 32,
+      "qrt_median_s": 0.009192400029860437,
+      "stim_median_s": 1.8000020645558834e-05,
+      "qrt_over_stim": 510.688304800833
+    },
+    {
+      "qubits": 64,
+      "qrt_median_s": 0.009542600018903613,
+      "stim_median_s": 2.2799998987466097e-05,
+      "qrt_over_stim": 418.5351071352894
+    },
+    {
+      "qubits": 100,
+      "qrt_median_s": 0.010484500031452626,
+      "stim_median_s": 3.9000005926936865e-05,
+      "qrt_over_stim": 268.8332932844787
+    }
+  ],
+  "kernel_modes": [
+    {
+      "kernel": "scalar",
+      "qubits": 20,
+      "gate": "1q",
+      "median_ms": 1.8682,
+      "exit_code": 0
+    },
+    {
+      "kernel": "sse2",
+      "qubits": 20,
+      "gate": "1q",
+      "median_ms": 0.7364,
+      "exit_code": 0
+    },
+    {
+      "kernel": "avx2",
+      "qubits": 20,
+      "gate": "1q",
+      "median_ms": 0.851,
+      "exit_code": 0
+    },
+    {
+      "kernel": "asm_sse2",
+      "qubits": 20,
+      "gate": "1q",
+      "median_ms": 1.1141,
+      "exit_code": 0
+    },
+    {
+      "kernel": "scalar",
+      "qubits": 20,
+      "gate": "2q",
+      "median_ms": 1.5372000000000001,
+      "exit_code": 0
+    },
+    {
+      "kernel": "sse2",
+      "qubits": 20,
+      "gate": "2q",
+      "median_ms": 1.5289,
+      "exit_code": 0
+    },
+    {
+      "kernel": "avx2",
+      "qubits": 20,
+      "gate": "2q",
+      "median_ms": 1.5144,
+      "exit_code": 0
+    },
+    {
+      "kernel": "asm_sse2",
+      "qubits": 20,
+      "gate": "2q",
+      "median_ms": 1.5376,
+      "exit_code": 0
+    },
+    {
+      "kernel": "scalar",
+      "qubits": 24,
+      "gate": "1q",
+      "median_ms": 31.083199999999998,
+      "exit_code": 0
+    },
+    {
+      "kernel": "sse2",
+      "qubits": 24,
+      "gate": "1q",
+      "median_ms": 13.2625,
+      "exit_code": 0
+    },
+    {
+      "kernel": "avx2",
+      "qubits": 24,
+      "gate": "1q",
+      "median_ms": 12.6198,
+      "exit_code": 0
+    },
+    {
+      "kernel": "asm_sse2",
+      "qubits": 24,
+      "gate": "1q",
+      "median_ms": 19.7717,
+      "exit_code": 0
+    },
+    {
+      "kernel": "scalar",
+      "qubits": 24,
+      "gate": "2q",
+      "median_ms": 26.884600000000002,
+      "exit_code": 0
+    },
+    {
+      "kernel": "sse2",
+      "qubits": 24,
+      "gate": "2q",
+      "median_ms": 27.0703,
+      "exit_code": 0
+    },
+    {
+      "kernel": "avx2",
+      "qubits": 24,
+      "gate": "2q",
+      "median_ms": 28.4889,
+      "exit_code": 0
+    },
+    {
+      "kernel": "asm_sse2",
+      "qubits": 24,
+      "gate": "2q",
+      "median_ms": 27.335,
+      "exit_code": 0
+    }
+  ],
+  "ok": true
+}

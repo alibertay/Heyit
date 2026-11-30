@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "suite": "e01-feature-matrix",
+  "commands": {
+    "features": "qrt --json features",
+    "version": "qrt --json version",
+    "provider_run_offline": "qrt --json provider run-offline examples/bell.qasm --provider ibm-quantum --config examples/providers.offline.json --shots 100"
+  },
+  "version": {
+    "api_version": "1.0.0",
+    "cli_envelope_schema": "qrt-cli/1",
+    "feature_schema": "qrt-features/1",
+    "http_envelope_schema": "qrt-server/1",
+    "ir_version": 1,
+    "runtime_version": "0.1.0",
+    "schema": "qrt-version/1"
+  },
+  "features": {
+    "schema": "qrt-features/1",
+    "api_version": "1.0.0",
+    "methods": {
+      "gpu": true,
+      "mps": true,
+      "noise": true,
+      "stabilizer": true,
+      "statevector": true
+    },
+    "qir": {
+      "detail": "pinned PyQIR bridge detected; static Base-style subset only, no JIT",
+      "formats": [
+        "ll",
+        "bc"
+      ],
+      "schema": "qrt-qir/1",
+      "supported": true
+    },
+    "backend_ids": [
+      "local-aer-mps",
+      "local-aer-noise",
+      "local-gpu-statevector",
+      "local-stabilizer",
+      "local-statevector"
+    ],
+    "optional_capabilities": [
+      {
+        "available": true,
+        "detail": "available",
+        "id": "local-aer-noise",
+        "kind": "noise",
+        "method": "aer-noise"
+      },
+      {
+        "available": true,
+        "detail": "available",
+        "id": "local-aer-mps",
+        "kind": "mps",
+        "method": "aer-mps"
+      },
+      {
+        "available": true,
+        "detail": "available",
+        "id": "local-gpu-statevector",
+        "kind": "gpu",
+        "method": "cuda-statevector"
+      },
+      {
+        "available": false,
+        "credential_present": false,
+        "detail": "NOT_CONFIGURED",
+        "id": "ibm-quantum",
+        "kind": "provider",
+        "live_verified": false
+      },
+      {
+        "available": false,
+        "credential_present": false,
+        "detail": "NOT_CONFIGURED",
+        "id": "aws-braket",
+        "kind": "provider",
+        "live_verified": false
+      }
+    ],
+    "providers": [
+      {
+        "authorization_required": true,
+        "configured": false,
+        "credential_present": false,
+        "enabled": false,
+        "id": "ibm-quantum",
+        "live_configured": false,
+        "live_verified": false,
+        "offline_contract_verified": false,
+        "sdk_installed": true,
+        "state": "NOT_CONFIGURED"
+      },
+      {
+        "authorization_required": true,
+        "configured": false,
+        "credential_present": false,
+        "enabled": false,
+        "id": "aws-braket",
+        "live_configured": false,
+        "live_verified": false,
+        "offline_contract_verified": false,
+        "sdk_installed": true,
+        "state": "NOT_CONFIGURED"
+      }
+    ],
+    "external_execution": {
+      "enabled_by_default": false,
+      "live_provider_submit_default": "dry_run",
+      "no_network_in_local_default": true,
+      "requires_explicit_authorization": true
+    },
+    "jobs": {
+      "asynchronous_service": true,
+      "cancellation": true,
+      "durable_jobs": true,
+      "durable_store_configured": true,
+      "result_retrieval": true
+    }
+  },
+  "provider_offline_execution": "offline_fixture_simulation_not_hardware",
+  "related_evidence": {
+    "api_parity": {
+      "present": true,
+      "ok": true,
+      "path": "artifacts/reports/e01_api_parity.json"
+    },
+    "python_sdk": {
+      "present": true,
+      "ok": true,
+      "path": "artifacts/reports/e01_sdk.json"
+    },
+    "qir": {
+      "present": true,
+      "ok": true,
+      "path": "artifacts/reports/qir_tests.json"
+    },
+    "gpu_parity": {
+      "present": true,
+      "ok": true,
+      "path": "artifacts/reports/gpu_parity.json"
+    },
+    "advanced_noise_mps": {
+      "present": true,
+      "ok": true,
+      "path": "artifacts/reports/advanced_sim.json"
+    },
+    "providers_offline": {
+      "present": true,
+      "ok": true,
+      "path": "artifacts/reports/providers_offline_tests.json"
+    }
+  },
+  "live_calls_made": false,
+  "network_used": false,
+  "limitations": [
+    "Provider execution in this evidence is an offline fixture simulation, never hardware.",
+    "GPU availability is host-specific; see gpu_parity.json for the verified local device."
+  ]
+}

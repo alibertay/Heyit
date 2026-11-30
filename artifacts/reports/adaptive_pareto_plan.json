@@ -1,0 +1,53 @@
+{
+  "constraints_hash": "0fadc50395695be31e55186ce95714b28b4dad1dfbbe78e23c33aee9b3c4cfc1",
+  "frontier": [
+    {
+      "accuracy_source": "measured_local",
+      "approximate": false,
+      "backend": "m",
+      "candidate": "m::stab",
+      "confidence": 0.95,
+      "cost_microusd": 20,
+      "expected_abs_error": 0.016,
+      "latency_seconds": 0.1,
+      "memory_bytes": 1024,
+      "method": "stab",
+      "upper_abs_error": 0.02
+    },
+    {
+      "accuracy_source": "measured_local",
+      "approximate": false,
+      "backend": "a",
+      "candidate": "a::sv",
+      "confidence": 0.95,
+      "cost_microusd": 10,
+      "expected_abs_error": 0.04000000000000001,
+      "latency_seconds": 0.2,
+      "memory_bytes": 1024,
+      "method": "sv",
+      "upper_abs_error": 0.05
+    },
+    {
+      "accuracy_source": "measured_local",
+      "approximate": false,
+      "backend": "z",
+      "candidate": "z::sv",
+      "confidence": 0.95,
+      "cost_microusd": 10,
+      "expected_abs_error": 0.04000000000000001,
+      "latency_seconds": 0.2,
+      "memory_bytes": 1024,
+      "method": "sv",
+      "upper_abs_error": 0.05
+    }
+  ],
+  "note": "Synthetic local candidates; no provider price or hardware claim.",
+  "objective": {
+    "objective": "min_error"
+  },
+  "plan_hash": "0b3943982d0b9b4b5a4a21253ac37d859b84a861086aa3c726d117c0270e36bc",
+  "rejected": [],
+  "schema": "qrt-research/pareto-plan/1",
+  "selected": "m::stab",
+  "status": "local_replay"
+}

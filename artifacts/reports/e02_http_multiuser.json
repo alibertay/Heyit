@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "suite": "e02-http-multiuser",
+  "checks": [
+    "tls-ready",
+    "unauthorized",
+    "features-and-version",
+    "tenant-isolation",
+    "worker-trust-separation",
+    "replay-protection",
+    "tenant-quotas",
+    "token-rotation",
+    "tls-client-verification",
+    "tls-downgrade-refused",
+    "log-redaction",
+    "nonloopback-without-tls-auth",
+    "nonloopback-without-auth",
+    "auth-config-digests-only"
+  ],
+  "tls": "rustls",
+  "auth": "sha256-bearer-with-nonce-timestamp",
+  "live_calls_made": false,
+  "network_used": false,
+  "limitations": [
+    "Loopback topology only; this is not a public-internet deployment test.",
+    "Bearer tokens plus nonce/timestamp replay protection are used; request-signing HMAC/OAuth are out of scope."
+  ]
+}

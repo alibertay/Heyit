@@ -1,10 +1,10 @@
 {
   "arch": "AMD64",
-  "available_memory_bytes": 12780240896,
+  "available_memory_bytes": 12121772032,
   "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
   "cpu_count": 16,
   "git": "git version 2.45.1.windows.1",
-  "git_commit": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+  "git_commit": "fcee57319328da4b5d53ce200a2400762b9fa2d2",
   "git_dirty": true,
   "gpu": {
     "available": false,
@@ -18,7 +18,7 @@
   "python": "3.13.1",
   "repo_root": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime",
   "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
-  "timestamp_utc": "2026-11-29T14:20:40Z",
+  "timestamp_utc": "2026-11-30T08:55:02Z",
   "tool_python": "3.13.1\n{'qiskit': True, 'qiskit_aer': True, 'qiskit_ibm_runtime': True, 'braket': True, 'pyqir': True, 'stim': True, 'numpy': True, 'scipy': True, 'cupy': True}",
   "tool_venv": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
   "total_memory_bytes": 33620348928,

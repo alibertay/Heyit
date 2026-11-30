@@ -1,0 +1,17 @@
+{
+  "arms": [
+    "weak(p=0.3)",
+    "strong(p=0.8)"
+  ],
+  "baseline_always_weak_regret": 1397.0,
+  "feasible_arm_violations": 0,
+  "note": "Offline synthetic reward replay; no provider or billable resource was used.",
+  "online_regret": 426.0,
+  "relative_improvement": 0.6950608446671439,
+  "schema": "qrt-research/bandit-replay/1",
+  "seed": 7,
+  "status": "measured_local_simulation",
+  "strong_selections": 1952,
+  "trials": 2000,
+  "weak_selections": 48
+}

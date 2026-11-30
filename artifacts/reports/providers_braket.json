@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "suite": "providers-q11-q18",
+  "tests_run": 39,
+  "failures": 0,
+  "live_calls_made": false,
+  "network_used": false,
+  "python": "3.13.1",
+  "task": "Q14, Q15",
+  "checks": [
+    "real-braket-circuit-and-program",
+    "local-simulator-parity",
+    "qpu-vs-simulator-distinction",
+    "botocore-stubber-request-shape",
+    "explicit-client-token-reuse",
+    "ambiguous-submission-no-new-token",
+    "s3-prefix-and-result-parsing"
+  ],
+  "offline_verified": true
+}

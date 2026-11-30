@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrt.invalid/schemas/qrt-auth-config.schema.json",
+  "title": "QRT multi-user HTTP auth config (digests only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tenants", "tokens"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "replay_window_seconds": {"type": "integer", "minimum": 1, "maximum": 3600},
+    "nonce_cache_capacity": {"type": "integer", "minimum": 64, "maximum": 1000000},
+    "defaults": {"$ref": "#/$defs/quota"},
+    "tenants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+          "enabled": {"type": "boolean"},
+          "quota": {"$ref": "#/$defs/quota"}
+        }
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tenant", "role", "token_sha256"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+          "tenant": {"type": "string"},
+          "role": {"enum": ["user", "admin", "worker"]},
+          "token_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+          "enabled": {"type": "boolean"},
+          "not_before_unix": {"type": "integer", "minimum": 0},
+          "not_after_unix": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "quota": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_jobs_per_minute": {"type": "integer", "minimum": 1},
+        "max_concurrent_jobs": {"type": "integer", "minimum": 1},
+        "max_shots": {"type": "integer", "minimum": 1},
+        "max_memory_bytes": {"type": "integer", "minimum": 1},
+        "max_body_bytes": {"type": "integer", "minimum": 1},
+        "max_queued_jobs": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

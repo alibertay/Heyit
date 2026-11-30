@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "suite": "provider-packaging",
+  "archive": "artifacts\\release\\providers\\qrt_providers_bridge.zip",
+  "archive_sha256": "83399234b6c2fdda85efc5898101875ea428e01af1a1bdd05602ccc2e4e40325",
+  "files": {
+    "qrt_providers/__init__.py": "6f44004398c47226e123fa62cf9b58f99e462340d914d11a6e2660b7d277fee1",
+    "qrt_providers/braket_adapter.py": "cd08887b4782d1daae8cec449c67e053a783140d008ccd889cc41e9eda8cb4d8",
+    "qrt_providers/bridge.py": "256083b88066986d0429eb6372abe1f646794e0b169d6fc2df354d35d5b7db1c",
+    "qrt_providers/common.py": "e499a83f12740cd0ca91b03ca562c8a898cc0d70eafeec59f1cd0b6f3083a263",
+    "qrt_providers/conformance.py": "5d99e8fe9bdc9c03d265eece0789b3f313f452a33ffc2a9c64c1cf22b2f85265",
+    "qrt_providers/cost.py": "81635a5a6aec81a0597e198c298162723c5e57340cd02efaa9601e5a4ffed7d4",
+    "qrt_providers/ibm_adapter.py": "3055c5ce475b176b5d4992f4536124ac29b7e824cd49d1277791ae758db93e9f",
+    "qrt_providers/live_certification.py": "9f4181a45c85591ed85a66044cebd485f0445b33b821b5f8a9993c980626132c",
+    "qrt_providers/protocol.py": "61a8fb97a196a4c7b3e3b8c24f69220c37c3bfba4da81a5e9dc239073e92bc04",
+    "qrt_providers/state.py": "b4ee2041e03fabb08041f5e9062a17bd844808eef389bdc5bef58c932def8967"
+  },
+  "checks": [
+    "checksums-verified",
+    "system-python-doctor",
+    "system-python-sdk-detected",
+    "tools-python-sdk-pinned",
+    "packaged-offline-capabilities",
+    "wheel-contains-bridge"
+  ],
+  "credential_values_emitted": false,
+  "live_calls_made": false,
+  "network_used": false,
+  "note": "Fresh network SDK installation is intentionally not executed; pinned SDKs come from the locked tools environment recorded by U04."
+}

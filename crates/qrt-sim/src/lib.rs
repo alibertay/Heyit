@@ -21,4 +21,9 @@ pub use sampling::{
     terminal_measurement_map, StatevectorPauliSource,
 };
 pub use stabilizer::{sample_clifford, sample_stabilizer, StabilizerState};
-pub use statevector::{execute_shot, unitary_state, KernelMode, StateVector};
+pub use statevector::{
+    cpu_dispatch_report, execute_shot, parse_thread_override, sse2_available, thread_settings,
+    unitary_state, CpuDispatchReport, CpuFeatures, CpuKernel, KernelMode, StateVector,
+    ThreadOverrideStatus, ThreadSettings, PARALLEL_MIN_AMPLITUDES_1Q, PARALLEL_MIN_AMPLITUDES_2Q,
+    SIM_THREADS_ENV,
+};

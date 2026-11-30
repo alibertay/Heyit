@@ -1,7 +1,8 @@
-//! Exact Clifford stabilizer simulation using the Aaronson–Gottesman tableau
-//! update rules (without destabilizers). The state is represented by `n`
-//! commuting stabilizer generators; Clifford conjugation and projective Z
-//! measurement update those generators directly.
+//! Exact Clifford stabilizer simulation using an Aaronson–Gottesman tableau
+//! with both destabilizers and stabilizers. Rows are packed into `u64` words so
+//! each Pauli row update is word-parallel; measurement follows the standard
+//! tableau rules, including the deterministic-sign resolver, so no Gaussian
+//! elimination over the whole group is needed per measurement.
 //!
 //! Non-Clifford gates are rejected, never approximated.
 
@@ -12,35 +13,106 @@ use qrt_core::{
 };
 
 use crate::rng::Rng;
+use crate::sampling::terminal_measurement_map;
 use crate::statevector::KernelMode;
 
-#[derive(Debug, Clone)]
-struct StabRow {
-    x: Vec<bool>,
-    z: Vec<bool>,
-    r: bool,
-}
+const WORD_BITS: usize = 64;
 
 #[derive(Debug, Clone)]
 pub struct StabilizerState {
     n: usize,
-    rows: Vec<StabRow>,
+    words: usize,
+    rows: usize,
+    x: Vec<u64>,
+    z: Vec<u64>,
+    r: Vec<bool>,
 }
 
 impl StabilizerState {
     pub fn new_zero(n: usize) -> Self {
-        let mut rows = Vec::with_capacity(n);
-        for i in 0..n {
-            let x = vec![false; n];
-            let mut z = vec![false; n];
-            z[i] = true;
-            rows.push(StabRow { x, z, r: false });
+        let words = n.div_ceil(WORD_BITS);
+        let rows = n.saturating_mul(2);
+        let mut state = Self {
+            n,
+            words,
+            rows,
+            x: vec![0u64; rows.saturating_mul(words)],
+            z: vec![0u64; rows.saturating_mul(words)],
+            r: vec![false; rows],
+        };
+        for qubit in 0..n {
+            // Destabilizer row `i` starts as X_i; stabilizer row `n+i` as Z_i.
+            state.set_x_bit(qubit, qubit, true);
+            state.set_z_bit(n + qubit, qubit, true);
         }
-        Self { n, rows }
+        state
     }
 
     pub fn num_qubits(&self) -> usize {
         self.n
+    }
+
+    #[inline]
+    fn x_bit(&self, row: usize, qubit: usize) -> bool {
+        self.x[row * self.words + qubit / WORD_BITS] & (1u64 << (qubit % WORD_BITS)) != 0
+    }
+
+    #[inline]
+    fn z_bit(&self, row: usize, qubit: usize) -> bool {
+        self.z[row * self.words + qubit / WORD_BITS] & (1u64 << (qubit % WORD_BITS)) != 0
+    }
+
+    #[inline]
+    fn set_x_bit(&mut self, row: usize, qubit: usize, value: bool) {
+        let word = row * self.words + qubit / WORD_BITS;
+        let mask = 1u64 << (qubit % WORD_BITS);
+        if value {
+            self.x[word] |= mask;
+        } else {
+            self.x[word] &= !mask;
+        }
+    }
+
+    #[inline]
+    fn set_z_bit(&mut self, row: usize, qubit: usize, value: bool) {
+        let word = row * self.words + qubit / WORD_BITS;
+        let mask = 1u64 << (qubit % WORD_BITS);
+        if value {
+            self.z[word] |= mask;
+        } else {
+            self.z[word] &= !mask;
+        }
+    }
+
+    #[inline]
+    fn toggle_x_bit(&mut self, row: usize, qubit: usize) {
+        self.x[row * self.words + qubit / WORD_BITS] ^= 1u64 << (qubit % WORD_BITS);
+    }
+
+    #[inline]
+    fn toggle_z_bit(&mut self, row: usize, qubit: usize) {
+        self.z[row * self.words + qubit / WORD_BITS] ^= 1u64 << (qubit % WORD_BITS);
+    }
+
+    fn xor_row(&mut self, target: usize, source: usize) {
+        if target == source || self.words == 0 {
+            return;
+        }
+        xor_matrix_rows(&mut self.x, target, source, self.words);
+        xor_matrix_rows(&mut self.z, target, source, self.words);
+        let sign = self.r[source];
+        self.r[target] ^= sign;
+    }
+
+    fn copy_row(&mut self, target: usize, source: usize) {
+        if target == source || self.words == 0 {
+            return;
+        }
+        let start = source * self.words;
+        let end = start + self.words;
+        self.x.copy_within(start..end, target * self.words);
+        self.z.copy_within(start..end, target * self.words);
+        self.r[target] = self.r[source];
     }
 
     pub fn apply_gate(&mut self, gate: Gate, targets: &[usize]) -> Result<()> {
@@ -91,148 +163,136 @@ impl StabilizerState {
     }
 
     fn h(&mut self, a: usize) {
-        for row in &mut self.rows {
-            row.r ^= row.x[a] & row.z[a];
-            std::mem::swap(&mut row.x[a], &mut row.z[a]);
+        for row in 0..self.rows {
+            let xa = self.x_bit(row, a);
+            let za = self.z_bit(row, a);
+            if xa && za {
+                self.r[row] ^= true;
+            }
+            self.set_x_bit(row, a, za);
+            self.set_z_bit(row, a, xa);
         }
     }
 
     fn s(&mut self, a: usize) {
-        for row in &mut self.rows {
-            row.r ^= row.x[a] & row.z[a];
-            row.z[a] ^= row.x[a];
+        for row in 0..self.rows {
+            let xa = self.x_bit(row, a);
+            let za = self.z_bit(row, a);
+            if xa && za {
+                self.r[row] ^= true;
+            }
+            if xa {
+                self.toggle_z_bit(row, a);
+            }
         }
     }
 
     fn x(&mut self, a: usize) {
-        for row in &mut self.rows {
-            row.r ^= row.z[a];
+        for row in 0..self.rows {
+            if self.z_bit(row, a) {
+                self.r[row] ^= true;
+            }
         }
     }
 
     fn y(&mut self, a: usize) {
-        for row in &mut self.rows {
-            row.r ^= row.x[a] ^ row.z[a];
+        for row in 0..self.rows {
+            if self.x_bit(row, a) ^ self.z_bit(row, a) {
+                self.r[row] ^= true;
+            }
         }
     }
 
     fn z(&mut self, a: usize) {
-        for row in &mut self.rows {
-            row.r ^= row.x[a];
+        for row in 0..self.rows {
+            if self.x_bit(row, a) {
+                self.r[row] ^= true;
+            }
         }
     }
 
     fn cx(&mut self, a: usize, b: usize) {
-        for row in &mut self.rows {
-            row.r ^= row.x[a] & row.z[b] & !(row.x[b] ^ row.z[a]);
-            row.x[b] ^= row.x[a];
-            row.z[a] ^= row.z[b];
+        for row in 0..self.rows {
+            let xa = self.x_bit(row, a);
+            let xb = self.x_bit(row, b);
+            let za = self.z_bit(row, a);
+            let zb = self.z_bit(row, b);
+            if xa && zb && !(xb ^ za) {
+                self.r[row] ^= true;
+            }
+            if xa {
+                self.toggle_x_bit(row, b);
+            }
+            if zb {
+                self.toggle_z_bit(row, a);
+            }
         }
     }
 
-    fn rowsum(&mut self, target: usize, source: usize) {
-        let sign = self.rows[source].r;
-        let x = self.rows[source].x.clone();
-        let z = self.rows[source].z.clone();
-        let row = &mut self.rows[target];
-        for i in 0..self.n {
-            row.x[i] ^= x[i];
-            row.z[i] ^= z[i];
-        }
-        row.r ^= sign;
-    }
-
-    /// Measure Z on qubit `a`, updating the stabilizer generators and returning
-    /// the random or deterministic outcome.
+    /// Measure Z on qubit `a`, updating the tableau and returning the outcome.
     pub fn measure_z(&mut self, a: usize, rng: &mut Rng) -> Result<bool> {
         if a >= self.n {
             return Err(RuntimeError::invalid("measurement qubit out of range"));
         }
-        let p = self.rows.iter().position(|row| row.x[a]);
-        if let Some(p) = p {
+        let pivot_stabilizer = (0..self.n).find(|index| self.x_bit(self.n + index, a));
+        if let Some(index) = pivot_stabilizer {
             let outcome = rng.next_bool();
-            for i in 0..self.n {
-                if i != p && self.rows[i].x[a] {
-                    self.rowsum(i, p);
+            let pivot = self.n + index;
+            for row in 0..self.rows {
+                if row != pivot && self.x_bit(row, a) {
+                    self.xor_row(row, pivot);
                 }
             }
-            let row = &mut self.rows[p];
-            row.x.fill(false);
-            row.z.fill(false);
-            row.z[a] = true;
-            row.r = outcome;
+            // The old stabilizer becomes the new destabilizer paired with Z_a.
+            self.copy_row(index, pivot);
+            let start = pivot * self.words;
+            let end = start + self.words;
+            self.x[start..end].fill(0);
+            self.z[start..end].fill(0);
+            self.set_z_bit(pivot, a, true);
+            self.r[pivot] = outcome;
             Ok(outcome)
         } else {
             self.deterministic_measurement(a)
         }
     }
 
-    #[allow(clippy::needless_range_loop)]
+    /// Resolve a deterministic Z measurement sign by multiplying the stabilizer
+    /// rows selected by the destabilizer X column. `Z_a` is in the group iff no
+    /// stabilizer row has X on `a`; the selected rows then reproduce it exactly.
     fn deterministic_measurement(&self, a: usize) -> Result<bool> {
-        let n = self.n;
-        if n == 0 {
+        if self.n == 0 {
             return Err(RuntimeError::invalid(
                 "cannot measure an empty stabilizer state",
             ));
         }
-        let words = n.div_ceil(64);
-        let mut basis: Vec<Option<(Vec<u64>, Vec<u64>)>> = vec![None; 2 * n];
-        for (j, row) in self.rows.iter().enumerate() {
-            let mut vector = vec![0u64; 2 * words];
-            pack_into(&row.x, &mut vector[..words]);
-            pack_into(&row.z, &mut vector[words..]);
-            let mut combination = vec![0u64; words];
-            combination[j / 64] |= 1u64 << (j % 64);
-            let mut inserted = false;
-            for index in 0..2 * n {
-                let (word, mask) = component_bit(index, n, words);
-                if vector[word] & mask != 0 {
-                    if let Some((pivot_vec, pivot_comb)) = &basis[index] {
-                        xor_into(&mut vector, pivot_vec);
-                        xor_into(&mut combination, pivot_comb);
-                    } else {
-                        basis[index] = Some((vector.clone(), combination.clone()));
-                        inserted = true;
-                        break;
-                    }
-                }
+        let mut accumulator_x = vec![0u64; self.words];
+        let mut accumulator_z = vec![0u64; self.words];
+        accumulator_z[a / WORD_BITS] = 1u64 << (a % WORD_BITS);
+        let mut accumulator_sign = false;
+        for row in 0..self.n {
+            if !self.x_bit(row, a) {
+                continue;
             }
-            if !inserted && vector.iter().any(|w| *w != 0) {
-                return Err(RuntimeError::internal(
-                    "stabilizer generator reduction produced an inconsistent row",
-                ));
+            let stabilizer = self.n + row;
+            let mut phase = self.r[stabilizer];
+            for (word, acc_z) in accumulator_z.iter().enumerate() {
+                phase ^= (*acc_z & self.x[stabilizer * self.words + word]).count_ones() & 1 == 1;
+            }
+            accumulator_sign ^= phase;
+            for word in 0..self.words {
+                accumulator_x[word] ^= self.x[stabilizer * self.words + word];
+                accumulator_z[word] ^= self.z[stabilizer * self.words + word];
             }
         }
-        let mut target = vec![0u64; 2 * words];
-        let (target_word, target_mask) = component_bit(n + a, n, words);
-        target[target_word] |= target_mask;
-        let mut combination = vec![0u64; words];
-        for index in 0..2 * n {
-            let (word, mask) = component_bit(index, n, words);
-            if target[word] & mask != 0 {
-                match &basis[index] {
-                    Some((pivot_vec, pivot_comb)) => {
-                        xor_into(&mut target, pivot_vec);
-                        xor_into(&mut combination, pivot_comb);
-                    }
-                    None => return Err(RuntimeError::internal(
-                        "stabilizer state is not maximal; deterministic outcome cannot be resolved",
-                    )),
-                }
-            }
-        }
-        if target.iter().any(|w| *w != 0) {
+        if accumulator_x.iter().any(|word| *word != 0)
+            || accumulator_z.iter().any(|word| *word != 0)
+        {
             return Err(RuntimeError::internal(
-                "Z measurement is not contained in the stabilizer group",
+                "deterministic measurement resolver did not produce a scalar",
             ));
         }
-        let mut outcome = false;
-        for (j, row) in self.rows.iter().enumerate() {
-            if combination[j / 64] & (1u64 << (j % 64)) != 0 {
-                outcome ^= row.r;
-            }
-        }
-        Ok(outcome)
+        Ok(accumulator_sign)
     }
 
     pub fn reset(&mut self, a: usize, rng: &mut Rng) -> Result<()> {
@@ -244,34 +304,113 @@ impl StabilizerState {
     }
 }
 
-fn pack_into(bits: &[bool], out: &mut [u64]) {
-    for (i, bit) in bits.iter().enumerate() {
-        if *bit {
-            out[i / 64] |= 1u64 << (i % 64);
+fn xor_matrix_rows(matrix: &mut [u64], target: usize, source: usize, words: usize) {
+    let target_start = target * words;
+    let source_start = source * words;
+    if target_start < source_start {
+        let (left, right) = matrix.split_at_mut(source_start);
+        xor_bits(
+            &mut left[target_start..target_start + words],
+            &right[..words],
+        );
+    } else {
+        let (left, right) = matrix.split_at_mut(target_start);
+        xor_bits(
+            &mut right[..words],
+            &left[source_start..source_start + words],
+        );
+    }
+}
+
+fn xor_bits(target: &mut [u64], source: &[u64]) {
+    for (left, right) in target.iter_mut().zip(source) {
+        *left ^= *right;
+    }
+}
+
+fn sample_counts(circuit: &Circuit, shots: u64, seed: u64, cancel: &CancelToken) -> Result<Counts> {
+    let mut rng = Rng::from_seed(seed);
+    let mut counts: BTreeMap<String, u64> = BTreeMap::new();
+    if let Some(_terminal) = terminal_measurement_map(circuit) {
+        // The unitary Clifford state is identical for every shot. Terminal
+        // measurements commute in distribution, so clone the prepared tableau
+        // instead of replaying the whole circuit per shot. RNG consumption is
+        // unchanged: gates consume no randomness and measurement order is kept.
+        let mut base = StabilizerState::new_zero(circuit.qubits);
+        for instruction in &circuit.instructions {
+            match &instruction.op {
+                Op::Gate { gate, targets, .. } => base.apply_gate(*gate, targets)?,
+                Op::Barrier { .. } => {}
+                Op::Measure { .. } => {}
+                Op::Reset { .. } | Op::If { .. } => {
+                    return Err(RuntimeError::internal(
+                        "terminal sampling invariant violated while preparing tableau",
+                    ))
+                }
+            }
+        }
+        for _ in 0..shots {
+            if cancel.is_cancelled() {
+                return Err(RuntimeError::cancelled("execution cancelled"));
+            }
+            let mut state = base.clone();
+            let mut clbits = vec![false; circuit.clbits];
+            for instruction in &circuit.instructions {
+                if let Op::Measure { qubit, clbit } = &instruction.op {
+                    let outcome = state.measure_z(*qubit, &mut rng)?;
+                    *clbits
+                        .get_mut(*clbit)
+                        .ok_or_else(|| RuntimeError::invalid("measurement clbit out of range"))? =
+                        outcome;
+                }
+            }
+            let key = format_bitstring(&clbits, circuit.clbits);
+            *counts.entry(key).or_insert(0) += 1;
+        }
+    } else {
+        for _ in 0..shots {
+            if cancel.is_cancelled() {
+                return Err(RuntimeError::cancelled("execution cancelled"));
+            }
+            let mut state = StabilizerState::new_zero(circuit.qubits);
+            let mut clbits = vec![false; circuit.clbits];
+            for instruction in &circuit.instructions {
+                apply_stabilizer_op(&mut state, &instruction.op, &mut clbits, &mut rng)?;
+            }
+            let key = format_bitstring(&clbits, circuit.clbits);
+            *counts.entry(key).or_insert(0) += 1;
         }
     }
+    Counts::new(circuit.clbits, shots, counts)
 }
 
-/// Map a dense component index `0..2n` (x bits then z bits) to its packed
-/// word/bit location. The two halves are padded to whole u64 words.
-fn component_bit(index: usize, n: usize, words: usize) -> (usize, u64) {
-    if index < n {
-        (index / 64, 1u64 << (index % 64))
-    } else {
-        let i = index - n;
-        (words + i / 64, 1u64 << (i % 64))
+#[cfg(test)]
+fn sample_trajectory_replay(
+    circuit: &Circuit,
+    shots: u64,
+    seed: u64,
+    cancel: &CancelToken,
+) -> Result<Counts> {
+    let mut rng = Rng::from_seed(seed);
+    let mut counts: BTreeMap<String, u64> = BTreeMap::new();
+    for _ in 0..shots {
+        if cancel.is_cancelled() {
+            return Err(RuntimeError::cancelled("execution cancelled"));
+        }
+        let mut state = StabilizerState::new_zero(circuit.qubits);
+        let mut clbits = vec![false; circuit.clbits];
+        for instruction in &circuit.instructions {
+            apply_stabilizer_op(&mut state, &instruction.op, &mut clbits, &mut rng)?;
+        }
+        let key = format_bitstring(&clbits, circuit.clbits);
+        *counts.entry(key).or_insert(0) += 1;
     }
-}
-
-fn xor_into(target: &mut [u64], source: &[u64]) {
-    for (a, b) in target.iter_mut().zip(source) {
-        *a ^= *b;
-    }
+    Counts::new(circuit.clbits, shots, counts)
 }
 
 /// Sample counts from a Clifford circuit. Measurement, reset and one-bit
-/// classical control are executed per shot; terminal sampling optimizations are
-/// deliberately not used here unless semantics are proven equivalent.
+/// classical control are executed per shot; terminal-only measurement circuits
+/// use the proven-equivalent tableau-clone fast path.
 pub fn sample_stabilizer(
     circuit: &Circuit,
     shots: u64,
@@ -304,21 +443,7 @@ pub fn sample_stabilizer(
     for instruction in &circuit.instructions {
         ensure_clifford_op(&instruction.op)?;
     }
-    let mut rng = Rng::from_seed(seed);
-    let mut counts: BTreeMap<String, u64> = BTreeMap::new();
-    for _ in 0..shots {
-        if cancel.is_cancelled() {
-            return Err(RuntimeError::cancelled("execution cancelled"));
-        }
-        let mut state = StabilizerState::new_zero(circuit.qubits);
-        let mut clbits = vec![false; circuit.clbits];
-        for instruction in &circuit.instructions {
-            apply_stabilizer_op(&mut state, &instruction.op, &mut clbits, &mut rng)?;
-        }
-        let key = format_bitstring(&clbits, circuit.clbits);
-        *counts.entry(key).or_insert(0) += 1;
-    }
-    Counts::new(circuit.clbits, shots, counts)
+    sample_counts(circuit, shots, seed, cancel)
 }
 
 fn ensure_clifford_op(op: &Op) -> Result<()> {
@@ -384,10 +509,18 @@ pub fn sample_clifford(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use qrt_core::Circuit;
+    use qrt_core::{Circuit, ErrorKind};
 
     fn limits() -> Limits {
         Limits::default()
+    }
+
+    fn wide_limits(n: usize) -> Limits {
+        Limits {
+            max_qubits: n,
+            max_clbits: n,
+            ..Limits::default()
+        }
     }
 
     fn bell() -> Circuit {
@@ -396,6 +529,16 @@ mod tests {
         c.add_gate(Gate::Cx, &[0, 1]).unwrap();
         c.measure(0, 0).unwrap();
         c.measure(1, 1).unwrap();
+        c
+    }
+
+    fn ghz(n: usize) -> Circuit {
+        let mut c = Circuit::new(n, n);
+        c.add_gate(Gate::H, &[0]).unwrap();
+        for q in 1..n {
+            c.add_gate(Gate::Cx, &[q - 1, q]).unwrap();
+        }
+        c.measure_all().unwrap();
         c
     }
 
@@ -424,12 +567,7 @@ mod tests {
     #[test]
     fn ghz_hundred_qubits_is_analytically_verifiable() {
         let n = 100;
-        let mut c = Circuit::new(n, n);
-        c.add_gate(Gate::H, &[0]).unwrap();
-        for q in 1..n {
-            c.add_gate(Gate::Cx, &[q - 1, q]).unwrap();
-        }
-        c.measure_all().unwrap();
+        let c = ghz(n);
         let counts = sample_stabilizer(&c, 4, 11, &limits(), &CancelToken::new()).unwrap();
         let zeros = "0".repeat(n);
         let ones = "1".repeat(n);
@@ -442,12 +580,30 @@ mod tests {
     }
 
     #[test]
+    fn ghz_500_and_1000_qubits_are_tractable() {
+        for n in [500usize, 1000] {
+            let c = ghz(n);
+            let counts =
+                sample_stabilizer(&c, 2, 17, &wide_limits(n), &CancelToken::new()).unwrap();
+            let zeros = "0".repeat(n);
+            let ones = "1".repeat(n);
+            assert_eq!(counts.counts.values().sum::<u64>(), 2);
+            for key in counts.counts.keys() {
+                assert!(
+                    key == &zeros || key == &ones,
+                    "unexpected {n}-qubit GHZ outcome"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn non_clifford_is_rejected() {
         let mut c = Circuit::new(1, 1);
         c.add_gate(Gate::T, &[0]).unwrap();
         c.measure(0, 0).unwrap();
         let err = sample_stabilizer(&c, 1, 1, &limits(), &CancelToken::new()).unwrap_err();
-        assert_eq!(err.kind, qrt_core::ErrorKind::Unsupported);
+        assert_eq!(err.kind, ErrorKind::Unsupported);
     }
 
     #[test]
@@ -502,5 +658,125 @@ mod tests {
         }
         tvd *= 0.5;
         assert!(tvd < 0.06, "empirical TVD {tvd} too large");
+    }
+
+    #[test]
+    fn nontrivial_clifford_signs_are_deterministic() {
+        // Each circuit prepares a computational basis state with a non-trivial
+        // Clifford phase history; the measurement outcome is analytic.
+        let circuits: [(&str, Circuit, &str); 6] = [
+            (
+                "X S",
+                {
+                    let mut c = Circuit::new(1, 1);
+                    c.add_gate(Gate::X, &[0]).unwrap();
+                    c.add_gate(Gate::S, &[0]).unwrap();
+                    c.measure(0, 0).unwrap();
+                    c
+                },
+                "1",
+            ),
+            (
+                "X Sdg",
+                {
+                    let mut c = Circuit::new(1, 1);
+                    c.add_gate(Gate::X, &[0]).unwrap();
+                    c.add_gate(Gate::Sdg, &[0]).unwrap();
+                    c.measure(0, 0).unwrap();
+                    c
+                },
+                "1",
+            ),
+            (
+                "Y",
+                {
+                    let mut c = Circuit::new(1, 1);
+                    c.add_gate(Gate::Y, &[0]).unwrap();
+                    c.measure(0, 0).unwrap();
+                    c
+                },
+                "1",
+            ),
+            (
+                "X Y",
+                {
+                    let mut c = Circuit::new(1, 1);
+                    c.add_gate(Gate::X, &[0]).unwrap();
+                    c.add_gate(Gate::Y, &[0]).unwrap();
+                    c.measure(0, 0).unwrap();
+                    c
+                },
+                "0",
+            ),
+            (
+                "H Z H",
+                {
+                    let mut c = Circuit::new(1, 1);
+                    c.add_gate(Gate::H, &[0]).unwrap();
+                    c.add_gate(Gate::Z, &[0]).unwrap();
+                    c.add_gate(Gate::H, &[0]).unwrap();
+                    c.measure(0, 0).unwrap();
+                    c
+                },
+                "1",
+            ),
+            (
+                "H S S H",
+                {
+                    let mut c = Circuit::new(1, 1);
+                    c.add_gate(Gate::H, &[0]).unwrap();
+                    c.add_gate(Gate::S, &[0]).unwrap();
+                    c.add_gate(Gate::S, &[0]).unwrap();
+                    c.add_gate(Gate::H, &[0]).unwrap();
+                    c.measure(0, 0).unwrap();
+                    c
+                },
+                "1",
+            ),
+        ];
+        for (label, circuit, expected) in circuits {
+            let counts =
+                sample_stabilizer(&circuit, 64, 3, &limits(), &CancelToken::new()).unwrap();
+            assert_eq!(
+                counts.counts.get(expected),
+                Some(&64),
+                "{label} expected deterministic outcome {expected}, got {:?}",
+                counts.counts
+            );
+        }
+    }
+
+    #[test]
+    fn terminal_fast_path_matches_trajectory_replay_exactly() {
+        let mut random = Circuit::new(4, 4);
+        random.add_gate(Gate::H, &[0]).unwrap();
+        random.add_gate(Gate::S, &[2]).unwrap();
+        random.add_gate(Gate::Cx, &[0, 3]).unwrap();
+        random.add_gate(Gate::Cz, &[2, 1]).unwrap();
+        random.add_gate(Gate::Swap, &[0, 1]).unwrap();
+        random.add_gate(Gate::Sdg, &[3]).unwrap();
+        random.add_gate(Gate::Y, &[1]).unwrap();
+        random.measure_all().unwrap();
+        let circuits = [bell(), ghz(7), random];
+        for (index, circuit) in circuits.iter().enumerate() {
+            for seed in [0u64, 1, 42, 999] {
+                let fast =
+                    sample_stabilizer(circuit, 256, seed, &limits(), &CancelToken::new()).unwrap();
+                let replay =
+                    sample_trajectory_replay(circuit, 256, seed, &CancelToken::new()).unwrap();
+                assert_eq!(
+                    fast.counts, replay.counts,
+                    "terminal fast path differs for circuit {index} seed {seed}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn cancellation_is_observed_for_stabilizer_sampling() {
+        let token = CancelToken::new();
+        token.cancel();
+        let err = sample_stabilizer(&bell(), 10, 1, &limits(), &token).unwrap_err();
+        assert_eq!(err.kind, ErrorKind::Cancelled);
     }
 }

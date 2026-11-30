@@ -1,4 +1,6 @@
+mod auth;
 mod bench;
+mod features;
 mod qir;
 mod server;
 
@@ -12,6 +14,7 @@ use serde_json::{json, Value};
 
 use qrt_core::{Circuit, ExecutionResult, Limits, PauliSum, Result, RuntimeError};
 use qrt_engine::executor::{JobService, ServiceConfig};
+use qrt_engine::providers::{self, ProviderAuthorization, ProviderRunOptions};
 use qrt_engine::request::{
     BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy, ExecutionPolicy,
     ExecutionRequest, PlanObjective,
@@ -22,7 +25,7 @@ use qrt_engine::QrtRuntime;
 #[command(
     name = "qrt",
     version,
-    about = "QRT — local quantum runtime with explainable planning and typed results",
+    about = "QRT - local quantum runtime with explainable planning and typed results",
     disable_help_subcommand = true
 )]
 struct Cli {
@@ -45,6 +48,10 @@ struct Cli {
 enum Commands {
     /// Capability and environment diagnostics; never prints secrets
     Doctor,
+    /// Stable API/runtime/IR version information
+    Version,
+    /// Canonical feature discovery shared by CLI, SDK and HTTP
+    Features,
     /// List discovered backends and optional capabilities
     Backends {
         #[command(subcommand)]
@@ -70,7 +77,12 @@ enum Commands {
         #[arg(long, default_value = "artifacts/benchmarks/quick.json")]
         output: PathBuf,
     },
-    /// Start the local HTTP service (loopback by default)
+    /// Provider discovery, planning, offline execution and gated submission
+    Provider {
+        #[command(subcommand)]
+        command: ProviderCommand,
+    },
+    /// Start the local HTTP service (loopback single-user by default)
     Serve {
         #[arg(long, default_value = "127.0.0.1:8080")]
         listen: String,
@@ -82,9 +94,33 @@ enum Commands {
         max_memory_mb: u64,
         #[arg(
             long,
-            help = "Allow non-loopback binding only with QRT_SERVER_TOKEN set"
+            help = "Allow non-loopback binding only together with explicit TLS and auth configuration"
         )]
         allow_remote: bool,
+        #[arg(long, value_name = "PATH", help = "PEM server certificate chain")]
+        tls_cert: Option<PathBuf>,
+        #[arg(long, value_name = "PATH", help = "PEM server private key")]
+        tls_key: Option<PathBuf>,
+        #[arg(
+            long,
+            value_name = "PATH",
+            help = "Versioned multi-user auth config; requires TLS"
+        )]
+        auth_config: Option<PathBuf>,
+        #[arg(
+            long,
+            value_name = "PATH",
+            help = "Directory for tenant ownership sidecar state"
+        )]
+        state_dir: Option<PathBuf>,
+        #[arg(long, default_value_t = 32, help = "Maximum concurrent connections")]
+        max_connections: usize,
+        #[arg(
+            long,
+            default_value_t = 10,
+            help = "Per-connection I/O timeout seconds"
+        )]
+        io_timeout_seconds: u64,
     },
     /// Internal oracle batch driver (not part of the public CLI contract)
     #[command(hide = true)]
@@ -119,8 +155,10 @@ struct QasmCommand {
 
 #[derive(Debug, Args, Clone)]
 struct PolicyCommand {
-    #[arg(long, default_value = "simulation")]
-    mode: String,
+    #[arg(long, value_name = "PATH", help = "JSON ExecutionPolicy document")]
+    policy: Option<PathBuf>,
+    #[arg(long)]
+    mode: Option<String>,
     #[arg(long, default_value = "auto")]
     backend: String,
     #[arg(long)]
@@ -133,16 +171,15 @@ struct PolicyCommand {
     max_shots: Option<u64>,
     #[arg(
         long,
-        default_value = "0",
-        help = "Exact decimal USD cap for provider spend"
+        help = "Exact decimal USD cap for provider spend (default from policy file or 0)"
     )]
-    max_provider_cost_usd: String,
+    max_provider_cost_usd: Option<String>,
     #[arg(long)]
     allow_approximation: bool,
     #[arg(long = "backend-option", value_name = "KEY=VALUE")]
     backend_options: Vec<String>,
-    #[arg(long, default_value = "min-time")]
-    objective: String,
+    #[arg(long)]
+    objective: Option<String>,
 }
 
 #[derive(Debug, Args)]
@@ -203,6 +240,73 @@ enum JobsCommand {
     },
 }
 
+#[derive(Debug, Subcommand)]
+enum ProviderCommand {
+    /// Offline provider SDK/configuration status; never reads credential values
+    Doctor(ProviderDoctorArgs),
+    /// Dry-run provider ISA lowering against a local target/device fixture
+    Plan(ProviderWorkArgs),
+    /// Execute an explicit offline fixture simulation (never hardware)
+    RunOffline(ProviderWorkArgs),
+    /// Gated live submission; dry-run unless --arm-live and authorization are supplied
+    Submit(ProviderSubmitArgs),
+}
+
+#[derive(Debug, Args)]
+struct ProviderDoctorArgs {
+    #[arg(long)]
+    provider: Option<String>,
+    #[arg(long, value_name = "PATH")]
+    config: Option<PathBuf>,
+}
+
+#[derive(Debug, Args)]
+struct ProviderWorkArgs {
+    #[command(flatten)]
+    qasm: QasmCommand,
+    #[arg(long)]
+    provider: String,
+    #[arg(long, value_name = "PATH")]
+    config: Option<PathBuf>,
+    #[arg(long, value_name = "PATH")]
+    offline_fixture: Option<PathBuf>,
+    #[arg(long, default_value_t = 1024)]
+    shots: u64,
+    #[arg(long)]
+    seed: Option<u64>,
+    #[arg(long, default_value = "0")]
+    max_cost: String,
+}
+
+#[derive(Debug, Args)]
+struct ProviderSubmitArgs {
+    #[command(flatten)]
+    qasm: QasmCommand,
+    #[arg(long)]
+    provider: String,
+    #[arg(long, value_name = "PATH")]
+    config: Option<PathBuf>,
+    #[arg(long, value_name = "PATH")]
+    offline_fixture: Option<PathBuf>,
+    #[arg(long, default_value_t = 1024)]
+    shots: u64,
+    #[arg(long)]
+    seed: Option<u64>,
+    #[arg(long, value_name = "PATH")]
+    authorization: Option<PathBuf>,
+    #[arg(long, value_name = "PATH")]
+    state_dir: Option<PathBuf>,
+    #[arg(long)]
+    device: Option<String>,
+    #[arg(long, default_value = "0")]
+    max_cost: String,
+    #[arg(
+        long,
+        help = "Explicitly arm a live paid submission; without this flag submit is a dry run"
+    )]
+    arm_live: bool,
+}
+
 struct CommandOutput {
     human: String,
     json: Value,
@@ -253,6 +357,8 @@ fn main() {
 fn dispatch(cli: &Cli) -> Result<CommandOutput> {
     match &cli.command {
         Commands::Doctor => cmd_doctor(cli),
+        Commands::Version => cmd_version(),
+        Commands::Features => cmd_features(cli),
         Commands::Backends { command } => match command {
             BackendsCommand::List => cmd_backends(cli),
         },
@@ -261,6 +367,7 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
         Commands::Run(cmd) => cmd_run(cli, cmd),
         Commands::Estimate(cmd) => cmd_estimate(cli, cmd),
         Commands::Jobs { command } => cmd_jobs(cli, command),
+        Commands::Provider { command } => cmd_provider(command),
         Commands::Benchmark { suite, output } => bench::run(cli.json, suite, output),
         Commands::OracleStatevectors { input } => cmd_oracle_statevectors(input),
         Commands::OracleCounts { input } => cmd_oracle_counts(input),
@@ -270,6 +377,12 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
             queue_capacity,
             max_memory_mb,
             allow_remote,
+            tls_cert,
+            tls_key,
+            auth_config,
+            state_dir,
+            max_connections,
+            io_timeout_seconds,
         } => {
             let runtime = load_runtime(cli)?;
             let config = ServiceConfig {
@@ -281,7 +394,18 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
                 max_cost_microusd: 0,
             };
             let service = JobService::new(Arc::new(runtime), config)?;
-            server::serve(service, listen, *allow_remote, cli.json)
+            let options = server::ServerOptions {
+                listen: listen.clone(),
+                allow_remote: *allow_remote,
+                tls_cert: tls_cert.clone(),
+                tls_key: tls_key.clone(),
+                auth_config: auth_config.clone(),
+                state_dir: state_dir.clone(),
+                max_connections: *max_connections,
+                io_timeout_seconds: *io_timeout_seconds,
+                json_output: cli.json,
+            };
+            server::serve(service, options)
         }
     }
 }
@@ -403,43 +527,77 @@ fn parse_usd_micros(text: &str) -> Result<u64> {
         .ok_or_else(|| RuntimeError::budget("provider cost cap overflows micro-USD"))
 }
 
+fn load_policy_file(path: &PathBuf) -> Result<ExecutionPolicy> {
+    let metadata = std::fs::metadata(path)?;
+    if metadata.len() > 1024 * 1024 {
+        return Err(RuntimeError::budget(
+            "policy file exceeds the 1 MiB configuration limit",
+        ));
+    }
+    let text = std::fs::read_to_string(path)?;
+    let mut value: serde_json::Value = serde_json::from_str(&text)?;
+    if let Some(objective) = value
+        .as_object_mut()
+        .and_then(|object| object.get_mut("objective"))
+    {
+        if let Some(text) = objective.as_str() {
+            let normalized = text.replace('-', "_");
+            *objective = serde_json::Value::String(normalized);
+        }
+    }
+    let policy: ExecutionPolicy = serde_json::from_value(value)?;
+    policy.validate()?;
+    Ok(policy)
+}
+
 fn build_policy(args: &PolicyCommand) -> Result<ExecutionPolicy> {
-    let mode = match args.mode.as_str() {
-        "simulation" => ExecutionModePolicy::Simulation,
-        "hardware" => ExecutionModePolicy::Hardware,
-        "either" => ExecutionModePolicy::Either,
-        other => {
-            return Err(RuntimeError::invalid(format!(
-                "unknown mode '{other}'; expected simulation, hardware or either"
-            )))
-        }
+    let mut policy = match &args.policy {
+        Some(path) => load_policy_file(path)?,
+        None => ExecutionPolicy::default(),
     };
-    let objective = match args.objective.as_str() {
-        "min-time" | "time" => PlanObjective::MinTime,
-        "min-cost" | "cost" => PlanObjective::MinCost,
-        other => {
-            return Err(RuntimeError::invalid(format!(
-                "unknown objective '{other}'; expected min-time or min-cost"
-            )))
-        }
-    };
-    let max_memory = match args.max_memory_mb {
-        Some(mb) => Some(
+    if let Some(mode) = &args.mode {
+        policy.mode = match mode.as_str() {
+            "simulation" => ExecutionModePolicy::Simulation,
+            "hardware" => ExecutionModePolicy::Hardware,
+            "either" => ExecutionModePolicy::Either,
+            other => {
+                return Err(RuntimeError::invalid(format!(
+                    "unknown mode '{other}'; expected simulation, hardware or either"
+                )))
+            }
+        };
+    }
+    if let Some(objective) = &args.objective {
+        policy.objective = match objective.as_str() {
+            "min-time" | "time" => PlanObjective::MinTime,
+            "min-cost" | "cost" => PlanObjective::MinCost,
+            other => {
+                return Err(RuntimeError::invalid(format!(
+                    "unknown objective '{other}'; expected min-time or min-cost"
+                )))
+            }
+        };
+    }
+    if let Some(mb) = args.max_memory_mb {
+        policy.max_memory_bytes = Some(
             mb.checked_mul(1024 * 1024)
                 .ok_or_else(|| RuntimeError::budget("max memory is too large"))?,
-        ),
-        None => None,
-    };
-    Ok(ExecutionPolicy {
-        mode,
-        backend_allowlist: Vec::new(),
-        max_wall_seconds: args.max_wall_seconds,
-        max_memory_bytes: max_memory,
-        max_shots: args.max_shots,
-        max_provider_cost_microusd: Some(parse_usd_micros(&args.max_provider_cost_usd)?),
-        allow_approximation: args.allow_approximation,
-        objective,
-    })
+        );
+    }
+    if args.max_wall_seconds.is_some() {
+        policy.max_wall_seconds = args.max_wall_seconds;
+    }
+    if args.max_shots.is_some() {
+        policy.max_shots = args.max_shots;
+    }
+    if let Some(cost) = &args.max_provider_cost_usd {
+        policy.max_provider_cost_microusd = Some(parse_usd_micros(cost)?);
+    }
+    if args.allow_approximation {
+        policy.allow_approximation = true;
+    }
+    policy.validate()?;
+    Ok(policy)
 }
 
 fn build_request(
@@ -527,7 +685,7 @@ fn cmd_doctor(cli: &Cli) -> Result<CommandOutput> {
     }
     for optional in &report.optional_capabilities {
         human.push_str(&format!(
-            "optional {:<20} {} — {}\n",
+            "optional {:<20} {} - {}\n",
             optional.id,
             if optional.available {
                 "available"
@@ -543,13 +701,137 @@ fn cmd_doctor(cli: &Cli) -> Result<CommandOutput> {
     Ok(CommandOutput { human, json: value })
 }
 
+fn cmd_version() -> Result<CommandOutput> {
+    let value = features::version_report();
+    let human = format!(
+        "qrt {}\nIR {}\napi {}\ncli envelope {}\nhttp envelope {}\n",
+        value["runtime_version"].as_str().unwrap_or("?"),
+        value["ir_version"].as_u64().unwrap_or(0),
+        value["api_version"].as_str().unwrap_or("?"),
+        value["cli_envelope_schema"].as_str().unwrap_or("?"),
+        value["http_envelope_schema"].as_str().unwrap_or("?"),
+    );
+    Ok(CommandOutput { human, json: value })
+}
+
+fn cmd_features(cli: &Cli) -> Result<CommandOutput> {
+    let runtime = load_runtime(cli)?;
+    let value = features::feature_report(&runtime);
+    let mut human = String::new();
+    human.push_str(&format!(
+        "features api={} runtime={} ir={}\n",
+        value["api_version"].as_str().unwrap_or("?"),
+        value["runtime_version"].as_str().unwrap_or("?"),
+        value["ir_version"].as_u64().unwrap_or(0)
+    ));
+    if let Some(methods) = value["methods"].as_object() {
+        human.push_str(&format!(
+            "methods: {}\n",
+            methods
+                .iter()
+                .map(|(name, available)| format!(
+                    "{name}={}",
+                    if available.as_bool().unwrap_or(false) {
+                        "yes"
+                    } else {
+                        "no"
+                    }
+                ))
+                .collect::<Vec<_>>()
+                .join(" ")
+        ));
+    }
+    if let Some(qir) = value["inputs"]["qir"].as_object() {
+        human.push_str(&format!(
+            "qir: {} ({})\n",
+            if qir
+                .get("supported")
+                .and_then(Value::as_bool)
+                .unwrap_or(false)
+            {
+                "available"
+            } else {
+                "unavailable"
+            },
+            qir.get("detail").and_then(Value::as_str).unwrap_or("")
+        ));
+    }
+    for backend in value["backends"].as_array().cloned().unwrap_or_default() {
+        human.push_str(&format!(
+            "backend {:<22} {} methods={}\n",
+            backend["id"].as_str().unwrap_or("?"),
+            if backend["available"].as_bool().unwrap_or(false) {
+                "available"
+            } else {
+                "unavailable"
+            },
+            backend["methods"]
+                .as_array()
+                .map(|items| items
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .collect::<Vec<_>>()
+                    .join(","))
+                .unwrap_or_default()
+        ));
+    }
+    human.push_str(&format!(
+        "external execution default: {}\n",
+        if value["external_execution"]["enabled_by_default"]
+            .as_bool()
+            .unwrap_or(true)
+        {
+            "enabled"
+        } else {
+            "disabled"
+        }
+    ));
+    let _ = cli;
+    Ok(CommandOutput { human, json: value })
+}
+
 fn cmd_backends(cli: &Cli) -> Result<CommandOutput> {
-    let runtime = QrtRuntime::new(Limits::default())?;
+    let limits = Limits::default();
+    let runtime = QrtRuntime::new(limits)?;
     let backends = runtime.backends();
     let optional = qrt_engine::discover_optional();
+    let (provider_entries, provider_note) =
+        match providers::configured_registry(&limits, qrt_engine::now_unix(), None) {
+            Ok(configured) => {
+                let entries: Vec<Value> = configured
+                    .registry
+                    .list()
+                    .iter()
+                    .filter(|backend| backend.capabilities().id.starts_with("provider-"))
+                    .map(|backend| {
+                        let availability = backend.availability();
+                        json!({
+                            "id": backend.capabilities().id,
+                            "available": availability.available,
+                            "reason": availability.reason,
+                            "capabilities": backend.capabilities()
+                        })
+                    })
+                    .collect();
+                (entries, None)
+            }
+            Err(error) => (
+                Vec::new(),
+                Some(format!(
+                    "configured provider registry unavailable: {} ({})",
+                    error.message,
+                    error
+                        .details
+                        .get("provider_code")
+                        .map(String::as_str)
+                        .unwrap_or("NO_CONFIG")
+                )),
+            ),
+        };
     let value = json!({
         "backends": backends,
-        "optional": optional
+        "optional": optional,
+        "providers": provider_entries
     });
     let mut human = String::new();
     for backend in &backends {
@@ -579,6 +861,20 @@ fn cmd_backends(cli: &Cli) -> Result<CommandOutput> {
     }
     for entry in &optional {
         human.push_str(&format!("{:<20} unavailable  {}\n", entry.id, entry.detail));
+    }
+    for entry in &provider_entries {
+        human.push_str(&format!(
+            "{:<20} {}  configured offline provider; live submission requires explicit arming\n",
+            entry["id"].as_str().unwrap_or("provider"),
+            if entry["available"].as_bool().unwrap_or(false) {
+                "available"
+            } else {
+                "unavailable"
+            }
+        ));
+    }
+    if let Some(note) = provider_note {
+        human.push_str(&format!("note: {note}\n"));
     }
     let _ = cli;
     Ok(CommandOutput { human, json: value })
@@ -647,6 +943,7 @@ fn cmd_plan(cli: &Cli, cmd: &PlanCommand) -> Result<CommandOutput> {
         "plan": plan_value,
         "plan_hash": prepared.plan_hash,
         "compiled_hash": prepared.plan.compiled_hash,
+        "explanation": prepared.plan.decision_reason,
         "compilation": prepared.compiled.steps
     });
     let mut human = String::new();
@@ -900,6 +1197,232 @@ fn cmd_oracle_statevectors(input: &PathBuf) -> Result<CommandOutput> {
     })
 }
 
+fn load_provider_circuit(cmd: &QasmCommand, limits: &Limits) -> Result<Circuit> {
+    let mut circuit = load_circuit(cmd, limits)?;
+    if !cmd.params.is_empty() {
+        let bindings = parse_params(&cmd.params)?;
+        circuit = circuit.bind(&bindings)?;
+    }
+    Ok(circuit)
+}
+
+fn require_provider_config(path: Option<&std::path::Path>) -> Result<PathBuf> {
+    providers::resolve_config_path(path)?.ok_or_else(|| {
+        RuntimeError::backend_unavailable(
+            "provider configuration is missing; create .qrt/providers.json or pass --config",
+        )
+        .with_detail("provider_code", "NOT_CONFIGURED")
+    })
+}
+
+fn provider_options(args: &ProviderWorkArgs, allow_unknown: bool) -> Result<ProviderRunOptions> {
+    Ok(ProviderRunOptions {
+        fixture: args.offline_fixture.clone(),
+        max_cost_microusd: Some(parse_usd_micros(&args.max_cost)?),
+        allow_unknown_cost: allow_unknown,
+        max_quote_age_seconds: None,
+    })
+}
+
+fn cmd_provider(command: &ProviderCommand) -> Result<CommandOutput> {
+    match command {
+        ProviderCommand::Doctor(args) => {
+            let statuses = providers::provider_statuses(args.config.as_deref())?;
+            let selected: Vec<_> = match &args.provider {
+                Some(id) => {
+                    if let Some(status) = statuses.iter().find(|status| &status.id == id) {
+                        vec![status.clone()]
+                    } else {
+                        return Err(RuntimeError::invalid(format!(
+                            "unknown provider '{id}'; expected ibm-quantum or aws-braket"
+                        )));
+                    }
+                }
+                None => statuses,
+            };
+            let value = serde_json::to_value(&selected)?;
+            let mut human = String::new();
+            for status in &selected {
+                human.push_str(&format!(
+                    "{:<12} {:<28} sdk_installed={} configured={} live_configured={} credential_present={}\n",
+                    status.id,
+                    status.state,
+                    status.sdk_installed,
+                    status.configured,
+                    status.live_configured,
+                    status.credential_present
+                ));
+                human.push_str(&format!("  {}\n", status.detail));
+                if let Some(fixture) = &status.offline_fixture {
+                    human.push_str(&format!("  offline fixture: {fixture}\n"));
+                }
+                if !status.sdk_versions.is_empty() {
+                    human.push_str(&format!(
+                        "  sdk: {}\n",
+                        status
+                            .sdk_versions
+                            .iter()
+                            .map(|(name, version)| format!("{name}={version}"))
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    ));
+                }
+            }
+            Ok(CommandOutput { human, json: value })
+        }
+        ProviderCommand::Plan(args) => {
+            let config_path = require_provider_config(args.config.as_deref())?;
+            let limits = Limits::default();
+            let circuit = load_provider_circuit(&args.qasm, &limits)?;
+            let options = provider_options(args, true)?;
+            let value = providers::plan_provider(
+                &config_path,
+                &args.provider,
+                &circuit,
+                args.shots,
+                args.seed.unwrap_or(0),
+                &options,
+            )?;
+            let mut human = String::new();
+            human.push_str(&format!(
+                "provider plan: provider={} device={} kind={} execution={}\n",
+                value
+                    .get("provider")
+                    .and_then(Value::as_str)
+                    .unwrap_or(&args.provider),
+                value.get("device").and_then(Value::as_str).unwrap_or("?"),
+                value
+                    .get("device_kind")
+                    .and_then(Value::as_str)
+                    .unwrap_or("?"),
+                value
+                    .get("execution")
+                    .and_then(Value::as_str)
+                    .unwrap_or("?")
+            ));
+            if let Some(cost) = value.get("cost") {
+                human.push_str(&format!(
+                    "cost: status={} estimated={} reservation={} (not an invoice)\n",
+                    cost.get("status").and_then(Value::as_str).unwrap_or("?"),
+                    cost.get("estimated_microusd")
+                        .map(|v| v.to_string())
+                        .unwrap_or_else(|| "unknown".to_string()),
+                    cost.get("reservation_microusd")
+                        .map(|v| v.to_string())
+                        .unwrap_or_else(|| "0".to_string())
+                ));
+            }
+            human.push_str("no authentication or provider network call was made\n");
+            Ok(CommandOutput { human, json: value })
+        }
+        ProviderCommand::RunOffline(args) => {
+            let config_path = require_provider_config(args.config.as_deref())?;
+            let limits = Limits::default();
+            let circuit = load_provider_circuit(&args.qasm, &limits)?;
+            let options = provider_options(args, true)?;
+            let run = providers::run_offline_provider(
+                &config_path,
+                &args.provider,
+                &circuit,
+                args.shots,
+                args.seed.unwrap_or(0),
+                &options,
+            )?;
+            let value = json!({
+                "provider": run.provider,
+                "device": run.device,
+                "device_kind": run.device_kind,
+                "offline_result": run.data,
+                "outcome": run.outcome
+            });
+            let mut human = String::new();
+            human.push_str(&format!(
+                "provider offline run: {} device={} kind={} (local simulation, not hardware)\n",
+                run.provider, run.device, run.device_kind
+            ));
+            if let ExecutionResult::Counts { counts } = &run.outcome.result {
+                human.push_str(&format!("shots: {}\n", counts.shots));
+                for (bits, count) in &counts.counts {
+                    human.push_str(&format!("{bits} {count}\n"));
+                }
+            }
+            Ok(CommandOutput { human, json: value })
+        }
+        ProviderCommand::Submit(args) => {
+            let config_path = require_provider_config(args.config.as_deref())?;
+            let limits = Limits::default();
+            let circuit = load_provider_circuit(&args.qasm, &limits)?;
+            let seed = args.seed.unwrap_or(0);
+            if !args.arm_live {
+                let options = provider_options(
+                    &ProviderWorkArgs {
+                        qasm: args.qasm.clone(),
+                        provider: args.provider.clone(),
+                        config: args.config.clone(),
+                        offline_fixture: args.offline_fixture.clone(),
+                        shots: args.shots,
+                        seed: args.seed,
+                        max_cost: args.max_cost.clone(),
+                    },
+                    true,
+                )?;
+                let plan = providers::plan_provider(
+                    &config_path,
+                    &args.provider,
+                    &circuit,
+                    args.shots,
+                    seed,
+                    &options,
+                )?;
+                let value = json!({
+                    "dry_run": true,
+                    "live_calls_made": false,
+                    "provider": args.provider,
+                    "plan": plan,
+                    "note": "submission refused by default; use --arm-live with an explicit authorization file"
+                });
+                let human = format!(
+                    "provider submit dry-run: {}; no job was submitted and no authentication was attempted\nuse --arm-live with an authorization file to enable a paid live submission\n",
+                    args.provider
+                );
+                return Ok(CommandOutput { human, json: value });
+            }
+            let authorization_path = args.authorization.as_ref().ok_or_else(|| {
+                RuntimeError::security(
+                    "--arm-live requires --authorization with a versioned authorization document",
+                )
+            })?;
+            let authorization = ProviderAuthorization::load(authorization_path)?;
+            let cli_cap = parse_usd_micros(&args.max_cost)?;
+            if cli_cap > authorization.max_cost_microusd {
+                return Err(RuntimeError::budget(
+                    "--max-cost exceeds the authorization ceiling",
+                ));
+            }
+            let state_dir = args
+                .state_dir
+                .clone()
+                .unwrap_or_else(|| PathBuf::from(".qrt").join("provider-attempts"));
+            let value = providers::submit_provider(
+                &config_path,
+                &args.provider,
+                &circuit,
+                args.shots,
+                seed,
+                args.offline_fixture.as_deref(),
+                args.device.as_deref(),
+                &authorization,
+                &state_dir,
+            )?;
+            let human = format!(
+                "provider live submission armed: provider={} result={}\n",
+                args.provider, value
+            );
+            Ok(CommandOutput { human, json: value })
+        }
+    }
+}
+
 fn cmd_jobs(cli: &Cli, command: &JobsCommand) -> Result<CommandOutput> {
     let runtime = load_runtime(cli)?;
     match command {
@@ -995,16 +1518,17 @@ mod tests {
     #[test]
     fn policy_parser_rejects_unknown_modes() {
         let args = PolicyCommand {
-            mode: "quantum-teleport".to_string(),
+            policy: None,
+            mode: Some("quantum-teleport".to_string()),
             backend: "auto".to_string(),
             seed: None,
             max_memory_mb: None,
             max_wall_seconds: None,
             max_shots: None,
-            max_provider_cost_usd: "0".to_string(),
+            max_provider_cost_usd: Some("0".to_string()),
             allow_approximation: false,
             backend_options: Vec::new(),
-            objective: "min-time".to_string(),
+            objective: Some("min-time".to_string()),
         };
         assert!(build_policy(&args).is_err());
     }

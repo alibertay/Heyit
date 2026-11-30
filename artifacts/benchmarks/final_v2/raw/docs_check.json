@@ -1,0 +1,1379 @@
+{
+  "ok": true,
+  "suite": "e03-docs-check",
+  "files_scanned": [
+    "docs/adr/0001-crate-layout.md",
+    "docs/adr/0002-sync-threads.md",
+    "docs/adr/0003-assembly-kernel.md",
+    "docs/adr/0004-gpu-bridge.md",
+    "docs/adr/0005-qasm-subset.md",
+    "docs/adr/README.md",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BUILD.md",
+    "docs/COMMANDS.md",
+    "docs/COMPATIBILITY.md",
+    "docs/DEPENDENCIES.md",
+    "docs/DEPLOYMENT.md",
+    "docs/EXAMPLES.md",
+    "docs/HANDOFF.md",
+    "docs/HANDOFF_V2.md",
+    "docs/HTTP_SERVICE.md",
+    "docs/LIMITATIONS.md",
+    "docs/MIGRATION_V0_1.md",
+    "docs/PROVIDERS_ONBOARDING.md",
+    "docs/QUICKSTART.md",
+    "docs/RELEASE.md",
+    "docs/reports/ADAPTIVE_RESEARCH.md",
+    "docs/reports/ADAPTIVE_SAMPLING.md",
+    "docs/reports/ADVANCED_SIM.md",
+    "docs/reports/AUDIT.md",
+    "docs/reports/BASELINE.md",
+    "docs/reports/CERTIFICATION.md",
+    "docs/reports/COMPETITIVE_CPU.md",
+    "docs/reports/CPU_PERF.md",
+    "docs/reports/DISTRIBUTED.md",
+    "docs/reports/FINAL_BENCHMARKS.md",
+    "docs/reports/GPU.md",
+    "docs/reports/NOISE_PROXY.md",
+    "docs/reports/PLANNER_EVALUATION.md",
+    "docs/reports/PROVIDERS.md",
+    "docs/reports/QIR_FEASIBILITY.md",
+    "docs/reports/RESEARCH_FINDINGS.md",
+    "docs/reports/SECURITY_AUDIT_V2.md",
+    "docs/reports/STABILIZER_PERF.md",
+    "docs/ROADMAP.md",
+    "docs/ROADMAP_V2.md",
+    "docs/SDK.md",
+    "docs/SECURITY_MODEL.md",
+    "docs/spec/BACKEND_CONTRACT.md",
+    "docs/spec/POLICY.md",
+    "docs/spec/PROVIDER_BRIDGE.md",
+    "docs/spec/PROVIDERS.md",
+    "docs/spec/QIR.md",
+    "docs/spec/RESULTS.md",
+    "docs/spec/schemas/README.md",
+    "docs/spec/SEMANTICS.md",
+    "docs/STATUS.md",
+    "docs/STATUS_V2.md",
+    "docs/TUTORIALS.md",
+    "README.md"
+  ],
+  "executed": [
+    {
+      "command": "qrt --help",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "ds:\n  doctor     Capability and environment diagnostics; never prints secrets\n  version    Stable API/runtime/IR version information\n  features   Canonical feature discovery shared by CLI, SDK and HTTP\n  backends   List discovered backends and optional capabilities\n  analyze    Parse, validate and analyze a QASM program\n  plan       Produce a pure execution plan without submitting work\n  run        Execute a QASM program and return a typed result\n  estimate   Estimate a Pauli observable expectation\n  jobs       Inspect or cancel durable jobs\n  benchmark  Run the local benchmark suite and write a JSON report\n  provider   Provider discovery, planning, offline execution and gated submission\n  serve      Start the local HTTP service (loopback single-user by default)\n\nOptions:\n      --json          Emit a stable JSON envelope\n      --store <PATH>  Durable job store path\n      --no-store      Do not use a durable job store\n  -h, --help          Print help\n  -V, --version       Print version\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt version",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "qrt 0.1.0\nIR 1\napi 1.0.0\ncli envelope qrt-cli/1\nhttp envelope qrt-server/1\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt doctor",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "70912\nbackend local-aer-mps        available (aer-mps)\nbackend local-aer-noise      available (aer-noise)\nbackend local-gpu-statevector available (cuda-statevector)\nbackend local-stabilizer     available (stabilizer)\nbackend local-statevector    available (optimized-statevector)\noptional gpu-custatevec       unavailable - CUDA driver library detected, but no cuStateVec adapter is built in this environment; GPU execution is BLOCKED_EXTERNAL/NOT_VERIFIED\noptional ibm-quantum          unavailable - IBM Quantum adapter is not implemented in this offline build and no live authorization was provided; BLOCKED_EXTERNAL\noptional aws-braket           unavailable - AWS Braket adapter is not implemented in this offline build and no live authorization was provided; BLOCKED_EXTERNAL\nnote: No GPU or live provider capability is claimed without evidence.\nnote: Doctor output contains no credentials or environment dumps.\nnote: Local simulation fees are zero; electricity and equipment costs are excluded.\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt features",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "features api=1.0.0 runtime=0.1.0 ir=1\nmethods: gpu=yes mps=yes noise=yes stabilizer=yes statevector=yes\nqir: available (pinned PyQIR bridge detected; static Base-style subset only, no JIT)\nbackend local-aer-mps          available methods=aer-mps\nbackend local-aer-noise        available methods=aer-noise\nbackend local-gpu-statevector  available methods=cuda-statevector\nbackend local-stabilizer       available methods=stabilizer\nbackend local-statevector      available methods=optimized-statevector\nexternal execution default: disabled\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.38,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt backends list",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "ble  methods=[\"aer-mps\"] results=[\"counts\"] qubits=24 shots=10000000\nlocal-aer-noise      available  methods=[\"aer-noise\"] results=[\"counts\"] qubits=20 shots=10000000\nlocal-gpu-statevector available  methods=[\"cuda-statevector\"] results=[\"counts\", \"state_vector\"] qubits=24 shots=10000000\nlocal-stabilizer     available  methods=[\"stabilizer\"] results=[\"counts\"] qubits=256 shots=10000000\nlocal-statevector    available  methods=[\"optimized-statevector\"] results=[\"counts\", \"expectation\", \"state_vector\"] qubits=23 shots=10000000\ngpu-custatevec       unavailable  CUDA driver library detected, but no cuStateVec adapter is built in this environment; GPU execution is BLOCKED_EXTERNAL/NOT_VERIFIED\nibm-quantum          unavailable  IBM Quantum adapter is not implemented in this offline build and no live authorization was provided; BLOCKED_EXTERNAL\naws-braket           unavailable  AWS Braket adapter is not implemented in this offline build and no live authorization was provided; BLOCKED_EXTERNAL\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt analyze examples/bell.qasm",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "2 qubits, 2 clbits, 4 instructions, depth 3\ngates: 2 (1q 1, 2q 1), measurements 2, resets 0, conditionals 0\nclifford=true parameterized=false mid_circuit_measurement=false\nmethods: stabilizer, statevector\ninput hash: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt plan examples/bell.qasm --shots 100 --seed 1",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "plan a71b7cb225abef69cb8f13bb1cf6d98a9f671492d66102ab86b219f121c2a221: backend=local-statevector method=optimized-statevector mode=ideal_simulation\nreason: selected 'local-statevector' (method optimized-statevector) under MinTime objective; requested backend 'auto'; 1 eligible alternative(s); hard constraints checked before scoring\nestimate: cpu=0.001002s queue=Some(0.0)s cost=Some(0) micro-USD memory=65664 bytes shots=100\nreservation: wall=2 ms cost=0 micro-USD\ncompilation: no changes\nexpires: 2026-11-30T09:07:42Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt run examples/bell.qasm --shots 100 --seed 1",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job: job-481fd8e853687150\nbackend: local-statevector (simulator)\nseed: Some(1)\nplan: d94007cc203a1d4a0db9f26ee80d7c4376e7838637c73c150429bd591b2f6847\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 100\n00 43\n11 57\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(5568015264049655268)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt jobs list --limit 5",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job-481fd8e853687150 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-11-30T09:02:43Z\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt --no-store --json run examples/bell.qasm --shots 10 --seed 2 --policy examples/policy.offline.json",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "d3315fbf7693b2d4d8095a0f\",\"method\":\"optimized_state_vector\",\"mode\":\"ideal_simulation\",\"request_fingerprint\":\"432b6248780eee5bd043bb36b2b76efa1551756f58b78327e4c32661415737e1\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001000336,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"runtime_version\":\"0.1.0\",\"schema_version\":1,\"seed\":2,\"snapshot_unix\":1796029363,\"strategy\":\"first-eligible/min-estimated-time baseline\"},\"plan_hash\":\"42ada2a388df152b76c5df8ad5c12cf76c563130cd6460dc01539f8052a1bf25\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt provider doctor --config examples/providers.offline.json",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "ibm-quantum  OFFLINE_CONTRACT_VERIFIED    sdk_installed=true configured=true live_configured=false credential_present=false\n  offline fixture target/device contracts verified; no account/device authentication performed\n  offline fixture: examples\\../tests/providers/fixtures/ibm_target_5q.json\n  sdk: qiskit=2.6.2, qiskit-aer=0.18.4, qiskit-ibm-runtime=0.52.1\naws-braket   OFFLINE_CONTRACT_VERIFIED    sdk_installed=true configured=true live_configured=false credential_present=false\n  offline fixture target/device contracts verified; no account/device authentication performed\n  offline fixture: examples\\../tests/providers/fixtures/braket_qpu_device.json\n  sdk: amazon-braket-default-simulator=1.43.2, amazon-braket-sdk=1.128.2, boto3=1.44.13, botocore=1.44.13\n",
+      "stderr_tail": "",
+      "duration_seconds": 3.63,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt provider plan examples/bell.qasm --provider ibm-quantum --config examples/providers.offline.json --shots 100",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "provider plan: provider=ibm-quantum device=offline-ibm-5q-line-fixture kind=qpu execution=dry_run_no_auth_no_network\ncost: status=UNKNOWN estimated=null reservation=0 (not an invoice)\nno authentication or provider network call was made\n",
+      "stderr_tail": "",
+      "duration_seconds": 2.98,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt provider run-offline examples/bell.qasm --provider ibm-quantum --config examples/providers.offline.json --shots 100",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "provider offline run: ibm-quantum device=offline-ibm-5q-line-fixture kind=qpu (local simulation, not hardware)\nshots: 100\n00 48\n11 52\n",
+      "stderr_tail": "",
+      "duration_seconds": 3.14,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt provider submit examples/bell.qasm --provider ibm-quantum --config examples/providers.offline.json --shots 100",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "provider submit dry-run: ibm-quantum; no job was submitted and no authentication was attempted\nuse --arm-live with an authorization file to enable a paid live submission\n",
+      "stderr_tail": "",
+      "duration_seconds": 2.96,
+      "file": "docs/COMMANDS.md"
+    },
+    {
+      "command": "qrt version",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "qrt 0.1.0\nIR 1\napi 1.0.0\ncli envelope qrt-cli/1\nhttp envelope qrt-server/1\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt doctor",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "70912\nbackend local-aer-mps        available (aer-mps)\nbackend local-aer-noise      available (aer-noise)\nbackend local-gpu-statevector available (cuda-statevector)\nbackend local-stabilizer     available (stabilizer)\nbackend local-statevector    available (optimized-statevector)\noptional gpu-custatevec       unavailable - CUDA driver library detected, but no cuStateVec adapter is built in this environment; GPU execution is BLOCKED_EXTERNAL/NOT_VERIFIED\noptional ibm-quantum          unavailable - IBM Quantum adapter is not implemented in this offline build and no live authorization was provided; BLOCKED_EXTERNAL\noptional aws-braket           unavailable - AWS Braket adapter is not implemented in this offline build and no live authorization was provided; BLOCKED_EXTERNAL\nnote: No GPU or live provider capability is claimed without evidence.\nnote: Doctor output contains no credentials or environment dumps.\nnote: Local simulation fees are zero; electricity and equipment costs are excluded.\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt features",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "features api=1.0.0 runtime=0.1.0 ir=1\nmethods: gpu=yes mps=yes noise=yes stabilizer=yes statevector=yes\nqir: available (pinned PyQIR bridge detected; static Base-style subset only, no JIT)\nbackend local-aer-mps          available methods=aer-mps\nbackend local-aer-noise        available methods=aer-noise\nbackend local-gpu-statevector  available methods=cuda-statevector\nbackend local-stabilizer       available methods=stabilizer\nbackend local-statevector      available methods=optimized-statevector\nexternal execution default: disabled\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.36,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt analyze examples/bell.qasm",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "2 qubits, 2 clbits, 4 instructions, depth 3\ngates: 2 (1q 1, 2q 1), measurements 2, resets 0, conditionals 0\nclifford=true parameterized=false mid_circuit_measurement=false\nmethods: stabilizer, statevector\ninput hash: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt plan examples/bell.qasm --shots 1000 --seed 42",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "plan ba90af7990e820ef0c8fcdcf65ee014969611b4923d29f69c13385ce8235e135: backend=local-statevector method=optimized-statevector mode=ideal_simulation\nreason: selected 'local-statevector' (method optimized-statevector) under MinTime objective; requested backend 'auto'; 1 eligible alternative(s); hard constraints checked before scoring\nestimate: cpu=0.001024s queue=Some(0.0)s cost=Some(0) micro-USD memory=65664 bytes shots=1000\nreservation: wall=2 ms cost=0 micro-USD\ncompilation: no changes\nexpires: 2026-11-30T09:07:57Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt run examples/bell.qasm --shots 1000 --seed 42",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job: job-4646c56373c44d9e\nbackend: local-statevector (simulator)\nseed: Some(42)\nplan: ba90af7990e820ef0c8fcdcf65ee014969611b4923d29f69c13385ce8235e135\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 1000\n00 506\n11 494\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.03,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt --json version",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "{\"data\":{\"api_version\":\"1.0.0\",\"cli_envelope_schema\":\"qrt-cli/1\",\"feature_schema\":\"qrt-features/1\",\"http_envelope_schema\":\"qrt-server/1\",\"ir_version\":1,\"runtime_version\":\"0.1.0\",\"schema\":\"qrt-version/1\"},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt --json analyze examples/bell.qasm",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "{\"data\":{\"analysis\":{\"barriers\":0,\"clbits\":2,\"clifford\":true,\"conditionals\":0,\"depth\":3,\"estimated_state_bytes\":65664,\"estimated_tableau_bytes\":24,\"gates\":2,\"has_mid_circuit_measurement\":false,\"instructions\":4,\"measured_clbits\":2,\"measured_qubits\":2,\"measurements\":2,\"method_candidates\":[\"stabilizer\",\"statevector\"],\"parameterized\":false,\"parameters\":[],\"qubits\":2,\"resets\":0,\"schema_version\":1,\"single_qubit_gates\":1,\"two_qubit_gates\":1},\"input_hash\":\"fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\"},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(11741662730536076672)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ --abs-error 0.05 --confidence 0.95 --max-shots 2000 --seed 7",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "expectation 1.000000000000 (method hoeffding_predeclared_looks_weighted_pauli, exact=false, samples=2000)\ninterval [0.925968662559, 1.000000000000] at confidence 0.950\nassumptions: Independent shots under a single declared execution distribution; union bound over 6 prespecified looks; bounded weighted Pauli outcomes in [-1, 1].\nbackend: local-statevector\nseed: Some(7)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/QUICKSTART.md"
+    },
+    {
+      "command": "qrt analyze examples/bell.qasm",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "2 qubits, 2 clbits, 4 instructions, depth 3\ngates: 2 (1q 1, 2q 1), measurements 2, resets 0, conditionals 0\nclifford=true parameterized=false mid_circuit_measurement=false\nmethods: stabilizer, statevector\ninput hash: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt plan examples/bell.qasm --shots 1024 --seed 42",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "plan acf3222189f6b983a339b344c7de5c62e49ae7f29ba678b3659e2b61ae5665b7: backend=local-statevector method=optimized-statevector mode=ideal_simulation\nreason: selected 'local-statevector' (method optimized-statevector) under MinTime objective; requested backend 'auto'; 1 eligible alternative(s); hard constraints checked before scoring\nestimate: cpu=0.001025s queue=Some(0.0)s cost=Some(0) micro-USD memory=65664 bytes shots=1024\nreservation: wall=2 ms cost=0 micro-USD\ncompilation: no changes\nexpires: 2026-11-30T09:07:57Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt run examples/bell.qasm --shots 1024 --seed 42",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job: job-e8cbff60ba96a340\nbackend: local-statevector (simulator)\nseed: Some(42)\nplan: acf3222189f6b983a339b344c7de5c62e49ae7f29ba678b3659e2b61ae5665b7\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 1024\n00 516\n11 508\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt run examples/rotation.qasm --param theta=1.2 --shots 200 --seed 5",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job: job-731f2466690bdfeb\nbackend: local-statevector (simulator)\nseed: Some(5)\nplan: f04a321f95e39b9228b96cf74bc36acddd988295a04b8d1905a88bc817fe9594\ninput: b166feea575243750fdbe0c8278420e30ef140074affc55188612814f20f2a77\nshots: 200\n0 145\n1 55\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt run examples/teleport.qasm --shots 200 --seed 9",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job: job-2ff42510826dfa2c\nbackend: local-statevector (simulator)\nseed: Some(9)\nplan: e524ee2f5d1727de78b175b2d6c8f26cb7686b70e72bd7e69879505740fb871c\ninput: 2b229a37383b8bdfcec02b74dcbcb1c3a1e6848b793cfcaea417c6becdfbf4fa\nshots: 200\n000 40\n001 40\n010 51\n011 46\n100 5\n101 6\n110 7\n111 5\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.03,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(4209582176785171378)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt estimate examples/bell_preparation.qasm --observable XX --abs-error 0.1 --confidence 0.9 --max-shots 2000 --seed 7",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "expectation 1.000000000000 (method hoeffding_predeclared_looks_weighted_pauli, exact=false, samples=1600)\ninterval [0.922641324478, 1.000000000000] at confidence 0.900\nassumptions: Independent shots under a single declared execution distribution; union bound over 5 prespecified looks; bounded weighted Pauli outcomes in [-1, 1].\nbackend: local-statevector\nseed: Some(7)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ --shots 256 --confidence 0.9 --seed 3",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "expectation 1.000000000000 (method hoeffding_fixed_n_weighted_pauli, exact=false, samples=256)\ninterval [0.847015823082, 1.000000000000] at confidence 0.900\nassumptions: Independent shots under a single declared execution distribution; fixed sample size; weighted Pauli outcome bound.\nbackend: local-statevector\nseed: Some(3)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt run examples/bell.qasm --shots 100 --seed 1",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job: job-00addfa31e75bc27\nbackend: local-statevector (simulator)\nseed: Some(1)\nplan: ebf43296a865e28efb24b5be42c933ba4e4f7f12869625617f0fe35c52f48579\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 100\n00 43\n11 57\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt jobs list --limit 5",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "job-00addfa31e75bc27 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-11-30T09:02:57Z\njob-2ff42510826dfa2c succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-11-30T09:02:57Z\njob-4646c56373c44d9e succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-11-30T09:02:57Z\njob-731f2466690bdfeb succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-11-30T09:02:57Z\njob-e8cbff60ba96a340 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-11-30T09:02:57Z\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt --no-store run examples/bell_preparation.qasm --statevector --seed 3",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "backend: local-statevector (simulator)\nseed: Some(3)\nplan: c33fb8fb885abeab31d0479aef61798db604d026259a1f57147a6402dae8eb60\ninput: 6d8332ba34d12dabae1bbd440df3da79c16a47d27be6247ffbe3b5a874590b62\nstate vector: 2 qubits, 4 amplitudes (local-only)\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.01,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt --json --no-store run examples/bell.qasm --shots 10 --seed 3 --max-shots 100",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "d3315fbf7693b2d4d8095a0f\",\"method\":\"optimized_state_vector\",\"mode\":\"ideal_simulation\",\"request_fingerprint\":\"5d638494efb9fa8014e64d1f3016bc6fa336ca1f08ddb49a112c0e24c4dc9eb1\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001000336,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"runtime_version\":\"0.1.0\",\"schema_version\":1,\"seed\":3,\"snapshot_unix\":1796029377,\"strategy\":\"first-eligible/min-estimated-time baseline\"},\"plan_hash\":\"4c7c79e250b70ea71fa5fc16907ebdbf9fe884721cfbeef93371439660ec77f7\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stderr_tail": "",
+      "duration_seconds": 0.02,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt provider doctor --config examples/providers.offline.json",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "ibm-quantum  OFFLINE_CONTRACT_VERIFIED    sdk_installed=true configured=true live_configured=false credential_present=false\n  offline fixture target/device contracts verified; no account/device authentication performed\n  offline fixture: examples\\../tests/providers/fixtures/ibm_target_5q.json\n  sdk: qiskit=2.6.2, qiskit-aer=0.18.4, qiskit-ibm-runtime=0.52.1\naws-braket   OFFLINE_CONTRACT_VERIFIED    sdk_installed=true configured=true live_configured=false credential_present=false\n  offline fixture target/device contracts verified; no account/device authentication performed\n  offline fixture: examples\\../tests/providers/fixtures/braket_qpu_device.json\n  sdk: amazon-braket-default-simulator=1.43.2, amazon-braket-sdk=1.128.2, boto3=1.44.13, botocore=1.44.13\n",
+      "stderr_tail": "",
+      "duration_seconds": 3.22,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt provider plan examples/bell.qasm --provider ibm-quantum --config examples/providers.offline.json --shots 100",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "provider plan: provider=ibm-quantum device=offline-ibm-5q-line-fixture kind=qpu execution=dry_run_no_auth_no_network\ncost: status=UNKNOWN estimated=null reservation=0 (not an invoice)\nno authentication or provider network call was made\n",
+      "stderr_tail": "",
+      "duration_seconds": 3.28,
+      "file": "docs/TUTORIALS.md"
+    },
+    {
+      "command": "qrt provider run-offline examples/bell.qasm --provider ibm-quantum --config examples/providers.offline.json --shots 100",
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "provider offline run: ibm-quantum device=offline-ibm-5q-line-fixture kind=qpu (local simulation, not hardware)\nshots: 100\n00 48\n11 52\n",
+      "stderr_tail": "",
+      "duration_seconds": 3.17,
+      "file": "docs/TUTORIALS.md"
+    }
+  ],
+  "skipped_blocks": [
+    {
+      "file": "docs/BUILD.md",
+      "language": "bash",
+      "commands": [
+        "cargo build -p qrt-cli",
+        "cargo build --release -p qrt-cli",
+        "cargo test --workspace",
+        "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
+        "cargo check -p qrt-python"
+      ]
+    },
+    {
+      "file": "docs/BUILD.md",
+      "language": "bash",
+      "commands": [
+        "cargo build -p qrt-cli --no-default-features",
+        "cargo test -p qrt-sim --no-default-features"
+      ]
+    },
+    {
+      "file": "docs/BUILD.md",
+      "language": "bash",
+      "commands": [
+        "python -m pip install \"maturin>=1.7,<2\"",
+        "python -m maturin build --release --out dist",
+        "python -m pip install dist/qrt_runtime-*.whl",
+        "python tests/sdk/test_sdk.py"
+      ]
+    },
+    {
+      "file": "docs/BUILD.md",
+      "language": "bash",
+      "commands": [
+        "python harness/run.py doctor",
+        "python harness/run.py validate-ledger",
+        "python harness/run.py next",
+        "python harness/run.py check --task H01",
+        "python harness/run.py verify --profile quick",
+        "python harness/run.py verify --profile full",
+        "python harness/run.py verify --profile release",
+        "python harness/run.py report",
+        "python harness/run.py resume"
+      ]
+    },
+    {
+      "file": "docs/BUILD.md",
+      "language": "bash",
+      "commands": [
+        "python scripts/package_release.py"
+      ]
+    },
+    {
+      "file": "docs/COMMANDS.md",
+      "language": "bash",
+      "commands": [
+        "qrt analyze --qir path/to/circuit.ll",
+        "qrt run --qir path/to/circuit.ll --shots 100"
+      ]
+    },
+    {
+      "file": "docs/COMMANDS.md",
+      "language": "bash",
+      "commands": [
+        "qrt serve --listen 127.0.0.1:8080",
+        "qrt serve --listen 127.0.0.1:8443 --tls-cert server.pem --tls-key server.key --auth-config auth.json --state-dir .qrt/server"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "",
+      "commands": [
+        "Python or Rust client",
+        "\u2502  TLS 1.2/1.3 + client certificate",
+        "\u25bc",
+        "coordinator process \u2500\u2500 durable SQLite queue (separate state directory)",
+        "\u2502  mTLS, length-prefixed versioned JSON",
+        "\u251c\u2500\u2500 worker-0 OS process (own state directory; CPU or real CUDA backend)",
+        "\u2514\u2500\u2500 worker-1 OS process (own state directory; CPU or real CUDA backend)"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "cargo build -p qrt-distributed",
+        "target\\debug\\qrtd.exe certgen --out .\\qrtd-dev-pki --workers 2"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrtd.exe coordinator `",
+        "--bind 127.0.0.1:9000 `",
+        "--state-dir C:\\qrtd\\coordinator `",
+        "--cert .\\qrtd-dev-pki\\coordinator.pem `",
+        "--key .\\qrtd-dev-pki\\coordinator.key `",
+        "--ca .\\qrtd-dev-pki\\ca.pem `",
+        "--trust .\\qrtd-dev-pki\\trust.json `",
+        "--health-bind 127.0.0.1:9100 `",
+        "--lease-ttl-ms 2000 `",
+        "--heartbeat-ms 250 `",
+        "--max-attempts 3 `",
+        "--log-file C:\\qrtd\\coordinator\\coordinator.log"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrtd.exe supervisor `",
+        "--coordinator 127.0.0.1:9000 `",
+        "--pki-dir .\\qrtd-dev-pki `",
+        "--server-fingerprint <fingerprint from fingerprints.json> `",
+        "--workers 2 `",
+        "--node-prefix worker `",
+        "--cpu-only `",
+        "--state-root C:\\qrtd\\workers `",
+        "--restart-backoff-ms 100 `",
+        "--max-restart-backoff-ms 5000"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "curl.exe http://127.0.0.1:9100/healthz",
+        "curl.exe http://127.0.0.1:9100/readyz",
+        "curl.exe http://127.0.0.1:9100/metrics"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrtd.exe submit bell.qasm --shots 200 --seed 42 `",
+        "--coordinator 127.0.0.1:9000 `",
+        "--cert .\\qrtd-dev-pki\\client.pem --key .\\qrtd-dev-pki\\client.key `",
+        "--ca .\\qrtd-dev-pki\\ca.pem --server-fingerprint <fingerprint>",
+        "target\\debug\\qrtd.exe status <job-id> --coordinator ... --cert ...",
+        "target\\debug\\qrtd.exe result <job-id> --coordinator ... --cert ...",
+        "target\\debug\\qrtd.exe cancel <job-id> --coordinator ... --cert ..."
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrtd.exe submit circuit.qasm --require-gpu `",
+        "--backend local-gpu-statevector --shots 100 --seed 7 ..."
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrtd.exe backup --state-dir C:\\qrtd\\coordinator --out C:\\qrtd\\backup.sqlite",
+        "target\\debug\\qrtd.exe verify-backup --from C:\\qrtd\\backup.sqlite"
+      ]
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrtd.exe restore --state-dir C:\\qrtd\\restored --from C:\\qrtd\\backup.sqlite"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "qrt run examples/bell.qasm --shots 10000 --seed 42"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "text",
+      "commands": [
+        "job: job-...",
+        "backend: local-statevector (simulator)",
+        "seed: Some(42)",
+        "shots: 10000",
+        "00 5019",
+        "11 4981"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "qrt analyze examples/bell.qasm --json",
+        "qrt plan examples/bell.qasm --shots 10000 --seed 42"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "qrt estimate examples/bell_preparation.qasm --observable \"0.5*ZZ+0.5*XX\"",
+        "qrt estimate examples/bell_preparation.qasm --observable ZZ --abs-error 0.02 --confidence 0.95 --max-shots 50000"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "qrt run examples/rotation.qasm --param theta=1.2 --shots 1000 --seed 5",
+        "qrt run examples/teleport.qasm --shots 1000 --seed 9"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "python -m maturin build --release --out dist",
+        "python -m pip install dist/qrt_runtime-*.whl",
+        "python examples/vqe.py"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "text",
+      "commands": [
+        "final theta=-2.232016086 expectation=-0.701661892532 exact_ref=-0.701661892532",
+        "final=-0.701661892532 exact_minimum=-0.707106781187 gap=0.005445",
+        "VQE example completed with exact-reference agreement."
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "qrt run examples/bell.qasm --shots 1000 --seed 42",
+        "qrt jobs list --json",
+        "qrt jobs get <job-id> --json",
+        "qrt jobs cancel <job-id>"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "qrt serve --listen 127.0.0.1:8080 --workers 2",
+        "curl -s http://127.0.0.1:8080/healthz",
+        "curl -s -X POST http://127.0.0.1:8080/v1/jobs \\",
+        "-H 'Content-Type: application/json' \\",
+        "-d '{\"qasm\":\"OPENQASM 3.0; include \\\"stdgates.inc\\\"; qubit[2] q; bit[2] c; h q[0]; cx q[0], q[1]; c = measure q;\",\"shots\":1000,\"seed\":42}'"
+      ]
+    },
+    {
+      "file": "docs/EXAMPLES.md",
+      "language": "bash",
+      "commands": [
+        "cargo run --release -p qrt-cli -- benchmark --suite quick --output artifacts/benchmarks/raw/quick.json"
+      ]
+    },
+    {
+      "file": "docs/HANDOFF.md",
+      "language": "bash",
+      "commands": [
+        "cargo build --release -p qrt-cli",
+        "python harness/run.py doctor",
+        "python harness/run.py validate-ledger",
+        "python harness/run.py verify --profile quick",
+        "python harness/run.py verify --profile full",
+        "python harness/run.py verify --profile release",
+        "python harness/run.py report"
+      ]
+    },
+    {
+      "file": "docs/HANDOFF.md",
+      "language": "bash",
+      "commands": [
+        "target/release/qrt doctor",
+        "target/release/qrt run examples/bell.qasm --shots 10000 --seed 42",
+        "target/release/qrt estimate examples/bell_preparation.qasm --observable ZZ --abs-error 0.02 --confidence 0.95 --max-shots 50000",
+        "target/release/qrt jobs list --json",
+        "target/release/qrt serve --listen 127.0.0.1:8080 --workers 2"
+      ]
+    },
+    {
+      "file": "docs/HANDOFF.md",
+      "language": "bash",
+      "commands": [
+        "python -m pip install \"maturin>=1.7,<2\"",
+        "python -m maturin build --release --out dist",
+        "python -m pip install --force-reinstall dist/qrt_runtime-*.whl",
+        "python examples/vqe.py"
+      ]
+    },
+    {
+      "file": "docs/HANDOFF_V2.md",
+      "language": "bash",
+      "commands": [
+        "python harness/run.py doctor",
+        "python harness/run.py validate-ledger",
+        "python harness/run.py next",
+        "cargo test --workspace",
+        "python harness/run.py verify --profile release-v1   # currently fails: mandatory v2 ledger incomplete"
+      ]
+    },
+    {
+      "file": "docs/HTTP_SERVICE.md",
+      "language": "bash",
+      "commands": [
+        "python scripts/security/make_auth_token.py --id alice-1 --tenant alice --role user"
+      ]
+    },
+    {
+      "file": "docs/HTTP_SERVICE.md",
+      "language": "powershell",
+      "commands": [
+        "target\\debug\\qrt.exe serve `",
+        "--listen 127.0.0.1:8443 `",
+        "--tls-cert .\\pki\\server.pem `",
+        "--tls-key .\\pki\\server.key `",
+        "--auth-config .\\auth.json `",
+        "--state-dir .\\.qrt\\server"
+      ]
+    },
+    {
+      "file": "docs/HTTP_SERVICE.md",
+      "language": "powershell",
+      "commands": [
+        "cargo build -p qrt-distributed --bin qrtd",
+        "target\\debug\\qrtd.exe certgen --out .\\pki --workers 1"
+      ]
+    },
+    {
+      "file": "docs/PROVIDERS_ONBOARDING.md",
+      "language": "bash",
+      "commands": [
+        "python -m qrt_providers.bridge < request.json       # optional direct check",
+        "qrt provider doctor --config ./providers.json",
+        "qrt provider plan examples/bell.qasm --provider ibm-quantum \\",
+        "--config ./providers.json --offline-fixture <target-fixture> --shots 100",
+        "qrt provider run-offline examples/bell.qasm --provider ibm-quantum \\",
+        "--config ./providers.json --offline-fixture <target-fixture> --shots 100"
+      ]
+    },
+    {
+      "file": "docs/PROVIDERS_ONBOARDING.md",
+      "language": "bash",
+      "commands": [
+        "python -m qrt_providers.live_certification \\",
+        "--provider ibm-quantum --phase discovery --arm-live \\",
+        "--authorization ./authorization.json \\",
+        "--fixture ./fixture.json --evidence ./evidence_discovery.json"
+      ]
+    },
+    {
+      "file": "docs/PROVIDERS_ONBOARDING.md",
+      "language": "bash",
+      "commands": [
+        "python -m qrt_providers.live_certification \\",
+        "--provider ibm-quantum --phase submit --arm-live \\",
+        "--authorization ./authorization.json \\",
+        "--fixture ./fixture.json --shots 10 --evidence ./evidence_submit.json"
+      ]
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "language": "bash",
+      "commands": [
+        "cargo build --release -p qrt-cli"
+      ]
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "language": "bash",
+      "commands": [
+        "python -m pip install \"maturin>=1.7,<2\"",
+        "python -m maturin build --release --out dist",
+        "python -m pip install --force-reinstall dist/qrt_runtime-*.whl"
+      ]
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "language": "bash",
+      "commands": [
+        "qrt serve --listen 127.0.0.1:8080"
+      ]
+    },
+    {
+      "file": "docs/RELEASE.md",
+      "language": "powershell",
+      "commands": [
+        ".\\.venv-tools\\Scripts\\python.exe scripts\\release\\build_release.py",
+        ".\\.venv-tools\\Scripts\\python.exe tests\\release\\verify_release.py"
+      ]
+    },
+    {
+      "file": "docs/RELEASE.md",
+      "language": "powershell",
+      "commands": [
+        "Get-Content artifacts\\release\\SHA256SUMS",
+        "Get-FileHash artifacts\\release\\qrt.exe -Algorithm SHA256"
+      ]
+    },
+    {
+      "file": "docs/reports/ADAPTIVE_RESEARCH.md",
+      "language": "text",
+      "commands": [
+        "--backend-option adaptive_estimator=baseline|prespecified|anytime|variance_anytime|variance_prespecified",
+        "--backend-option adaptive_stop_rule=fixed_n|prespecified_looks|anytime_cs",
+        "--backend-option adaptive_allocation=uniform|variance_aware",
+        "--backend-option adaptive_pilot_shots=<int>",
+        "--backend-option adaptive_min_term_shots=<int>"
+      ]
+    },
+    {
+      "file": "docs/reports/ADAPTIVE_RESEARCH.md",
+      "language": "powershell",
+      "commands": [
+        "cargo test -p qrt-engine adaptive",
+        "cargo build -p qrt-cli",
+        "python tests/adaptive/measure_costs.py",
+        "python tests/adaptive/adaptive_v2.py --repeat 2",
+        "cargo fmt --all -- --check",
+        "cargo test --workspace --exclude qrt-distributed",
+        "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
+        "cargo check -p qrt-python"
+      ]
+    },
+    {
+      "file": "docs/reports/BASELINE.md",
+      "language": "bash",
+      "commands": [
+        "cargo run --release -q -p qrt-cli -- benchmark --suite quick \\",
+        "--output artifacts/benchmarks/raw/quick.json",
+        "python tests/oracle/oracle.py --count 1000 --seed 20261128 --cli target/debug/qrt"
+      ]
+    },
+    {
+      "file": "docs/reports/CPU_PERF.md",
+      "language": "powershell",
+      "commands": [
+        ".\\.venv-tools\\Scripts\\python.exe tests\\bench\\cpu_dispatch_check.py",
+        ".\\.venv-tools\\Scripts\\python.exe tests\\bench\\cpu_scaling.py",
+        "cargo test -p qrt-sim",
+        "cargo test -p qrt-sim --no-default-features",
+        "cargo clippy -p qrt-sim --all-targets -- -D warnings",
+        "cargo test -p qrt-engine compiler::tests"
+      ]
+    },
+    {
+      "file": "docs/reports/DISTRIBUTED.md",
+      "language": "powershell",
+      "commands": [
+        "cargo fmt --all -- --check",
+        "cargo clippy -p qrt-distributed --all-targets -- -D warnings",
+        "cargo test -p qrt-distributed",
+        "python tests/distributed/tls_topology.py",
+        "python tests/distributed/fault_injection.py",
+        "python tests/distributed/acceptance.py"
+      ]
+    },
+    {
+      "file": "docs/reports/SECURITY_AUDIT_V2.md",
+      "language": "text",
+      "commands": [
+        "python tests/security/audit_v2.py",
+        "-> tests/security/fuzz_v2.py",
+        "-> scripts/security/generate_sbom.py",
+        "-> scripts/security/osv_check.py --timeout 30",
+        "-> tests/security/security_suite.py",
+        "-> tests/security/test_http_multiuser.py",
+        "-> tests/e2e/test_api_parity.py",
+        "-> .venv-tools/python tests/providers/provider_offline_tests.py",
+        "-> .venv-tools/python tests/providers/provider_egress_trap.py"
+      ]
+    },
+    {
+      "file": "docs/reports/STABILIZER_PERF.md",
+      "language": "powershell",
+      "commands": [
+        ".\\.venv-tools\\Scripts\\python.exe tests\\bench\\stabilizer_perf.py",
+        "cargo test -p qrt-sim",
+        "cargo test -p qrt-sim --no-default-features",
+        "cargo clippy -p qrt-sim --all-targets -- -D warnings"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "text",
+      "commands": [
+        "quantum-runtime/",
+        "Cargo.toml / Cargo.lock / rust-toolchain.toml",
+        "README.md / LICENSE / SECURITY.md / CONTRIBUTING.md / AGENTS.md",
+        "crates/",
+        "qrt-core/         # domain types, errors, result contracts, validation",
+        "qrt-ir/           # circuit and workflow IR; versioned encoding",
+        "qrt-qasm/         # explicitly supported OpenQASM 3 subset",
+        "qrt-sim/          # reference, state-vector, stabilizer",
+        "qrt-backend/      # backend trait, capabilities, mocks, local adapter",
+        "qrt-compiler/     # verified semantic-preserving passes, lowering",
+        "qrt-planner/      # analyzer, estimates, constraint solver, policy",
+        "qrt-runtime/      # orchestration, lifecycle, reservations, durable store",
+        "qrt-cli/          # qrt binary",
+        "qrt-server/       # optional HTTP API, worker coordination",
+        "qrt-python/       # PyO3 bindings; optional build",
+        "qrt-adapters/     # isolated optional provider / GPU bridges",
+        "python/qrt/        # packaging and examples if needed by PyO3",
+        "examples/          # circuits and hybrid examples",
+        "tests/fixtures/    # golden IR, malformed files, provider contracts",
+        "tests/oracle/      # independent differential tools, pinned deps",
+        "benches/           # micro + end-to-end + planner experiments",
+        "harness/           # portable Python runner, task ledger, experiment configs",
+        "docs/              # roadmap, ADRs, specs, runbooks, reports",
+        "artifacts/         # local generated evidence; ignored except curated summaries",
+        ".github/workflows/ # local-equivalent CI, no deployment or paid provider calls"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "text",
+      "commands": [
+        "created -> validated -> planned -> queued -> submitting -> running -> succeeded",
+        "|         |          |            |",
+        "+-------> failed / cancelled / timed_out (where valid)",
+        "|",
+        "+-> submission_unknown -> reconciled"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "bash",
+      "commands": [
+        "qrt --version",
+        "qrt doctor                         # capability and environment diagnostics; no secrets",
+        "qrt backends list --json",
+        "qrt analyze examples/bell.qasm --json",
+        "qrt plan examples/bell.qasm --shots 10000 --mode simulation --json",
+        "qrt run examples/bell.qasm --shots 10000 --backend auto --seed 42 --json",
+        "qrt run examples/bell.qasm --backend local-statevector --shots 1000",
+        "qrt estimate examples/bell.qasm --observable ZZ --shots 1000",
+        "qrt estimate examples/bell.qasm --observable ZZ --abs-error 0.02 --confidence 0.95 --max-shots 50000",
+        "qrt jobs list --json",
+        "qrt jobs get <job-id> --json",
+        "qrt jobs cancel <job-id>",
+        "qrt benchmark --suite quick --output artifacts/benchmarks/quick.json",
+        "qrt serve --listen 127.0.0.1:8080"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "text",
+      "commands": [
+        "AGENTS.md                         # concise agent rules; points here and to ledger",
+        "harness/tasks.json                # full task graph with stable IDs and dependencies",
+        "harness/run.py                    # stdlib Python entrypoint, cross-platform where possible",
+        "harness/config.json               # test/bench budgets, allowed environments, seed sets",
+        "harness/schemas/                  # versioned task and report schemas",
+        "harness/tests/                    # tests of the harness itself",
+        ".harness/state.json               # atomic checkpoint (or tracked status snapshot)",
+        "docs/STATUS.md                    # human-readable status derived from ledger",
+        "artifacts/runs/<run-id>/          # stdout, stderr, evidence.json, environment.json",
+        "artifacts/reports/                # certification and research output"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "bash",
+      "commands": [
+        "python3 harness/run.py doctor",
+        "python3 harness/run.py validate-ledger",
+        "python3 harness/run.py next",
+        "python3 harness/run.py check --task H01",
+        "python3 harness/run.py verify --profile quick",
+        "python3 harness/run.py verify --profile full",
+        "python3 harness/run.py verify --profile release",
+        "python3 harness/run.py report",
+        "python3 harness/run.py resume"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "text",
+      "commands": [
+        "inspect repo / restore checkpoint",
+        "run doctor + ledger validation",
+        "while an eligible unfinished task exists:",
+        "choose earliest dependency-ready mandatory task, then optional task",
+        "set IN_PROGRESS; record intent and initial tree",
+        "inspect relevant upstream spec; write tests / implementation",
+        "run focused checks with bounded resources",
+        "if failure: capture minimal reproduction; classify; repair; rerun",
+        "if recurring failure: independent review / alternative method / reduce optional complexity",
+        "run acceptance + relevant regression checks",
+        "review diff for semantics, security, cost, API and overengineering",
+        "if passing: record evidence; update docs and ledger; commit locally",
+        "else: record real failure/blocker; proceed with independent work",
+        "periodically run full suite; invalidate affected earlier evidence on changes",
+        "run release gate, independent clean-room review, repair actionable findings",
+        "rerun final gate; generate final status and handoff"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "text",
+      "commands": [
+        "mean = sum(X_i) / n",
+        "radius = sqrt(2 * ln(2*K/alpha) / n)",
+        "interval = [max(-1, mean-radius), min(1, mean+radius)]",
+        "stop when radius <= epsilon (or predeclared valid clipped-width rule)"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "text",
+      "commands": [
+        "artifacts/benchmarks/{raw,summary}/",
+        "docs/reports/BASELINE.md",
+        "docs/reports/SIMULATOR_PARITY.md",
+        "docs/reports/PLANNER_EVALUATION.md",
+        "docs/reports/ADAPTIVE_SAMPLING.md",
+        "docs/reports/RESEARCH_FINDINGS.md"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "language": "bash",
+      "commands": [
+        "python3 harness/run.py doctor",
+        "python3 harness/run.py validate-ledger",
+        "python3 harness/run.py verify --profile release",
+        "python3 harness/run.py report"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "",
+      "commands": [
+        "CLI / Python SDK / versioned HTTP API / bounded workflow DAG",
+        "|",
+        "parser -> validated canonical IR -> analyzer -> compiler",
+        "|",
+        "registry / capability snapshots / estimator / policy filter",
+        "|",
+        "baseline + Pareto/uncertainty + experimental online planner",
+        "|",
+        "durable execution coordinator + ledger + budget reservations",
+        "|                  |                   |",
+        "CPU reference/fast   isolated worker pool     provider bridge",
+        "stabilizer/noise/MPS  CUDA/cuQuantum workers   IBM / AWS Braket",
+        "|                  |                   |",
+        "normalized results, provenance, reconciliation, metrics",
+        "|",
+        "confidence/shot controller + benchmark/research feedback"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "",
+      "commands": [
+        "python harness/run.py doctor",
+        "python harness/run.py validate-ledger",
+        "python harness/run.py next",
+        "python harness/run.py task <ID>",
+        "python harness/run.py verify --profile <name>",
+        "python harness/run.py report",
+        "python harness/run.py resume"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "sh",
+      "commands": [
+        "python harness/run.py doctor",
+        "python harness/run.py validate-ledger",
+        "python harness/run.py verify --profile release-v1",
+        "python harness/run.py report"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "text",
+      "commands": [
+        "quantum-runtime/",
+        "Cargo.toml / Cargo.lock / rust-toolchain.toml",
+        "README.md / LICENSE / SECURITY.md / CONTRIBUTING.md / AGENTS.md",
+        "crates/",
+        "qrt-core/         # domain types, errors, result contracts, validation",
+        "qrt-ir/           # circuit and workflow IR; versioned encoding",
+        "qrt-qasm/         # explicitly supported OpenQASM 3 subset",
+        "qrt-sim/          # reference, state-vector, stabilizer",
+        "qrt-backend/      # backend trait, capabilities, mocks, local adapter",
+        "qrt-compiler/     # verified semantic-preserving passes, lowering",
+        "qrt-planner/      # analyzer, estimates, constraint solver, policy",
+        "qrt-runtime/      # orchestration, lifecycle, reservations, durable store",
+        "qrt-cli/          # qrt binary",
+        "qrt-server/       # optional HTTP API, worker coordination",
+        "qrt-python/       # PyO3 bindings; optional build",
+        "qrt-adapters/     # isolated optional provider / GPU bridges",
+        "python/qrt/        # packaging and examples if needed by PyO3",
+        "examples/          # circuits and hybrid examples",
+        "tests/fixtures/    # golden IR, malformed files, provider contracts",
+        "tests/oracle/      # independent differential tools, pinned deps",
+        "benches/           # micro + end-to-end + planner experiments",
+        "harness/           # portable Python runner, task ledger, experiment configs",
+        "docs/              # roadmap, ADRs, specs, runbooks, reports",
+        "artifacts/         # local generated evidence; ignored except curated summaries",
+        ".github/workflows/ # local-equivalent CI, no deployment or paid provider calls"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "text",
+      "commands": [
+        "created -> validated -> planned -> queued -> submitting -> running -> succeeded",
+        "|         |          |            |",
+        "+-------> failed / cancelled / timed_out (where valid)",
+        "|",
+        "+-> submission_unknown -> reconciled"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "bash",
+      "commands": [
+        "qrt --version",
+        "qrt doctor                         # capability and environment diagnostics; no secrets",
+        "qrt backends list --json",
+        "qrt analyze examples/bell.qasm --json",
+        "qrt plan examples/bell.qasm --shots 10000 --mode simulation --json",
+        "qrt run examples/bell.qasm --shots 10000 --backend auto --seed 42 --json",
+        "qrt run examples/bell.qasm --backend local-statevector --shots 1000",
+        "qrt estimate examples/bell.qasm --observable ZZ --shots 1000",
+        "qrt estimate examples/bell.qasm --observable ZZ --abs-error 0.02 --confidence 0.95 --max-shots 50000",
+        "qrt jobs list --json",
+        "qrt jobs get <job-id> --json",
+        "qrt jobs cancel <job-id>",
+        "qrt benchmark --suite quick --output artifacts/benchmarks/quick.json",
+        "qrt serve --listen 127.0.0.1:8080"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "text",
+      "commands": [
+        "AGENTS.md                         # concise agent rules; points here and to ledger",
+        "harness/tasks.json                # full task graph with stable IDs and dependencies",
+        "harness/run.py                    # stdlib Python entrypoint, cross-platform where possible",
+        "harness/config.json               # test/bench budgets, allowed environments, seed sets",
+        "harness/schemas/                  # versioned task and report schemas",
+        "harness/tests/                    # tests of the harness itself",
+        ".harness/state.json               # atomic checkpoint (or tracked status snapshot)",
+        "docs/STATUS.md                    # human-readable status derived from ledger",
+        "artifacts/runs/<run-id>/          # stdout, stderr, evidence.json, environment.json",
+        "artifacts/reports/                # certification and research output"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "bash",
+      "commands": [
+        "python3 harness/run.py doctor",
+        "python3 harness/run.py validate-ledger",
+        "python3 harness/run.py next",
+        "python3 harness/run.py check --task H01",
+        "python3 harness/run.py verify --profile quick",
+        "python3 harness/run.py verify --profile full",
+        "python3 harness/run.py verify --profile release",
+        "python3 harness/run.py report",
+        "python3 harness/run.py resume"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "text",
+      "commands": [
+        "inspect repo / restore checkpoint",
+        "run doctor + ledger validation",
+        "while an eligible unfinished task exists:",
+        "choose earliest dependency-ready mandatory task, then optional task",
+        "set IN_PROGRESS; record intent and initial tree",
+        "inspect relevant upstream spec; write tests / implementation",
+        "run focused checks with bounded resources",
+        "if failure: capture minimal reproduction; classify; repair; rerun",
+        "if recurring failure: independent review / alternative method / reduce optional complexity",
+        "run acceptance + relevant regression checks",
+        "review diff for semantics, security, cost, API and overengineering",
+        "if passing: record evidence; update docs and ledger; commit locally",
+        "else: record real failure/blocker; proceed with independent work",
+        "periodically run full suite; invalidate affected earlier evidence on changes",
+        "run release gate, independent clean-room review, repair actionable findings",
+        "rerun final gate; generate final status and handoff"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "text",
+      "commands": [
+        "mean = sum(X_i) / n",
+        "radius = sqrt(2 * ln(2*K/alpha) / n)",
+        "interval = [max(-1, mean-radius), min(1, mean+radius)]",
+        "stop when radius <= epsilon (or predeclared valid clipped-width rule)"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "text",
+      "commands": [
+        "artifacts/benchmarks/{raw,summary}/",
+        "docs/reports/BASELINE.md",
+        "docs/reports/SIMULATOR_PARITY.md",
+        "docs/reports/PLANNER_EVALUATION.md",
+        "docs/reports/ADAPTIVE_SAMPLING.md",
+        "docs/reports/RESEARCH_FINDINGS.md"
+      ]
+    },
+    {
+      "file": "docs/ROADMAP_V2.md",
+      "language": "bash",
+      "commands": [
+        "python3 harness/run.py doctor",
+        "python3 harness/run.py validate-ledger",
+        "python3 harness/run.py verify --profile release",
+        "python3 harness/run.py report"
+      ]
+    },
+    {
+      "file": "docs/SDK.md",
+      "language": "bash",
+      "commands": [
+        "python -m pip install dist/qrt_runtime-*.whl",
+        "python -m mypy --strict your_script.py"
+      ]
+    },
+    {
+      "file": "docs/spec/BACKEND_CONTRACT.md",
+      "language": "text",
+      "commands": [
+        "capabilities() -> BackendCapabilities",
+        "availability() -> available + reason",
+        "supports(circuit, request, limits) -> typed rejection or OK",
+        "estimate(circuit, request, limits, cost_model) -> ResourceEstimate",
+        "execute(circuit, request, ExecuteContext) -> ExecutionOutcome",
+        "reconcile(attempt_id) -> optional idempotent stored outcome"
+      ]
+    },
+    {
+      "file": "docs/spec/PROVIDERS.md",
+      "language": "",
+      "commands": [
+        "qrt provider doctor [--provider ID] [--config PATH]",
+        "qrt provider plan <qasm> --provider ID --config PATH [--offline-fixture PATH] [--shots N]",
+        "qrt provider run-offline <qasm> --provider ID --config PATH [--offline-fixture PATH] [--shots N]",
+        "qrt provider submit <qasm> --provider ID --config PATH [--authz PATH] [--arm-live]"
+      ]
+    },
+    {
+      "file": "docs/spec/QIR.md",
+      "language": "bash",
+      "commands": [
+        "qrt analyze program.ll --qir --json",
+        "qrt run program.bc --qir --shots 1000 --seed 42 --json",
+        "qrt plan program.ll --qir --shots 1000"
+      ]
+    },
+    {
+      "file": "README.md",
+      "language": "bash",
+      "commands": [
+        "cargo build --release -p qrt-cli",
+        "./target/release/qrt doctor",
+        "./target/release/qrt run examples/bell.qasm --shots 10000 --seed 42"
+      ]
+    },
+    {
+      "file": "README.md",
+      "language": "powershell",
+      "commands": [
+        "cargo build --release -p qrt-cli",
+        ".\\target\\release\\qrt.exe doctor",
+        ".\\target\\release\\qrt.exe run examples\\bell.qasm --shots 10000 --seed 42"
+      ]
+    },
+    {
+      "file": "README.md",
+      "language": "bash",
+      "commands": [
+        "python -m pip install \"maturin>=1.7,<2\"",
+        "python -m maturin build --release --out dist",
+        "python -m pip install --force-reinstall dist/qrt_runtime-*.whl",
+        "python examples/vqe.py"
+      ]
+    },
+    {
+      "file": "README.md",
+      "language": "bash",
+      "commands": [
+        "qrt doctor",
+        "qrt backends list --json",
+        "qrt analyze examples/bell.qasm --json",
+        "qrt plan examples/bell.qasm --shots 10000 --seed 42 --json",
+        "qrt run examples/bell.qasm --shots 10000 --seed 42 --json",
+        "qrt estimate examples/bell_preparation.qasm --observable ZZ --abs-error 0.02 --confidence 0.95 --max-shots 50000",
+        "qrt jobs list --json",
+        "qrt jobs get <job-id> --json",
+        "qrt jobs cancel <job-id>",
+        "qrt benchmark --suite quick --output artifacts/benchmarks/raw/quick.json",
+        "qrt serve --listen 127.0.0.1:8080"
+      ]
+    }
+  ],
+  "stub": {
+    "ok": true,
+    "file": "python/qrt/__init__.pyi",
+    "py_typed": true,
+    "mypy": {
+      "command": "python -m mypy --strict --no-incremental python/qrt/__init__.pyi",
+      "ok": false,
+      "exit_code": 1,
+      "stdout_tail": "",
+      "stderr_tail": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe: No module named mypy\n",
+      "duration_seconds": 0.05
+    }
+  },
+  "schemas": [
+    {
+      "file": "qrt-auth-config.schema.json",
+      "ok": true
+    },
+    {
+      "file": "qrt-cli-envelope.schema.json",
+      "ok": true
+    },
+    {
+      "file": "qrt-error.schema.json",
+      "ok": true
+    },
+    {
+      "file": "qrt-features.schema.json",
+      "ok": true
+    },
+    {
+      "file": "qrt-plan.schema.json",
+      "ok": true
+    },
+    {
+      "file": "qrt-server-envelope.schema.json",
+      "ok": true
+    },
+    {
+      "file": "qrt-version.schema.json",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "duration_seconds": 23.75,
+  "limitations": [
+    "Only blocks explicitly marked `qrt-check: run` are executed. Installation, long-running service and owner-authorized live-provider snippets are reported as skipped and are not claimed as clean-environment tested."
+  ]
+}

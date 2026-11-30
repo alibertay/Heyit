@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "qasm": {
+    "iterations": 120,
+    "accepted": 3,
+    "failures": []
+  },
+  "http_json": {
+    "iterations": 80,
+    "raw_cases": 8,
+    "failures": []
+  },
+  "qir": {
+    "available": true,
+    "iterations": 30,
+    "failures": []
+  },
+  "provider_config": {
+    "iterations": 20,
+    "failures": []
+  }
+}

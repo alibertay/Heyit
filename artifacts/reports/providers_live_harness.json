@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "suite": "providers-q11-q18",
+  "tests_run": 39,
+  "failures": 0,
+  "live_calls_made": false,
+  "network_used": false,
+  "python": "3.13.1",
+  "task": "Q18",
+  "checks": [
+    "default-refuses-live",
+    "authorization-expiry-credential-device-cost-gates",
+    "evidence-schema-no-secrets",
+    "no-provider-calls-this-run"
+  ],
+  "offline_verified": true
+}

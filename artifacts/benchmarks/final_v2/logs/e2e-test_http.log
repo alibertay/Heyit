@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "checks": [
+    "health",
+    "backends",
+    "analyze",
+    "plan",
+    "jobs-submit-poll-result",
+    "jobs-result-list",
+    "jobs-cancel-endpoint",
+    "http-errors",
+    "remote-binding-denied"
+  ]
+}

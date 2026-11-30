@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrt.invalid/schemas/qrt-version.schema.json",
+  "title": "QRT version report",
+  "type": "object",
+  "required": [
+    "schema",
+    "api_version",
+    "runtime_version",
+    "ir_version",
+    "cli_envelope_schema",
+    "http_envelope_schema",
+    "feature_schema"
+  ],
+  "properties": {
+    "schema": {"const": "qrt-version/1"},
+    "api_version": {"type": "string"},
+    "runtime_version": {"type": "string"},
+    "ir_version": {"type": "integer", "minimum": 1},
+    "cli_envelope_schema": {"const": "qrt-cli/1"},
+    "http_envelope_schema": {"const": "qrt-server/1"},
+    "feature_schema": {"const": "qrt-features/1"}
+  },
+  "additionalProperties": false
+}

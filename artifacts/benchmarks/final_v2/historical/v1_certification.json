@@ -1,0 +1,97 @@
+{
+  "schema": "qrt-certification/1",
+  "generated_utc": "2026-11-29T10:38:00Z",
+  "note": "Final local certification for this tree. Optional/live/research outcomes are disclosed separately and are not counted as local passes.",
+  "runtime_version": "0.1.0",
+  "final_state": "LOCAL_RELEASE_READY",
+  "release_verification_run_id": "20261129T103718Z-verify-release-600e1dc2",
+  "release_verification_overall": "PASS",
+  "release_verification_commands": 13,
+  "ledger": {
+    "total_tasks": 64,
+    "done": 53,
+    "blocked_external": 7,
+    "deferred_experimental": 4,
+    "failed": 0,
+    "todo": 0
+  },
+  "levels": {
+    "L0_build_typecheck_contracts": "PASS",
+    "L1_native_planner_sdk_server_security_packaging": "PASS",
+    "L2_local_gpu": "BLOCKED",
+    "L3_ibm_qpu": "BLOCKED",
+    "L3_braket_qpu": "BLOCKED",
+    "L4_multihost": "BLOCKED"
+  },
+  "profiles": {
+    "quick": "PASS",
+    "full": "PASS",
+    "release": "PASS",
+    "oracle": "PASS",
+    "provider-contract": "PASS",
+    "gpu": "BLOCKED_EXTERNAL (optional profile; no GPU verified)",
+    "distributed": "PASS (local two-worker loopback demonstration)",
+    "bench": "PASS",
+    "python": "PASS",
+    "security": "PASS (also in release profile)",
+    "e2e": "PASS (also in release profile)",
+    "packaging": "PASS (also in release profile)"
+  },
+  "verified_local_features": [
+    "typed IR with checked limits, canonical SHA-256 hash and versioned JSON",
+    "supported OpenQASM 3 subset parser/exporter with source diagnostics",
+    "native f64 reference and optimized state-vector simulation",
+    "hand-written x86-64 SSE2 assembly single-qubit kernel with scalar parity tests",
+    "mid-circuit measurement, reset and one-bit conditional feed-forward semantics",
+    "exact Clifford stabilizer backend incl. 100-qubit GHZ test",
+    "typed counts/expectation/state-vector/provenance validation",
+    "exact, fixed-shot and predeclared-look Hoeffding adaptive estimation",
+    "analyzer, conservative compiler, line/directional routing and capability snapshots",
+    "hard-constraint planner with deterministic baseline scoring and revalidation",
+    "durable SQLite lifecycle, attempt fencing, reconciliation and late-cost events",
+    "bounded worker pool with reservations, backpressure, cancellation and timeout",
+    "CLI stable JSON envelopes and typed exit codes",
+    "loopback-only HTTP service with body/auth limits and job endpoints",
+    "PyO3 wheel installed in isolated venv with typed exceptions and GIL release",
+    "typed hybrid workflow DAG and deterministic VQE example",
+    "independent NumPy oracle including analytic QFT2/inverse-QFT checks",
+    "security suite, release benchmarks, SBOM and clean-room release packaging"
+  ],
+  "evidence_summary": {
+    "rust_unit_tests": "182 passing: 49 qrt-core + 47 qrt-sim + 80 qrt-engine + 6 qrt-cli",
+    "harness_self_tests": "17 passing",
+    "oracle": "1000 deterministic circuits; max phase-aligned L2 ~5.3e-16; 2 analytic QFT checks; Qiskit BLOCKED (not installed)",
+    "security": "oversized input, allocation/expression caps, include denial, secret redaction, offline local run, malformed-input fuzz, HTTP auth/body cap PASS",
+    "e2e": "CLI, loopback HTTP, two-worker 12-job completion, cancellation endpoint, abrupt kill/restart with no duplicate terminal commits PASS",
+    "sdk": "maturin wheel build + isolated venv install + sample/exact/fixed/adaptive/typed-error/binding tests PASS",
+    "benchmarks": "release quick suite and extended profiles executed; raw data retained",
+    "packaging": "local candidate binary/wheel/checksums/SBOM + clean-room CLI+SDK smoke PASS; nothing published",
+    "release_verify": "13 commands PASS under the mandatory-ledger gate"
+  },
+  "known_limitations": [
+    "GPU execution is not implemented or verified; status BLOCKED_EXTERNAL.",
+    "IBM Quantum and AWS Braket live adapters are not implemented/authorized; status BLOCKED_EXTERNAL.",
+    "Qiskit is not installed; the independent NumPy oracle is the mandatory differential check and Qiskit is BLOCKED.",
+    "Dependency advisory database was unavailable; no clean vulnerability-scan claim.",
+    "HTTP service is loopback-only, single-user, without TLS; remote mode is disabled.",
+    "Workers are bounded threads inside one service process, not separate OS processes or multi-host workers.",
+    "Queued jobs are preserved but not automatically resumed after a service process restart; in-flight jobs become submission_unknown.",
+    "Planner cost estimates are heuristic and uncalibrated; adaptive sampling is a conservative union bound with no claimed shot savings.",
+    "The owner's assembly request is implemented for the numerical 1q hot loop; the CLI/SDK/server/planner remain Rust for safety and maintainability.",
+    "Research tasks A06 and Q07 are deferred/inconclusive; QIR ingestion is not implemented.",
+    "Linux/macOS were not executed in this environment; the assembly kernel is x86-64 only."
+  ],
+  "research_status": {
+    "A05_adaptive": "BASELINE_RETAINED",
+    "P05_planner": "BASELINE_RETAINED",
+    "A06_online_learning": "DEFERRED_EXPERIMENTAL",
+    "Q07_noise_proxy": "INCONCLUSIVE",
+    "D06_QIR": "DEFERRED_EXPERIMENTAL"
+  },
+  "optional_gates": {
+    "GPU_VERIFIED": "BLOCKED",
+    "IBM_QPU_VERIFIED": "BLOCKED",
+    "BRAKET_QPU_VERIFIED": "BLOCKED",
+    "MULTIHOST_VERIFIED": "BLOCKED"
+  }
+}

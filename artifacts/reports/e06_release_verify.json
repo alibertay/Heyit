@@ -1,0 +1,140 @@
+{
+  "task": "E06",
+  "schema": "qrt-e06-verification/1",
+  "status": "PASS",
+  "generated_utc": "2026-11-30T09:12:10Z",
+  "duration_seconds": 88.656,
+  "release_dir": "artifacts\\release",
+  "checks": {
+    "checksums": {
+      "ok": true,
+      "entries": 22,
+      "failures": [],
+      "unlisted_files": []
+    },
+    "manifest": {
+      "ok": true,
+      "failures": [],
+      "manifest_sha256": "af1ce3a933cc3e5d04110f8fb450499f22c36feed17c64e0d4064f588bd4c8f1",
+      "code_tree_hash": "d45d1d7e22e88fa3a81e14f149b326346f9230a5f1c2ff44e0dbe13ecbcc0a79",
+      "code_tree_files": 201,
+      "full_source_tree_hash": "fe34e2aad636dbcadccac6b351de2b39336015248c18dd3c304ff15030a293a8",
+      "full_source_tree_files": 264,
+      "artifact_count": 22,
+      "published": false,
+      "wheel": "qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl",
+      "source_archive": "quantum-runtime-0.1.0-source.tar.gz"
+    },
+    "wheel_clean_room": {
+      "venv_created": true,
+      "wheel_install": true,
+      "pip_check": true,
+      "sdk_smoke": true,
+      "sdk_document": {
+        "qrt_file": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Temp\\qrt-release-wheel-ybchovyt\\venv\\Lib\\site-packages\\qrt\\__init__.py",
+        "extension_file": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Temp\\qrt-release-wheel-ybchovyt\\venv\\Lib\\site-packages\\qrt\\_qrt.cp313-win_amd64.pyd",
+        "counts": {
+          "00": 60,
+          "11": 68
+        },
+        "features_schema": "qrt-features/1",
+        "version_schema": "qrt-version/1"
+      },
+      "no_dev_path_in_import": true,
+      "wheel_absolute_path_leaks": [],
+      "wheel_metadata_present": true,
+      "type_stubs_present": true,
+      "provider_bridge_present": true,
+      "ok": true
+    },
+    "source_clean_room": {
+      "members": 264,
+      "missing_files": [],
+      "forbidden_members": [],
+      "offline_build": true,
+      "built_binary_runs": true,
+      "build_error_tail": "",
+      "ok": true
+    },
+    "provider_clean_room": {
+      "zip_members": 10,
+      "runs": {
+        "system": {
+          "available": true,
+          "exit_code": 0,
+          "ok": true,
+          "sdk_installed": true,
+          "request_id_match": true,
+          "error": null
+        },
+        "tools": {
+          "available": true,
+          "exit_code": 0,
+          "ok": true,
+          "sdk_installed": true,
+          "request_id_match": true,
+          "error": null
+        }
+      },
+      "credential_values_emitted": false,
+      "live_calls_made": false,
+      "network_used": false,
+      "ok": true
+    },
+    "gpu_clean_room": {
+      "zip_members": 5,
+      "exit_code": 0,
+      "ok": true,
+      "counts_correlated": true,
+      "counts": {
+        "00": 137,
+        "11": 119
+      },
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "error": null
+    },
+    "binary_clean_room": {
+      "version": true,
+      "version_output": "qrt 0.1.0",
+      "bell_counts_ok": true,
+      "bell_counts": {
+        "00": 127,
+        "11": 129
+      },
+      "qrtd_help": true,
+      "launcher_ps1_help": true,
+      "launcher_cmd_help": true,
+      "provider_missing_config_fails_typed": true,
+      "provider_error": {
+        "code": "QRT-E-BACKEND-UNAVAILABLE",
+        "details": {
+          "provider_code": "NOT_CONFIGURED"
+        },
+        "kind": "backend_unavailable",
+        "message": "provider configuration is missing; create .qrt/providers.json or pass --config"
+      },
+      "gpu_absent_fails_typed": true,
+      "gpu_error": {
+        "code": "QRT-E-BACKEND-UNAVAILABLE",
+        "details": {
+          "backend": "local-gpu-statevector"
+        },
+        "kind": "backend_unavailable",
+        "message": "requested backend 'local-gpu-statevector' is not eligible: backend unavailable: CUDA CuPy environment or GPU worker script is missing"
+      },
+      "workspace_path_leaks": [],
+      "launchers": [
+        "launch-coordinator.ps1",
+        "launch-worker.ps1",
+        "launch-server.ps1",
+        "launch-coordinator.cmd",
+        "launch-worker.cmd",
+        "launch-server.cmd"
+      ],
+      "ok": true
+    }
+  },
+  "published": false,
+  "public_publish_attempted": false,
+  "network_used_for_publish": false
+}

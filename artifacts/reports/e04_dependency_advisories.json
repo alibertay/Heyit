@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "suite": "e04-dependency-advisories",
+  "source": "OSV",
+  "network_used": true,
+  "components_checked": 205,
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2026-0459",
+      "modified": "2026-11-17T13:41:05.770775Z",
+      "package": "libsqlite3-sys",
+      "version": "0.30.1",
+      "ecosystem": "crates.io",
+      "severity": "UNKNOWN",
+      "summary": "`libsqlite3-sys` via C SQLite CVE-2026-119375",
+      "aliases": [
+        "BIT-sqlite-2026-119375",
+        "CVE-2026-119375",
+        "GHSA-72w2-rjgg-q729",
+        "RUSTSEC-2026-0502"
+      ],
+      "withdrawn": null
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "modified": "2025-12-05T19:07:59.622592Z",
+      "package": "rustls-pemfile",
+      "version": "1.0.4",
+      "ecosystem": "crates.io",
+      "severity": "UNKNOWN",
+      "summary": "rustls-pemfile is unmaintained",
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "id": "GHSA-r6v5-fh4h-64xc",
+      "modified": "2026-09-10T03:50:35.583241Z",
+      "package": "time",
+      "version": "0.3.39",
+      "ecosystem": "crates.io",
+      "severity": "MODERATE",
+      "summary": "time vulnerable to stack exhaustion Denial of Service attack",
+      "aliases": [
+        "CVE-2026-25727",
+        "RUSTSEC-2026-0009"
+      ],
+      "withdrawn": null
+    },
+    {
+      "id": "RUSTSEC-2026-0009",
+      "modified": "2026-02-06T09:17:04.230802Z",
+      "package": "time",
+      "version": "0.3.39",
+      "ecosystem": "crates.io",
+      "severity": "UNKNOWN",
+      "summary": "Denial of Service via Stack Exhaustion",
+      "aliases": [
+        "CVE-2026-25727",
+        "GHSA-r6v5-fh4h-64xc"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "high_critical": [],
+  "unknown_severity": [
+    {
+      "id": "RUSTSEC-2026-0459",
+      "modified": "2026-11-17T13:41:05.770775Z",
+      "package": "libsqlite3-sys",
+      "version": "0.30.1",
+      "ecosystem": "crates.io",
+      "severity": "UNKNOWN",
+      "summary": "`libsqlite3-sys` via C SQLite CVE-2026-119375",
+      "aliases": [
+        "BIT-sqlite-2026-119375",
+        "CVE-2026-119375",
+        "GHSA-72w2-rjgg-q729",
+        "RUSTSEC-2026-0502"
+      ],
+      "withdrawn": null
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "modified": "2025-12-05T19:07:59.622592Z",
+      "package": "rustls-pemfile",
+      "version": "1.0.4",
+      "ecosystem": "crates.io",
+      "severity": "UNKNOWN",
+      "summary": "rustls-pemfile is unmaintained",
+      "aliases": [],
+      "withdrawn": null
+    },
+    {
+      "id": "RUSTSEC-2026-0009",
+      "modified": "2026-02-06T09:17:04.230802Z",
+      "package": "time",
+      "version": "0.3.39",
+      "ecosystem": "crates.io",
+      "severity": "UNKNOWN",
+      "summary": "Denial of Service via Stack Exhaustion",
+      "aliases": [
+        "CVE-2026-25727",
+        "GHSA-r6v5-fh4h-64xc"
+      ],
+      "withdrawn": null
+    }
+  ],
+  "limitation": null,
+  "duration_seconds": 2.24,
+  "live_calls_made": false
+}

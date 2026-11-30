@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "suite": "e0-quality-gates",
+  "commands": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 0.56,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": "cargo test --workspace",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 37.4,
+      "stdout_tail": "gates ... ok\ntest stabilizer::tests::bell_counts_are_correlated ... ok\ntest stabilizer::tests::nontrivial_clifford_signs_are_deterministic ... ok\ntest sampling::tests::mid_circuit_circuit_uses_trajectory_path ... ok\ntest statevector::tests::dispatch_report_is_runtime_and_self_consistent ... ok\ntest statevector::tests::gates_are_self_inverse_or_inverse_pairs ... ok\ntest statevector::tests::generic_local_operator_validates_targets_and_arity ... ok\ntest statevector::tests::forced_dispatch_refuses_unsupported_kernels ... ok\ntest rng::tests::floats_are_bounded ... ok\ntest statevector::tests::ghz_three_qubits ... ok\ntest statevector::tests::generic_two_qubit_matches_specialized_kernel ... ok\ntest statevector::tests::memory_budget_is_enforced_before_allocation ... ok\ntest statevector::tests::measurement_collapse_and_correlation ... ok\ntest statevector::tests::optimized_and_reference_match ... ok\ntest statevector::tests::reset_clears_entanglement_on_measured_qubit ... ok\ntest statevector::tests::reset_handles_all_one_component ... ok\ntest statevector::tests::rotation_inverse_for_gate_on_second_qubit ... ok\ntest statevector::tests::rotations_are_inverses ... ok\ntest statevector::tests::s_maps_x_to_y ... ok\ntest statevector::tests::thread_override_is_checked_and_bounded ... ok\ntest statevector::tests::state_vector_result_schema_roundtrip ... ok\ntest statevector::tests::unitary_requirement_rejects_measurement ... ok\ntest statevector::tests::x_uses_little_endian_bit_index ... ok\ntest statevector::tests::two_three_and_four_qubit_gates_match_composed_reference ... ok\ntest statevector::tests::y_and_phase_gate_matrices ... ok\ntest statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets ... ok\ntest stabilizer::tests::ghz_hundred_qubits_is_analytically_verifiable ... ok\ntest sampling::tests::same_seed_reproduces_terminal_and_trajectory_counts ... ok\ntest stabilizer::tests::sg_adg_and_swap_update_phases ... ok\ntest stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly ... ok\ntest estimator::tests::coverage_is_consistent_for_representative_distributions ... ok\ntest statevector::tests::bounded_parallel_statevector_matches_serial ... ok\ntest statevector::tests::bounded_parallel_two_qubit_matches_serial ... ok\ntest stabilizer::tests::ghz_500_and_1000_qubits_are_tractable ... ok\n\ntest result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s\n     Running unittests src\\main.rs (target\\debug\\deps\\qrt-9438b5b5ab79d0c5.exe)\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_core-5d761da04df83c92.exe)\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_distributed-b0f249907bd303c8.exe)\n     Running unittests src\\bin\\qrtd.rs (target\\debug\\deps\\qrtd-9c5e6ca7d4109675.exe)\n     Running tests\\durability.rs (target\\debug\\deps\\durability-d61591d9db5e2ffb.exe)\n     Running tests\\faults.rs (target\\debug\\deps\\faults-e10002b6968a0be1.exe)\n     Running tests\\gpu_routing.rs (target\\debug\\deps\\gpu_routing-b3f720b94a4320ca.exe)\n     Running tests\\security.rs (target\\debug\\deps\\security-26f41acd2db830c0.exe)\n     Running tests\\topology.rs (target\\debug\\deps\\topology-0b3abd20db6b7d60.exe)\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-fc149e6ef0a579ca.exe)\n     Running unittests src\\lib.rs (target\\debug\\deps\\_qrt-0fd5e64afe9a434c.exe)\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_sim-a2d734bb2233a776.exe)\n   Doc-tests qrt_core\n   Doc-tests qrt_distributed\n   Doc-tests qrt_engine\n   Doc-tests _qrt\n   Doc-tests qrt_sim\n"
+    },
+    {
+      "command": "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 0.34,
+      "stdout_tail": "",
+      "stderr_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s\n"
+    },
+    {
+      "command": "cargo check -p qrt-python",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 0.19,
+      "stdout_tail": "",
+      "stderr_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s\n"
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 19.94,
+      "stdout_tail": "{\"ok\": true, \"checks\": [\"sample\", \"exact_expectation\", \"adaptive_expectation\", \"fixed_expectation\", \"typed_errors\", \"parameter_binding\", \"analyze\", \"backends\", \"features-version-plan\", \"policy-file\", \"parallel-no-gil-deadlock\", \"durable-jobs-submit-wait-cancel\", \"provider-sdk-offline\", \"provider-package-import\"], \"python\": \"3.13.1\"}\n\n{\"ok\": true, \"suite\": \"provider-sdk\", \"checks\": [\"sample\", \"exact_expectation\", \"adaptive_expectation\", \"fixed_expectation\", \"typed_errors\", \"parameter_binding\", \"analyze\", \"backends\", \"features-version-plan\", \"policy-file\", \"parallel-no-gil-deadlock\", \"durable-jobs-submit-wait-cancel\", \"provider-sdk-offline\", \"provider-package-import\"], \"wheel\": \"qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl\", \"wheel_sha256\": \"0161d78e1ceda634f781ed0fbfdd6bb2e0182c60dadd557937bd0684e8784c3a\", \"duration_seconds\": 19.29, \"live_calls_made\": false, \"network_used\": false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_cli.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 0.4,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"version\",\n    \"analyze\",\n    \"plan-is-read-only\",\n    \"run-bell\",\n    \"jobs-get-list\",\n    \"estimates\",\n    \"statevector\",\n    \"typed-errors\",\n    \"no-network-local\",\n    \"backends\"\n  ],\n  \"binary\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_http.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 0.52,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"health\",\n    \"backends\",\n    \"analyze\",\n    \"plan\",\n    \"jobs-submit-poll-result\",\n    \"jobs-result-list\",\n    \"jobs-cancel-endpoint\",\n    \"http-errors\",\n    \"remote-binding-denied\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 1.06,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"cli-version-schema\",\n    \"cli-features-schema\",\n    \"cli-plan-schema\",\n    \"cli-typed-error-schema\",\n    \"http-version-parity\",\n    \"cli-http-feature-parity\",\n    \"cli-http-plan-parity\",\n    \"cli-http-error-parity\",\n    \"cli-http-backend-discovery-parity\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 0.97,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"oversized-qasm\",\n    \"qubit-allocation-cap\",\n    \"expression-depth-cap\",\n    \"nonfinite-angle\",\n    \"duplicate-operand\",\n    \"include-path-denied\",\n    \"shot-limits\",\n    \"memory-cap\",\n    \"typed-injection-inputs\",\n    \"doctor-secret-redaction\",\n    \"offline-no-network\",\n    \"malformed-input-fuzz\",\n    \"http-auth-and-body-cap\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/test_http_multiuser.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 1.57,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"tls-ready\",\n    \"unauthorized\",\n    \"features-and-version\",\n    \"tenant-isolation\",\n    \"worker-trust-separation\",\n    \"replay-protection\",\n    \"tenant-quotas\",\n    \"token-rotation\",\n    \"tls-client-verification\",\n    \"tls-downgrade-refused\",\n    \"log-redaction\",\n    \"nonloopback-without-tls-auth\",\n    \"nonloopback-without-auth\",\n    \"auth-config-digests-only\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/fuzz_v2.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 9.05,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"qasm\": {\n    \"iterations\": 120,\n    \"accepted\": 3,\n    \"failures\": []\n  },\n  \"http_json\": {\n    \"iterations\": 80,\n    \"raw_cases\": 8,\n    \"failures\": []\n  },\n  \"qir\": {\n    \"available\": true,\n    \"iterations\": 30,\n    \"failures\": []\n  },\n  \"provider_config\": {\n    \"iterations\": 20,\n    \"failures\": []\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/docs/check_docs.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_seconds": 24.24,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"executed\": 40,\n  \"skipped_blocks\": 75,\n  \"failures\": [],\n  \"evidence\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\e03_docs_check.json\"\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "duration_seconds": 96.24
+}

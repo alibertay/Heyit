@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "suite": "providers-q11-q18",
+  "tests_run": 39,
+  "failures": 0,
+  "errors": [],
+  "skipped": [
+    "test_sdk_methods_if_extension_is_installed (__main__.Q17IntegrationTests.test_sdk_methods_if_extension_is_installed)"
+  ],
+  "skip_count": 1,
+  "duration_seconds": 29.69,
+  "python": "3.13.1",
+  "checks": [
+    "protocol-strictness",
+    "hostile-replies",
+    "credential-isolation",
+    "ibm-real-sdk-target-transpile",
+    "ibm-lifecycle-interception",
+    "braket-real-circuit-local-sim",
+    "braket-botocore-stubber-token",
+    "conformance-cost-policy",
+    "cli-http-sdk-credential-free",
+    "live-harness-refusal"
+  ],
+  "live_calls_made": false
+}

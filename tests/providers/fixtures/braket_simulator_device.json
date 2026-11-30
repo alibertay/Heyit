@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "provider": "aws-braket",
+  "device_name": "OfflineBraketSimulatorFixture",
+  "device_arn": "arn:aws:braket:us-east-1::device/qpu/fixture/simulator",
+  "device_type": "SIMULATOR",
+  "region": "us-east-1",
+  "max_qubits": 8,
+  "max_shots": 100000,
+  "precision": "f64",
+  "supported_operations": ["h", "x", "y", "z", "s", "si", "t", "ti", "rx", "ry", "rz", "cnot", "cz", "swap", "cphaseshift"],
+  "connectivity_graph": {},
+  "supports_mid_circuit": false,
+  "supports_reset": false,
+  "supports_conditionals": false,
+  "cost": {
+    "fixed_microusd": null,
+    "per_shot_microusd": null,
+    "source": "offline_fixture_no_price_no_charge",
+    "quoted_unix": null
+  },
+  "queue": {
+    "known": false,
+    "estimate_seconds": null,
+    "source": "offline_fixture_unknown_queue"
+  },
+  "notes": [
+    "Sanitized remote-simulator device fixture. It is not a QPU and must not be reported as hardware."
+  ]
+}

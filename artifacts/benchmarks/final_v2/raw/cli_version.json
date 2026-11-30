@@ -1,0 +1,11 @@
+{
+  "name": "cli_version",
+  "command": [
+    "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+    "--json",
+    "version"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"data\":{\"api_version\":\"1.0.0\",\"cli_envelope_schema\":\"qrt-cli/1\",\"feature_schema\":\"qrt-features/1\",\"http_envelope_schema\":\"qrt-server/1\",\"ir_version\":1,\"runtime_version\":\"0.1.0\",\"schema\":\"qrt-version/1\"},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+  "stderr": ""
+}

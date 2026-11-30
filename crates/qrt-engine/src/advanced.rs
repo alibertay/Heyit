@@ -202,11 +202,15 @@ impl Backend for AdvancedBackend {
             RuntimeError::backend_unavailable("advanced worker script is missing")
         })?;
         let qasm = qrt_core::qasm::export_qasm(circuit)?;
+        // Qiskit Aer's seed_simulator is a 32-bit value. The full QRT seed is
+        // retained in provenance; the bridge seed is explicitly documented as a
+        // deterministic projection rather than silently passing an invalid u64.
+        let bridge_seed = context.seed & 0xFFFF_FFFF;
         let payload = json!({
             "mode": match self.kind { AdvancedKind::Noise => "noise", AdvancedKind::Mps => "mps" },
             "qasm": qasm,
             "shots": shots,
-            "seed": context.seed,
+            "seed": bridge_seed,
             "options": request.backend_options,
         });
         let mut child = Command::new(&python)

@@ -1,0 +1,1196 @@
+{
+  "schema": "qrt-final-benchmarks-summary/1",
+  "status": "PASS",
+  "generated_utc": "2026-11-30T09:04:13Z",
+  "environment": {
+    "git_head": "fcee57319328da4b5d53ce200a2400762b9fa2d2",
+    "code_tree_hash": "d45d1d7e22e88fa3a81e14f149b326346f9230a5f1c2ff44e0dbe13ecbcc0a79",
+    "full_source_tree_hash": "be60865fd50b03e0d5039badc37e0acc48ac22f34f2701a601a846e603e2fe1b",
+    "tree_unchanged": true
+  },
+  "steps": [
+    {
+      "name": "build-release-cli",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-cli"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.172,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\build-release-cli.log",
+      "log_sha256": "2d5694fb348541fae3d68a033b004800c9c79f8f6edb468d5763b1d8f389597a",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "build-release-qrtd",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-distributed",
+        "--bin",
+        "qrtd"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.191,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\build-release-qrtd.log",
+      "log_sha256": "c9ef3b68d69664e1d157e575848e4f6146e26ad39b9aa75897123cb92d2ce4bd",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "build-release-examples",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-sim",
+        "--examples"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.112,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\build-release-examples.log",
+      "log_sha256": "64d0cbd4b7e4c6329fde55978dd3d261407b55f34c21add0feebf7e0575ee531",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "build-debug-cli",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "qrt-cli"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.159,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\build-debug-cli.log",
+      "log_sha256": "4cf86278c1e6d659943a46a3d7e3da429ac15be90f0f17742e24ef85228e7d3e",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "build-debug-qrtd",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "qrt-distributed",
+        "--bin",
+        "qrtd"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.602,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\build-debug-qrtd.log",
+      "log_sha256": "dcf80fe83a03e571e0cea1f7678c3fbd6fb8d0d61de658ebbf467dade901f775",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "build-debug-examples",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "qrt-sim",
+        "--examples"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.837,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\build-debug-examples.log",
+      "log_sha256": "9db6216ef1f7d5b2c4015e973b83cbc93ff74f431ceb592c4bed16dd4028f898",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "cpu-dispatch",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/bench/cpu_dispatch_check.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.548,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\cpu-dispatch.log",
+      "log_sha256": "fbd6e9c08122c00effcbb19028df9a8325b36359a15886592b058945ebd22b06",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\cpu_dispatch.json",
+          "sha256": "d2aaf0806a9c324c1577554d1a4ea0d2af3b9bcae860bafa08a773f507f9d390",
+          "bytes": 7643
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "cpu-scaling",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/bench/cpu_scaling.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 5.192,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\cpu-scaling.log",
+      "log_sha256": "9ca373428aea81216f4b77f230fd4e7b5782d5cd2e2bf45745eb86ebba9128f8",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\cpu_scaling.json",
+          "sha256": "2338940b00a88a6d0f7ae8503bf6359d1c323aaee17aa4a42d2dda72cf965dd1",
+          "bytes": 65749
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "stabilizer",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/bench/stabilizer_perf.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 4.12,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\stabilizer.log",
+      "log_sha256": "b8326ed17df514f2abc46593419bed58cc338d9e64e1ac939e7a772cd84e6c5a",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\stabilizer.json",
+          "sha256": "8449a5b929405f475ff35638ac8858afb847402cd556bc5259ffc2d22e56132a",
+          "bytes": 15276
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "competitive-cpu",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/bench/final_competitive.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 9.112,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\competitive-cpu.log",
+      "log_sha256": "6e19c3e229f4adbee7e15ed6ae432ba46ffd8e16300e4ec430c0cd04fa8c6aea",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\competitive_cpu.json",
+          "sha256": "30257d64c6387766754f48d7296099161a66d926865b8cb80922f4d667c912ed",
+          "bytes": 31023
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "cli-full-suite",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+        "--json",
+        "benchmark",
+        "--suite",
+        "full",
+        "--output",
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.047,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\cli-full-suite.log",
+      "log_sha256": "6cdd3e472d0d5d7345e659fe133c8768a23fcb2ea91244b3b5fa93661f06a415",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "gpu",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/bench/final_gpu.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 111.581,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\gpu.log",
+      "log_sha256": "c048ba99984aecaeea7803dec343b55ab061d1ef1310577a6975ca7deba93efa",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\gpu.json",
+          "sha256": "9b6a382c36702f7f33ec24becaa9834705f8d3dea428124d3077ecd6065988d6",
+          "bytes": 5364
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "distributed-tls",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/distributed/tls_topology.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 7.783,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\distributed-tls.log",
+      "log_sha256": "18ec35daa9b45efcba39288ad1e59e5e23c2d5890bb41f975c12e8b99c335950",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\distributed_tls.json",
+          "sha256": "997a9377ad62b482091a8ea6dce0decc44f409e39b43b145e604564aaf227dd2",
+          "bytes": 2260
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "distributed-gpu-routing",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/distributed/gpu_routing.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.756,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\distributed-gpu-routing.log",
+      "log_sha256": "3dbee5dcbf2b44ee5f8aa6f1d21beba772f280e877048cd892c370eee6740593",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\distributed_gpu.json",
+          "sha256": "318ccfc8d8aa02720a976204015d3146b4171385fddf3cd2f38e80c214dcebaa",
+          "bytes": 1216
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "distributed-fault-injection",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/distributed/fault_injection.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 51.072,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\distributed-fault-injection.log",
+      "log_sha256": "72f7ea3f9e4bfaa38720539dc228ca997449b579d96fdf301338d02ba33cb072",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\distributed_fault.json",
+          "sha256": "6cbd7c2360ad3aefdd8b2576c6a7f7bc3139f42883f1160e367973736d86a065",
+          "bytes": 5833
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "providers-offline",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_offline_tests.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 30.53,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\providers-offline.log",
+      "log_sha256": "cad791f35eb8f63a3780acd3874617fabea645e2d6cffed3ef756a0cfe8ba4d0",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\providers_offline.json",
+          "sha256": "1755b9d5eaf5b7dce74c8376a87519f635d7801b2fdc05dc5bca85fcd5b7103b",
+          "bytes": 702
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "providers-egress-trap",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_egress_trap.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 11.187,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\providers-egress-trap.log",
+      "log_sha256": "d34f8ae249382ea3b920972752b7320e27f53e82cbd79862e50768b34d13fb60",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\providers_egress.json",
+          "sha256": "3107bc565e60a3d43114e2a542d451ade488003a1da5347d46f3be0cf0115e65",
+          "bytes": 392
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "qir",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/qir/qir_tests.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.337,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\qir.log",
+      "log_sha256": "880d688719ee06725ea4155d2d33163bc6a7a842baa9ac7191f5c0ca111b4286",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\qir.json",
+          "sha256": "f2b6ed3a5d3e8a87621fed03a40f3683159ded3419c874d8f177815486d07953",
+          "bytes": 278
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "advanced-sim",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/advanced/advanced_sim_tests.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 4.157,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\advanced-sim.log",
+      "log_sha256": "00d309102b130a4f47e5ecc6b711e5d26b7da08dc45458caa86e21702f483477",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\advanced_sim.json",
+          "sha256": "6b5f0e1d3e94d2e2cdd7fbb7f7ea5460ba60c74f3e4d13c36e52a86af3059a5a",
+          "bytes": 285
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "adaptive-cost-traces",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/adaptive/measure_costs.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 25.977,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\adaptive-cost-traces.log",
+      "log_sha256": "70416ca7d68f112be7b64d6ef34f1059edb53e9b6ca03866523fe0ccc9389b28",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_cost_traces.json",
+          "sha256": "d20e5f835c85c95ff15766368a7e70e76820528ceb8794f86656c9b98ef9fc63",
+          "bytes": 21900
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "adaptive-research",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/adaptive/adaptive_v2.py",
+        "--repeat",
+        "1"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 38.83,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\adaptive-research.log",
+      "log_sha256": "77f8dd9f1f9842c6d89f463a3e9e710bcdcf2f75dea0b28bf7266d79961dad5f",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_research_summary.json",
+          "sha256": "517aa2420f82f3d3c0843aae60a70537553be1312d889822a91518026fb8fbf7",
+          "bytes": 27377
+        },
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_synthetic_calibration.json",
+          "sha256": "be50e1faa6ed600e807b9f968fccc33b0670359b779719c01c5bd8691c7ad868",
+          "bytes": 13457
+        },
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_statevector_calibration.json",
+          "sha256": "95a2a1a767d6fe208bc1eae230ec777bf82dde142d377f58dec0e09e3b7160da",
+          "bytes": 13677
+        },
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_cost_calibration.json",
+          "sha256": "f23f9271c47013da0176c94d5ad2d6684c2363d5066af0fc0ca59efce7249b4f",
+          "bytes": 4020
+        },
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_noise_proxy.json",
+          "sha256": "4bfd4a1e04d5d821f460db1ea5dd38d2a8efd2b85e9d315811fa2cb1eac182eb",
+          "bytes": 645
+        },
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_bandit_replay.json",
+          "sha256": "f8dd20012048a81fbfe4ac87a32a9154f6d16441c9724b9c6280296579bc88c3",
+          "bytes": 462
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "oracle-full",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/oracle/oracle_v2.py",
+        "--count",
+        "2000",
+        "--cli",
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 4.489,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\oracle-full.log",
+      "log_sha256": "81d9595fd4a23357650af3ef98a169de5a6092996b1c44cdcf81380ed56a107a",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\oracle_v2.json",
+          "sha256": "9c64a41849dc46c95900d1a6097e0f34c13a22244fc5b919e34341edb4e274cb",
+          "bytes": 788
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "e2e-test_cli",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/e2e/test_cli.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.41,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_cli.log",
+      "log_sha256": "39cb8eb24929492faf91267720fe9a4ef4146784e593b9653d0139981fa32e87",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "e2e-test_http",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/e2e/test_http.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.394,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_http.log",
+      "log_sha256": "d4008e2983cdc368d4d5fb2a122fc3d857ecaf0accaaac2b258f50f8280c82c4",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "e2e-test_workers",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/e2e/test_workers.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.21,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_workers.log",
+      "log_sha256": "79bdc2aea8f9264ac8280c714805ab1bfd81638f686f552dd004c53f0c535e7e",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "e2e-test_api_parity",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/e2e/test_api_parity.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.989,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_api_parity.log",
+      "log_sha256": "d2ea917a2f652067b319cb862a81e3a2ff7ab88ae890c3703a3fd005dc1d64f0",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "security-suite",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/security/security_suite.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.006,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\security-suite.log",
+      "log_sha256": "8653b2b138912cdd9bfb38bc27ac8837f73c1ed062e8def8789b2ef060f8d41b",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "security-fuzz",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/security/fuzz_v2.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 9.609,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\security-fuzz.log",
+      "log_sha256": "905f404418c222a611444267fd01278d4d739fa4adaf09d22396a44759c3361c",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\fuzz.json",
+          "sha256": "0974d0b0c3ac4f9fcf51585e53b07a576c82d96b99f24ec25d47779b914a4d03",
+          "bytes": 914
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "docs-check",
+      "command": [
+        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/docs/check_docs.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 23.857,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\docs-check.log",
+      "log_sha256": "eace8406b6db9cefa7142e8da77538ddd2fa3c96a7ea3beabfd621089d252c88",
+      "artifacts": [
+        {
+          "path": "artifacts\\benchmarks\\final_v2\\raw\\docs_check.json",
+          "sha256": "21041cf5be85a64548d48050a3672019b6e431756b6bc2b888a5f1ab710799ac",
+          "bytes": 67700
+        }
+      ],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "quality-fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.537,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-fmt.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "quality-workspace-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 62.03,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-workspace-tests.log",
+      "log_sha256": "08dc25dc502dd50bb9dcb9c3b03dc606366b1f70bf778ea574fe0e5c1f0bc4a3",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "quality-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--exclude",
+        "qrt-python",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.331,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-clippy.log",
+      "log_sha256": "732186322402325172940531d8d6d7cfac85dc902585b2bef6715ad6839dacfd",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "quality-python-check",
+      "command": [
+        "cargo",
+        "check",
+        "-p",
+        "qrt-python"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.18,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-python-check.log",
+      "log_sha256": "a41051563a4cb5fc1b1bcdd9aa0ba28ca80f7736d629d90cc138218756e8e3a9",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    },
+    {
+      "name": "quality-no-default-features",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--no-default-features"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.44,
+      "error": null,
+      "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-no-default-features.log",
+      "log_sha256": "6c226b7cd95ae38464ccd64df129ea156796b0c5e8b71341a4fe11ef7c92fb48",
+      "artifacts": [],
+      "missing_artifacts": [],
+      "status": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "id": "oracle-counts",
+      "ok": true,
+      "detail": {
+        "unitary": 2000,
+        "clifford": 1000,
+        "dynamic": 200
+      }
+    },
+    {
+      "id": "oracle-numpy-qiskit-l2",
+      "ok": true,
+      "detail": {
+        "numpy": 1.3685297503223546e-15,
+        "qiskit": 1.3685297503223546e-15,
+        "limit": 1e-10
+      }
+    },
+    {
+      "id": "oracle-stim-l2",
+      "ok": true,
+      "detail": {
+        "value": 1.7114271261167714e-08,
+        "limit": 1e-05
+      }
+    },
+    {
+      "id": "oracle-dynamic-tvd",
+      "ok": true,
+      "detail": {
+        "value": 0.04400000000000001,
+        "limit": 0.12
+      }
+    },
+    {
+      "id": "cpu-dispatch-differential",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "max_abs_error": 1.1102230246251565e-16,
+        "cases": 232,
+        "limit": 1e-12
+      }
+    },
+    {
+      "id": "cpu-scaling-parity",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "checksum_consistent_across_threads": true,
+        "rows": 40
+      }
+    },
+    {
+      "id": "stabilizer-tractable-large",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "required_qubits": [
+          100,
+          500,
+          1000
+        ],
+        "qubits_present": [
+          100,
+          500,
+          1000
+        ],
+        "median_ms_1000q": 304.86469999999997,
+        "peak_rss_1000q": 5349376,
+        "rss_limit": 67108864,
+        "latency_limit_ms": 1500.0
+      }
+    },
+    {
+      "id": "gpu-real-parity",
+      "ok": true,
+      "detail": {
+        "passed": true,
+        "cases": 21,
+        "max_phase_l2": 4.967249742063608e-16,
+        "max_component_error": 2.220513810852149e-16,
+        "device_note": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU"
+      }
+    },
+    {
+      "id": "distributed-two-process-tls",
+      "ok": true,
+      "detail": {
+        "topology": "two loopback worker OS processes over TLS/mTLS; coordinator separate process/state",
+        "results": 10,
+        "physical_multi_host": false
+      }
+    },
+    {
+      "id": "distributed-gpu-routing",
+      "ok": true,
+      "detail": {
+        "status": "PASS",
+        "gpu_available": true,
+        "phase_l2": 8.326672684688674e-17
+      }
+    },
+    {
+      "id": "providers-offline",
+      "ok": true,
+      "detail": {
+        "tests_run": 39,
+        "failures": 0,
+        "live_calls_made": false
+      }
+    },
+    {
+      "id": "providers-no-egress",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "checks": [
+          "ibm-doctor-no-network",
+          "braket-doctor-no-network",
+          "ibm-quantum-plan-offline-no-network",
+          "aws-braket-plan-offline-no-network",
+          "live-submit-refused-before-network"
+        ]
+      }
+    },
+    {
+      "id": "qir-subset",
+      "ok": true,
+      "detail": {
+        "checks": [
+          "pyqir-ll-bc-parity",
+          "unsupported-intrinsic-rejected",
+          "malformed-rejected",
+          "control-flow-rejected",
+          "dynamic-allocation-rejected"
+        ],
+        "failures": []
+      }
+    },
+    {
+      "id": "advanced-aer-noise-mps",
+      "ok": true,
+      "detail": {
+        "checks": [
+          "ideal-baseline",
+          "depolarizing-noise",
+          "bit-flip-analytic",
+          "mps-ghz",
+          "explicit-opt-in",
+          "auto-does-not-select-advanced",
+          "invalid-noise-model-rejected"
+        ],
+        "failures": []
+      }
+    },
+    {
+      "id": "adaptive-coverage-and-proxy",
+      "ok": true,
+      "detail": {
+        "coverage_floor": 0.9955,
+        "coverage_limit": 0.92,
+        "noise_proxy_delta": 0.0017999999999999128,
+        "noise_proxy_tolerance": 0.02
+      }
+    },
+    {
+      "id": "docs-commands-clean-env",
+      "ok": true,
+      "detail": {
+        "failures": [],
+        "duration_seconds": 23.75
+      }
+    },
+    {
+      "id": "e2e-security-quality-steps",
+      "ok": true,
+      "detail": {
+        "e2e-test_cli": "PASS",
+        "e2e-test_http": "PASS",
+        "e2e-test_workers": "PASS",
+        "e2e-test_api_parity": "PASS",
+        "security-suite": "PASS",
+        "security-fuzz": "PASS",
+        "quality-fmt": "PASS",
+        "quality-workspace-tests": "PASS",
+        "quality-clippy": "PASS",
+        "quality-python-check": "PASS",
+        "quality-no-default-features": "PASS"
+      }
+    }
+  ],
+  "check_meta": {
+    "required_steps": {
+      "e2e-test_cli": "PASS",
+      "e2e-test_http": "PASS",
+      "e2e-test_workers": "PASS",
+      "e2e-test_api_parity": "PASS",
+      "security-suite": "PASS",
+      "security-fuzz": "PASS",
+      "quality-fmt": "PASS",
+      "quality-workspace-tests": "PASS",
+      "quality-clippy": "PASS",
+      "quality-python-check": "PASS",
+      "quality-no-default-features": "PASS"
+    }
+  },
+  "historical_comparison": {
+    "status": "MEASURED",
+    "historical_artifact": "artifacts\\benchmarks\\final_v2\\historical\\v1_quick.json",
+    "current_artifact": "artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json",
+    "rows": [
+      {
+        "name": "statevector_prepare_4q",
+        "historical_median_seconds": 6.8e-06,
+        "current_median_seconds": 6.8e-06,
+        "ratio": 1.0,
+        "classification": "stable",
+        "historical_p95_seconds": 8.5e-06,
+        "current_p95_seconds": 1.05e-05
+      },
+      {
+        "name": "statevector_sample_4q",
+        "historical_median_seconds": 2.6e-05,
+        "current_median_seconds": 2.13e-05,
+        "ratio": 0.8192307692307692,
+        "classification": "improvement",
+        "historical_p95_seconds": 3.73e-05,
+        "current_p95_seconds": 3.59e-05
+      },
+      {
+        "name": "statevector_prepare_8q",
+        "historical_median_seconds": 6.63e-05,
+        "current_median_seconds": 4.17e-05,
+        "ratio": 0.6289592760180995,
+        "classification": "improvement",
+        "historical_p95_seconds": 7.49e-05,
+        "current_p95_seconds": 4.2e-05
+      },
+      {
+        "name": "statevector_sample_8q",
+        "historical_median_seconds": 0.0001239,
+        "current_median_seconds": 9.89e-05,
+        "ratio": 0.7982243744955609,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0001643,
+        "current_p95_seconds": 0.000107
+      },
+      {
+        "name": "statevector_prepare_12q",
+        "historical_median_seconds": 0.0014369,
+        "current_median_seconds": 0.00077015,
+        "ratio": 0.5359802352286172,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0018976,
+        "current_p95_seconds": 0.0008061
+      },
+      {
+        "name": "statevector_sample_12q",
+        "historical_median_seconds": 0.0022633,
+        "current_median_seconds": 0.0017146,
+        "ratio": 0.7575663853665001,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0022793,
+        "current_p95_seconds": 0.0017301
+      },
+      {
+        "name": "statevector_prepare_16q",
+        "historical_median_seconds": 0.0166613,
+        "current_median_seconds": 0.0092117,
+        "ratio": 0.5528800273688127,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0180832,
+        "current_p95_seconds": 0.0114111
+      },
+      {
+        "name": "statevector_sample_16q",
+        "historical_median_seconds": 0.0189213,
+        "current_median_seconds": 0.0106658,
+        "ratio": 0.5636927695242927,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0211424,
+        "current_p95_seconds": 0.0127032
+      },
+      {
+        "name": "stabilizer_ghz_16q",
+        "historical_median_seconds": 0.0003429,
+        "current_median_seconds": 1.97e-05,
+        "ratio": 0.05745115193934092,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0003505,
+        "current_p95_seconds": 2.14e-05
+      },
+      {
+        "name": "stabilizer_ghz_32q",
+        "historical_median_seconds": 0.001644,
+        "current_median_seconds": 5.57e-05,
+        "ratio": 0.03388077858880778,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0019721,
+        "current_p95_seconds": 5.97e-05
+      },
+      {
+        "name": "stabilizer_ghz_64q",
+        "historical_median_seconds": 0.0090523,
+        "current_median_seconds": 0.0001811,
+        "ratio": 0.0200059653347768,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0109976,
+        "current_p95_seconds": 0.0001823
+      },
+      {
+        "name": "stabilizer_ghz_100q",
+        "historical_median_seconds": 0.0376271,
+        "current_median_seconds": 0.0004901,
+        "ratio": 0.013025186634101488,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0422402,
+        "current_p95_seconds": 0.0004971
+      },
+      {
+        "name": "end_to_end_bell_run",
+        "historical_median_seconds": 0.0002416,
+        "current_median_seconds": 0.00037305,
+        "ratio": 1.5440811258278146,
+        "classification": "regression",
+        "historical_p95_seconds": 0.0002806,
+        "current_p95_seconds": 0.0004716
+      },
+      {
+        "name": "planner_20_plans",
+        "historical_median_seconds": 0.0002591,
+        "current_median_seconds": 0.0025728,
+        "ratio": 9.929756850636819,
+        "classification": "regression",
+        "historical_p95_seconds": 0.0002595,
+        "current_p95_seconds": 0.0026477
+      },
+      {
+        "name": "adaptive_expectation_z",
+        "historical_median_seconds": 0.00014635,
+        "current_median_seconds": 0.00044415000000000004,
+        "ratio": 3.0348479672019133,
+        "classification": "regression",
+        "historical_p95_seconds": 0.0002325,
+        "current_p95_seconds": 0.0006135
+      }
+    ],
+    "regressions": [
+      {
+        "name": "end_to_end_bell_run",
+        "historical_median_seconds": 0.0002416,
+        "current_median_seconds": 0.00037305,
+        "ratio": 1.5440811258278146,
+        "classification": "regression",
+        "historical_p95_seconds": 0.0002806,
+        "current_p95_seconds": 0.0004716
+      },
+      {
+        "name": "planner_20_plans",
+        "historical_median_seconds": 0.0002591,
+        "current_median_seconds": 0.0025728,
+        "ratio": 9.929756850636819,
+        "classification": "regression",
+        "historical_p95_seconds": 0.0002595,
+        "current_p95_seconds": 0.0026477
+      },
+      {
+        "name": "adaptive_expectation_z",
+        "historical_median_seconds": 0.00014635,
+        "current_median_seconds": 0.00044415000000000004,
+        "ratio": 3.0348479672019133,
+        "classification": "regression",
+        "historical_p95_seconds": 0.0002325,
+        "current_p95_seconds": 0.0006135
+      }
+    ],
+    "improvements": [
+      {
+        "name": "statevector_sample_4q",
+        "historical_median_seconds": 2.6e-05,
+        "current_median_seconds": 2.13e-05,
+        "ratio": 0.8192307692307692,
+        "classification": "improvement",
+        "historical_p95_seconds": 3.73e-05,
+        "current_p95_seconds": 3.59e-05
+      },
+      {
+        "name": "statevector_prepare_8q",
+        "historical_median_seconds": 6.63e-05,
+        "current_median_seconds": 4.17e-05,
+        "ratio": 0.6289592760180995,
+        "classification": "improvement",
+        "historical_p95_seconds": 7.49e-05,
+        "current_p95_seconds": 4.2e-05
+      },
+      {
+        "name": "statevector_sample_8q",
+        "historical_median_seconds": 0.0001239,
+        "current_median_seconds": 9.89e-05,
+        "ratio": 0.7982243744955609,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0001643,
+        "current_p95_seconds": 0.000107
+      },
+      {
+        "name": "statevector_prepare_12q",
+        "historical_median_seconds": 0.0014369,
+        "current_median_seconds": 0.00077015,
+        "ratio": 0.5359802352286172,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0018976,
+        "current_p95_seconds": 0.0008061
+      },
+      {
+        "name": "statevector_sample_12q",
+        "historical_median_seconds": 0.0022633,
+        "current_median_seconds": 0.0017146,
+        "ratio": 0.7575663853665001,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0022793,
+        "current_p95_seconds": 0.0017301
+      },
+      {
+        "name": "statevector_prepare_16q",
+        "historical_median_seconds": 0.0166613,
+        "current_median_seconds": 0.0092117,
+        "ratio": 0.5528800273688127,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0180832,
+        "current_p95_seconds": 0.0114111
+      },
+      {
+        "name": "statevector_sample_16q",
+        "historical_median_seconds": 0.0189213,
+        "current_median_seconds": 0.0106658,
+        "ratio": 0.5636927695242927,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0211424,
+        "current_p95_seconds": 0.0127032
+      },
+      {
+        "name": "stabilizer_ghz_16q",
+        "historical_median_seconds": 0.0003429,
+        "current_median_seconds": 1.97e-05,
+        "ratio": 0.05745115193934092,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0003505,
+        "current_p95_seconds": 2.14e-05
+      },
+      {
+        "name": "stabilizer_ghz_32q",
+        "historical_median_seconds": 0.001644,
+        "current_median_seconds": 5.57e-05,
+        "ratio": 0.03388077858880778,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0019721,
+        "current_p95_seconds": 5.97e-05
+      },
+      {
+        "name": "stabilizer_ghz_64q",
+        "historical_median_seconds": 0.0090523,
+        "current_median_seconds": 0.0001811,
+        "ratio": 0.0200059653347768,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0109976,
+        "current_p95_seconds": 0.0001823
+      },
+      {
+        "name": "stabilizer_ghz_100q",
+        "historical_median_seconds": 0.0376271,
+        "current_median_seconds": 0.0004901,
+        "ratio": 0.013025186634101488,
+        "classification": "improvement",
+        "historical_p95_seconds": 0.0422402,
+        "current_p95_seconds": 0.0004971
+      }
+    ],
+    "threshold_ratio": 1.1,
+    "note": "Same benchmark harness and host family, but different commits, binaries and uncontrolled thermal state; lagged comparison is descriptive."
+  },
+  "historical_regression_count": 3,
+  "negative_findings": [
+    "QRT release CLI is slower than in-process Qiskit Aer on 8q (2.04x), 12q (1.52x), 16q (3.22x), 20q (3.00x); timing scopes differ (CLI startup included).",
+    "QRT stabilizer sampling is slower than in-process Stim on 16q (975.6x), 32q (510.7x), 64q (418.5x), 100q (268.8x); this is retained as negative evidence and no Stim-parity claim is made.",
+    "The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.01x), 20q (0.08x); bridge startup/transfer dominates small circuits.",
+    "Adaptive cost-model holdout interval coverage is 0.9090909090909091; below nominal 0.95, so it is a relative local estimator, not a hard guarantee.",
+    "Variance-aware adaptive allocation remains feature-flagged because the measured held-out improvement did not meet the predeclared >=10% promotion gate.",
+    "Online bandit evidence is synthetic offline replay only; the path remains disabled by default."
+  ],
+  "limitations": [
+    "One physical Windows host and uncontrolled laptop thermal state.",
+    "Timing scopes differ between QRT CLI and in-process Aer/Stim.",
+    "Provider execution is offline-only; no QPU or hardware-fidelity claim.",
+    "Distributed topology is two loopback worker OS processes, not physical multi-host.",
+    "GPU f32, multi-GPU, mid-kernel cancellation and VRAM-ceiling OOM are not verified."
+  ]
+}

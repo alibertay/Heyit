@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "suite": "providers-q11-q18",
+  "tests_run": 39,
+  "failures": 0,
+  "live_calls_made": false,
+  "network_used": false,
+  "python": "3.13.1",
+  "task": "Q11",
+  "checks": [
+    "protocol-version-and-strict-schema",
+    "hostile-reply-rejection",
+    "credential-env-reference-only",
+    "redaction-and-credential-isolation",
+    "pinned-real-sdk-symbols"
+  ],
+  "offline_verified": true
+}

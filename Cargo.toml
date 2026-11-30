@@ -6,12 +6,14 @@ members = [
     "crates/qrt-engine",
     "crates/qrt-cli",
     "crates/qrt-python",
+    "crates/qrt-distributed",
 ]
 default-members = [
     "crates/qrt-core",
     "crates/qrt-sim",
     "crates/qrt-engine",
     "crates/qrt-cli",
+    "crates/qrt-distributed",
 ]
 
 [workspace.package]
@@ -19,7 +21,7 @@ version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["QRT Contributors"]
-repository = "https://example.invalid/quantum-runtime"
+repository = "https://github.com/alibertay/Heyit"
 rust-version = "1.85"
 
 [workspace.dependencies]
@@ -29,6 +31,13 @@ sha2 = "0.10"
 clap = { version = "4.5", features = ["derive"] }
 rusqlite = { version = "0.32", features = ["bundled"] }
 pyo3 = { version = "0.23", features = ["extension-module"] }
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "io-util", "signal"] }
+tokio-rustls = { version = "=0.26.5", default-features = false, features = ["ring", "tls12", "logging"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-pemfile = "=1.0.4"
+rcgen = { version = "=0.14.7", default-features = false, features = ["crypto", "pem", "ring"] }
+tempfile = "=3.27.0"
+time = "=0.3.39"
 
 [profile.release]
 opt-level = 3

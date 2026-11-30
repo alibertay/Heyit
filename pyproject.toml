@@ -15,9 +15,14 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
 ]
 
+[project.urls]
+Homepage = "https://github.com/alibertay/Heyit"
+Repository = "https://github.com/alibertay/Heyit"
+
 [tool.maturin]
 manifest-path = "crates/qrt-python/Cargo.toml"
 python-source = "python"
+python-packages = ["qrt", "qrt_providers"]
 module-name = "qrt._qrt"
 features = ["python"]
 strip = true

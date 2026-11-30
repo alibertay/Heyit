@@ -51,10 +51,33 @@ implemented and gated.
 
 ## External capabilities
 
-CUDA/cuQuantum, IBM Quantum and AWS Braket are reported as unavailable/blocked.
-No compatibility equivalence with vendor semantics is claimed; adapters would
-require pinned SDKs, sanitized fixtures, explicit authorization and separate live
-certification.
+- CUDA/cuQuantum: real local GPU bridge and parity evidence exist on the verified
+  host (`docs/reports/GPU.md`); hosts without the driver/SDK report unavailable
+  and fail closed. No CPU fallback is labelled as GPU.
+- IBM Quantum and AWS Braket: production adapters are offline-verified against
+  pinned SDKs and sanitized fixtures. Account authentication, live submission and
+  physical-QPU certification are owner-run future work (`Q19/Q20` live-exempt).
+- No compatibility equivalence with vendor semantics, calibration or billing is
+  claimed. Live use requires pinned SDKs, a local provider config with credential
+  references only, an owner authorization document and separate certification.
+
+## API and service compatibility (v2)
+
+| Surface | Contract | Notes |
+|---|---|---|
+| CLI JSON | `qrt-cli/1` envelope | Additive `data` commands; typed errors with stable exit codes |
+| HTTP | `qrt-server/1` envelope | Loopback single-user default; opt-in TLS multi-user |
+| Feature discovery | `qrt-features/1` | CLI `features`, HTTP `/v1/features`, SDK `Runtime.features()` |
+| Version report | `qrt-version/1` | API `1.0.0`, IR `1` |
+| Plan response | documented in `docs/spec/schemas/qrt-plan.schema.json` | Stable hashes and explanations |
+| Python SDK | `qrt>=0.1.0` package, `py.typed` + `.pyi` | Additive `plan`, `submit`, `wait_job`, `job`, `jobs`, `cancel`, `features`, `version` |
+| Policy file | `ExecutionPolicy` JSON | `min_time`/`min_cost`; CLI also accepts hyphen forms |
+| Auth config | `schema_version: 1` | SHA-256 token digests only; replay window and tenant quotas |
+| Durable store | SQLite schema `1` | Existing v0.1.0 store opens directly |
+
+Non-loopback HTTP requires TLS, auth config and `--allow-remote`; any missing
+piece exits with a typed security error. The loopback single-user mode remains
+the default and is the only zero-configuration mode.
 
 ## v2 additions (2026-11-29)
 
@@ -64,4 +87,16 @@ certification.
 - Bounded custom gate definitions with formal qubits and parameters, expanded at parse time; recursion, measurement/reset/control inside bodies and nested definitions are rejected.
 - Optional QIR ingestion for a documented static Base-style subset via pinned PyQIR; .ll and .bc can be analyzed/run with CLI --qir. Dynamic allocation, control flow, unknown QIR intrinsics and arbitrary LLVM operations are rejected; no JIT.
 - Original v1 IR/result schemas remain version 1; old QASM/result fixtures continue to load. New gates are additive.
+- E01 adds `qrt version`/`qrt features`, `GET /v1/version`/`GET /v1/features`,
+  Python `plan`/`features`/`version` and durable `submit`/`wait_job`/`job`/
+  `jobs`/`cancel`, plus optional `--policy` documents. CLI/HTTP schema snapshots
+  and parity tests live in `docs/spec/schemas/` and `tests/e2e/test_api_parity.py`.
+- E02 adds opt-in multi-user TLS with bearer-token digests, tenant ownership,
+  quotas, nonce/timestamp replay protection and worker-role separation. Loopback
+  single-user remains the default; non-loopback fails closed without TLS/auth.
+- E03 adds quickstart/commands/tutorial/SDK/HTTP/migration/limitations docs and
+  `tests/docs/check_docs.py`, which executes marked examples in a clean
+  environment.
+- E04 adds bounded fuzz smoke, a self-review security audit, OSV advisory
+  evidence, SBOM/license generation and explicit Windows sanitizer limitations.
 

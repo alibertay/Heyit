@@ -1,0 +1,32 @@
+{
+  "task": "R07",
+  "generated_utc": "2026-11-30T08:59:38Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1"
+  },
+  "command": "cargo test -p qrt-distributed --test gpu_routing -- --nocapture --test-threads=1",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 2598.55,
+  "gpu_available_on_host": true,
+  "gpu_cpu_phase_aligned_l2": 8.326672684688674e-17,
+  "tolerance": 1e-09,
+  "notes": [
+    "Positive GPU path requires the local CuPy/CUDA bridge.",
+    "CPU-only topology rejects require_gpu placement with a typed unavailable error.",
+    "The result provenance must name local-gpu-statevector and the GPU worker node."
+  ],
+  "test_output_tail": [
+    "",
+    "running 1 test",
+    "test distributed_gpu_worker_executes_and_matches_cpu_reference ... ok",
+    "",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.38s",
+    "",
+    "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s",
+    "     Running tests\\gpu_routing.rs (target\\debug\\deps\\gpu_routing-6f61d5cf603d067a.exe)",
+    "gpu_available=true",
+    "gpu_cpu_phase_aligned_l2=8.326672684688674e-17"
+  ]
+}

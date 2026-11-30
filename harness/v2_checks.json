@@ -292,5 +292,48 @@
         "tests/gpu/gpu_probe.py"
       ]
     ]
-  }
+  },
+  "N02": {
+    "commands": [
+      ["cargo", "test", "-p", "qrt-sim", "statevector::tests"],
+      ["@PYTOOLS@", "tests/bench/cpu_dispatch_check.py"]
+    ]
+  },
+  "N03": {
+    "commands": [
+      ["cargo", "test", "-p", "qrt-sim", "statevector::tests"],
+      ["@PYTOOLS@", "tests/bench/cpu_scaling.py"]
+    ]
+  },
+  "N04": {
+    "commands": [
+      ["cargo", "test", "-p", "qrt-sim", "stabilizer::tests"],
+      ["@PYTOOLS@", "tests/bench/stabilizer_perf.py"]
+    ]
+  },
+  "Q11": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]]},
+  "Q12": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]]},
+  "Q13": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]]},
+  "Q14": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]]},
+  "Q15": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]]},
+  "Q16": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"]]},
+  "Q17": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["python", "tests/sdk/test_sdk.py"]]},
+  "Q18": {"commands": [["@PYTOOLS@", "tests/providers/provider_offline_tests.py"], ["python", "tests/e2e/test_cli.py"]]},
+  "R01": {"commands": [["cargo", "test", "-p", "qrt-distributed"]]},
+  "R02": {"commands": [["cargo", "test", "-p", "qrt-distributed"]]},
+  "R03": {"commands": [["cargo", "test", "-p", "qrt-distributed"]]},
+  "R04": {"commands": [["cargo", "test", "-p", "qrt-distributed"]]},
+  "R05": {"commands": [["cargo", "test", "-p", "qrt-distributed"]]},
+  "R06": {"commands": [["cargo", "test", "-p", "qrt-distributed"], ["python", "tests/distributed/fault_injection.py"]]},
+  "R07": {"commands": [["cargo", "test", "-p", "qrt-distributed"], ["python", "tests/distributed/gpu_routing.py"]]},
+  "R08": {"commands": [["cargo", "test", "-p", "qrt-distributed"], ["python", "tests/distributed/acceptance.py"]]},
+  "A11": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A12": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A13": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A14": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A15": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A16": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A17": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A18": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "A19": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]}
 }

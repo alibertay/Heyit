@@ -1,0 +1,4643 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "report": {
+    "schema_version": 1,
+    "spec_hash": "17a1c0e7518b0740bcfebe0dce1e7b87ab59d2a8e972926cf8c91661d23603c6",
+    "spec_name": "qaoa-maxcut-2node-p1",
+    "kind": "qaoa",
+    "evaluations": 153,
+    "shots_used": 0,
+    "history": [
+      {
+        "evaluation_index": 0,
+        "parameters": [
+          0.0,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 0"
+      },
+      {
+        "evaluation_index": 1,
+        "parameters": [
+          0.0,
+          0.19634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 1"
+      },
+      {
+        "evaluation_index": 2,
+        "parameters": [
+          0.0,
+          0.39269908169872414
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 2"
+      },
+      {
+        "evaluation_index": 3,
+        "parameters": [
+          0.0,
+          0.5890486225480862
+        ],
+        "value": -0.5000000000000001,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 3"
+      },
+      {
+        "evaluation_index": 4,
+        "parameters": [
+          0.0,
+          0.7853981633974483
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 4"
+      },
+      {
+        "evaluation_index": 5,
+        "parameters": [
+          0.0,
+          0.9817477042468103
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 5"
+      },
+      {
+        "evaluation_index": 6,
+        "parameters": [
+          0.0,
+          1.1780972450961724
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 6"
+      },
+      {
+        "evaluation_index": 7,
+        "parameters": [
+          0.0,
+          1.3744467859455345
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 7"
+      },
+      {
+        "evaluation_index": 8,
+        "parameters": [
+          0.0,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 8"
+      },
+      {
+        "evaluation_index": 9,
+        "parameters": [
+          0.0,
+          1.7671458676442586
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 9"
+      },
+      {
+        "evaluation_index": 10,
+        "parameters": [
+          0.0,
+          1.9634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 10"
+      },
+      {
+        "evaluation_index": 11,
+        "parameters": [
+          0.0,
+          2.1598449493429825
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 11"
+      },
+      {
+        "evaluation_index": 12,
+        "parameters": [
+          0.0,
+          2.356194490192345
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 12"
+      },
+      {
+        "evaluation_index": 13,
+        "parameters": [
+          0.0,
+          2.552544031041707
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 13"
+      },
+      {
+        "evaluation_index": 14,
+        "parameters": [
+          0.0,
+          2.748893571891069
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 14"
+      },
+      {
+        "evaluation_index": 15,
+        "parameters": [
+          0.0,
+          2.945243112740431
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 15"
+      },
+      {
+        "evaluation_index": 16,
+        "parameters": [
+          0.0,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 16"
+      },
+      {
+        "evaluation_index": 17,
+        "parameters": [
+          0.39269908169872414,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 17"
+      },
+      {
+        "evaluation_index": 18,
+        "parameters": [
+          0.39269908169872414,
+          0.19634954084936207
+        ],
+        "value": -0.4267766952966371,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 18"
+      },
+      {
+        "evaluation_index": 19,
+        "parameters": [
+          0.39269908169872414,
+          0.39269908169872414
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 19"
+      },
+      {
+        "evaluation_index": 20,
+        "parameters": [
+          0.39269908169872414,
+          0.5890486225480862
+        ],
+        "value": -0.3232233047033633,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 20"
+      },
+      {
+        "evaluation_index": 21,
+        "parameters": [
+          0.39269908169872414,
+          0.7853981633974483
+        ],
+        "value": -0.3086582838174552,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 21"
+      },
+      {
+        "evaluation_index": 22,
+        "parameters": [
+          0.39269908169872414,
+          0.9817477042468103
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 22"
+      },
+      {
+        "evaluation_index": 23,
+        "parameters": [
+          0.39269908169872414,
+          1.1780972450961724
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 23"
+      },
+      {
+        "evaluation_index": 24,
+        "parameters": [
+          0.39269908169872414,
+          1.3744467859455345
+        ],
+        "value": -0.4267766952966369,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 24"
+      },
+      {
+        "evaluation_index": 25,
+        "parameters": [
+          0.39269908169872414,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 25"
+      },
+      {
+        "evaluation_index": 26,
+        "parameters": [
+          0.39269908169872414,
+          1.7671458676442586
+        ],
+        "value": -0.5732233047033631,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 26"
+      },
+      {
+        "evaluation_index": 27,
+        "parameters": [
+          0.39269908169872414,
+          1.9634954084936207
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 27"
+      },
+      {
+        "evaluation_index": 28,
+        "parameters": [
+          0.39269908169872414,
+          2.1598449493429825
+        ],
+        "value": -0.6767766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 28"
+      },
+      {
+        "evaluation_index": 29,
+        "parameters": [
+          0.39269908169872414,
+          2.356194490192345
+        ],
+        "value": -0.6913417161825453,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 29"
+      },
+      {
+        "evaluation_index": 30,
+        "parameters": [
+          0.39269908169872414,
+          2.552544031041707
+        ],
+        "value": -0.6767766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 30"
+      },
+      {
+        "evaluation_index": 31,
+        "parameters": [
+          0.39269908169872414,
+          2.748893571891069
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 31"
+      },
+      {
+        "evaluation_index": 32,
+        "parameters": [
+          0.39269908169872414,
+          2.945243112740431
+        ],
+        "value": -0.5732233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 32"
+      },
+      {
+        "evaluation_index": 33,
+        "parameters": [
+          0.39269908169872414,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 33"
+      },
+      {
+        "evaluation_index": 34,
+        "parameters": [
+          0.7853981633974483,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 34"
+      },
+      {
+        "evaluation_index": 35,
+        "parameters": [
+          0.7853981633974483,
+          0.19634954084936207
+        ],
+        "value": -0.364700974963451,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 35"
+      },
+      {
+        "evaluation_index": 36,
+        "parameters": [
+          0.7853981633974483,
+          0.39269908169872414
+        ],
+        "value": -0.2500000000000001,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 36"
+      },
+      {
+        "evaluation_index": 37,
+        "parameters": [
+          0.7853981633974483,
+          0.5890486225480862
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 37"
+      },
+      {
+        "evaluation_index": 38,
+        "parameters": [
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 38"
+      },
+      {
+        "evaluation_index": 39,
+        "parameters": [
+          0.7853981633974483,
+          0.9817477042468103
+        ],
+        "value": -0.1733592587809059,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 39"
+      },
+      {
+        "evaluation_index": 40,
+        "parameters": [
+          0.7853981633974483,
+          1.1780972450961724
+        ],
+        "value": -0.25,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 40"
+      },
+      {
+        "evaluation_index": 41,
+        "parameters": [
+          0.7853981633974483,
+          1.3744467859455345
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 41"
+      },
+      {
+        "evaluation_index": 42,
+        "parameters": [
+          0.7853981633974483,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 42"
+      },
+      {
+        "evaluation_index": 43,
+        "parameters": [
+          0.7853981633974483,
+          1.7671458676442586
+        ],
+        "value": -0.6352990250365493,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 43"
+      },
+      {
+        "evaluation_index": 44,
+        "parameters": [
+          0.7853981633974483,
+          1.9634954084936207
+        ],
+        "value": -0.7500000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 44"
+      },
+      {
+        "evaluation_index": 45,
+        "parameters": [
+          0.7853981633974483,
+          2.1598449493429825
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 45"
+      },
+      {
+        "evaluation_index": 46,
+        "parameters": [
+          0.7853981633974483,
+          2.356194490192345
+        ],
+        "value": -0.8535533905932742,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 46"
+      },
+      {
+        "evaluation_index": 47,
+        "parameters": [
+          0.7853981633974483,
+          2.552544031041707
+        ],
+        "value": -0.8266407412190948,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 47"
+      },
+      {
+        "evaluation_index": 48,
+        "parameters": [
+          0.7853981633974483,
+          2.748893571891069
+        ],
+        "value": -0.7500000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 48"
+      },
+      {
+        "evaluation_index": 49,
+        "parameters": [
+          0.7853981633974483,
+          2.945243112740431
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 49"
+      },
+      {
+        "evaluation_index": 50,
+        "parameters": [
+          0.7853981633974483,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 50"
+      },
+      {
+        "evaluation_index": 51,
+        "parameters": [
+          1.1780972450961724,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 51"
+      },
+      {
+        "evaluation_index": 52,
+        "parameters": [
+          1.1780972450961724,
+          0.19634954084936207
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 52"
+      },
+      {
+        "evaluation_index": 53,
+        "parameters": [
+          1.1780972450961724,
+          0.39269908169872414
+        ],
+        "value": -0.1733592587809059,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 53"
+      },
+      {
+        "evaluation_index": 54,
+        "parameters": [
+          1.1780972450961724,
+          0.5890486225480862
+        ],
+        "value": -0.07322330470336313,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 54"
+      },
+      {
+        "evaluation_index": 55,
+        "parameters": [
+          1.1780972450961724,
+          0.7853981633974483
+        ],
+        "value": -0.038060233744356686,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 55"
+      },
+      {
+        "evaluation_index": 56,
+        "parameters": [
+          1.1780972450961724,
+          0.9817477042468103
+        ],
+        "value": -0.07322330470336319,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 56"
+      },
+      {
+        "evaluation_index": 57,
+        "parameters": [
+          1.1780972450961724,
+          1.1780972450961724
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 57"
+      },
+      {
+        "evaluation_index": 58,
+        "parameters": [
+          1.1780972450961724,
+          1.3744467859455345
+        ],
+        "value": -0.3232233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 58"
+      },
+      {
+        "evaluation_index": 59,
+        "parameters": [
+          1.1780972450961724,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 59"
+      },
+      {
+        "evaluation_index": 60,
+        "parameters": [
+          1.1780972450961724,
+          1.7671458676442586
+        ],
+        "value": -0.6767766952966368,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 60"
+      },
+      {
+        "evaluation_index": 61,
+        "parameters": [
+          1.1780972450961724,
+          1.9634954084936207
+        ],
+        "value": -0.8266407412190944,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 61"
+      },
+      {
+        "evaluation_index": 62,
+        "parameters": [
+          1.1780972450961724,
+          2.1598449493429825
+        ],
+        "value": -0.9267766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 62"
+      },
+      {
+        "evaluation_index": 63,
+        "parameters": [
+          1.1780972450961724,
+          2.356194490192345
+        ],
+        "value": -0.9619397662556437,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 63"
+      },
+      {
+        "evaluation_index": 64,
+        "parameters": [
+          1.1780972450961724,
+          2.552544031041707
+        ],
+        "value": -0.9267766952966374,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 64"
+      },
+      {
+        "evaluation_index": 65,
+        "parameters": [
+          1.1780972450961724,
+          2.748893571891069
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 65"
+      },
+      {
+        "evaluation_index": 66,
+        "parameters": [
+          1.1780972450961724,
+          2.945243112740431
+        ],
+        "value": -0.6767766952966371,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 66"
+      },
+      {
+        "evaluation_index": 67,
+        "parameters": [
+          1.1780972450961724,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 67"
+      },
+      {
+        "evaluation_index": 68,
+        "parameters": [
+          1.5707963267948966,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 68"
+      },
+      {
+        "evaluation_index": 69,
+        "parameters": [
+          1.5707963267948966,
+          0.19634954084936207
+        ],
+        "value": -0.3086582838174554,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 69"
+      },
+      {
+        "evaluation_index": 70,
+        "parameters": [
+          1.5707963267948966,
+          0.39269908169872414
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 70"
+      },
+      {
+        "evaluation_index": 71,
+        "parameters": [
+          1.5707963267948966,
+          0.5890486225480862
+        ],
+        "value": -0.03806023374435663,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 71"
+      },
+      {
+        "evaluation_index": 72,
+        "parameters": [
+          1.5707963267948966,
+          0.7853981633974483
+        ],
+        "value": 0.0,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 72"
+      },
+      {
+        "evaluation_index": 73,
+        "parameters": [
+          1.5707963267948966,
+          0.9817477042468103
+        ],
+        "value": -0.03806023374435663,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 73"
+      },
+      {
+        "evaluation_index": 74,
+        "parameters": [
+          1.5707963267948966,
+          1.1780972450961724
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 74"
+      },
+      {
+        "evaluation_index": 75,
+        "parameters": [
+          1.5707963267948966,
+          1.3744467859455345
+        ],
+        "value": -0.30865828381745536,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 75"
+      },
+      {
+        "evaluation_index": 76,
+        "parameters": [
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 76"
+      },
+      {
+        "evaluation_index": 77,
+        "parameters": [
+          1.5707963267948966,
+          1.7671458676442586
+        ],
+        "value": -0.6913417161825448,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 77"
+      },
+      {
+        "evaluation_index": 78,
+        "parameters": [
+          1.5707963267948966,
+          1.9634954084936207
+        ],
+        "value": -0.8535533905932744,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 78"
+      },
+      {
+        "evaluation_index": 79,
+        "parameters": [
+          1.5707963267948966,
+          2.1598449493429825
+        ],
+        "value": -0.9619397662556435,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 79"
+      },
+      {
+        "evaluation_index": 80,
+        "parameters": [
+          1.5707963267948966,
+          2.356194490192345
+        ],
+        "value": -1.0000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 80"
+      },
+      {
+        "evaluation_index": 81,
+        "parameters": [
+          1.5707963267948966,
+          2.552544031041707
+        ],
+        "value": -0.9619397662556439,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 81"
+      },
+      {
+        "evaluation_index": 82,
+        "parameters": [
+          1.5707963267948966,
+          2.748893571891069
+        ],
+        "value": -0.8535533905932743,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 82"
+      },
+      {
+        "evaluation_index": 83,
+        "parameters": [
+          1.5707963267948966,
+          2.945243112740431
+        ],
+        "value": -0.6913417161825453,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 83"
+      },
+      {
+        "evaluation_index": 84,
+        "parameters": [
+          1.5707963267948966,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 84"
+      },
+      {
+        "evaluation_index": 85,
+        "parameters": [
+          1.9634954084936207,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 85"
+      },
+      {
+        "evaluation_index": 86,
+        "parameters": [
+          1.9634954084936207,
+          0.19634954084936207
+        ],
+        "value": -0.3232233047033634,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 86"
+      },
+      {
+        "evaluation_index": 87,
+        "parameters": [
+          1.9634954084936207,
+          0.39269908169872414
+        ],
+        "value": -0.17335925878090602,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 87"
+      },
+      {
+        "evaluation_index": 88,
+        "parameters": [
+          1.9634954084936207,
+          0.5890486225480862
+        ],
+        "value": -0.07322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 88"
+      },
+      {
+        "evaluation_index": 89,
+        "parameters": [
+          1.9634954084936207,
+          0.7853981633974483
+        ],
+        "value": -0.03806023374435663,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 89"
+      },
+      {
+        "evaluation_index": 90,
+        "parameters": [
+          1.9634954084936207,
+          0.9817477042468103
+        ],
+        "value": -0.07322330470336319,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 90"
+      },
+      {
+        "evaluation_index": 91,
+        "parameters": [
+          1.9634954084936207,
+          1.1780972450961724
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 91"
+      },
+      {
+        "evaluation_index": 92,
+        "parameters": [
+          1.9634954084936207,
+          1.3744467859455345
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 92"
+      },
+      {
+        "evaluation_index": 93,
+        "parameters": [
+          1.9634954084936207,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 93"
+      },
+      {
+        "evaluation_index": 94,
+        "parameters": [
+          1.9634954084936207,
+          1.7671458676442586
+        ],
+        "value": -0.6767766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 94"
+      },
+      {
+        "evaluation_index": 95,
+        "parameters": [
+          1.9634954084936207,
+          1.9634954084936207
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 95"
+      },
+      {
+        "evaluation_index": 96,
+        "parameters": [
+          1.9634954084936207,
+          2.1598449493429825
+        ],
+        "value": -0.9267766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 96"
+      },
+      {
+        "evaluation_index": 97,
+        "parameters": [
+          1.9634954084936207,
+          2.356194490192345
+        ],
+        "value": -0.9619397662556441,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 97"
+      },
+      {
+        "evaluation_index": 98,
+        "parameters": [
+          1.9634954084936207,
+          2.552544031041707
+        ],
+        "value": -0.9267766952966376,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 98"
+      },
+      {
+        "evaluation_index": 99,
+        "parameters": [
+          1.9634954084936207,
+          2.748893571891069
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 99"
+      },
+      {
+        "evaluation_index": 100,
+        "parameters": [
+          1.9634954084936207,
+          2.945243112740431
+        ],
+        "value": -0.6767766952966374,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 100"
+      },
+      {
+        "evaluation_index": 101,
+        "parameters": [
+          1.9634954084936207,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 101"
+      },
+      {
+        "evaluation_index": 102,
+        "parameters": [
+          2.356194490192345,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 102"
+      },
+      {
+        "evaluation_index": 103,
+        "parameters": [
+          2.356194490192345,
+          0.19634954084936207
+        ],
+        "value": -0.36470097496345105,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 103"
+      },
+      {
+        "evaluation_index": 104,
+        "parameters": [
+          2.356194490192345,
+          0.39269908169872414
+        ],
+        "value": -0.2500000000000001,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 104"
+      },
+      {
+        "evaluation_index": 105,
+        "parameters": [
+          2.356194490192345,
+          0.5890486225480862
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 105"
+      },
+      {
+        "evaluation_index": 106,
+        "parameters": [
+          2.356194490192345,
+          0.7853981633974483
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 106"
+      },
+      {
+        "evaluation_index": 107,
+        "parameters": [
+          2.356194490192345,
+          0.9817477042468103
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 107"
+      },
+      {
+        "evaluation_index": 108,
+        "parameters": [
+          2.356194490192345,
+          1.1780972450961724
+        ],
+        "value": -0.25,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 108"
+      },
+      {
+        "evaluation_index": 109,
+        "parameters": [
+          2.356194490192345,
+          1.3744467859455345
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 109"
+      },
+      {
+        "evaluation_index": 110,
+        "parameters": [
+          2.356194490192345,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 110"
+      },
+      {
+        "evaluation_index": 111,
+        "parameters": [
+          2.356194490192345,
+          1.7671458676442586
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 111"
+      },
+      {
+        "evaluation_index": 112,
+        "parameters": [
+          2.356194490192345,
+          1.9634954084936207
+        ],
+        "value": -0.7500000000000008,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 112"
+      },
+      {
+        "evaluation_index": 113,
+        "parameters": [
+          2.356194490192345,
+          2.1598449493429825
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 113"
+      },
+      {
+        "evaluation_index": 114,
+        "parameters": [
+          2.356194490192345,
+          2.356194490192345
+        ],
+        "value": -0.8535533905932744,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 114"
+      },
+      {
+        "evaluation_index": 115,
+        "parameters": [
+          2.356194490192345,
+          2.552544031041707
+        ],
+        "value": -0.8266407412190948,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 115"
+      },
+      {
+        "evaluation_index": 116,
+        "parameters": [
+          2.356194490192345,
+          2.748893571891069
+        ],
+        "value": -0.7500000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 116"
+      },
+      {
+        "evaluation_index": 117,
+        "parameters": [
+          2.356194490192345,
+          2.945243112740431
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 117"
+      },
+      {
+        "evaluation_index": 118,
+        "parameters": [
+          2.356194490192345,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 118"
+      },
+      {
+        "evaluation_index": 119,
+        "parameters": [
+          2.748893571891069,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 119"
+      },
+      {
+        "evaluation_index": 120,
+        "parameters": [
+          2.748893571891069,
+          0.19634954084936207
+        ],
+        "value": -0.42677669529663714,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 120"
+      },
+      {
+        "evaluation_index": 121,
+        "parameters": [
+          2.748893571891069,
+          0.39269908169872414
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 121"
+      },
+      {
+        "evaluation_index": 122,
+        "parameters": [
+          2.748893571891069,
+          0.5890486225480862
+        ],
+        "value": -0.3232233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 122"
+      },
+      {
+        "evaluation_index": 123,
+        "parameters": [
+          2.748893571891069,
+          0.7853981633974483
+        ],
+        "value": -0.3086582838174552,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 123"
+      },
+      {
+        "evaluation_index": 124,
+        "parameters": [
+          2.748893571891069,
+          0.9817477042468103
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 124"
+      },
+      {
+        "evaluation_index": 125,
+        "parameters": [
+          2.748893571891069,
+          1.1780972450961724
+        ],
+        "value": -0.36470097496345083,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 125"
+      },
+      {
+        "evaluation_index": 126,
+        "parameters": [
+          2.748893571891069,
+          1.3744467859455345
+        ],
+        "value": -0.42677669529663703,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 126"
+      },
+      {
+        "evaluation_index": 127,
+        "parameters": [
+          2.748893571891069,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 127"
+      },
+      {
+        "evaluation_index": 128,
+        "parameters": [
+          2.748893571891069,
+          1.7671458676442586
+        ],
+        "value": -0.5732233047033631,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 128"
+      },
+      {
+        "evaluation_index": 129,
+        "parameters": [
+          2.748893571891069,
+          1.9634954084936207
+        ],
+        "value": -0.6352990250365498,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 129"
+      },
+      {
+        "evaluation_index": 130,
+        "parameters": [
+          2.748893571891069,
+          2.1598449493429825
+        ],
+        "value": -0.676776695296637,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 130"
+      },
+      {
+        "evaluation_index": 131,
+        "parameters": [
+          2.748893571891069,
+          2.356194490192345
+        ],
+        "value": -0.6913417161825453,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 131"
+      },
+      {
+        "evaluation_index": 132,
+        "parameters": [
+          2.748893571891069,
+          2.552544031041707
+        ],
+        "value": -0.6767766952966374,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 132"
+      },
+      {
+        "evaluation_index": 133,
+        "parameters": [
+          2.748893571891069,
+          2.748893571891069
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 133"
+      },
+      {
+        "evaluation_index": 134,
+        "parameters": [
+          2.748893571891069,
+          2.945243112740431
+        ],
+        "value": -0.5732233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 134"
+      },
+      {
+        "evaluation_index": 135,
+        "parameters": [
+          2.748893571891069,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 135"
+      },
+      {
+        "evaluation_index": 136,
+        "parameters": [
+          3.141592653589793,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 136"
+      },
+      {
+        "evaluation_index": 137,
+        "parameters": [
+          3.141592653589793,
+          0.19634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 137"
+      },
+      {
+        "evaluation_index": 138,
+        "parameters": [
+          3.141592653589793,
+          0.39269908169872414
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 138"
+      },
+      {
+        "evaluation_index": 139,
+        "parameters": [
+          3.141592653589793,
+          0.5890486225480862
+        ],
+        "value": -0.5,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 139"
+      },
+      {
+        "evaluation_index": 140,
+        "parameters": [
+          3.141592653589793,
+          0.7853981633974483
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 140"
+      },
+      {
+        "evaluation_index": 141,
+        "parameters": [
+          3.141592653589793,
+          0.9817477042468103
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 141"
+      },
+      {
+        "evaluation_index": 142,
+        "parameters": [
+          3.141592653589793,
+          1.1780972450961724
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 142"
+      },
+      {
+        "evaluation_index": 143,
+        "parameters": [
+          3.141592653589793,
+          1.3744467859455345
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 143"
+      },
+      {
+        "evaluation_index": 144,
+        "parameters": [
+          3.141592653589793,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 144"
+      },
+      {
+        "evaluation_index": 145,
+        "parameters": [
+          3.141592653589793,
+          1.7671458676442586
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 145"
+      },
+      {
+        "evaluation_index": 146,
+        "parameters": [
+          3.141592653589793,
+          1.9634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 146"
+      },
+      {
+        "evaluation_index": 147,
+        "parameters": [
+          3.141592653589793,
+          2.1598449493429825
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 147"
+      },
+      {
+        "evaluation_index": 148,
+        "parameters": [
+          3.141592653589793,
+          2.356194490192345
+        ],
+        "value": -0.5000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 148"
+      },
+      {
+        "evaluation_index": 149,
+        "parameters": [
+          3.141592653589793,
+          2.552544031041707
+        ],
+        "value": -0.5000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 149"
+      },
+      {
+        "evaluation_index": 150,
+        "parameters": [
+          3.141592653589793,
+          2.748893571891069
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 150"
+      },
+      {
+        "evaluation_index": 151,
+        "parameters": [
+          3.141592653589793,
+          2.945243112740431
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 151"
+      },
+      {
+        "evaluation_index": 152,
+        "parameters": [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 152"
+      }
+    ],
+    "best_parameters": [
+      1.5707963267948966,
+      2.356194490192345
+    ],
+    "best_energy": -1.0000000000000004,
+    "best_interval": null,
+    "exact_reference_at_best": -1.0000000000000004,
+    "exact_reference_method": "exact_state_vector_reference",
+    "completed": true,
+    "stop_reason": "sweep_complete",
+    "parameter_provenance": [
+      "gamma",
+      "beta"
+    ],
+    "budget": {
+      "max_evaluations": 256,
+      "max_total_shots": 1000000,
+      "max_terms_per_evaluation": 8
+    }
+  },
+  "checkpoint": {
+    "schema_version": 1,
+    "spec_hash": "17a1c0e7518b0740bcfebe0dce1e7b87ab59d2a8e972926cf8c91661d23603c6",
+    "evaluations": 153,
+    "shots_used": 0,
+    "best_parameters": [
+      1.5707963267948966,
+      2.356194490192345
+    ],
+    "best_energy": -1.0000000000000004,
+    "best_interval": null,
+    "history": [
+      {
+        "evaluation_index": 0,
+        "parameters": [
+          0.0,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 0"
+      },
+      {
+        "evaluation_index": 1,
+        "parameters": [
+          0.0,
+          0.19634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 1"
+      },
+      {
+        "evaluation_index": 2,
+        "parameters": [
+          0.0,
+          0.39269908169872414
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 2"
+      },
+      {
+        "evaluation_index": 3,
+        "parameters": [
+          0.0,
+          0.5890486225480862
+        ],
+        "value": -0.5000000000000001,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 3"
+      },
+      {
+        "evaluation_index": 4,
+        "parameters": [
+          0.0,
+          0.7853981633974483
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 4"
+      },
+      {
+        "evaluation_index": 5,
+        "parameters": [
+          0.0,
+          0.9817477042468103
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 5"
+      },
+      {
+        "evaluation_index": 6,
+        "parameters": [
+          0.0,
+          1.1780972450961724
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 6"
+      },
+      {
+        "evaluation_index": 7,
+        "parameters": [
+          0.0,
+          1.3744467859455345
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 7"
+      },
+      {
+        "evaluation_index": 8,
+        "parameters": [
+          0.0,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 8"
+      },
+      {
+        "evaluation_index": 9,
+        "parameters": [
+          0.0,
+          1.7671458676442586
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 9"
+      },
+      {
+        "evaluation_index": 10,
+        "parameters": [
+          0.0,
+          1.9634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 10"
+      },
+      {
+        "evaluation_index": 11,
+        "parameters": [
+          0.0,
+          2.1598449493429825
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 11"
+      },
+      {
+        "evaluation_index": 12,
+        "parameters": [
+          0.0,
+          2.356194490192345
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 12"
+      },
+      {
+        "evaluation_index": 13,
+        "parameters": [
+          0.0,
+          2.552544031041707
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 13"
+      },
+      {
+        "evaluation_index": 14,
+        "parameters": [
+          0.0,
+          2.748893571891069
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 14"
+      },
+      {
+        "evaluation_index": 15,
+        "parameters": [
+          0.0,
+          2.945243112740431
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 15"
+      },
+      {
+        "evaluation_index": 16,
+        "parameters": [
+          0.0,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 16"
+      },
+      {
+        "evaluation_index": 17,
+        "parameters": [
+          0.39269908169872414,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 17"
+      },
+      {
+        "evaluation_index": 18,
+        "parameters": [
+          0.39269908169872414,
+          0.19634954084936207
+        ],
+        "value": -0.4267766952966371,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 18"
+      },
+      {
+        "evaluation_index": 19,
+        "parameters": [
+          0.39269908169872414,
+          0.39269908169872414
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 19"
+      },
+      {
+        "evaluation_index": 20,
+        "parameters": [
+          0.39269908169872414,
+          0.5890486225480862
+        ],
+        "value": -0.3232233047033633,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 20"
+      },
+      {
+        "evaluation_index": 21,
+        "parameters": [
+          0.39269908169872414,
+          0.7853981633974483
+        ],
+        "value": -0.3086582838174552,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 21"
+      },
+      {
+        "evaluation_index": 22,
+        "parameters": [
+          0.39269908169872414,
+          0.9817477042468103
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 22"
+      },
+      {
+        "evaluation_index": 23,
+        "parameters": [
+          0.39269908169872414,
+          1.1780972450961724
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 23"
+      },
+      {
+        "evaluation_index": 24,
+        "parameters": [
+          0.39269908169872414,
+          1.3744467859455345
+        ],
+        "value": -0.4267766952966369,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 24"
+      },
+      {
+        "evaluation_index": 25,
+        "parameters": [
+          0.39269908169872414,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 25"
+      },
+      {
+        "evaluation_index": 26,
+        "parameters": [
+          0.39269908169872414,
+          1.7671458676442586
+        ],
+        "value": -0.5732233047033631,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 26"
+      },
+      {
+        "evaluation_index": 27,
+        "parameters": [
+          0.39269908169872414,
+          1.9634954084936207
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 27"
+      },
+      {
+        "evaluation_index": 28,
+        "parameters": [
+          0.39269908169872414,
+          2.1598449493429825
+        ],
+        "value": -0.6767766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 28"
+      },
+      {
+        "evaluation_index": 29,
+        "parameters": [
+          0.39269908169872414,
+          2.356194490192345
+        ],
+        "value": -0.6913417161825453,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 29"
+      },
+      {
+        "evaluation_index": 30,
+        "parameters": [
+          0.39269908169872414,
+          2.552544031041707
+        ],
+        "value": -0.6767766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 30"
+      },
+      {
+        "evaluation_index": 31,
+        "parameters": [
+          0.39269908169872414,
+          2.748893571891069
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 31"
+      },
+      {
+        "evaluation_index": 32,
+        "parameters": [
+          0.39269908169872414,
+          2.945243112740431
+        ],
+        "value": -0.5732233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 32"
+      },
+      {
+        "evaluation_index": 33,
+        "parameters": [
+          0.39269908169872414,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 33"
+      },
+      {
+        "evaluation_index": 34,
+        "parameters": [
+          0.7853981633974483,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 34"
+      },
+      {
+        "evaluation_index": 35,
+        "parameters": [
+          0.7853981633974483,
+          0.19634954084936207
+        ],
+        "value": -0.364700974963451,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 35"
+      },
+      {
+        "evaluation_index": 36,
+        "parameters": [
+          0.7853981633974483,
+          0.39269908169872414
+        ],
+        "value": -0.2500000000000001,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 36"
+      },
+      {
+        "evaluation_index": 37,
+        "parameters": [
+          0.7853981633974483,
+          0.5890486225480862
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 37"
+      },
+      {
+        "evaluation_index": 38,
+        "parameters": [
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 38"
+      },
+      {
+        "evaluation_index": 39,
+        "parameters": [
+          0.7853981633974483,
+          0.9817477042468103
+        ],
+        "value": -0.1733592587809059,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 39"
+      },
+      {
+        "evaluation_index": 40,
+        "parameters": [
+          0.7853981633974483,
+          1.1780972450961724
+        ],
+        "value": -0.25,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 40"
+      },
+      {
+        "evaluation_index": 41,
+        "parameters": [
+          0.7853981633974483,
+          1.3744467859455345
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 41"
+      },
+      {
+        "evaluation_index": 42,
+        "parameters": [
+          0.7853981633974483,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 42"
+      },
+      {
+        "evaluation_index": 43,
+        "parameters": [
+          0.7853981633974483,
+          1.7671458676442586
+        ],
+        "value": -0.6352990250365493,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 43"
+      },
+      {
+        "evaluation_index": 44,
+        "parameters": [
+          0.7853981633974483,
+          1.9634954084936207
+        ],
+        "value": -0.7500000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 44"
+      },
+      {
+        "evaluation_index": 45,
+        "parameters": [
+          0.7853981633974483,
+          2.1598449493429825
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 45"
+      },
+      {
+        "evaluation_index": 46,
+        "parameters": [
+          0.7853981633974483,
+          2.356194490192345
+        ],
+        "value": -0.8535533905932742,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 46"
+      },
+      {
+        "evaluation_index": 47,
+        "parameters": [
+          0.7853981633974483,
+          2.552544031041707
+        ],
+        "value": -0.8266407412190948,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 47"
+      },
+      {
+        "evaluation_index": 48,
+        "parameters": [
+          0.7853981633974483,
+          2.748893571891069
+        ],
+        "value": -0.7500000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 48"
+      },
+      {
+        "evaluation_index": 49,
+        "parameters": [
+          0.7853981633974483,
+          2.945243112740431
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 49"
+      },
+      {
+        "evaluation_index": 50,
+        "parameters": [
+          0.7853981633974483,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 50"
+      },
+      {
+        "evaluation_index": 51,
+        "parameters": [
+          1.1780972450961724,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 51"
+      },
+      {
+        "evaluation_index": 52,
+        "parameters": [
+          1.1780972450961724,
+          0.19634954084936207
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 52"
+      },
+      {
+        "evaluation_index": 53,
+        "parameters": [
+          1.1780972450961724,
+          0.39269908169872414
+        ],
+        "value": -0.1733592587809059,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 53"
+      },
+      {
+        "evaluation_index": 54,
+        "parameters": [
+          1.1780972450961724,
+          0.5890486225480862
+        ],
+        "value": -0.07322330470336313,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 54"
+      },
+      {
+        "evaluation_index": 55,
+        "parameters": [
+          1.1780972450961724,
+          0.7853981633974483
+        ],
+        "value": -0.038060233744356686,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 55"
+      },
+      {
+        "evaluation_index": 56,
+        "parameters": [
+          1.1780972450961724,
+          0.9817477042468103
+        ],
+        "value": -0.07322330470336319,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 56"
+      },
+      {
+        "evaluation_index": 57,
+        "parameters": [
+          1.1780972450961724,
+          1.1780972450961724
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 57"
+      },
+      {
+        "evaluation_index": 58,
+        "parameters": [
+          1.1780972450961724,
+          1.3744467859455345
+        ],
+        "value": -0.3232233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 58"
+      },
+      {
+        "evaluation_index": 59,
+        "parameters": [
+          1.1780972450961724,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 59"
+      },
+      {
+        "evaluation_index": 60,
+        "parameters": [
+          1.1780972450961724,
+          1.7671458676442586
+        ],
+        "value": -0.6767766952966368,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 60"
+      },
+      {
+        "evaluation_index": 61,
+        "parameters": [
+          1.1780972450961724,
+          1.9634954084936207
+        ],
+        "value": -0.8266407412190944,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 61"
+      },
+      {
+        "evaluation_index": 62,
+        "parameters": [
+          1.1780972450961724,
+          2.1598449493429825
+        ],
+        "value": -0.9267766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 62"
+      },
+      {
+        "evaluation_index": 63,
+        "parameters": [
+          1.1780972450961724,
+          2.356194490192345
+        ],
+        "value": -0.9619397662556437,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 63"
+      },
+      {
+        "evaluation_index": 64,
+        "parameters": [
+          1.1780972450961724,
+          2.552544031041707
+        ],
+        "value": -0.9267766952966374,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 64"
+      },
+      {
+        "evaluation_index": 65,
+        "parameters": [
+          1.1780972450961724,
+          2.748893571891069
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 65"
+      },
+      {
+        "evaluation_index": 66,
+        "parameters": [
+          1.1780972450961724,
+          2.945243112740431
+        ],
+        "value": -0.6767766952966371,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 66"
+      },
+      {
+        "evaluation_index": 67,
+        "parameters": [
+          1.1780972450961724,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 67"
+      },
+      {
+        "evaluation_index": 68,
+        "parameters": [
+          1.5707963267948966,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 68"
+      },
+      {
+        "evaluation_index": 69,
+        "parameters": [
+          1.5707963267948966,
+          0.19634954084936207
+        ],
+        "value": -0.3086582838174554,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 69"
+      },
+      {
+        "evaluation_index": 70,
+        "parameters": [
+          1.5707963267948966,
+          0.39269908169872414
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 70"
+      },
+      {
+        "evaluation_index": 71,
+        "parameters": [
+          1.5707963267948966,
+          0.5890486225480862
+        ],
+        "value": -0.03806023374435663,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 71"
+      },
+      {
+        "evaluation_index": 72,
+        "parameters": [
+          1.5707963267948966,
+          0.7853981633974483
+        ],
+        "value": 0.0,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 72"
+      },
+      {
+        "evaluation_index": 73,
+        "parameters": [
+          1.5707963267948966,
+          0.9817477042468103
+        ],
+        "value": -0.03806023374435663,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 73"
+      },
+      {
+        "evaluation_index": 74,
+        "parameters": [
+          1.5707963267948966,
+          1.1780972450961724
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 74"
+      },
+      {
+        "evaluation_index": 75,
+        "parameters": [
+          1.5707963267948966,
+          1.3744467859455345
+        ],
+        "value": -0.30865828381745536,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 75"
+      },
+      {
+        "evaluation_index": 76,
+        "parameters": [
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 76"
+      },
+      {
+        "evaluation_index": 77,
+        "parameters": [
+          1.5707963267948966,
+          1.7671458676442586
+        ],
+        "value": -0.6913417161825448,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 77"
+      },
+      {
+        "evaluation_index": 78,
+        "parameters": [
+          1.5707963267948966,
+          1.9634954084936207
+        ],
+        "value": -0.8535533905932744,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 78"
+      },
+      {
+        "evaluation_index": 79,
+        "parameters": [
+          1.5707963267948966,
+          2.1598449493429825
+        ],
+        "value": -0.9619397662556435,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 79"
+      },
+      {
+        "evaluation_index": 80,
+        "parameters": [
+          1.5707963267948966,
+          2.356194490192345
+        ],
+        "value": -1.0000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 80"
+      },
+      {
+        "evaluation_index": 81,
+        "parameters": [
+          1.5707963267948966,
+          2.552544031041707
+        ],
+        "value": -0.9619397662556439,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 81"
+      },
+      {
+        "evaluation_index": 82,
+        "parameters": [
+          1.5707963267948966,
+          2.748893571891069
+        ],
+        "value": -0.8535533905932743,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 82"
+      },
+      {
+        "evaluation_index": 83,
+        "parameters": [
+          1.5707963267948966,
+          2.945243112740431
+        ],
+        "value": -0.6913417161825453,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 83"
+      },
+      {
+        "evaluation_index": 84,
+        "parameters": [
+          1.5707963267948966,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 84"
+      },
+      {
+        "evaluation_index": 85,
+        "parameters": [
+          1.9634954084936207,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 85"
+      },
+      {
+        "evaluation_index": 86,
+        "parameters": [
+          1.9634954084936207,
+          0.19634954084936207
+        ],
+        "value": -0.3232233047033634,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 86"
+      },
+      {
+        "evaluation_index": 87,
+        "parameters": [
+          1.9634954084936207,
+          0.39269908169872414
+        ],
+        "value": -0.17335925878090602,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 87"
+      },
+      {
+        "evaluation_index": 88,
+        "parameters": [
+          1.9634954084936207,
+          0.5890486225480862
+        ],
+        "value": -0.07322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 88"
+      },
+      {
+        "evaluation_index": 89,
+        "parameters": [
+          1.9634954084936207,
+          0.7853981633974483
+        ],
+        "value": -0.03806023374435663,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 89"
+      },
+      {
+        "evaluation_index": 90,
+        "parameters": [
+          1.9634954084936207,
+          0.9817477042468103
+        ],
+        "value": -0.07322330470336319,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 90"
+      },
+      {
+        "evaluation_index": 91,
+        "parameters": [
+          1.9634954084936207,
+          1.1780972450961724
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 91"
+      },
+      {
+        "evaluation_index": 92,
+        "parameters": [
+          1.9634954084936207,
+          1.3744467859455345
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 92"
+      },
+      {
+        "evaluation_index": 93,
+        "parameters": [
+          1.9634954084936207,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 93"
+      },
+      {
+        "evaluation_index": 94,
+        "parameters": [
+          1.9634954084936207,
+          1.7671458676442586
+        ],
+        "value": -0.6767766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 94"
+      },
+      {
+        "evaluation_index": 95,
+        "parameters": [
+          1.9634954084936207,
+          1.9634954084936207
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 95"
+      },
+      {
+        "evaluation_index": 96,
+        "parameters": [
+          1.9634954084936207,
+          2.1598449493429825
+        ],
+        "value": -0.9267766952966372,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 96"
+      },
+      {
+        "evaluation_index": 97,
+        "parameters": [
+          1.9634954084936207,
+          2.356194490192345
+        ],
+        "value": -0.9619397662556441,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 97"
+      },
+      {
+        "evaluation_index": 98,
+        "parameters": [
+          1.9634954084936207,
+          2.552544031041707
+        ],
+        "value": -0.9267766952966376,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 98"
+      },
+      {
+        "evaluation_index": 99,
+        "parameters": [
+          1.9634954084936207,
+          2.748893571891069
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 99"
+      },
+      {
+        "evaluation_index": 100,
+        "parameters": [
+          1.9634954084936207,
+          2.945243112740431
+        ],
+        "value": -0.6767766952966374,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 100"
+      },
+      {
+        "evaluation_index": 101,
+        "parameters": [
+          1.9634954084936207,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 101"
+      },
+      {
+        "evaluation_index": 102,
+        "parameters": [
+          2.356194490192345,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 102"
+      },
+      {
+        "evaluation_index": 103,
+        "parameters": [
+          2.356194490192345,
+          0.19634954084936207
+        ],
+        "value": -0.36470097496345105,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 103"
+      },
+      {
+        "evaluation_index": 104,
+        "parameters": [
+          2.356194490192345,
+          0.39269908169872414
+        ],
+        "value": -0.2500000000000001,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 104"
+      },
+      {
+        "evaluation_index": 105,
+        "parameters": [
+          2.356194490192345,
+          0.5890486225480862
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 105"
+      },
+      {
+        "evaluation_index": 106,
+        "parameters": [
+          2.356194490192345,
+          0.7853981633974483
+        ],
+        "value": -0.14644660940672627,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 106"
+      },
+      {
+        "evaluation_index": 107,
+        "parameters": [
+          2.356194490192345,
+          0.9817477042468103
+        ],
+        "value": -0.17335925878090586,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 107"
+      },
+      {
+        "evaluation_index": 108,
+        "parameters": [
+          2.356194490192345,
+          1.1780972450961724
+        ],
+        "value": -0.25,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 108"
+      },
+      {
+        "evaluation_index": 109,
+        "parameters": [
+          2.356194490192345,
+          1.3744467859455345
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 109"
+      },
+      {
+        "evaluation_index": 110,
+        "parameters": [
+          2.356194490192345,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 110"
+      },
+      {
+        "evaluation_index": 111,
+        "parameters": [
+          2.356194490192345,
+          1.7671458676442586
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 111"
+      },
+      {
+        "evaluation_index": 112,
+        "parameters": [
+          2.356194490192345,
+          1.9634954084936207
+        ],
+        "value": -0.7500000000000008,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 112"
+      },
+      {
+        "evaluation_index": 113,
+        "parameters": [
+          2.356194490192345,
+          2.1598449493429825
+        ],
+        "value": -0.8266407412190946,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 113"
+      },
+      {
+        "evaluation_index": 114,
+        "parameters": [
+          2.356194490192345,
+          2.356194490192345
+        ],
+        "value": -0.8535533905932744,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 114"
+      },
+      {
+        "evaluation_index": 115,
+        "parameters": [
+          2.356194490192345,
+          2.552544031041707
+        ],
+        "value": -0.8266407412190948,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 115"
+      },
+      {
+        "evaluation_index": 116,
+        "parameters": [
+          2.356194490192345,
+          2.748893571891069
+        ],
+        "value": -0.7500000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 116"
+      },
+      {
+        "evaluation_index": 117,
+        "parameters": [
+          2.356194490192345,
+          2.945243112740431
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 117"
+      },
+      {
+        "evaluation_index": 118,
+        "parameters": [
+          2.356194490192345,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 118"
+      },
+      {
+        "evaluation_index": 119,
+        "parameters": [
+          2.748893571891069,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 119"
+      },
+      {
+        "evaluation_index": 120,
+        "parameters": [
+          2.748893571891069,
+          0.19634954084936207
+        ],
+        "value": -0.42677669529663714,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 120"
+      },
+      {
+        "evaluation_index": 121,
+        "parameters": [
+          2.748893571891069,
+          0.39269908169872414
+        ],
+        "value": -0.3647009749634509,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 121"
+      },
+      {
+        "evaluation_index": 122,
+        "parameters": [
+          2.748893571891069,
+          0.5890486225480862
+        ],
+        "value": -0.3232233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 122"
+      },
+      {
+        "evaluation_index": 123,
+        "parameters": [
+          2.748893571891069,
+          0.7853981633974483
+        ],
+        "value": -0.3086582838174552,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 123"
+      },
+      {
+        "evaluation_index": 124,
+        "parameters": [
+          2.748893571891069,
+          0.9817477042468103
+        ],
+        "value": -0.32322330470336325,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 124"
+      },
+      {
+        "evaluation_index": 125,
+        "parameters": [
+          2.748893571891069,
+          1.1780972450961724
+        ],
+        "value": -0.36470097496345083,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 125"
+      },
+      {
+        "evaluation_index": 126,
+        "parameters": [
+          2.748893571891069,
+          1.3744467859455345
+        ],
+        "value": -0.42677669529663703,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 126"
+      },
+      {
+        "evaluation_index": 127,
+        "parameters": [
+          2.748893571891069,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 127"
+      },
+      {
+        "evaluation_index": 128,
+        "parameters": [
+          2.748893571891069,
+          1.7671458676442586
+        ],
+        "value": -0.5732233047033631,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 128"
+      },
+      {
+        "evaluation_index": 129,
+        "parameters": [
+          2.748893571891069,
+          1.9634954084936207
+        ],
+        "value": -0.6352990250365498,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 129"
+      },
+      {
+        "evaluation_index": 130,
+        "parameters": [
+          2.748893571891069,
+          2.1598449493429825
+        ],
+        "value": -0.676776695296637,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 130"
+      },
+      {
+        "evaluation_index": 131,
+        "parameters": [
+          2.748893571891069,
+          2.356194490192345
+        ],
+        "value": -0.6913417161825453,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 131"
+      },
+      {
+        "evaluation_index": 132,
+        "parameters": [
+          2.748893571891069,
+          2.552544031041707
+        ],
+        "value": -0.6767766952966374,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 132"
+      },
+      {
+        "evaluation_index": 133,
+        "parameters": [
+          2.748893571891069,
+          2.748893571891069
+        ],
+        "value": -0.6352990250365496,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 133"
+      },
+      {
+        "evaluation_index": 134,
+        "parameters": [
+          2.748893571891069,
+          2.945243112740431
+        ],
+        "value": -0.5732233047033632,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 134"
+      },
+      {
+        "evaluation_index": 135,
+        "parameters": [
+          2.748893571891069,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 135"
+      },
+      {
+        "evaluation_index": 136,
+        "parameters": [
+          3.141592653589793,
+          0.0
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 136"
+      },
+      {
+        "evaluation_index": 137,
+        "parameters": [
+          3.141592653589793,
+          0.19634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 137"
+      },
+      {
+        "evaluation_index": 138,
+        "parameters": [
+          3.141592653589793,
+          0.39269908169872414
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 138"
+      },
+      {
+        "evaluation_index": 139,
+        "parameters": [
+          3.141592653589793,
+          0.5890486225480862
+        ],
+        "value": -0.5,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 139"
+      },
+      {
+        "evaluation_index": 140,
+        "parameters": [
+          3.141592653589793,
+          0.7853981633974483
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 140"
+      },
+      {
+        "evaluation_index": 141,
+        "parameters": [
+          3.141592653589793,
+          0.9817477042468103
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 141"
+      },
+      {
+        "evaluation_index": 142,
+        "parameters": [
+          3.141592653589793,
+          1.1780972450961724
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 142"
+      },
+      {
+        "evaluation_index": 143,
+        "parameters": [
+          3.141592653589793,
+          1.3744467859455345
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 143"
+      },
+      {
+        "evaluation_index": 144,
+        "parameters": [
+          3.141592653589793,
+          1.5707963267948966
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 144"
+      },
+      {
+        "evaluation_index": 145,
+        "parameters": [
+          3.141592653589793,
+          1.7671458676442586
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 145"
+      },
+      {
+        "evaluation_index": 146,
+        "parameters": [
+          3.141592653589793,
+          1.9634954084936207
+        ],
+        "value": -0.5000000000000003,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 146"
+      },
+      {
+        "evaluation_index": 147,
+        "parameters": [
+          3.141592653589793,
+          2.1598449493429825
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 147"
+      },
+      {
+        "evaluation_index": 148,
+        "parameters": [
+          3.141592653589793,
+          2.356194490192345
+        ],
+        "value": -0.5000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 148"
+      },
+      {
+        "evaluation_index": 149,
+        "parameters": [
+          3.141592653589793,
+          2.552544031041707
+        ],
+        "value": -0.5000000000000004,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 149"
+      },
+      {
+        "evaluation_index": 150,
+        "parameters": [
+          3.141592653589793,
+          2.748893571891069
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 150"
+      },
+      {
+        "evaluation_index": 151,
+        "parameters": [
+          3.141592653589793,
+          2.945243112740431
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 151"
+      },
+      {
+        "evaluation_index": 152,
+        "parameters": [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        "value": -0.5000000000000002,
+        "lower": null,
+        "upper": null,
+        "shots": 0,
+        "exact": true,
+        "proxy": false,
+        "method": "exact_state_vector",
+        "reason": "sweep point 152"
+      }
+    ],
+    "completed": true,
+    "stop_reason": "sweep_complete",
+    "pending": null,
+    "optimizer_state": {
+      "index": 153
+    }
+  }
+}

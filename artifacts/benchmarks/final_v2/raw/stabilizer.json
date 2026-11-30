@@ -1,0 +1,539 @@
+{
+  "schema": "qrt-stabilizer-perf-evidence/1",
+  "generated_unix": 1796029042,
+  "platform": {
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "stim_version": "1.16.0",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-cli"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.174172,
+      "peak_rss_bytes": 13058048,
+      "stdout_tail": "",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.11s\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-sim",
+        "--example",
+        "stabilizer_bench"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.106884,
+      "peak_rss_bytes": 13078528,
+      "stdout_tail": "",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n"
+    }
+  ],
+  "parity": [
+    {
+      "qubits": 4,
+      "circuit_index": 0,
+      "seed": 4000,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.003700007450580599,
+      "chi_square": {
+        "chi_square": 3.4870402080214284,
+        "dof": 7,
+        "p_value": 0.8365962577558634,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 8,
+      "stim_nonzero_outcomes": 8,
+      "qrt_peak_rss_bytes": 6479872,
+      "pass": true
+    },
+    {
+      "qubits": 4,
+      "circuit_index": 1,
+      "seed": 4001,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.00138000000000002,
+      "chi_square": {
+        "chi_square": 0.3808800228798541,
+        "dof": 1,
+        "p_value": 0.537132638939491,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 2,
+      "stim_nonzero_outcomes": 2,
+      "qrt_peak_rss_bytes": 6787072,
+      "pass": true
+    },
+    {
+      "qubits": 5,
+      "circuit_index": 0,
+      "seed": 5000,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.001480000000000009,
+      "chi_square": {
+        "chi_square": 0.43808002628924003,
+        "dof": 1,
+        "p_value": 0.5080506035481785,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 2,
+      "stim_nonzero_outcomes": 2,
+      "qrt_peak_rss_bytes": 7032832,
+      "pass": true
+    },
+    {
+      "qubits": 5,
+      "circuit_index": 1,
+      "seed": 5001,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.0,
+      "chi_square": {
+        "chi_square": 0.0,
+        "dof": 1,
+        "p_value": 1.0,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 1,
+      "stim_nonzero_outcomes": 1,
+      "qrt_peak_rss_bytes": 6713344,
+      "pass": true
+    },
+    {
+      "qubits": 6,
+      "circuit_index": 0,
+      "seed": 6000,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.0,
+      "chi_square": {
+        "chi_square": 0.0,
+        "dof": 1,
+        "p_value": 1.0,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 1,
+      "stim_nonzero_outcomes": 1,
+      "qrt_peak_rss_bytes": 7036928,
+      "pass": true
+    },
+    {
+      "qubits": 6,
+      "circuit_index": 1,
+      "seed": 6001,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.0,
+      "chi_square": {
+        "chi_square": 0.0,
+        "dof": 1,
+        "p_value": 1.0,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 1,
+      "stim_nonzero_outcomes": 1,
+      "qrt_peak_rss_bytes": 7041024,
+      "pass": true
+    },
+    {
+      "qubits": 7,
+      "circuit_index": 0,
+      "seed": 7000,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.0024199999999999916,
+      "chi_square": {
+        "chi_square": 1.66416,
+        "dof": 3,
+        "p_value": 0.6449310186647972,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 4,
+      "stim_nonzero_outcomes": 4,
+      "qrt_peak_rss_bytes": 7036928,
+      "pass": true
+    },
+    {
+      "qubits": 7,
+      "circuit_index": 1,
+      "seed": 7001,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.0044199999999999795,
+      "chi_square": {
+        "chi_square": 3.9072802330696863,
+        "dof": 1,
+        "p_value": 0.048077343396924224,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 2,
+      "stim_nonzero_outcomes": 2,
+      "qrt_peak_rss_bytes": 7041024,
+      "pass": true
+    },
+    {
+      "qubits": 8,
+      "circuit_index": 0,
+      "seed": 8000,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.004500014901161191,
+      "chi_square": {
+        "chi_square": 8.788480524011895,
+        "dof": 7,
+        "p_value": 0.2682011918504223,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 8,
+      "stim_nonzero_outcomes": 8,
+      "qrt_peak_rss_bytes": 7036928,
+      "pass": true
+    },
+    {
+      "qubits": 8,
+      "circuit_index": 1,
+      "seed": 8001,
+      "depth": 16,
+      "shots": 50000,
+      "tvd_vs_stim_exact": 0.0,
+      "chi_square": {
+        "chi_square": 0.0,
+        "dof": 1,
+        "p_value": 1.0,
+        "unexpected_outcomes": [],
+        "pass": true
+      },
+      "qrt_outcomes": 1,
+      "stim_nonzero_outcomes": 1,
+      "qrt_peak_rss_bytes": 6504448,
+      "pass": true
+    }
+  ],
+  "sign_cases": [
+    {
+      "label": "X S",
+      "expected_outcome": "1",
+      "qrt_counts": {
+        "1": 64
+      },
+      "stim_counts": {
+        "1": 64
+      },
+      "qrt_exact": true,
+      "stim_exact": true,
+      "qrt_peak_rss_bytes": 5910528
+    },
+    {
+      "label": "X Sdg",
+      "expected_outcome": "1",
+      "qrt_counts": {
+        "1": 64
+      },
+      "stim_counts": {
+        "1": 64
+      },
+      "qrt_exact": true,
+      "stim_exact": true,
+      "qrt_peak_rss_bytes": 7020544
+    },
+    {
+      "label": "Y",
+      "expected_outcome": "1",
+      "qrt_counts": {
+        "1": 64
+      },
+      "stim_counts": {
+        "1": 64
+      },
+      "qrt_exact": true,
+      "stim_exact": true,
+      "qrt_peak_rss_bytes": 7000064
+    },
+    {
+      "label": "X Y",
+      "expected_outcome": "0",
+      "qrt_counts": {
+        "0": 64
+      },
+      "stim_counts": {
+        "0": 64
+      },
+      "qrt_exact": true,
+      "stim_exact": true,
+      "qrt_peak_rss_bytes": 6090752
+    },
+    {
+      "label": "H Z H",
+      "expected_outcome": "1",
+      "qrt_counts": {
+        "1": 64
+      },
+      "stim_counts": {
+        "1": 64
+      },
+      "qrt_exact": true,
+      "stim_exact": true,
+      "qrt_peak_rss_bytes": 6529024
+    },
+    {
+      "label": "H S S H",
+      "expected_outcome": "1",
+      "qrt_counts": {
+        "1": 64
+      },
+      "stim_counts": {
+        "1": 64
+      },
+      "qrt_exact": true,
+      "stim_exact": true,
+      "qrt_peak_rss_bytes": 5914624
+    }
+  ],
+  "large_cases": [
+    {
+      "qubits": 100,
+      "shots": 20,
+      "exit_code": 0,
+      "wall_seconds": 0.018417,
+      "peak_rss_bytes": 3997696,
+      "payload": {
+        "distinct_outcomes": 2,
+        "limits": {
+          "max_clbits": 100,
+          "max_qubits": 100,
+          "max_shots": 20
+        },
+        "median_ms": 0.9756,
+        "qubits": 100,
+        "repeats": 3,
+        "rng": "qrt-xoshiro256starstar-splitmix64-v1",
+        "schema": "qrt-stabilizer-bench/1",
+        "seed": 42,
+        "shots": 20,
+        "timings_ms": [
+          0.9756,
+          0.9548,
+          1.0567
+        ]
+      },
+      "stim_seconds_in_process": 8.099997648969293e-05,
+      "stim_keys_are_ghz": true
+    },
+    {
+      "qubits": 500,
+      "shots": 20,
+      "exit_code": 0,
+      "wall_seconds": 0.150816,
+      "peak_rss_bytes": 4501504,
+      "payload": {
+        "distinct_outcomes": 2,
+        "limits": {
+          "max_clbits": 500,
+          "max_qubits": 500,
+          "max_shots": 20
+        },
+        "median_ms": 46.082699999999996,
+        "qubits": 500,
+        "repeats": 3,
+        "rng": "qrt-xoshiro256starstar-splitmix64-v1",
+        "schema": "qrt-stabilizer-bench/1",
+        "seed": 42,
+        "shots": 20,
+        "timings_ms": [
+          46.126,
+          46.082699999999996,
+          45.657999999999994
+        ]
+      },
+      "stim_seconds_in_process": 0.0005129000055603683,
+      "stim_keys_are_ghz": true
+    },
+    {
+      "qubits": 1000,
+      "shots": 20,
+      "exit_code": 0,
+      "wall_seconds": 0.93074,
+      "peak_rss_bytes": 5349376,
+      "payload": {
+        "distinct_outcomes": 2,
+        "limits": {
+          "max_clbits": 1000,
+          "max_qubits": 1000,
+          "max_shots": 20
+        },
+        "median_ms": 304.86469999999997,
+        "qubits": 1000,
+        "repeats": 3,
+        "rng": "qrt-xoshiro256starstar-splitmix64-v1",
+        "schema": "qrt-stabilizer-bench/1",
+        "seed": 42,
+        "shots": 20,
+        "timings_ms": [
+          309.9246,
+          301.5279,
+          304.86469999999997
+        ]
+      },
+      "stim_seconds_in_process": 0.0016008999664336443,
+      "stim_keys_are_ghz": true
+    }
+  ],
+  "baseline_before_n04": {
+    "source": "Measured in this session with the same stabilizer_bench example and GHZ/shot protocol before the packed-tableau rewrite.",
+    "shots": 20,
+    "repeats": 2,
+    "runs": [
+      {
+        "qubits": 100,
+        "timings_ms": [
+          63.4429,
+          63.5563
+        ],
+        "median_ms": 63.4996
+      },
+      {
+        "qubits": 500,
+        "timings_ms": [
+          5687.829,
+          5633.3169
+        ],
+        "median_ms": 5660.573
+      },
+      {
+        "qubits": 1000,
+        "timings_ms": [
+          44998.8681,
+          45381.0995
+        ],
+        "median_ms": 45189.984
+      }
+    ]
+  },
+  "rust_tests": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "stabilizer::tests::ghz_500_and_1000_qubits_are_tractable"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.16119,
+      "peak_rss_bytes": 12865536,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::ghz_500_and_1000_qubits_are_tractable ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.04s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "test": "stabilizer::tests::ghz_500_and_1000_qubits_are_tractable"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.120162,
+      "peak_rss_bytes": 12955648,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "test": "stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "stabilizer::tests::nontrivial_clifford_signs_are_deterministic"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.118607,
+      "peak_rss_bytes": 12845056,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::nontrivial_clifford_signs_are_deterministic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "test": "stabilizer::tests::nontrivial_clifford_signs_are_deterministic"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "stabilizer::tests::non_clifford_is_rejected"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.117674,
+      "peak_rss_bytes": 12812288,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::non_clifford_is_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "test": "stabilizer::tests::non_clifford_is_rejected"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "stabilizer::tests::sg_adg_and_swap_update_phases"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.115934,
+      "peak_rss_bytes": 12935168,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::sg_adg_and_swap_update_phases ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "test": "stabilizer::tests::sg_adg_and_swap_update_phases"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.118553,
+      "peak_rss_bytes": 13033472,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "test": "stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling"
+    }
+  ],
+  "non_clifford_rejection": {
+    "exit_code": 8,
+    "stderr_tail": "qrt: QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: requested backend 'local-stabilizer' is not eligible: gate t is not supported by backend local-stabilizer; backend=local-stabilizer\n",
+    "ok": true
+  },
+  "pass": true
+}

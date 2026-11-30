@@ -1,8 +1,10 @@
 """Assertions executed inside an isolated venv with the installed QRT wheel."""
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 from qrt import (
@@ -11,9 +13,11 @@ from qrt import (
     Policy,
     Pauli,
     QrtInvalidInput,
+    QrtStorage,
     Runtime,
     SampleResult,
 )
+from qrt_providers import protocol as provider_protocol
 
 
 def expect_raises(exception, fn):
@@ -25,6 +29,7 @@ def expect_raises(exception, fn):
 
 
 def main() -> int:
+    assert provider_protocol.PROTOCOL_VERSION == 1
     rt = Runtime.local()
     bell = Circuit(2).h(0).cx(0, 1)
     sampled = rt.sample(
@@ -99,6 +104,130 @@ def main() -> int:
     assert analysis["clifford"] is True
     backends = rt.backends()
     assert any(entry["id"] == "local-statevector" for entry in backends)
+
+    version = rt.version()
+    assert version["api_version"] == "1.0.0"
+    assert version["cli_envelope_schema"] == "qrt-cli/1"
+    assert version["http_envelope_schema"] == "qrt-server/1"
+    features = rt.features()
+    assert features["schema"] == "qrt-features/1"
+    assert features["external_execution"]["enabled_by_default"] is False
+    assert set(features) >= {
+        "inputs",
+        "methods",
+        "backends",
+        "providers",
+        "jobs",
+        "policy",
+        "external_execution",
+    }
+    planned = rt.plan(bell.measure_all(), shots=128, seed=11)
+    assert planned["plan_hash"]
+    assert planned["explanation"]
+    assert planned["plan"]["backend"].startswith("local-")
+
+    policy_file = Path(tempfile.mkdtemp(prefix="qrt-sdk-policy-")) / "policy.json"
+    policy_file.write_text(
+        json.dumps(
+            {
+                "mode": "simulation",
+                "backend_allowlist": [],
+                "max_wall_seconds": 30,
+                "max_memory_bytes": 1048576,
+                "max_shots": 1000,
+                "max_provider_cost_microusd": 0,
+                "allow_approximation": False,
+                "objective": "min-time",
+            }
+        ),
+        encoding="utf-8",
+    )
+    loaded_policy = Policy.from_file(str(policy_file))
+    assert loaded_policy.max_shots == 1000
+    assert loaded_policy.objective == "min-time"
+    assert loaded_policy.backend == "auto"
+
+    def parallel_sample(seed_value: int) -> int:
+        result = rt.sample(bell.measure_all(), shots=200, seed=seed_value)
+        assert set(result.counts) <= {"00", "11"}
+        return sum(result.counts.values())
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        totals = list(pool.map(parallel_sample, [1, 2, 3, 4]))
+    assert totals == [200, 200, 200, 200], totals
+
+    expect_raises(QrtStorage, lambda: Runtime.local().submit(bell.measure_all()))
+    store_path = Path(tempfile.mkdtemp(prefix="qrt-sdk-jobs-")) / "jobs.sqlite"
+    durable = Runtime.with_store(str(store_path))
+    job_id = durable.submit(bell, shots=64, seed=21, measure_all=True)
+    assert isinstance(job_id, str) and job_id
+    record = durable.wait_job(job_id, timeout_seconds=30)
+    assert record["state"] == "succeeded", record
+    assert record["result"]["result"]["counts"]["counts"]
+    fetched = durable.job(job_id)
+    assert fetched["id"] == job_id
+    listed = durable.jobs(limit=10)
+    assert any(item["id"] == job_id for item in listed)
+    cancel_id = durable.submit(bell, shots=10, seed=22, measure_all=True)
+    state = durable.cancel(cancel_id)
+    assert state in {
+        "cancellation_requested",
+        "cancelled",
+        "succeeded",
+        "failed",
+    }, state
+    durable.close()
+
+    root = Path(__file__).resolve().parent.parent.parent
+    fixture = root / "tests" / "providers" / "fixtures" / "ibm_target_5q.json"
+    if fixture.exists():
+        with tempfile.TemporaryDirectory(prefix="qrt-sdk-provider-") as temp:
+            config = Path(temp) / "providers.json"
+            config.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "providers": [
+                            {
+                                "id": "ibm-quantum",
+                                "enabled": True,
+                                "offline_fixture": str(fixture),
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            provider_status = rt.provider_doctor("ibm-quantum", str(config))
+            assert provider_status["state"] == "OFFLINE_CONTRACT_VERIFIED", provider_status
+            assert provider_status["credential_present"] is False
+            provider_qasm = (
+                'OPENQASM 3.0; include "stdgates.inc";\n'
+                "qubit[2] q; bit[2] c;\nh q[0]; cx q[0], q[1];\n"
+                "c[0] = measure q[0]; c[1] = measure q[1];\n"
+            )
+            provider_plan = rt.provider_plan(
+                provider_qasm,
+                "ibm-quantum",
+                str(fixture),
+                str(config),
+                shots=10,
+                seed=1,
+            )
+            assert provider_plan["execution"] == "dry_run_no_auth_no_network"
+            provider_offline = rt.provider_run_offline(
+                provider_qasm,
+                "ibm-quantum",
+                str(fixture),
+                str(config),
+                shots=10,
+                seed=1,
+            )
+            assert (
+                provider_offline["offline_result"]["execution"]
+                == "offline_fixture_simulation_not_hardware"
+            )
+            assert provider_offline["outcome"]["provenance"]["mode"] == "ideal_simulation"
     rt.close()
     print(
         json.dumps(
@@ -113,6 +242,12 @@ def main() -> int:
                     "parameter_binding",
                     "analyze",
                     "backends",
+                    "features-version-plan",
+                    "policy-file",
+                    "parallel-no-gil-deadlock",
+                    "durable-jobs-submit-wait-cancel",
+                    "provider-sdk-offline",
+                    "provider-package-import",
                 ],
                 "python": sys.version.split()[0],
             }

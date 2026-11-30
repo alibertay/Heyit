@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "report": {
+    "schema_version": 1,
+    "spec_hash": "1fbbca245d3dcff4ef04c7676ab0c86ccea2776b96031368f5f351ca0965fea9",
+    "spec_name": "vqe-ry-h0.5z0.5x",
+    "kind": "vqe",
+    "evaluations": 11,
+    "shots_used": 2816,
+    "history": [
+      {
+        "evaluation_index": 0,
+        "parameters": [
+          0.0
+        ],
+        "value": 0.5043103448275862,
+        "lower": -0.7418888693376496,
+        "upper": 0.750509558992822,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 0"
+      },
+      {
+        "evaluation_index": 1,
+        "parameters": [
+          0.3141592653589793
+        ],
+        "value": 0.6551724137931034,
+        "lower": -0.5910268003721324,
+        "upper": 0.9013716279583392,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 1"
+      },
+      {
+        "evaluation_index": 2,
+        "parameters": [
+          0.6283185307179586
+        ],
+        "value": 0.7931034482758621,
+        "lower": -0.4530957658893737,
+        "upper": 1.0,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 2"
+      },
+      {
+        "evaluation_index": 3,
+        "parameters": [
+          0.9424777960769379
+        ],
+        "value": 0.7209690893901419,
+        "lower": -0.02470542231262442,
+        "upper": 1.0,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 3"
+      },
+      {
+        "evaluation_index": 4,
+        "parameters": [
+          1.2566370614359172
+        ],
+        "value": 0.5948275862068966,
+        "lower": -0.6513716279583392,
+        "upper": 0.8410268003721324,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 4"
+      },
+      {
+        "evaluation_index": 5,
+        "parameters": [
+          1.5707963267948966
+        ],
+        "value": 0.521551724137931,
+        "lower": -0.7246474900273048,
+        "upper": 0.7677509383031669,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 5"
+      },
+      {
+        "evaluation_index": 6,
+        "parameters": [
+          1.8849555921538759
+        ],
+        "value": 0.3318965517241379,
+        "lower": -0.9143026624410979,
+        "upper": 0.5780957658893737,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 6"
+      },
+      {
+        "evaluation_index": 7,
+        "parameters": [
+          2.199114857512855
+        ],
+        "value": -0.017241379310344807,
+        "lower": -1.0,
+        "upper": 0.478957834854891,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 7"
+      },
+      {
+        "evaluation_index": 8,
+        "parameters": [
+          2.5132741228718345
+        ],
+        "value": -0.14285714285714285,
+        "lower": -0.5492412381251264,
+        "upper": 0.45232592615150063,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 8"
+      },
+      {
+        "evaluation_index": 9,
+        "parameters": [
+          2.827433388230814
+        ],
+        "value": -0.3620689655172414,
+        "lower": -0.6082681796824772,
+        "upper": 0.8841302486479944,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 9"
+      },
+      {
+        "evaluation_index": 10,
+        "parameters": [
+          3.141592653589793
+        ],
+        "value": -0.46551724137931033,
+        "lower": -0.7117164555445461,
+        "upper": 0.7806819727859254,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 10"
+      }
+    ],
+    "best_parameters": [
+      3.141592653589793
+    ],
+    "best_energy": -0.46551724137931033,
+    "best_interval": {
+      "lower": -0.7117164555445461,
+      "upper": 0.7806819727859254,
+      "confidence": 0.95
+    },
+    "exact_reference_at_best": -0.5,
+    "exact_reference_method": "exact_state_vector_reference",
+    "completed": true,
+    "stop_reason": "sweep_complete",
+    "parameter_provenance": [
+      "theta"
+    ],
+    "budget": {
+      "max_evaluations": 64,
+      "max_total_shots": 16384,
+      "max_terms_per_evaluation": 8
+    }
+  },
+  "checkpoint": {
+    "schema_version": 1,
+    "spec_hash": "1fbbca245d3dcff4ef04c7676ab0c86ccea2776b96031368f5f351ca0965fea9",
+    "evaluations": 11,
+    "shots_used": 2816,
+    "best_parameters": [
+      3.141592653589793
+    ],
+    "best_energy": -0.46551724137931033,
+    "best_interval": {
+      "lower": -0.7117164555445461,
+      "upper": 0.7806819727859254,
+      "confidence": 0.95
+    },
+    "history": [
+      {
+        "evaluation_index": 0,
+        "parameters": [
+          0.0
+        ],
+        "value": 0.5043103448275862,
+        "lower": -0.7418888693376496,
+        "upper": 0.750509558992822,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 0"
+      },
+      {
+        "evaluation_index": 1,
+        "parameters": [
+          0.3141592653589793
+        ],
+        "value": 0.6551724137931034,
+        "lower": -0.5910268003721324,
+        "upper": 0.9013716279583392,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 1"
+      },
+      {
+        "evaluation_index": 2,
+        "parameters": [
+          0.6283185307179586
+        ],
+        "value": 0.7931034482758621,
+        "lower": -0.4530957658893737,
+        "upper": 1.0,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 2"
+      },
+      {
+        "evaluation_index": 3,
+        "parameters": [
+          0.9424777960769379
+        ],
+        "value": 0.7209690893901419,
+        "lower": -0.02470542231262442,
+        "upper": 1.0,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 3"
+      },
+      {
+        "evaluation_index": 4,
+        "parameters": [
+          1.2566370614359172
+        ],
+        "value": 0.5948275862068966,
+        "lower": -0.6513716279583392,
+        "upper": 0.8410268003721324,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 4"
+      },
+      {
+        "evaluation_index": 5,
+        "parameters": [
+          1.5707963267948966
+        ],
+        "value": 0.521551724137931,
+        "lower": -0.7246474900273048,
+        "upper": 0.7677509383031669,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 5"
+      },
+      {
+        "evaluation_index": 6,
+        "parameters": [
+          1.8849555921538759
+        ],
+        "value": 0.3318965517241379,
+        "lower": -0.9143026624410979,
+        "upper": 0.5780957658893737,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 6"
+      },
+      {
+        "evaluation_index": 7,
+        "parameters": [
+          2.199114857512855
+        ],
+        "value": -0.017241379310344807,
+        "lower": -1.0,
+        "upper": 0.478957834854891,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 7"
+      },
+      {
+        "evaluation_index": 8,
+        "parameters": [
+          2.5132741228718345
+        ],
+        "value": -0.14285714285714285,
+        "lower": -0.5492412381251264,
+        "upper": 0.45232592615150063,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 8"
+      },
+      {
+        "evaluation_index": 9,
+        "parameters": [
+          2.827433388230814
+        ],
+        "value": -0.3620689655172414,
+        "lower": -0.6082681796824772,
+        "upper": 0.8841302486479944,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 9"
+      },
+      {
+        "evaluation_index": 10,
+        "parameters": [
+          3.141592653589793
+        ],
+        "value": -0.46551724137931033,
+        "lower": -0.7117164555445461,
+        "upper": 0.7806819727859254,
+        "shots": 256,
+        "exact": false,
+        "proxy": false,
+        "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+        "reason": "sweep point 10"
+      }
+    ],
+    "completed": true,
+    "stop_reason": "sweep_complete",
+    "pending": null,
+    "optimizer_state": {
+      "index": 11
+    }
+  }
+}

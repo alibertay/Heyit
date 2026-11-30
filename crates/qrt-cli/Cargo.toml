@@ -18,3 +18,9 @@ clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
+rustls.workspace = true
+rustls-pemfile.workspace = true
+subtle = "=2.6.1"
+
+[dev-dependencies]
+tempfile.workspace = true

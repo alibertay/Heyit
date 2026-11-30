@@ -67,3 +67,26 @@ adapters/live authorization still require user-run certification.
 - Advanced noise/MPS methods require explicit selection and approximation opt-in;
   auto planning does not silently choose them.
 - No provider adapter is implemented yet; no credential was read or used.
+
+## E01-E04 implementation update (2026-11-30 continuation)
+
+E01-E04 acceptance work was implemented without editing the v2 ledger/status/plan
+files. Evidence paths:
+
+- E01: `artifacts/reports/e01_api_parity.json`, `e01_sdk.json`,
+  `e01_feature_matrix.json` (CLI/SDK/HTTP parity, features/version schemas,
+  policy files, plan explanations, GIL-release concurrency, durable jobs,
+  QIR/GPU/noise/MPS/offline-provider references).
+- E02: `artifacts/reports/e02_http_multiuser.json` (TLS, bearer auth with
+  SHA-256 digests, tenant ownership, quotas, rotation, replay, worker role,
+  fail-closed non-loopback, log redaction).
+- E03: `artifacts/reports/e03_docs_check.json` (quickstart/commands/tutorials/
+  SDK/HTTP/migration/limitations docs; marked commands run; stubs mypy-checked).
+- E04: `artifacts/reports/e04_security_audit.json`, `e04_fuzz.json`,
+  `e04_dependency_advisories.json`, `e04_sbom.json`, `sbom.cdx.json` plus
+  `docs/reports/SECURITY_AUDIT_V2.md`. No open high/critical findings; medium/low
+  dependency limitations are listed there.
+
+The v2 ledger still requires the dependency rows (for example Q17/R08/A18) to be
+recorded DONE by their owners before E01 can be a ledger DONE. This update does
+not change `docs/STATUS_V2.md`, `harness/tasks_v2.json`, or any plan file.

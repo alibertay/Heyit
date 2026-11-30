@@ -407,46 +407,89 @@ impl Backend for LocalStateVectorBackend {
                     min_shots,
                     max_looks,
                 } => {
-                    let report = adaptive_expectation_statevector(
-                        circuit,
-                        observable,
-                        &AdaptiveConfig {
-                            epsilon: *epsilon,
-                            confidence: *confidence,
-                            max_shots: *max_shots,
-                            min_shots: *min_shots,
-                            max_looks: *max_looks,
-                        },
-                        context.seed,
-                        self.kernel,
-                        &self.limits,
-                        &context.cancel,
+                    let engine_config = crate::adaptive::config_from_options(
+                        *epsilon,
+                        *confidence,
+                        *max_shots,
+                        *min_shots,
+                        *max_looks,
+                        &request.backend_options,
                     )?;
-                    notes.push(format!(
-                        "adaptive stop_reason={}; target_met={}; looks={}",
-                        report.stop_reason,
-                        report.target_met,
-                        report.looks.len()
-                    ));
-                    let completed = if report.expectation.exact {
-                        0
+                    if let Some(engine_config) = engine_config {
+                        let report = crate::adaptive::estimate_pauli_statevector(
+                            circuit,
+                            observable,
+                            &engine_config,
+                            context.seed,
+                            self.kernel,
+                            &self.limits,
+                            &context.cancel,
+                        )?;
+                        notes.push(format!(
+                            "adaptive_engine stop_rule={} allocation={} stop_reason={} target_met={} pilot={} inference={} total={} looks={}",
+                            report.stop_rule.as_str(),
+                            report.allocation.as_str(),
+                            report.stop_reason,
+                            report.target_met,
+                            report.pilot_shots,
+                            report.samples,
+                            report.total_shots,
+                            report.looks.len()
+                        ));
+                        let completed = report.total_shots;
+                        let expectation = report.to_expectation(observable.terms.len())?;
+                        let termination = if report.target_met {
+                            TerminationReason::Completed
+                        } else {
+                            TerminationReason::Partial
+                        };
+                        (
+                            ExecutionResult::Expectation { expectation },
+                            completed,
+                            termination,
+                        )
                     } else {
-                        report.expectation.effective_shots
-                    };
-                    let mut expectation = report.expectation;
-                    if !expectation.exact {
-                        expectation.stop_reason = Some(report.stop_reason.clone());
+                        let report = adaptive_expectation_statevector(
+                            circuit,
+                            observable,
+                            &AdaptiveConfig {
+                                epsilon: *epsilon,
+                                confidence: *confidence,
+                                max_shots: *max_shots,
+                                min_shots: *min_shots,
+                                max_looks: *max_looks,
+                            },
+                            context.seed,
+                            self.kernel,
+                            &self.limits,
+                            &context.cancel,
+                        )?;
+                        notes.push(format!(
+                            "adaptive stop_reason={}; target_met={}; looks={}",
+                            report.stop_reason,
+                            report.target_met,
+                            report.looks.len()
+                        ));
+                        let completed = if report.expectation.exact {
+                            0
+                        } else {
+                            report.expectation.effective_shots
+                        };
+                        let mut expectation = report.expectation;
+                        if !expectation.exact {
+                            expectation.stop_reason = Some(report.stop_reason.clone());
+                        }
+                        let termination = if report.target_met {
+                            TerminationReason::Completed
+                        } else {
+                            TerminationReason::Partial
+                        };
+                        (
+                            ExecutionResult::Expectation { expectation },
+                            completed,
+                            termination,
+                        )
                     }
-                    let termination = if report.target_met {
-                        TerminationReason::Completed
-                    } else {
-                        TerminationReason::Partial
-                    };
-                    (
-                        ExecutionResult::Expectation { expectation },
-                        completed,
-                        termination,
-                    )
                 }
             },
             DesiredResult::StateVector => {
@@ -1007,6 +1050,57 @@ mod tests {
         let mut request = ExecutionRequest::new(DesiredResult::Counts { shots: 10 });
         request.policy.mode = ExecutionModePolicy::Hardware;
         let err = backend.supports(&bell(), &request, &limits).unwrap_err();
+        assert_eq!(err.kind, ErrorKind::Unsupported);
+    }
+
+    #[test]
+    fn adaptive_engine_backend_options_are_explicit_and_typed() {
+        let limits = Limits::default();
+        let backend = LocalStateVectorBackend::new(limits, crate::time::now_unix()).unwrap();
+        let mut circuit = Circuit::new(1, 0);
+        circuit.add_gate(qrt_core::Gate::H, &[0]).unwrap();
+        let observable = PauliSum::parse("Z", 1, None).unwrap();
+        let mut request = ExecutionRequest::new(DesiredResult::Expectation {
+            observable,
+            estimation: EstimationMode::Adaptive {
+                epsilon: 0.2,
+                confidence: 0.95,
+                max_shots: 4096,
+                min_shots: 64,
+                max_looks: 8,
+            },
+        });
+        request
+            .policy
+            .backend_allowlist
+            .push("local-statevector".to_string());
+        request.backend_options.insert(
+            "adaptive_estimator".to_string(),
+            "variance_anytime".to_string(),
+        );
+        request
+            .backend_options
+            .insert("adaptive_pilot_shots".to_string(), "8".to_string());
+        let context = ExecuteContext::new(2026, "adaptive-option", "plan");
+        let outcome = backend.execute(&circuit, &request, &context).unwrap();
+        match &outcome.result {
+            ExecutionResult::Expectation { expectation } => {
+                assert!(expectation.method.contains("mixture"));
+                assert!(expectation.effective_shots > 0);
+                assert_eq!(
+                    expectation.effective_shots,
+                    outcome.provenance.completed_shots
+                );
+            }
+            _ => panic!("expected an expectation result"),
+        }
+
+        let mut bad = request;
+        bad.backend_options
+            .insert("adaptive_estimator".to_string(), "not-a-method".to_string());
+        let err = backend
+            .execute(&circuit, &bad, &ExecuteContext::new(1, "bad", "plan"))
+            .unwrap_err();
         assert_eq!(err.kind, ErrorKind::Unsupported);
     }
 

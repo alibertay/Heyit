@@ -1,0 +1,100 @@
+{
+  "schema": "qrt-gpu-benchmark/1",
+  "ok": true,
+  "runs": [
+    {
+      "qubits": 8,
+      "depth": 8,
+      "shots": 100,
+      "reps": 5,
+      "cpu_seconds": [
+        0.01924460000009276,
+        0.019332700001541525,
+        0.016388699994422495,
+        0.01759819997823797,
+        0.01714939999510534
+      ],
+      "gpu_seconds": [
+        2.289907600003062,
+        2.1881273000035435,
+        2.3520843999867793,
+        2.2905179999943357,
+        2.2920918999880087
+      ],
+      "cpu_median_seconds": 0.01759819997823797,
+      "gpu_median_seconds": 2.2905179999943357,
+      "measured_gpu_speedup": 0.007683065567824174
+    },
+    {
+      "qubits": 12,
+      "depth": 8,
+      "shots": 100,
+      "reps": 5,
+      "cpu_seconds": [
+        0.046530499996151775,
+        0.0452242000028491,
+        0.046392499993089586,
+        0.04784659997676499,
+        0.045800099993357435
+      ],
+      "gpu_seconds": [
+        2.549254999990808,
+        2.556874700007029,
+        2.570329000009224,
+        2.6491888999880757,
+        2.560430699988501
+      ],
+      "cpu_median_seconds": 0.046392499993089586,
+      "gpu_median_seconds": 2.560430699988501,
+      "measured_gpu_speedup": 0.018119021925997816
+    },
+    {
+      "qubits": 16,
+      "depth": 4,
+      "shots": 100,
+      "reps": 5,
+      "cpu_seconds": [
+        0.348200700012967,
+        0.34523300000000745,
+        0.33699810001417063,
+        0.342466100002639,
+        0.3445234000100754
+      ],
+      "gpu_seconds": [
+        2.304959700006293,
+        2.3444157000049017,
+        2.2991372999968007,
+        2.3910290999920107,
+        2.3156946999952197
+      ],
+      "cpu_median_seconds": 0.3445234000100754,
+      "gpu_median_seconds": 2.3156946999952197,
+      "measured_gpu_speedup": 0.1487775569079925
+    },
+    {
+      "qubits": 20,
+      "depth": 4,
+      "shots": 100,
+      "reps": 3,
+      "cpu_seconds": [
+        6.513706999976421,
+        6.610877600003732,
+        6.706078199989861
+      ],
+      "gpu_seconds": [
+        2.4496893000032287,
+        2.516004900011467,
+        2.4681047000049148
+      ],
+      "cpu_median_seconds": 6.610877600003732,
+      "gpu_median_seconds": 2.4681047000049148,
+      "measured_gpu_speedup": 2.6785239702313146
+    }
+  ],
+  "limitations": [
+    "End-to-end CLI bridge timings include process startup and JSON serialization.",
+    "GPU worker uses CuPy complex128; transfer is included.",
+    "Laptop power/thermal state is uncontrolled.",
+    "No provider/hardware cost or speedup claim."
+  ]
+}
