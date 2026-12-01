@@ -18,8 +18,8 @@
     "provider-package-import"
   ],
   "wheel": "qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl",
-  "wheel_sha256": "0161d78e1ceda634f781ed0fbfdd6bb2e0182c60dadd557937bd0684e8784c3a",
-  "duration_seconds": 19.19,
+  "wheel_sha256": "0292bce53d25d02bb893ac3edf72ab032ae6cb3f0a7942be069b7c7dec480340",
+  "duration_seconds": 87.21,
   "live_calls_made": false,
   "network_used": false,
   "gil_release": "parallel-no-gil-deadlock",

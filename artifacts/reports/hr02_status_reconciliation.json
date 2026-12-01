@@ -1,0 +1,213 @@
+{
+  "schema": "qrt-hr02-reconciliation/1",
+  "generated_utc": "2026-11-30T10:25:09Z",
+  "scope": "v2 E01-E08 stale status review",
+  "before_status_source": "harness/tasks_v2.json as observed at HR01 start",
+  "after_status_source": "harness/tasks_v2.json after individual reruns",
+  "bulk_promotion": false,
+  "promotion_policy": "Only rows with an actual rerun and passing evidence changed. No prose-only promotion.",
+  "changed_rows": [
+    "E01",
+    "E02",
+    "E03",
+    "E04"
+  ],
+  "unchanged_rows": [
+    "E05",
+    "E06",
+    "E07",
+    "E08"
+  ],
+  "rows": [
+    {
+      "id": "E01",
+      "before": "TODO",
+      "after": "DONE",
+      "changed": true,
+      "decision": "PROMOTED_AFTER_RERUN",
+      "reason": "CLI/HTTP/SDK parity and feature paths reran successfully on the current tree.",
+      "checks": [
+        "tests/e2e/test_api_parity.py",
+        "tests/sdk/test_sdk.py",
+        "tests/e2e/test_cli.py",
+        "tests/e2e/test_http.py"
+      ],
+      "attempts": 1,
+      "evidence": [
+        {
+          "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "9afaa2c9975497ed4a685b9bb12339e760c6e9fcc525a36f292e48d8cf31abd1"
+        },
+        {
+          "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "32b69ae3ee6f599748f0ddb2ff71377024737a9772cd706b510f8b560df7dbde"
+        },
+        {
+          "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_cli.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "c110542bb155cb4642f3e1190fbb3af8cf8ce3bab08a5aeb8b80caf26986ba41"
+        },
+        {
+          "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_http.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "7c5aec880c5ae54cb600fea5f4d5b061297b3cb1a97cabdb95a988da71e32bad"
+        }
+      ],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E02",
+      "before": "TODO",
+      "after": "DONE",
+      "changed": true,
+      "decision": "PROMOTED_AFTER_RERUN",
+      "reason": "Multi-user TLS/auth/ownership/quota suite reran successfully. The initially registered security_v2.py path does not exist; it was removed rather than treated as a pass.",
+      "checks": [
+        "tests/security/test_http_multiuser.py"
+      ],
+      "attempts": 2,
+      "evidence": [
+        {
+          "run_id": "20261130T101656Z-task-E02-52815d4f",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/test_http_multiuser.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "72aa4b9e427603e5646e08dd99b6b95b03d6a1585a568d17edfcaf68b1a8e8b4"
+        }
+      ],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E03",
+      "before": "TODO",
+      "after": "DONE",
+      "changed": true,
+      "decision": "PROMOTED_AFTER_RERUN",
+      "reason": "Documentation command checker reran in a clean local environment.",
+      "checks": [
+        "tests/docs/check_docs.py"
+      ],
+      "attempts": 1,
+      "evidence": [
+        {
+          "run_id": "20261130T101702Z-task-E03-bc8c8407",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/docs/check_docs.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "c0b912dec2b81d0372a085913f36b08975379035ec2331938ba507204bbe3464"
+        }
+      ],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E04",
+      "before": "TODO",
+      "after": "DONE",
+      "changed": true,
+      "decision": "PROMOTED_AFTER_RERUN",
+      "reason": "Fuzz, SBOM, offline OSV snapshot and security suites reran successfully. The full audit_v2 driver was not rerun because it performs a live OSV network query; the pinned offline snapshot was used instead.",
+      "checks": [
+        "tests/security/fuzz_v2.py",
+        "scripts/security/generate_sbom.py",
+        "scripts/security/osv_check.py --offline",
+        "tests/security/security_suite.py"
+      ],
+      "attempts": 1,
+      "evidence": [
+        {
+          "run_id": "20261130T101731Z-task-E04-a494d0c1",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/fuzz_v2.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "2fdb8eaad3c5e50ee5fb4ede93dbe071bd82d1b80b1a7ebcfaf6a24c49fe0d9b"
+        },
+        {
+          "run_id": "20261130T101731Z-task-E04-a494d0c1",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/security/generate_sbom.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "16dc8efccb5ada87aba7e0cd1bda027ea315af2c39bccb44aefe1d5e6cc9d622"
+        },
+        {
+          "run_id": "20261130T101731Z-task-E04-a494d0c1",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/security/osv_check.py --offline",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "21e348a65a80b4b9b5452f2d050d996963b660ef3367e6d9ac3c40b0a448cce4"
+        },
+        {
+          "run_id": "20261130T101731Z-task-E04-a494d0c1",
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+          "exit_code": 0,
+          "status": "pass",
+          "log_sha256": "e273e84fa4d6e2c8be36e10466e04647facc592b3c2ba06e09dd3ba656c7b65a"
+        }
+      ],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E05",
+      "before": "TODO",
+      "after": "TODO",
+      "changed": false,
+      "decision": "NOT_PROMOTED",
+      "reason": "Prior PASS evidence exists at fcee573, but rerunning the E05 driver would overwrite preserved historical FINAL_BENCHMARKS/raw artifacts. The new HR03 protocol is the foundation baseline; full rerun belongs to HR27.",
+      "checks": [],
+      "attempts": 0,
+      "evidence": [],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E06",
+      "before": "TODO",
+      "after": "TODO",
+      "changed": false,
+      "decision": "NOT_PROMOTED",
+      "reason": "Prior release evidence exists at fcee573, but E06 depends on E05 and was not rerun on the current tree.",
+      "checks": [],
+      "attempts": 0,
+      "evidence": [],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E07",
+      "before": "TODO",
+      "after": "TODO",
+      "changed": false,
+      "decision": "NOT_PROMOTED",
+      "reason": "Depends on E06; fresh reviewer pass belongs to HR29.",
+      "checks": [],
+      "attempts": 0,
+      "evidence": [],
+      "evidence_log_sha256_valid": true
+    },
+    {
+      "id": "E08",
+      "before": "TODO",
+      "after": "TODO",
+      "changed": false,
+      "decision": "NOT_PROMOTED",
+      "reason": "Depends on E07; final certification belongs to HR30. Q19/Q20 remain LIVE_EXEMPT and are not passes.",
+      "checks": [],
+      "attempts": 0,
+      "evidence": [],
+      "evidence_log_sha256_valid": true
+    }
+  ],
+  "artifacts": {
+    "ledger_sha256": "9bd0c9599295e72343cfe52290704495fc60c1352850a98ddd24be97bcc5fda7",
+    "e05_prior_evidence_sha256": "781beca4953e254c2604eb4d1b2c8912a9575a6a6c72e81c26504f6cef2aa1c0",
+    "e06_prior_evidence_sha256": "97f3875c5bb9fcf54c6191d28037167a0481adfbc9f08673c59648db13f016d9",
+    "historical_final_benchmarks_sha256": "44ce6e5656a4bc48adbb819051bc8e1d11feca9fce743f5b5dacb368fad22c56"
+  }
+}

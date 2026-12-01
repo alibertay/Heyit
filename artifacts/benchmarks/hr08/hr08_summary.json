@@ -1,0 +1,1444 @@
+{
+  "schema": "qrt-hr08-fair-compare/1",
+  "generated_utc": "2026-11-30T11:46:25Z",
+  "status": "PASS",
+  "checks": {
+    "in_process_qrt_used": true,
+    "aer_real_engine": true,
+    "stim_supported_rows_completed": true,
+    "unsupported_marked": true,
+    "counts_shot_conservation": true,
+    "ghz_support_parity": true,
+    "statevector_parity": true,
+    "real_gpu_rows_completed": true,
+    "cold_startup_separate": true,
+    "no_cli_vs_inprocess_ratio": true
+  },
+  "protocol": {
+    "workloads": "same QASM logical circuit and shots for QRT/Aer; separate Stim Clifford program with identical gates",
+    "precision": "QRT f64, Aer double statevector, Stim f64 Clifford sampler",
+    "threads": 1,
+    "optimization": "QRT compiler runs once per prepared job; Aer transpile optimization_level=0 once; Stim sampler compiled once",
+    "timing_scope": "in-process repeated execute only; prepare/compile recorded separately; cold process startup separate",
+    "seeds": 42,
+    "reps": {
+      "bell_2q": 7,
+      "clifford_12q": 5,
+      "clifford_16q": 5,
+      "ghz_20q": 5,
+      "nonclifford_12q": 5,
+      "nonclifford_16q": 5,
+      "nonclifford_20q": 5
+    }
+  },
+  "rows": [
+    {
+      "name": "bell_2q",
+      "class": "clifford",
+      "qubits": 2,
+      "depth": 2,
+      "shots": 4000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 7,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.0003701,
+          0.0003614,
+          0.0003885,
+          0.0003306,
+          0.0003488,
+          0.0003429,
+          0.0004194
+        ],
+        "prepare_seconds": 0.0004004,
+        "peak_working_set_bytes": 5087232,
+        "counts_semantics": {
+          "valid": true,
+          "total": 4000,
+          "keys": [
+            "00",
+            "11"
+          ],
+          "bell_or_ghz_support": true
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.002984900027513504,
+          0.0036680999910458922,
+          0.0033414000063203275,
+          0.003855499962810427,
+          0.003036600013729185,
+          0.0033934999955818057,
+          0.002876900020055473
+        ],
+        "prepare_seconds": 1.6304439000086859,
+        "peak_working_set_bytes": 163635200,
+        "counts_semantics": {
+          "valid": true,
+          "total": 4000,
+          "keys": [
+            "00",
+            "11"
+          ],
+          "bell_or_ghz_support": true
+        }
+      },
+      "stim": {
+        "versions": {
+          "stim": "1.16.0"
+        },
+        "timings": [
+          0.002983700018376112,
+          0.003258099954109639,
+          0.004067700006999075,
+          0.0030224999645724893,
+          0.002974800008814782,
+          0.00298839999595657,
+          0.003091100021265447
+        ],
+        "prepare_seconds": 0.0004651000490412116,
+        "peak_working_set_bytes": 36212736,
+        "counts_semantics": {
+          "valid": true,
+          "total": 4000,
+          "keys": [
+            "00",
+            "11"
+          ],
+          "bell_or_ghz_support": true
+        }
+      },
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 0.10815825681343282,
+        "ci95_low": 0.09509010137440284,
+        "ci95_high": 0.127939141883521,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_vs_stim": {
+        "available": true,
+        "point_estimate": 0.11956989387462819,
+        "ci95_low": 0.10695221692135916,
+        "ci95_high": 0.13000267719370123,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 7,
+        "p50": 0.0003614,
+        "p95": 0.0004194,
+        "min": 0.0003306,
+        "max": 0.0004194,
+        "samples": [
+          0.0003306,
+          0.0003429,
+          0.0003488,
+          0.0003614,
+          0.0003701,
+          0.0003885,
+          0.0004194
+        ]
+      },
+      "aer_stats": {
+        "count": 7,
+        "p50": 0.0033414000063203275,
+        "p95": 0.003855499962810427,
+        "min": 0.002876900020055473,
+        "max": 0.003855499962810427,
+        "samples": [
+          0.002876900020055473,
+          0.002984900027513504,
+          0.003036600013729185,
+          0.0033414000063203275,
+          0.0033934999955818057,
+          0.0036680999910458922,
+          0.003855499962810427
+        ]
+      },
+      "stim_stats": {
+        "count": 7,
+        "p50": 0.0030224999645724893,
+        "p95": 0.004067700006999075,
+        "min": 0.002974800008814782,
+        "max": 0.004067700006999075,
+        "samples": [
+          0.002974800008814782,
+          0.002983700018376112,
+          0.00298839999595657,
+          0.0030224999645724893,
+          0.003091100021265447,
+          0.003258099954109639,
+          0.004067700006999075
+        ]
+      }
+    },
+    {
+      "name": "clifford_12q",
+      "class": "clifford",
+      "qubits": 12,
+      "depth": 4,
+      "shots": 2000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 5,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.0012333,
+          0.001156,
+          0.0011005,
+          0.0016311,
+          0.0014008
+        ],
+        "prepare_seconds": 0.0004488,
+        "peak_working_set_bytes": 5750784,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "000000000001",
+            "000000000011",
+            "000000000110",
+            "000000001001",
+            "000000001010",
+            "000000001011",
+            "000000001111",
+            "000000010000"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.009258400008548051,
+          0.009281099948566407,
+          0.008354599995072931,
+          0.008748200023546815,
+          0.009263499989174306
+        ],
+        "prepare_seconds": 0.33394420001422986,
+        "peak_working_set_bytes": 165089280,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "000000000000",
+            "000000000010",
+            "000000000100",
+            "000000000111",
+            "000000001001",
+            "000000001110",
+            "000000001111",
+            "000000010010"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "stim": {
+        "versions": {
+          "stim": "1.16.0"
+        },
+        "timings": [
+          0.002605799993034452,
+          0.002563400019425899,
+          0.002499300055205822,
+          0.002489799982868135,
+          0.0024872999638319016
+        ],
+        "prepare_seconds": 0.0001433999859727919,
+        "peak_working_set_bytes": 36618240,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "000000000000",
+            "000000000001",
+            "000000000010",
+            "000000000101",
+            "000000000110",
+            "000000001001",
+            "000000001010",
+            "000000001011"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 0.1332087616501042,
+        "ci95_low": 0.11886503056510148,
+        "ci95_high": 0.17617514889117403,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_vs_stim": {
+        "available": true,
+        "point_estimate": 0.4934581573873632,
+        "ci95_low": 0.4403232807952592,
+        "ci95_high": 0.6526227199501565,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 5,
+        "p50": 0.0012333,
+        "p95": 0.0016311,
+        "min": 0.0011005,
+        "max": 0.0016311,
+        "samples": [
+          0.0011005,
+          0.001156,
+          0.0012333,
+          0.0014008,
+          0.0016311
+        ]
+      },
+      "aer_stats": {
+        "count": 5,
+        "p50": 0.009258400008548051,
+        "p95": 0.009281099948566407,
+        "min": 0.008354599995072931,
+        "max": 0.009281099948566407,
+        "samples": [
+          0.008354599995072931,
+          0.008748200023546815,
+          0.009258400008548051,
+          0.009263499989174306,
+          0.009281099948566407
+        ]
+      },
+      "stim_stats": {
+        "count": 5,
+        "p50": 0.002499300055205822,
+        "p95": 0.002605799993034452,
+        "min": 0.0024872999638319016,
+        "max": 0.002605799993034452,
+        "samples": [
+          0.0024872999638319016,
+          0.002489799982868135,
+          0.002499300055205822,
+          0.002563400019425899,
+          0.002605799993034452
+        ]
+      }
+    },
+    {
+      "name": "clifford_16q",
+      "class": "clifford",
+      "qubits": 16,
+      "depth": 3,
+      "shots": 2000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 5,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.0080924,
+          0.0082271,
+          0.0077478,
+          0.0074515,
+          0.0078523
+        ],
+        "prepare_seconds": 0.0005776,
+        "peak_working_set_bytes": 7860224,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "0000000000010111",
+            "0000000000110011",
+            "0000000001101011",
+            "0000000010011001",
+            "0000000010101101",
+            "0000000010110110",
+            "0000000011111001",
+            "0000000100001000"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.01905329996952787,
+          0.018764200038276613,
+          0.018919100053608418,
+          0.019098400021903217,
+          0.018316200003027916
+        ],
+        "prepare_seconds": 0.3180609000264667,
+        "peak_working_set_bytes": 167014400,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "0000000000001001",
+            "0000000000101111",
+            "0000000001001101",
+            "0000000001110000",
+            "0000000010011100",
+            "0000000011100111",
+            "0000000011110101",
+            "0000000100101001"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "stim": {
+        "versions": {
+          "stim": "1.16.0"
+        },
+        "timings": [
+          0.0028253999771550298,
+          0.0027951000374741852,
+          0.0028081999626010656,
+          0.0034123000223189592,
+          0.0029646999901160598
+        ],
+        "prepare_seconds": 0.00013800000306218863,
+        "peak_working_set_bytes": 36679680,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "0000000000000111",
+            "0000000000011011",
+            "0000000000100011",
+            "0000000001101000",
+            "0000000010001111",
+            "0000000010101111",
+            "0000000010111010",
+            "0000000100011100"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 0.41504616909631176,
+        "ci95_low": 0.3938612290693385,
+        "ci95_high": 0.43853086349451625,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_vs_stim": {
+        "available": true,
+        "point_estimate": 2.779181731255866,
+        "ci95_low": 2.301175145397581,
+        "ci95_high": 2.911835515863522,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 5,
+        "p50": 0.0078523,
+        "p95": 0.0082271,
+        "min": 0.0074515,
+        "max": 0.0082271,
+        "samples": [
+          0.0074515,
+          0.0077478,
+          0.0078523,
+          0.0080924,
+          0.0082271
+        ]
+      },
+      "aer_stats": {
+        "count": 5,
+        "p50": 0.018919100053608418,
+        "p95": 0.019098400021903217,
+        "min": 0.018316200003027916,
+        "max": 0.019098400021903217,
+        "samples": [
+          0.018316200003027916,
+          0.018764200038276613,
+          0.018919100053608418,
+          0.01905329996952787,
+          0.019098400021903217
+        ]
+      },
+      "stim_stats": {
+        "count": 5,
+        "p50": 0.0028253999771550298,
+        "p95": 0.0034123000223189592,
+        "min": 0.0027951000374741852,
+        "max": 0.0034123000223189592,
+        "samples": [
+          0.0027951000374741852,
+          0.0028081999626010656,
+          0.0028253999771550298,
+          0.0029646999901160598,
+          0.0034123000223189592
+        ]
+      }
+    },
+    {
+      "name": "ghz_20q",
+      "class": "clifford",
+      "qubits": 20,
+      "depth": 20,
+      "shots": 1000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 5,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.0405815,
+          0.0405754,
+          0.0446016,
+          0.0448004,
+          0.0411933
+        ],
+        "prepare_seconds": 0.0003704,
+        "peak_working_set_bytes": 38916096,
+        "counts_semantics": {
+          "valid": true,
+          "total": 1000,
+          "keys": [
+            "00000000000000000000",
+            "11111111111111111111"
+          ],
+          "bell_or_ghz_support": true
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.05061040003784001,
+          0.04190750000998378,
+          0.04075460002059117,
+          0.04145570000400767,
+          0.04190839995862916
+        ],
+        "prepare_seconds": 0.11321219999808818,
+        "peak_working_set_bytes": 182796288,
+        "counts_semantics": {
+          "valid": true,
+          "total": 1000,
+          "keys": [
+            "00000000000000000000",
+            "11111111111111111111"
+          ],
+          "bell_or_ghz_support": true
+        }
+      },
+      "stim": {
+        "versions": {
+          "stim": "1.16.0"
+        },
+        "timings": [
+          0.0016083999653346837,
+          0.001601400028448552,
+          0.001599299954250455,
+          0.001646400021854788,
+          0.0016341999871656299
+        ],
+        "prepare_seconds": 5.5500015150755644e-05,
+        "peak_working_set_bytes": 36679680,
+        "counts_semantics": {
+          "valid": true,
+          "total": 1000,
+          "keys": [
+            "00000000000000000000",
+            "11111111111111111111"
+          ],
+          "bell_or_ghz_support": true
+        }
+      },
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 0.9829577042340004,
+        "ci95_low": 0.8139295474685223,
+        "ci95_high": 1.080681305481972,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_vs_stim": {
+        "available": true,
+        "point_estimate": 25.611353449282312,
+        "ci95_low": 24.828907305509354,
+        "ci95_high": 27.888201885745357,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 5,
+        "p50": 0.0411933,
+        "p95": 0.0448004,
+        "min": 0.0405754,
+        "max": 0.0448004,
+        "samples": [
+          0.0405754,
+          0.0405815,
+          0.0411933,
+          0.0446016,
+          0.0448004
+        ]
+      },
+      "aer_stats": {
+        "count": 5,
+        "p50": 0.04190750000998378,
+        "p95": 0.05061040003784001,
+        "min": 0.04075460002059117,
+        "max": 0.05061040003784001,
+        "samples": [
+          0.04075460002059117,
+          0.04145570000400767,
+          0.04190750000998378,
+          0.04190839995862916,
+          0.05061040003784001
+        ]
+      },
+      "stim_stats": {
+        "count": 5,
+        "p50": 0.0016083999653346837,
+        "p95": 0.001646400021854788,
+        "min": 0.001599299954250455,
+        "max": 0.001646400021854788,
+        "samples": [
+          0.001599299954250455,
+          0.001601400028448552,
+          0.0016083999653346837,
+          0.0016341999871656299,
+          0.001646400021854788
+        ]
+      }
+    },
+    {
+      "name": "nonclifford_12q",
+      "class": "non_clifford",
+      "qubits": 12,
+      "depth": 4,
+      "shots": 2000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 5,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.0015255,
+          0.0013745,
+          0.0009931,
+          0.0013072,
+          0.0008739
+        ],
+        "prepare_seconds": 0.0007075,
+        "peak_working_set_bytes": 38916096,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "000000000000",
+            "000000000001",
+            "000000000010",
+            "000000000011",
+            "000000000100",
+            "000000000101",
+            "000000000110",
+            "000000001000"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.00657389999832958,
+          0.006791300023905933,
+          0.006729900022037327,
+          0.006343800050672144,
+          0.006198699993547052
+        ],
+        "prepare_seconds": 0.34084830002393574,
+        "peak_working_set_bytes": 182796288,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "000000000000",
+            "000000000001",
+            "000000000010",
+            "000000000011",
+            "000000000100",
+            "000000000101",
+            "000000000110",
+            "000000001000"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "stim": null,
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 0.1988469554346975,
+        "ci95_low": 0.13293478760280153,
+        "ci95_high": 0.23205403191220245,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 5,
+        "p50": 0.0013072,
+        "p95": 0.0015255,
+        "min": 0.0008739,
+        "max": 0.0015255,
+        "samples": [
+          0.0008739,
+          0.0009931,
+          0.0013072,
+          0.0013745,
+          0.0015255
+        ]
+      },
+      "aer_stats": {
+        "count": 5,
+        "p50": 0.00657389999832958,
+        "p95": 0.006791300023905933,
+        "min": 0.006198699993547052,
+        "max": 0.006791300023905933,
+        "samples": [
+          0.006198699993547052,
+          0.006343800050672144,
+          0.00657389999832958,
+          0.006729900022037327,
+          0.006791300023905933
+        ]
+      },
+      "stim_stats": null
+    },
+    {
+      "name": "nonclifford_16q",
+      "class": "non_clifford",
+      "qubits": 16,
+      "depth": 3,
+      "shots": 2000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 5,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.0081058,
+          0.0082586,
+          0.0087948,
+          0.0075858,
+          0.0079026
+        ],
+        "prepare_seconds": 0.0006074,
+        "peak_working_set_bytes": 38916096,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "0000000000001100",
+            "0000000000011101",
+            "0000000001000001",
+            "0000000001100110",
+            "0000000001110100",
+            "0000000001111010",
+            "0000000010101110",
+            "0000000010111011"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.018522300000768155,
+          0.01945790002355352,
+          0.01877209998201579,
+          0.02144169999519363,
+          0.01931730000069365
+        ],
+        "prepare_seconds": 0.3638438999769278,
+        "peak_working_set_bytes": 182796288,
+        "counts_semantics": {
+          "valid": true,
+          "total": 2000,
+          "keys": [
+            "0000000000000100",
+            "0000000000011010",
+            "0000000000101111",
+            "0000000001000101",
+            "0000000001101001",
+            "0000000010011110",
+            "0000000010101001",
+            "0000000011010001"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "stim": null,
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 0.419613507048549,
+        "ci95_low": 0.378039054823871,
+        "ci95_high": 0.45528101751715794,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 5,
+        "p50": 0.0081058,
+        "p95": 0.0087948,
+        "min": 0.0075858,
+        "max": 0.0087948,
+        "samples": [
+          0.0075858,
+          0.0079026,
+          0.0081058,
+          0.0082586,
+          0.0087948
+        ]
+      },
+      "aer_stats": {
+        "count": 5,
+        "p50": 0.01931730000069365,
+        "p95": 0.02144169999519363,
+        "min": 0.018522300000768155,
+        "max": 0.02144169999519363,
+        "samples": [
+          0.018522300000768155,
+          0.01877209998201579,
+          0.01931730000069365,
+          0.01945790002355352,
+          0.02144169999519363
+        ]
+      },
+      "stim_stats": null
+    },
+    {
+      "name": "nonclifford_20q",
+      "class": "non_clifford",
+      "qubits": 20,
+      "depth": 2,
+      "shots": 1000,
+      "seed": 42,
+      "precision": "f64 / double",
+      "threads": 1,
+      "reps": 5,
+      "warmups": 1,
+      "qrt": {
+        "selected_backend": "local-statevector",
+        "method": "optimized-statevector",
+        "timings": [
+          0.1272619,
+          0.1337162,
+          0.1286947,
+          0.1264932,
+          0.1362771
+        ],
+        "prepare_seconds": 0.0003624,
+        "peak_working_set_bytes": 39116800,
+        "counts_semantics": {
+          "valid": true,
+          "total": 1000,
+          "keys": [
+            "00000000000000000000",
+            "00000000000000000001",
+            "00000000000000000010",
+            "00000000000000000100",
+            "00000000000000001000",
+            "00000000000000001100",
+            "00000000000000010000",
+            "00000000000000100000"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "aer": {
+        "versions": {
+          "qiskit": "2.6.2",
+          "qiskit_aer": "0.18.4"
+        },
+        "timings": [
+          0.07503970002289861,
+          0.0696790000074543,
+          0.06468720000702888,
+          0.06441299995640293,
+          0.06468930002301931
+        ],
+        "prepare_seconds": 0.286722999997437,
+        "peak_working_set_bytes": 183709696,
+        "counts_semantics": {
+          "valid": true,
+          "total": 1000,
+          "keys": [
+            "00000000000000000000",
+            "00000000000000000001",
+            "00000000000000000010",
+            "00000000000000000100",
+            "00000000000000001000",
+            "00000000000000010000",
+            "00000000000000100000",
+            "00000000000001000000"
+          ],
+          "bell_or_ghz_support": false
+        }
+      },
+      "stim": null,
+      "qrt_vs_aer": {
+        "available": true,
+        "point_estimate": 1.9894279263217367,
+        "ci95_low": 1.7150215147545682,
+        "ci95_high": 2.106640510123105,
+        "bootstrap_samples": 2000,
+        "interpretation": "ratio of QRT/external medians; <1 means QRT faster in this run"
+      },
+      "qrt_stats": {
+        "count": 5,
+        "p50": 0.1286947,
+        "p95": 0.1362771,
+        "min": 0.1264932,
+        "max": 0.1362771,
+        "samples": [
+          0.1264932,
+          0.1272619,
+          0.1286947,
+          0.1337162,
+          0.1362771
+        ]
+      },
+      "aer_stats": {
+        "count": 5,
+        "p50": 0.06468930002301931,
+        "p95": 0.07503970002289861,
+        "min": 0.06441299995640293,
+        "max": 0.07503970002289861,
+        "samples": [
+          0.06441299995640293,
+          0.06468720000702888,
+          0.06468930002301931,
+          0.0696790000074543,
+          0.07503970002289861
+        ]
+      },
+      "stim_stats": null
+    }
+  ],
+  "gpu_rows": [
+    {
+      "name": "ghz_20q",
+      "ok": true,
+      "selected_backend": "local-gpu-statevector",
+      "timings": [
+        0.0368899,
+        0.0384699,
+        0.0380376,
+        0.0332142,
+        0.0355584
+      ],
+      "stats": {
+        "count": 5,
+        "p50": 0.0368899,
+        "p95": 0.0384699,
+        "min": 0.0332142,
+        "max": 0.0384699,
+        "samples": [
+          0.0332142,
+          0.0355584,
+          0.0368899,
+          0.0380376,
+          0.0384699
+        ]
+      },
+      "counts_semantics": {
+        "valid": true,
+        "total": 1000,
+        "keys": [
+          "00000000000000000000",
+          "11111111111111111111"
+        ],
+        "bell_or_ghz_support": true
+      },
+      "error": null
+    },
+    {
+      "name": "nonclifford_20q",
+      "ok": true,
+      "selected_backend": "local-gpu-statevector",
+      "timings": [
+        0.1137137,
+        0.1087203,
+        0.1128548,
+        0.1081153,
+        0.1035246
+      ],
+      "stats": {
+        "count": 5,
+        "p50": 0.1087203,
+        "p95": 0.1137137,
+        "min": 0.1035246,
+        "max": 0.1137137,
+        "samples": [
+          0.1035246,
+          0.1081153,
+          0.1087203,
+          0.1128548,
+          0.1137137
+        ]
+      },
+      "counts_semantics": {
+        "valid": true,
+        "total": 1000,
+        "keys": [
+          "00000000000000000000",
+          "00000000000000000001",
+          "00000000000000000010",
+          "00000000000000000100",
+          "00000000000000001000",
+          "00000000000000010000",
+          "00000000000000100000",
+          "00000000000000101000"
+        ],
+        "bell_or_ghz_support": false
+      },
+      "error": null
+    }
+  ],
+  "parity": {
+    "l2": 2.2320797621026364e-15,
+    "max_component": 2.1556631856153973e-15,
+    "qubits": 8,
+    "tolerance": 1e-09,
+    "pass": true
+  },
+  "unsupported": [
+    {
+      "workload": "nonclifford_12q",
+      "engine": "stim",
+      "reason": "Stim is Clifford-only; non-Clifford rotation is unsupported"
+    },
+    {
+      "workload": "nonclifford_16q",
+      "engine": "stim",
+      "reason": "Stim is Clifford-only; non-Clifford rotation is unsupported"
+    },
+    {
+      "workload": "nonclifford_20q",
+      "engine": "stim",
+      "reason": "Stim is Clifford-only; non-Clifford rotation is unsupported"
+    }
+  ],
+  "cold_end_to_end": [
+    {
+      "name": "bell_2q",
+      "qubits": 2,
+      "shots": 4000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.01037699996959418,
+          "p95": 0.0133108000154607,
+          "min": 0.009919600037392229,
+          "max": 0.0133108000154607,
+          "samples": [
+            0.009919600037392229,
+            0.01037699996959418,
+            0.0133108000154607
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 2.9990471999626607,
+          "p95": 3.0572729000123218,
+          "min": 2.9333756000269204,
+          "max": 3.0572729000123218,
+          "samples": [
+            2.9333756000269204,
+            2.9990471999626607,
+            3.0572729000123218
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 0.24619929998880252,
+          "p95": 0.2529350999975577,
+          "min": 0.2450247000087984,
+          "max": 0.2529350999975577,
+          "samples": [
+            0.2450247000087984,
+            0.24619929998880252,
+            0.2529350999975577
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    },
+    {
+      "name": "clifford_12q",
+      "qubits": 12,
+      "shots": 2000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.01196700002765283,
+          "p95": 0.027902000001631677,
+          "min": 0.011229499999899417,
+          "max": 0.027902000001631677,
+          "samples": [
+            0.011229499999899417,
+            0.01196700002765283,
+            0.027902000001631677
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 3.204928999999538,
+          "p95": 3.267576400015969,
+          "min": 3.1851891999831423,
+          "max": 3.267576400015969,
+          "samples": [
+            3.1851891999831423,
+            3.204928999999538,
+            3.267576400015969
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 0.249505500018131,
+          "p95": 0.25522540003294125,
+          "min": 0.23759810003684834,
+          "max": 0.25522540003294125,
+          "samples": [
+            0.23759810003684834,
+            0.249505500018131,
+            0.25522540003294125
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    },
+    {
+      "name": "clifford_16q",
+      "qubits": 16,
+      "shots": 2000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.01810680003836751,
+          "p95": 0.02462559996638447,
+          "min": 0.017896499950438738,
+          "max": 0.02462559996638447,
+          "samples": [
+            0.017896499950438738,
+            0.01810680003836751,
+            0.02462559996638447
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 3.2508596000261605,
+          "p95": 3.3037452999851666,
+          "min": 3.1894661000114866,
+          "max": 3.3037452999851666,
+          "samples": [
+            3.1894661000114866,
+            3.2508596000261605,
+            3.3037452999851666
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 0.24889709998387843,
+          "p95": 0.2509140000329353,
+          "min": 0.238631299987901,
+          "max": 0.2509140000329353,
+          "samples": [
+            0.238631299987901,
+            0.24889709998387843,
+            0.2509140000329353
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    },
+    {
+      "name": "ghz_20q",
+      "qubits": 20,
+      "shots": 1000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.036369600042235106,
+          "p95": 0.04053330002352595,
+          "min": 0.033581400057300925,
+          "max": 0.04053330002352595,
+          "samples": [
+            0.033581400057300925,
+            0.036369600042235106,
+            0.04053330002352595
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 3.064326699997764,
+          "p95": 3.066711599996779,
+          "min": 3.062051800021436,
+          "max": 3.066711599996779,
+          "samples": [
+            3.062051800021436,
+            3.064326699997764,
+            3.066711599996779
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 0.24353840004187077,
+          "p95": 0.24506340001244098,
+          "min": 0.24119660002179444,
+          "max": 0.24506340001244098,
+          "samples": [
+            0.24119660002179444,
+            0.24353840004187077,
+            0.24506340001244098
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    },
+    {
+      "name": "nonclifford_12q",
+      "qubits": 12,
+      "shots": 2000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.010147000022698194,
+          "p95": 0.01515839999774471,
+          "min": 0.009870100009720773,
+          "max": 0.01515839999774471,
+          "samples": [
+            0.009870100009720773,
+            0.010147000022698194,
+            0.01515839999774471
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 3.3467723000212573,
+          "p95": 3.3836508000385948,
+          "min": 3.228633999999147,
+          "max": 3.3836508000385948,
+          "samples": [
+            3.228633999999147,
+            3.3467723000212573,
+            3.3836508000385948
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "samples": []
+        },
+        "errors": [],
+        "unsupported_repetitions": 3,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    },
+    {
+      "name": "nonclifford_16q",
+      "qubits": 16,
+      "shots": 2000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.021600999985821545,
+          "p95": 0.023038399987854064,
+          "min": 0.020036700007040054,
+          "max": 0.023038399987854064,
+          "samples": [
+            0.020036700007040054,
+            0.021600999985821545,
+            0.023038399987854064
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 3.3057810999453068,
+          "p95": 3.3475450999685563,
+          "min": 3.2724657999933697,
+          "max": 3.3475450999685563,
+          "samples": [
+            3.2724657999933697,
+            3.3057810999453068,
+            3.3475450999685563
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "samples": []
+        },
+        "errors": [],
+        "unsupported_repetitions": 3,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    },
+    {
+      "name": "nonclifford_20q",
+      "qubits": 20,
+      "shots": 1000,
+      "qrt_cold_cli": {
+        "stats": {
+          "count": 3,
+          "p50": 0.10616890003439039,
+          "p95": 0.11012270004721358,
+          "min": 0.10376609995728359,
+          "max": 0.11012270004721358,
+          "samples": [
+            0.10376609995728359,
+            0.10616890003439039,
+            0.11012270004721358
+          ]
+        },
+        "errors": [],
+        "scope": "cold_cli_end_to_end_includes_process_startup"
+      },
+      "aer_cold_process": {
+        "stats": {
+          "count": 3,
+          "p50": 3.3237031000317074,
+          "p95": 3.3720862999907695,
+          "min": 3.2852824999717996,
+          "max": 3.3720862999907695,
+          "samples": [
+            3.2852824999717996,
+            3.3237031000317074,
+            3.3720862999907695
+          ]
+        },
+        "errors": [],
+        "unsupported_repetitions": 0,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      },
+      "stim_cold_process": {
+        "stats": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "samples": []
+        },
+        "errors": [],
+        "unsupported_repetitions": 3,
+        "scope": "cold_external_process_startup_includes_interpreter_and_imports"
+      }
+    }
+  ],
+  "comparison_to_reviewed_report": "The reviewed FINAL_BENCHMARKS report mixed CLI end-to-end and in-process scopes and reported ratios up to ~207x. This run does not reproduce or claim that ratio: in-process QRT is paired with in-process Aer/Stim using the same compiled workload and one thread, and every speedup is a measured ratio with bootstrap uncertainty for this laptop.",
+  "limitations": [
+    "Laptop power/thermal state is uncontrolled; medians over 5-7 repetitions are descriptive.",
+    "Aer is a general statevector simulator; Stim is a specialized Clifford sampler, so their absolute times are not the same algorithmic class.",
+    "Peak working set includes each persistent process's interpreter/import baseline, not just circuit memory.",
+    "No cloud, provider, QPU or external paid job was used."
+  ]
+}

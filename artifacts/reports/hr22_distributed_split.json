@@ -1,0 +1,81 @@
+{
+  "covered_faults": [
+    "duplicate result idempotence",
+    "worker process kill / fencing and requeue failover",
+    "coordinator restart mid-batch durable reconstruction",
+    "undispatched-only replan",
+    "deadline target-unmet visible without pooling",
+    "lost acknowledgement reconciled before pooling",
+    "provider child rejected by distributed split dispatch",
+    "provider late result reconciliation and billing retention"
+  ],
+  "generated_utc": "2026-11-30T17:14:52Z",
+  "limitations": [
+    "loopback TLS and two local worker processes only; no WAN certification",
+    "provider path is intercepted offline, never live QPU",
+    "no state migration between children or engines"
+  ],
+  "loopback_tls_processes": {
+    "coordinator": "qrtd coordinator child process",
+    "supervisor": "qrtd supervisor child process with two or three worker processes",
+    "tests": [
+      "undispatched_only_replan_and_provider_children_are_rejected",
+      "two_real_tls_workers_execute_whole_children_and_duplicate_results_are_idempotent",
+      "deadline_target_unmet_is_visible_and_not_pooled",
+      "coordinator_restart_mid_batch_reconstructs_durable_children",
+      "worker_failure_requeues_split_child_and_batch_completes"
+    ],
+    "transport": "mutual TLS on 127.0.0.1"
+  },
+  "provider_egress_trap": {
+    "blocked_network_attempts": 0,
+    "checks": [
+      "ibm-quantum-submit-zero-network",
+      "ibm-quantum-reconcile-zero-network",
+      "ibm-quantum-result-zero-network",
+      "ibm-quantum-cancel-zero-network",
+      "aws-braket-submit-zero-network",
+      "aws-braket-reconcile-zero-network",
+      "aws-braket-result-zero-network",
+      "aws-braket-cancel-zero-network"
+    ],
+    "credential_values_emitted": false,
+    "live_calls_made": false,
+    "ok": true,
+    "python": "3.13.1",
+    "suite": "provider-runtime-egress-trap",
+    "transport": "intercepted_offline"
+  },
+  "provider_intercepted": {
+    "children": 2,
+    "test": "split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts",
+    "total_shots": 20,
+    "transport": "intercepted_offline"
+  },
+  "rust_checks": [
+    {
+      "command": "cargo test -p qrt-distributed --test split -- --nocapture",
+      "duration_seconds": 10.02,
+      "exit_code": 0,
+      "log_path": "artifacts/runs/hr19_22_evidence/hr22_distributed_split_tests.log",
+      "log_sha256": "1dc95f57fa13297f552df5b030245c2d38616fbfc7fe6096f76c6709f7504e44",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s\n     Running tests\\split.rs (target\\debug\\deps\\split-265a54e045a74caa.exe)\n",
+      "stdout": "\nrunning 5 tests\ntest undispatched_only_replan_and_provider_children_are_rejected ... ok\ntest two_real_tls_workers_execute_whole_children_and_duplicate_results_are_idempotent ... ok\ntest deadline_target_unmet_is_visible_and_not_pooled ... ok\ntest coordinator_restart_mid_batch_reconstructs_durable_children ... ok\ntest worker_failure_requeues_split_child_and_batch_completes ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.81s\n\n"
+    },
+    {
+      "command": "cargo test -p qrt-engine --test provider_lifecycle split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts -- --nocapture",
+      "duration_seconds": 31.359,
+      "exit_code": 0,
+      "log_path": "artifacts/runs/hr19_22_evidence/hr22_provider_split_test.log",
+      "log_sha256": "4bee0b4042aa308b756272ead72c360f952ba8647aea263125871d87bbaa8524",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n",
+      "stdout": "\nrunning 1 test\ntest split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 31.21s\n\n"
+    }
+  ],
+  "schema": "hr19-22-evidence/1",
+  "source": {
+    "repo_relative_root": "."
+  },
+  "status": "PASS",
+  "task": "HR22"
+}

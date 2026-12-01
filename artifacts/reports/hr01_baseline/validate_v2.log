@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mandatory": 59,
+  "live_exempt": 2,
+  "errors": [],
+  "warnings": [],
+  "blocked_chains": {}
+}
+
+[stderr]

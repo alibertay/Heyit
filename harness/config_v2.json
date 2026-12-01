@@ -84,7 +84,7 @@
     },
     "security": {
       "timeout_seconds": 2400,
-      "commands": [["python", "tests/security/security_suite.py"], ["python", "tests/security/security_v2.py"]]
+      "commands": [["python", "tests/security/security_suite.py"], ["python", "tests/security/test_http_multiuser.py"]]
     },
     "python": {
       "timeout_seconds": 3600,
@@ -121,9 +121,9 @@
         ["python", "tests/e2e/test_cli.py"],
         ["python", "tests/e2e/test_http.py"],
         ["python", "tests/security/security_suite.py"],
-        ["python", "tests/security/security_v2.py"],
+        ["python", "tests/security/test_http_multiuser.py"],
         ["python", "tests/sdk/test_sdk.py"],
-        ["@PYTOOLS@", "tests/research/adaptive_v2.py"],
+        ["@PYTOOLS@", "tests/adaptive/adaptive_v2.py"],
         ["python", "scripts/package_release.py"],
         ["python", "harness/run.py", "report"]
       ]

@@ -5,10 +5,10 @@ build-backend = "maturin"
 [project]
 name = "qrt-runtime"
 version = "0.1.0"
-description = "QRT local quantum runtime Python SDK"
+description = "Heyit - Smart Quantum Runtime Python SDK"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
-authors = [{ name = "QRT Contributors" }]
+authors = [{ name = "Heyit Contributors" }]
 classifiers = [
     "Programming Language :: Rust",
     "Programming Language :: Python :: 3",

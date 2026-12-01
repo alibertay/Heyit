@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "task": "HR12",
+  "suite": "hr12-hr15-provider",
+  "generated_utc": "2026-11-30T12:33:36Z",
+  "source_fingerprint": {
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "8c896dde5de160b47b8cc7eb999eb353afb26276ae01d0ce1f4abb4124108f6e",
+    "fingerprint": "8ca4ef34ef59dc136290b622ebf3f0d25e8f1f30c4528b0bf0569aa4798197f4"
+  },
+  "commands": [
+    {
+      "command": "python tests/providers/provider_capability_matrix.py",
+      "exit_code": 0,
+      "duration_seconds": 14.86,
+      "log": "artifacts/reports/hr12_1.log",
+      "log_sha256": "109be6d8a384b4df9b931bff21b6665acc6e380fca9d235e1e6e29987decac65",
+      "test_summary": [
+        "\"ok\": true,",
+        "\"ok\": false,"
+      ]
+    },
+    {
+      "command": "python tests/providers/provider_offline_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 32.9,
+      "log": "artifacts/reports/hr12_2.log",
+      "log_sha256": "827cfb6a4416132b6e8cfbf88d7365d938e965d3cd35049338d184dc2a49ce05",
+      "test_summary": [
+        "\"ok\": true,",
+        "\"ok\": false,"
+      ]
+    },
+    {
+      "command": "python tests/providers/provider_egress_trap.py",
+      "exit_code": 0,
+      "duration_seconds": 11.41,
+      "log": "artifacts/reports/hr12_3.log",
+      "log_sha256": "9ae0079d4c67df0b0bbe29eeac7726fff89682903ff108bca3b511a5104b9f30",
+      "test_summary": [
+        "\"ok\": true,"
+      ]
+    },
+    {
+      "command": "python tests/providers/provider_runtime_egress_trap.py",
+      "exit_code": 0,
+      "duration_seconds": 23.94,
+      "log": "artifacts/reports/hr12_4.log",
+      "log_sha256": "7cad82fe99d3f88d1cfc27061c2fc0755432bb35ae6f72a6bf7bcf00d49efdb3",
+      "test_summary": [
+        "\"ok\": true,"
+      ]
+    }
+  ],
+  "network_used": false,
+  "live_calls_made": false,
+  "credentials_used": false,
+  "notes": [
+    "All provider SDK transport was intercepted offline; no live QPU path was exercised.",
+    "Curated evidence excludes credential values and personal absolute paths."
+  ]
+}

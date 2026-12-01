@@ -2,15 +2,15 @@
   "task": "E06",
   "schema": "qrt-e06-evidence/1",
   "status": "PASS",
-  "generated_utc": "2026-11-30T09:10:37Z",
+  "generated_utc": "2026-11-30T22:14:07Z",
   "release_dir": "artifacts\\release",
   "published": false,
   "public_publish_attempted": false,
-  "source_commit": "fcee57319328da4b5d53ce200a2400762b9fa2d2",
-  "code_tree_hash": "d45d1d7e22e88fa3a81e14f149b326346f9230a5f1c2ff44e0dbe13ecbcc0a79",
-  "full_source_tree_hash": "fe34e2aad636dbcadccac6b351de2b39336015248c18dd3c304ff15030a293a8",
-  "manifest_sha256": "af1ce3a933cc3e5d04110f8fb450499f22c36feed17c64e0d4064f588bd4c8f1",
-  "sha256sums_sha256": "6425c1f24d311103692e1ce15a4842134d64668012f295c1e479f3151b6a1941",
+  "source_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+  "code_tree_hash": "d10f637fcf4f92033677489fca93ce7295b5fc4c1ac91ef3a3f380bf3464eb2c",
+  "full_source_tree_hash": "bf1f432c71de9188bb34323ff70e44b90883967133a854cbf115f6d2849870e3",
+  "manifest_sha256": "6399979376dfe0deefa04a37e9753cf94c8b98f9904ffbce626e771b6b3c1108",
+  "sha256sums_sha256": "fa58d4ba2f7f43464ea13133836f595b7da04d9df70ff2f9486b289984aae306",
   "artifacts": [
     {
       "path": "DEPLOYMENT.md",
@@ -64,38 +64,38 @@
     },
     {
       "path": "providers/qrt_providers_bridge.zip",
-      "sha256": "83399234b6c2fdda85efc5898101875ea428e01af1a1bdd05602ccc2e4e40325",
-      "bytes": 40045
+      "sha256": "fe10db5021878081b66d822e9cd434082621269684ddf9fe94a8c1ccf70a5f93",
+      "bytes": 40874
     },
     {
       "path": "qrt.exe",
-      "sha256": "d24af3abc30c0e982f2df2b11f8564b4c23a7cb48269f1b0cec1ffffceafd15b",
-      "bytes": 6860288
+      "sha256": "b09072282acde2d45fb5720ac1f261b464047d9b9fb5dcf6f98cf4b3abc132ba",
+      "bytes": 8419840
     },
     {
       "path": "qrt_gpu_bridge.zip",
-      "sha256": "7d1d55dcf898a188d53e504a7ea4a8545d4582c3250c71f7c23a01b1d7d06310",
-      "bytes": 8012
+      "sha256": "4611bd31775b3e4c6b80199f196492609fc3ee930d34c66fc549fb0d57d54c20",
+      "bytes": 16864
     },
     {
       "path": "qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl",
-      "sha256": "77790165375f57f892c4f78a6e2f2b32fff1d3bb6dbd5a1cbf340f69426ac3fa",
-      "bytes": 1986875
+      "sha256": "77d53bd042ca8d6baa94760d20f691c58bacdb0a84b7e6d2ec16109831963f18",
+      "bytes": 2514906
     },
     {
       "path": "qrtd.exe",
-      "sha256": "b1358a64e99be3dcf4d15dd2942349860f17ac7020bde9c30efaffa64edd3d3f",
-      "bytes": 9658368
+      "sha256": "e7925f78e688e6161aa13180ac857d60e05bec939f2a797989063e508866cd0e",
+      "bytes": 10449920
     },
     {
       "path": "quantum-runtime-0.1.0-source.tar.gz",
-      "sha256": "ccfac8bf9640250fc8c3f7c9c7bb313a923825724ad87e8d5e6969b8b76cd338",
-      "bytes": 703874
+      "sha256": "e86a3d77c6ad44fe47a1e87611018a7c06c8aca61542116700256f824794b147",
+      "bytes": 1070353
     },
     {
       "path": "README.md",
-      "sha256": "dbcaccceb418d2c11b781d543e28ec6c1ed6de64bd32dd44da166b6d29150757",
-      "bytes": 4207
+      "sha256": "a02efd2f3c7e765d8c4e60b6536995f913509ddbc199b37352eccde92d136bd8",
+      "bytes": 10975
     },
     {
       "path": "RELEASE.md",
@@ -104,17 +104,17 @@
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "65679098d796a7e3802075a1933324955109c82b563dc26826d33924f3fa4792",
-      "bytes": 2919
+      "sha256": "eba88cabee6fb7f280f38ae8af9234724ee9c99a408ba2cc5a0567415e1a80a9",
+      "bytes": 2800
     },
     {
       "path": "sbom.cdx.json",
-      "sha256": "a0304af889bc281dea786f4b02095e5325284c4f046daa37d47320d68c83a4e2",
+      "sha256": "869817681163712398a11da9046428d1338f01715ddcb16eca412e202007e8aa",
       "bytes": 96278
     },
     {
       "path": "sbom.json",
-      "sha256": "cbe91743fcda907b7c1ab5a62761e57571934489f5aaef68e398c65cd2ec4c19",
+      "sha256": "8bfbd005e243a4c7023e015e5fe91b30828085a651b642082dd0c058acbbdc58",
       "bytes": 27025
     },
     {
@@ -147,11 +147,8 @@
       "gpu_absent_fails_typed": true,
       "gpu_error": {
         "code": "QRT-E-BACKEND-UNAVAILABLE",
-        "details": {
-          "backend": "local-gpu-statevector"
-        },
         "kind": "backend_unavailable",
-        "message": "requested backend 'local-gpu-statevector' is not eligible: backend unavailable: CUDA CuPy environment or GPU worker script is missing"
+        "message": "selected backend 'local-gpu-statevector' has no usable estimate"
       },
       "workspace_path_leaks": [],
       "launchers": [
@@ -170,8 +167,8 @@
       "pip_check": true,
       "sdk_smoke": true,
       "sdk_document": {
-        "qrt_file": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Temp\\qrt-release-wheel-q5zqtgs3\\venv\\Lib\\site-packages\\qrt\\__init__.py",
-        "extension_file": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Temp\\qrt-release-wheel-q5zqtgs3\\venv\\Lib\\site-packages\\qrt\\_qrt.cp313-win_amd64.pyd",
+        "qrt_file": "<home>\\AppData\\Local\\Temp\\qrt-release-wheel-py_16xd9\\venv\\Lib\\site-packages\\qrt\\__init__.py",
+        "extension_file": "<home>\\AppData\\Local\\Temp\\qrt-release-wheel-py_16xd9\\venv\\Lib\\site-packages\\qrt\\_qrt.cp313-win_amd64.pyd",
         "counts": {
           "00": 60,
           "11": 68
@@ -187,7 +184,7 @@
       "ok": true
     },
     "source": {
-      "members": 264,
+      "members": 338,
       "missing_files": [],
       "forbidden_members": [],
       "offline_build": true,
@@ -202,7 +199,7 @@
           "available": true,
           "exit_code": 0,
           "ok": true,
-          "sdk_installed": true,
+          "sdk_installed": false,
           "request_id_match": true,
           "error": null
         },
@@ -221,7 +218,7 @@
       "ok": true
     },
     "gpu": {
-      "zip_members": 5,
+      "zip_members": 7,
       "exit_code": 0,
       "ok": true,
       "counts_correlated": true,
@@ -255,25 +252,25 @@
       ],
       "build_project": [
         "extract",
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\release\\quantum-runtime-0.1.0-source.tar.gz"
+        "<repo>\\artifacts\\release\\quantum-runtime-0.1.0-source.tar.gz"
       ]
     },
     "build_wheel": [
-      "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\maturin.EXE",
+      "<home>\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\maturin.EXE",
       "build",
       "--release",
       "--out",
-      "C:\\Users\\ALIBER~1\\AppData\\Local\\Temp\\qrt-release-wheel-build-_hm_z3aw\\wheelhouse"
+      "<home>\\AppData\\Local\\Temp\\<tmp>\\wheelhouse"
     ],
     "provider_packaging": [
-      "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+      "<repo>\\.venv-tools\\Scripts\\python.exe",
       "scripts/package_providers.py"
     ],
     "sbom": [
-      "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+      "<repo>\\.venv-tools\\Scripts\\python.exe",
       "scripts/security/generate_sbom.py",
       "--output",
-      "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\release\\sbom.cdx.json"
+      "<repo>\\artifacts\\release\\sbom.cdx.json"
     ]
   },
   "known_limitations": [

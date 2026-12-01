@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "profile": "quick",
+  "overall": "PASS",
+  "run_id": "20261130T101952Z-verify-quick-b885330f",
+  "commands": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "started_utc": "2026-11-30T10:19:52Z",
+      "duration_ms": 593,
+      "timeout_seconds": 1800,
+      "timed_out": false,
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stderr.log",
+      "log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "environment": {
+        "os": "Windows",
+        "arch": "AMD64",
+        "python": "3.13.1",
+        "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      }
+    },
+    {
+      "command": "cargo test -p qrt-core",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core"
+      ],
+      "started_utc": "2026-11-30T10:19:52Z",
+      "duration_ms": 325,
+      "timeout_seconds": 1800,
+      "timed_out": false,
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stderr.log",
+      "log_sha256": "cc224720809913f85697f326e18c89314e8f22349e6a128d3833c510707f5b43",
+      "environment": {
+        "os": "Windows",
+        "arch": "AMD64",
+        "python": "3.13.1",
+        "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      }
+    },
+    {
+      "command": "cargo test -p qrt-sim",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim"
+      ],
+      "started_utc": "2026-11-30T10:19:53Z",
+      "duration_ms": 2427,
+      "timeout_seconds": 1800,
+      "timed_out": false,
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stderr.log",
+      "log_sha256": "7eaf4bfd2f11f523ccfe42d19c52db562318e5abee89f57b5c306f3e1e42966a",
+      "environment": {
+        "os": "Windows",
+        "arch": "AMD64",
+        "python": "3.13.1",
+        "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      }
+    },
+    {
+      "command": "cargo test -p qrt-engine",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine"
+      ],
+      "started_utc": "2026-11-30T10:19:55Z",
+      "duration_ms": 22961,
+      "timeout_seconds": 1800,
+      "timed_out": false,
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stderr.log",
+      "log_sha256": "eba90922e9b684d17f49da22042947fe3afc01e570941f3da9322bc2b014a6ef",
+      "environment": {
+        "os": "Windows",
+        "arch": "AMD64",
+        "python": "3.13.1",
+        "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      }
+    },
+    {
+      "command": "cargo test -p qrt-cli",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-cli"
+      ],
+      "started_utc": "2026-11-30T10:20:18Z",
+      "duration_ms": 191,
+      "timeout_seconds": 1800,
+      "timed_out": false,
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stderr.log",
+      "log_sha256": "150faf6940701e5ed9037a2b68b83c6514b084a0dad6bb5edbaf05f6e9629594",
+      "environment": {
+        "os": "Windows",
+        "arch": "AMD64",
+        "python": "3.13.1",
+        "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      }
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_v2 -v",
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_v2",
+        "-v"
+      ],
+      "started_utc": "2026-11-30T10:20:18Z",
+      "duration_ms": 1413,
+      "timeout_seconds": 1800,
+      "timed_out": false,
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f\\stderr.log",
+      "log_sha256": "67d6a2e1c9abfc0d2471a9a572f8d1cc13cc08b3876e80e6d5ab9d3a451a3279",
+      "environment": {
+        "os": "Windows",
+        "arch": "AMD64",
+        "python": "3.13.1",
+        "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      }
+    }
+  ],
+  "ledger_problems": [],
+  "live_exempt": [
+    "Q19",
+    "Q20"
+  ],
+  "evidence_path": "artifacts\\runs\\20261130T101952Z-verify-quick-b885330f"
+}
+
+[stderr]
+[verify quick] cargo fmt --all -- --check
+[verify quick] cargo test -p qrt-core
+[verify quick] cargo test -p qrt-sim
+[verify quick] cargo test -p qrt-engine
+[verify quick] cargo test -p qrt-cli
+[verify quick] python -m unittest discover -s harness/tests_v2 -v

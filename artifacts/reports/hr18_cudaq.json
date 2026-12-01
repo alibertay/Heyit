@@ -1,0 +1,46 @@
+{
+  "schema": "qrt-hr18-cudaq/1",
+  "ok": true,
+  "status": "PASS",
+  "bridge": "wsl2",
+  "source": {
+    "binary": "target\\debug\\qrt.exe",
+    "binary_sha256": "0887470a6ea291372056de166f03acef10f275876f0d3ed9c31a735e641c0574"
+  },
+  "checks": [
+    "feature-discovery",
+    "bell-qpp-cpu",
+    "bell-nvidia",
+    "ghz4-qpp-cpu",
+    "supported-gates",
+    "unsupported-gate-refusal",
+    "explicit-only-routing",
+    "invalid-target-refusal"
+  ],
+  "metrics": {
+    "bell_qpp-cpu": {
+      "00": 201,
+      "11": 199
+    },
+    "bell_nvidia": {
+      "00": 201,
+      "11": 199
+    },
+    "ghz4_qpp_cpu": {
+      "0000": 107,
+      "1111": 93
+    },
+    "deterministic_supported_gates": {
+      "011": 64
+    },
+    "unsupported_cp": "backend_unavailable",
+    "invalid_target": "backend_unavailable"
+  },
+  "network_used": false,
+  "credentials_read": false,
+  "live_provider_calls": false,
+  "hardware_qpu": false,
+  "claim": "Actual local CUDA-Q qpp-cpu and nvidia (RTX 4060 via WSL2) targets executed; not a hardware-QPU or provider claim.",
+  "duration_seconds": 13.54,
+  "generated_utc": "2026-11-30T20:25:38Z"
+}

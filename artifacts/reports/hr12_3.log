@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "suite": "provider-egress-trap",
+  "checks": [
+    "ibm-doctor-no-network",
+    "braket-doctor-no-network",
+    "ibm-quantum-plan-offline-no-network",
+    "aws-braket-plan-offline-no-network",
+    "live-submit-refused-before-network"
+  ],
+  "blocked_network_attempts": 0,
+  "credential_values_emitted": false,
+  "live_calls_made": false,
+  "python": "3.13.1"
+}
+

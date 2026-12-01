@@ -26,13 +26,20 @@ use qrt_core::{
     Gate, Limits, Op, Provenance, Result, RuntimeError,
 };
 
+use crate::admission::{
+    self, validate_credential_reference, ProviderAdmission, ProviderAttemptRecord,
+    ProviderExecutionData, ReconcileContext, AUTHORIZATION_BACKEND_OPTION, CONFIG_BACKEND_OPTION,
+    DEVICE_BACKEND_OPTION, FIXTURE_BACKEND_OPTION, QUOTE_AGE_BACKEND_OPTION,
+    STATE_DIR_BACKEND_OPTION, TENANT_BACKEND_OPTION,
+};
 use crate::backend::{Backend, BackendAvailability, ExecuteContext};
 use crate::capabilities::{
-    BackendCapabilities, BackendMethod, Connectivity, CostDescriptor, QueueDescriptor,
-    ResultCapability, CAPABILITY_SCHEMA_VERSION,
+    BackendCapabilities, BackendMethod, Connectivity, CostDescriptor, EvidenceClass,
+    QueueDescriptor, ResultCapability, CAPABILITY_SCHEMA_VERSION,
 };
 use crate::cost::{CostModel, ResourceEstimate};
 use crate::request::{DesiredResult, ExecutionModePolicy, ExecutionRequest};
+use crate::store::Store;
 use crate::time::unix_to_rfc3339;
 
 pub const PROVIDERS_CONFIG_SCHEMA_VERSION: u32 = 1;
@@ -48,6 +55,10 @@ fn default_true() -> bool {
 
 fn default_snapshot_ttl() -> u64 {
     86_400
+}
+
+fn default_budget() -> u64 {
+    0
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -176,6 +187,11 @@ pub struct ProvidersConfig {
     pub schema_version: u32,
     #[serde(default)]
     pub allow_live_qpu: bool,
+    /// Global durable provider spend cap in micro-USD. Zero keeps the default
+    /// zero-spend policy; positive values must also be explicitly admitted per
+    /// execution. The cap applies across all active jobs and children.
+    #[serde(default = "default_budget")]
+    pub provider_budget_microusd: u64,
     pub providers: Vec<ProviderConfig>,
 }
 
@@ -239,25 +255,12 @@ fn not_configured_error() -> RuntimeError {
     .with_detail("provider_code", "NOT_CONFIGURED")
 }
 
-fn validate_credential_reference(reference: &str) -> Result<()> {
-    let name = reference.strip_prefix("env:").ok_or_else(|| {
-        RuntimeError::invalid("credential references must use the 'env:NAME' form")
-    })?;
-    if name.is_empty()
-        || name.len() > 64
-        || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
-        || name
-            .chars()
-            .next()
-            .map(|c| c.is_ascii_digit())
-            .unwrap_or(true)
-        || reference.chars().any(char::is_whitespace)
-    {
-        return Err(RuntimeError::invalid(
-            "credential reference is not a safe environment variable name",
-        ));
-    }
-    Ok(())
+fn provider_backend_option<'a>(request: &'a ExecutionRequest, key: &str) -> Option<&'a str> {
+    request
+        .backend_options
+        .get(key)
+        .map(String::as_str)
+        .filter(|value| !value.is_empty())
 }
 
 fn is_safe_token(text: &str, max_len: usize) -> bool {
@@ -645,7 +648,17 @@ fn invoke_bridge(request: Value, timeout_seconds: u64) -> Result<Value> {
     if reply.request_id != expected_request_id {
         return Err(
             RuntimeError::internal("provider bridge reply request id does not match")
-                .with_detail("provider_code", "BRIDGE_REQUEST_ID_MISMATCH"),
+                .with_detail("provider_code", "BRIDGE_REQUEST_ID_MISMATCH")
+                .with_detail("expected_request_id", expected_request_id.to_string())
+                .with_detail("actual_request_id", reply.request_id.clone())
+                .with_detail(
+                    "bridge_error",
+                    reply
+                        .error
+                        .as_ref()
+                        .map(|error| format!("{}: {}", error.code, error.message))
+                        .unwrap_or_else(|| "none".to_string()),
+                ),
         );
     }
     let expected_provider = request
@@ -703,8 +716,15 @@ pub struct ProviderStatus {
     pub authorization_required: bool,
     pub offline_fixture: Option<String>,
     pub offline_contract_verified: bool,
+    pub fixture_present: bool,
     pub live_configured: bool,
+    pub live_armed: bool,
     pub live_verified: bool,
+    pub discoverable: bool,
+    pub capability_source: String,
+    pub execution_permission: String,
+    pub result_kinds: Vec<String>,
+    pub unavailable_reason: Option<String>,
     pub capabilities: Option<Value>,
 }
 
@@ -771,6 +791,10 @@ fn status_for_provider(
                         && entry.s3_prefix.is_some()))
         })
         .unwrap_or(false);
+    let fixture_present = offline_fixture
+        .as_ref()
+        .map(|path| Path::new(path).is_file())
+        .unwrap_or(false);
     let mut status = ProviderStatus {
         id: id.to_string(),
         state: "NOT_CONFIGURED".to_string(),
@@ -784,21 +808,33 @@ fn status_for_provider(
         authorization_required: true,
         offline_fixture,
         offline_contract_verified: false,
+        fixture_present,
         live_configured,
+        live_armed: false,
         live_verified: false,
+        discoverable: false,
+        capability_source: "none".to_string(),
+        execution_permission: "unavailable".to_string(),
+        result_kinds: vec!["counts".to_string()],
+        unavailable_reason: None,
         capabilities: None,
     };
     let doctor = match doctor_bridge(id, config, config_path) {
         Ok(value) => value,
         Err(error) => {
-            status.state = if error.details.get("provider_code").map(String::as_str)
-                == Some("BRIDGE_MISSING")
-            {
+            let code = error
+                .details
+                .get("provider_code")
+                .map(String::as_str)
+                .unwrap_or("NOT_VERIFIED");
+            status.state = if code == "BRIDGE_MISSING" {
                 "BRIDGE_MISSING".to_string()
             } else {
                 "NOT_VERIFIED".to_string()
             };
             status.detail = error.message;
+            status.execution_permission = "unavailable".to_string();
+            status.unavailable_reason = Some(code.to_string());
             return status;
         }
     };
@@ -824,20 +860,38 @@ fn status_for_provider(
         .and_then(Value::as_bool)
         .unwrap_or(false);
     status.offline_contract_verified = offline_verified;
+    status.discoverable = fixture_present && status.sdk_installed;
+    status.live_armed = live_configured
+        && doctor
+            .get("credential_present")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
     status.capabilities = doctor.get("capabilities").cloned();
+    if offline_verified {
+        status.capability_source = "offline_fixture_snapshot".to_string();
+    }
     if !status.sdk_installed {
         status.state = "SDK_MISSING".to_string();
         status.detail =
             "pinned provider SDK is not installed in the configured bridge interpreter".to_string();
+        status.execution_permission = "unavailable".to_string();
+        status.unavailable_reason = Some("SDK_MISSING".to_string());
     } else if !configured || !enabled {
         status.state = "NOT_CONFIGURED".to_string();
         status.detail = "provider is not configured or explicitly disabled".to_string();
+        status.execution_permission = "unavailable".to_string();
+        status.unavailable_reason = Some("NOT_CONFIGURED".to_string());
     } else if offline_verified {
         status.state = "OFFLINE_CONTRACT_VERIFIED".to_string();
         status.detail =
             "offline fixture target/device contracts verified; no account/device authentication performed"
                 .to_string();
         status.authorization_required = !status.credential_present;
+        status.execution_permission = if live_configured {
+            "live_configured_requires_explicit_admission".to_string()
+        } else {
+            "offline_fixture_simulation_only".to_string()
+        };
         if live_configured {
             status
                 .detail
@@ -849,11 +903,20 @@ fn status_for_provider(
             "configuration is complete but no offline fixture or authenticated discovery evidence exists"
                 .to_string();
         status.authorization_required = !status.credential_present;
+        status.execution_permission = "live_configured_requires_explicit_admission".to_string();
+    } else if fixture_present {
+        status.state = "FIXTURE_ONLY_CAPABILITY_SNAPSHOT".to_string();
+        status.detail =
+            "an offline capability fixture exists but its target contract was not verified with the pinned SDK"
+                .to_string();
+        status.execution_permission = "offline_fixture_simulation_only".to_string();
     } else {
         status.state = "NOT_CONFIGURED".to_string();
         status.detail =
             "configuration is incomplete; add an offline fixture or a complete live provider section"
                 .to_string();
+        status.execution_permission = "unavailable".to_string();
+        status.unavailable_reason = Some("NOT_CONFIGURED".to_string());
     }
     status
 }
@@ -872,6 +935,102 @@ pub fn provider_statuses(explicit_config: Option<&Path>) -> Result<Vec<ProviderS
         statuses.push(status_for_provider(id, entry, config_path.as_deref()));
     }
     Ok(statuses)
+}
+
+/// Typed, opt-in offline capability discovery. Uses only the configured local
+/// fixture and the pinned SDK compilers; never authenticates and never opens a
+/// provider connection. A caller asking for discovery outside a fixture gets a
+/// typed NOT_CONFIGURED/NO_FIXTURE error instead of an implicit network call.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProviderDiscoverySnapshot {
+    pub schema_version: u32,
+    pub provider: String,
+    pub source: String,
+    pub evidence_class: String,
+    pub network_used: bool,
+    pub auth_used: bool,
+    pub live: bool,
+    pub result_kinds: Vec<String>,
+    pub capabilities: Value,
+    pub notes: Vec<String>,
+}
+
+pub fn discover_provider(
+    provider_id: &str,
+    explicit_config: Option<&Path>,
+    fixture_override: Option<&Path>,
+) -> Result<ProviderDiscoverySnapshot> {
+    if !PROVIDER_IDS.contains(&provider_id) {
+        return Err(RuntimeError::invalid(format!(
+            "unknown provider '{provider_id}'; expected ibm-quantum or aws-braket"
+        )));
+    }
+    let config_path = resolve_config_path(explicit_config)?;
+    let config = match &config_path {
+        Some(path) => Some(ProvidersConfig::load(path)?),
+        None => None,
+    };
+    let entry = config
+        .as_ref()
+        .and_then(|document| document.get(provider_id));
+    let fixture = match fixture_override {
+        Some(path) => path.to_path_buf(),
+        None => {
+            let provider = entry.ok_or_else(not_configured_error)?;
+            let configured = provider.offline_fixture.as_ref().ok_or_else(|| {
+                RuntimeError::backend_unavailable(
+                    "offline discovery requires a configured capability fixture; no implicit network discovery is allowed",
+                )
+                .with_detail("provider_code", "NO_FIXTURE")
+            })?;
+            match &config_path {
+                Some(base) => resolve_relative(base, configured),
+                None => configured.clone(),
+            }
+        }
+    };
+    if !fixture.is_file() {
+        return Err(
+            RuntimeError::backend_unavailable("provider offline fixture does not exist")
+                .with_detail("provider_code", "NO_FIXTURE"),
+        );
+    }
+    let provider = entry.cloned().unwrap_or(ProviderConfig {
+        id: provider_id.to_string(),
+        enabled: true,
+        credential_ref: None,
+        channel: None,
+        instance: None,
+        region: None,
+        device: None,
+        device_arn: None,
+        device_allowlist: Vec::new(),
+        s3_bucket: None,
+        s3_prefix: None,
+        offline_fixture: Some(fixture.clone()),
+        cost: None,
+        live: false,
+        snapshot_ttl_seconds: 86_400,
+    });
+    let capabilities = provider_capabilities(&provider, Some(fixture.as_path()), None)?;
+    Ok(ProviderDiscoverySnapshot {
+        schema_version: 1,
+        provider: provider_id.to_string(),
+        source: "offline_fixture_snapshot".to_string(),
+        evidence_class: "offline_fixture_not_live".to_string(),
+        network_used: false,
+        auth_used: false,
+        live: provider.live,
+        result_kinds: vec!["counts".to_string()],
+        capabilities,
+        notes: vec![
+            "opt-in offline discovery used the local capability fixture and pinned SDK compilers"
+                .to_string(),
+            "this snapshot is not an authenticated live device listing and implies no execution permission"
+                .to_string(),
+        ],
+    })
 }
 
 pub fn provider_status(id: &str, explicit_config: Option<&Path>) -> Result<ProviderStatus> {
@@ -911,6 +1070,10 @@ fn connectivity_from_wire(value: &str) -> Result<Connectivity> {
 struct WireCostDescriptor {
     fixed_microusd: Option<u64>,
     per_shot_microusd: Option<u64>,
+    #[serde(default)]
+    minimum_microusd: Option<u64>,
+    #[serde(default)]
+    shot_granularity: Option<u64>,
     source: String,
     quoted_unix: Option<u64>,
 }
@@ -1017,6 +1180,8 @@ fn capabilities_to_backend(
         cost: CostDescriptor {
             fixed_microusd: wire.cost.fixed_microusd,
             per_shot_microusd: wire.cost.per_shot_microusd,
+            minimum_microusd: wire.cost.minimum_microusd,
+            shot_granularity: wire.cost.shot_granularity,
             source: wire.cost.source.clone(),
             quoted_unix: wire.cost.quoted_unix,
         },
@@ -1028,6 +1193,30 @@ fn capabilities_to_backend(
         snapshot_unix,
         snapshot_ttl_seconds: provider.snapshot_ttl_seconds,
         region: wire.region.clone(),
+        snapshot_source: if provider.live {
+            "provider_configured_metadata".to_string()
+        } else {
+            "provider_offline_capability_fixture".to_string()
+        },
+        evidence_class: if provider.live {
+            EvidenceClass::ConfiguredLive
+        } else {
+            EvidenceClass::OfflineFixture
+        },
+        calibration: crate::capabilities::CalibrationDescriptor {
+            epoch: wire
+                .target_summary
+                .as_ref()
+                .and_then(|summary| summary.get("calibration_epoch"))
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_string),
+            source: Some("provider offline fixture metadata".to_string()),
+            updated_unix: wire.cost.quoted_unix,
+            ttl_seconds: Some(provider.snapshot_ttl_seconds),
+        },
+        concurrency: crate::capabilities::ConcurrencyDescriptor::default(),
+        max_memory_bytes: None,
+        device_id: Some(wire.device.clone()),
     };
     caps.validate()?;
     Ok(caps)
@@ -1252,20 +1441,895 @@ impl Backend for ProviderBackend {
 
     fn execute(
         &self,
-        _circuit: &Circuit,
-        _request: &ExecutionRequest,
-        _context: &ExecuteContext,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+        context: &ExecuteContext,
     ) -> Result<ExecutionOutcome> {
-        Err(RuntimeError::unsupported(
-            "provider execution requires the explicit provider run-offline or armed submit path; the generic runner never submits provider jobs",
-        )
-        .with_detail("provider_code", "PROVIDER_REQUIRES_EXPLICIT_PATH")
-        .with_detail("provider", self.config.id.clone()))
+        let data = match context.provider.as_ref() {
+            Some(data) => data,
+            None => return Err(default_provider_refusal(&self.config.id)),
+        };
+        if data.admission.provider != self.config.id {
+            return Err(RuntimeError::security(
+                "provider admission targets a different provider than the selected backend",
+            )
+            .with_detail("provider_code", "ADMISSION_PROVIDER"));
+        }
+        data.admission.validate(crate::time::now_unix())?;
+        if !self.config.live {
+            return Err(RuntimeError::security(
+                "provider is not configured for live access; fixture execution stays on the explicit run-offline path",
+            )
+            .with_detail("provider_code", "LIVE_REFUSED"));
+        }
+        if !matches!(self.caps.kind, BackendKind::Hardware) {
+            return Err(RuntimeError::unsupported(
+                "provider admission requires a physical QPU capability snapshot",
+            ));
+        }
+        if request.policy.mode == ExecutionModePolicy::Simulation {
+            return Err(RuntimeError::security(
+                "provider admission cannot be used with simulation mode",
+            )
+            .with_detail("provider_code", "ADMISSION_SCOPE"));
+        }
+        provider_support(&self.caps, circuit, request, &Limits::default())?;
+        let store = data.store.clone().ok_or_else(|| {
+            RuntimeError::storage("provider execution requires the durable runtime store")
+        })?;
+        let job_id = data.job_id.clone().ok_or_else(|| {
+            RuntimeError::storage("provider execution requires a durable logical job id")
+        })?;
+        let canonical = canonical_circuit(circuit)?;
+        let fixture = data.fixture.clone().ok_or_else(|| {
+            RuntimeError::backend_unavailable(
+                "provider execution requires the configured target/device fixture",
+            )
+            .with_detail("provider_code", "NO_FIXTURE")
+        })?;
+        let kind = if self.config.id == "ibm-quantum" {
+            "ibm-target"
+        } else {
+            "braket-device"
+        };
+        let shots = match &request.desired {
+            DesiredResult::Counts { shots } => *shots,
+            _ => {
+                return Err(RuntimeError::unsupported(
+                    "provider adapters expose counts only",
+                ))
+            }
+        };
+        let seed = context.seed;
+        let admission = &data.admission;
+        let request_cap = request.policy.max_provider_cost_microusd.ok_or_else(|| {
+            RuntimeError::budget("provider request has no cost cap")
+                .with_detail("provider_code", "UNBOUNDED_SPEND")
+        })?;
+        let quote = invoke_bridge(
+            json!({
+                "protocol_version": BRIDGE_PROTOCOL_VERSION,
+                "request_id": next_request_id(),
+                "command": "plan",
+                "provider": self.config.id,
+                "fixture": {"path": fixture.to_string_lossy(), "kind": kind},
+                "circuit": canonical,
+                "shots": shots,
+                "seed": seed,
+                "timeout_seconds": 600,
+                "cost": {
+                    "max_cost_microusd": admission.max_cost_microusd.min(request_cap),
+                    "allow_unknown": false,
+                    "max_quote_age_seconds": data.max_quote_age_seconds,
+                },
+                "credential": {"env_var": credential_env_name(admission)?},
+            }),
+            600,
+        )?;
+        let cost_status = quote
+            .get("cost")
+            .and_then(|cost| cost.get("status"))
+            .and_then(Value::as_str)
+            .unwrap_or("UNKNOWN");
+        if cost_status != "KNOWN" {
+            return Err(RuntimeError::budget(format!(
+                "provider quote is {cost_status}; a hard spend bound is required"
+            ))
+            .with_detail("provider_code", "COST_UNKNOWN"));
+        }
+        let reservation = quote
+            .get("cost")
+            .and_then(|cost| cost.get("reservation_microusd"))
+            .and_then(Value::as_u64)
+            .ok_or_else(|| {
+                RuntimeError::budget("provider quote has no integer reservation")
+                    .with_detail("provider_code", "COST_UNKNOWN")
+            })?;
+        if reservation > admission.max_cost_microusd || reservation > request_cap {
+            return Err(RuntimeError::budget(
+                "provider reservation exceeds the admission or request cap",
+            )
+            .with_detail("provider_code", "COST_EXCEEDED"));
+        }
+        store.try_reserve_provider_budget(
+            &job_id,
+            reservation,
+            data.budget_cap_microusd,
+            context.started_unix,
+            "provider_admission",
+        )?;
+        let attempt_record = ProviderAttemptRecord {
+            schema_version: admission::PROVIDER_ATTEMPT_SCHEMA_VERSION,
+            job_id: job_id.clone(),
+            attempt_id: context.attempt_id.clone(),
+            provider: self.config.id.clone(),
+            device: data.device.clone(),
+            config_path: data.config_path.to_string_lossy().to_string(),
+            fixture_path: fixture.to_string_lossy().to_string(),
+            state_dir: data.state_dir.to_string_lossy().to_string(),
+            credential_env: credential_env_name(admission)?.to_string(),
+            shots,
+            seed,
+            request_fingerprint: data.request_fingerprint.clone(),
+            plan_hash: context.plan_hash.clone(),
+            canonical_circuit: canonical.clone(),
+            external_id: None,
+            transport: "pending".to_string(),
+        };
+        attempt_record.validate()?;
+        if let Err(error) = store.save_provider_attempt(&attempt_record, context.started_unix) {
+            let _ = store.release_provider_budget(
+                &job_id,
+                context.started_unix,
+                "attempt_persist_failed_before_send",
+            );
+            return Err(error);
+        }
+        store.record_provider_incident(
+            &job_id,
+            "provider_admission_committed",
+            &format!(
+                "attempt={} provider={} device={} reserved_microusd={reservation}",
+                context.attempt_id, self.config.id, data.device
+            ),
+            context.started_unix,
+        )?;
+        let submit_request = json!({
+            "protocol_version": BRIDGE_PROTOCOL_VERSION,
+            "request_id": next_request_id(),
+            "command": "submit",
+            "provider": self.config.id,
+            "fixture": {"path": fixture.to_string_lossy(), "kind": kind},
+            "circuit": canonical,
+            "shots": shots,
+            "seed": seed,
+            "timeout_seconds": 900,
+            "authorization": {
+                "armed": true,
+                "owner": admission.admission_id,
+                "allow_live": true,
+                "device_allowlist": admission.device_allowlist,
+                "max_cost_microusd": admission.max_cost_microusd,
+            },
+            "cost": {
+                "max_cost_microusd": admission.max_cost_microusd.min(request_cap),
+                "allow_unknown": false,
+                "max_quote_age_seconds": data.max_quote_age_seconds,
+            },
+            "credential": {"env_var": credential_env_name(admission)?},
+            "device": provider_device_wire(&self.config, &data.device),
+            "state_dir": data.state_dir.to_string_lossy(),
+            "attempt": {"attempt_id": context.attempt_id},
+            "provider_options": {
+                "channel": self.config.channel.clone(),
+                "instance": self.config.instance.clone(),
+            },
+        });
+        let submitted = match invoke_bridge(submit_request, 900) {
+            Ok(value) => value,
+            Err(error) => {
+                let code = error
+                    .details
+                    .get("provider_code")
+                    .map(String::as_str)
+                    .unwrap_or_default();
+                if provider_refusal_before_send(code) {
+                    let _ = store.release_provider_budget(
+                        &job_id,
+                        crate::time::now_unix(),
+                        "provider_refused_before_send",
+                    );
+                } else {
+                    let _ = store.settle_provider_budget(
+                        &job_id,
+                        None,
+                        crate::time::now_unix(),
+                        "provider_submission_uncertain",
+                    );
+                    let _ = store.record_provider_incident(
+                        &job_id,
+                        "provider_submission_uncertain",
+                        code,
+                        crate::time::now_unix(),
+                    );
+                }
+                return Err(error);
+            }
+        };
+        let external_id = provider_external_id(&self.config.id, &submitted).ok_or_else(|| {
+            RuntimeError::unknown_submission(
+                "provider reply carried no externally reconcilable job identity",
+            )
+            .with_detail("provider_code", "SUBMISSION_UNKNOWN")
+        })?;
+        if let Err(error) = store.set_provider_external_id(
+            &context.attempt_id,
+            &external_id,
+            crate::time::now_unix(),
+        ) {
+            let _ = store.settle_provider_budget(
+                &job_id,
+                None,
+                crate::time::now_unix(),
+                "external_id_persist_failed",
+            );
+            return Err(error);
+        }
+        store.record_provider_incident(
+            &job_id,
+            "provider_external_identity",
+            &external_id,
+            crate::time::now_unix(),
+        )?;
+        let transport = submitted
+            .get("transport")
+            .and_then(Value::as_str)
+            .unwrap_or("live_sdk");
+        let _ =
+            store.set_provider_transport(&context.attempt_id, transport, crate::time::now_unix());
+        let mut cancel_sent = false;
+        let poll_deadline = context
+            .deadline_unix
+            .unwrap_or_else(|| crate::time::now_unix().saturating_add(900));
+        loop {
+            if context.cancel.is_cancelled() && !cancel_sent {
+                let cancel = json!({
+                    "protocol_version": BRIDGE_PROTOCOL_VERSION,
+                    "request_id": next_request_id(),
+                    "command": "cancel",
+                    "provider": self.config.id,
+                    "fixture": {"path": fixture.to_string_lossy(), "kind": kind},
+                    "timeout_seconds": 120,
+                    "credential": {"env_var": credential_env_name(admission)?},
+                    "device": provider_device_wire(&self.config, &data.device),
+                    "state_dir": data.state_dir.to_string_lossy(),
+                    "attempt": {"attempt_id": context.attempt_id},
+                    "provider_options": {
+                        "channel": self.config.channel.clone(),
+                        "instance": self.config.instance.clone(),
+                    },
+                });
+                let _ = invoke_bridge(cancel, 120);
+                cancel_sent = true;
+                store.record_provider_incident(
+                    &job_id,
+                    "provider_cancel_requested",
+                    "cancellation is not proof of no execution or charge",
+                    crate::time::now_unix(),
+                )?;
+            }
+            let status_request = json!({
+                "protocol_version": BRIDGE_PROTOCOL_VERSION,
+                "request_id": next_request_id(),
+                "command": "reconcile",
+                "provider": self.config.id,
+                "fixture": {"path": fixture.to_string_lossy(), "kind": kind},
+                "timeout_seconds": 120,
+                "credential": {"env_var": credential_env_name(admission)?},
+                "device": provider_device_wire(&self.config, &data.device),
+                "state_dir": data.state_dir.to_string_lossy(),
+                "attempt": {"attempt_id": context.attempt_id},
+                "provider_options": {
+                    "channel": self.config.channel.clone(),
+                    "instance": self.config.instance.clone(),
+                },
+            });
+            let status = match invoke_bridge(status_request, 120) {
+                Ok(value) => value,
+                Err(error) => {
+                    let _ = store.settle_provider_budget(
+                        &job_id,
+                        None,
+                        crate::time::now_unix(),
+                        "provider_status_unavailable_after_submission",
+                    );
+                    let _ = store.record_provider_incident(
+                        &job_id,
+                        "provider_status_unavailable_after_submission",
+                        &error.message,
+                        crate::time::now_unix(),
+                    );
+                    return Err(RuntimeError::unknown_submission(format!(
+                        "provider status is unavailable after submission: {}",
+                        error.message
+                    ))
+                    .with_detail("provider_code", "SUBMISSION_UNKNOWN")
+                    .with_detail("cause", "status_poll_failed")
+                    .with_detail("external_id", external_id.clone()));
+                }
+            };
+            let mapped = status
+                .get("status")
+                .and_then(Value::as_str)
+                .unwrap_or("UNKNOWN");
+            let terminal = status
+                .get("terminal")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            if terminal {
+                if mapped == "COMPLETED" || mapped == "PARTIAL" {
+                    let result_request = json!({
+                        "protocol_version": BRIDGE_PROTOCOL_VERSION,
+                        "request_id": next_request_id(),
+                        "command": "result",
+                        "provider": self.config.id,
+                        "fixture": {"path": fixture.to_string_lossy(), "kind": kind},
+                        "circuit": canonical,
+                        "shots": shots,
+                        "seed": seed,
+                        "timeout_seconds": 300,
+                        "credential": {"env_var": credential_env_name(admission)?},
+                        "device": provider_device_wire(&self.config, &data.device),
+                        "state_dir": data.state_dir.to_string_lossy(),
+                        "attempt": {"attempt_id": context.attempt_id},
+                        "provider_options": {
+                            "channel": self.config.channel.clone(),
+                            "instance": self.config.instance.clone(),
+                        },
+                    });
+                    let result = match invoke_bridge(result_request, 300) {
+                        Ok(value) => value,
+                        Err(error) => {
+                            let code = error
+                                .details
+                                .get("provider_code")
+                                .map(String::as_str)
+                                .unwrap_or_default();
+                            if matches!(code, "RESULT_MALFORMED" | "UNSUPPORTED") {
+                                let _ = store.settle_provider_budget(
+                                    &job_id,
+                                    None,
+                                    crate::time::now_unix(),
+                                    "provider_result_unusable",
+                                );
+                                return Err(error);
+                            }
+                            let _ = store.settle_provider_budget(
+                                &job_id,
+                                None,
+                                crate::time::now_unix(),
+                                "provider_result_fetch_failed_after_submission",
+                            );
+                            return Err(RuntimeError::unknown_submission(format!(
+                                "provider result could not be fetched after a terminal status: {}",
+                                error.message
+                            ))
+                            .with_detail("provider_code", "SUBMISSION_UNKNOWN")
+                            .with_detail("cause", "result_fetch_failed")
+                            .with_detail("external_id", external_id.clone()));
+                        }
+                    };
+                    let outcome = provider_outcome(
+                        circuit,
+                        request,
+                        context,
+                        &self.config.id,
+                        &data.device,
+                        &external_id,
+                        &result,
+                        reservation,
+                        &data.state_dir,
+                    )?;
+                    settle_provider_usage(&store, &job_id, &outcome, context.started_unix)?;
+                    return Ok(outcome);
+                }
+                let _ = store.settle_provider_budget(
+                    &job_id,
+                    None,
+                    crate::time::now_unix(),
+                    "provider_terminal_without_known_usage",
+                );
+                return Err(if mapped == "CANCELLED" {
+                    RuntimeError::cancelled("provider reported the job as cancelled")
+                } else {
+                    RuntimeError::backend_unavailable(
+                        "provider reported the job as failed; usage remains unresolved",
+                    )
+                    .with_detail("provider_code", "JOB_FAILED")
+                });
+            }
+            if crate::time::now_unix() >= poll_deadline {
+                let _ = store.settle_provider_budget(
+                    &job_id,
+                    None,
+                    crate::time::now_unix(),
+                    "provider_poll_timeout_after_submission",
+                );
+                let _ = store.record_provider_incident(
+                    &job_id,
+                    "provider_poll_timeout_after_submission",
+                    &external_id,
+                    crate::time::now_unix(),
+                );
+                return Err(RuntimeError::timeout(
+                    "local provider poll deadline exceeded after submission; reconcile the durable attempt",
+                )
+                .with_detail("provider_code", "PROVIDER_POLL_TIMEOUT")
+                .with_detail("external_id", external_id.clone()));
+            }
+            std::thread::sleep(Duration::from_millis(25));
+        }
     }
 
-    fn reconcile(&self, _attempt_id: &str) -> Result<Option<ExecutionOutcome>> {
-        Ok(None)
+    fn reconcile(
+        &self,
+        attempt_id: &str,
+        context: &ReconcileContext,
+    ) -> Result<Option<ExecutionOutcome>> {
+        let record =
+            match (&context.provider_attempt, context.store.as_ref()) {
+                (Some(record), _) => record.clone(),
+                (None, Some(store)) => match store.load_provider_attempt(attempt_id)? {
+                    Some(record) => record,
+                    None => return Err(RuntimeError::storage(
+                        "no durable provider attempt exists; refusing to invent provider identity",
+                    )
+                    .with_detail("provider_code", "JOB_LOST")),
+                },
+                (None, None) => {
+                    return Err(RuntimeError::storage(
+                        "provider reconciliation requires the durable store or a persisted attempt",
+                    ))
+                }
+            };
+        if record.provider != self.config.id {
+            return Err(RuntimeError::invalid(
+                "provider attempt belongs to a different provider",
+            ));
+        }
+        if record.external_id.is_none() {
+            return Err(RuntimeError::unknown_submission(
+                "provider attempt has no external identity; blind resubmission is forbidden",
+            )
+            .with_detail("provider_code", "SUBMISSION_UNKNOWN"));
+        }
+        let kind = if self.config.id == "ibm-quantum" {
+            "ibm-target"
+        } else {
+            "braket-device"
+        };
+        let reconcile_request = json!({
+            "protocol_version": BRIDGE_PROTOCOL_VERSION,
+            "request_id": next_request_id(),
+            "command": "reconcile",
+            "provider": self.config.id,
+            "fixture": {"path": record.fixture_path, "kind": kind},
+            "timeout_seconds": 120,
+            "credential": {"env_var": record.credential_env},
+            "device": provider_device_wire(&self.config, &record.device),
+            "state_dir": record.state_dir,
+            "attempt": {"attempt_id": record.attempt_id},
+            "provider_options": {
+                "channel": self.config.channel.clone(),
+                "instance": self.config.instance.clone(),
+            },
+        });
+        let status = invoke_bridge(reconcile_request, 120)?;
+        let mapped = status
+            .get("status")
+            .and_then(Value::as_str)
+            .unwrap_or("UNKNOWN");
+        let terminal = status
+            .get("terminal")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        if !terminal || (mapped != "COMPLETED" && mapped != "PARTIAL") {
+            return Ok(None);
+        }
+        let result_request = json!({
+            "protocol_version": BRIDGE_PROTOCOL_VERSION,
+            "request_id": next_request_id(),
+            "command": "result",
+            "provider": self.config.id,
+            "fixture": {"path": record.fixture_path, "kind": kind},
+            "circuit": record.canonical_circuit,
+            "shots": record.shots,
+            "seed": record.seed,
+            "timeout_seconds": 300,
+            "credential": {"env_var": record.credential_env},
+            "device": provider_device_wire(&self.config, &record.device),
+            "state_dir": record.state_dir,
+            "attempt": {"attempt_id": record.attempt_id},
+            "provider_options": {
+                "channel": self.config.channel.clone(),
+                "instance": self.config.instance.clone(),
+            },
+        });
+        let result = invoke_bridge(result_request, 300)?;
+        let circuit = canonical_to_circuit(&record.canonical_circuit)?;
+        let context_for_outcome = ExecuteContext::new(
+            record.seed,
+            record.attempt_id.clone(),
+            record.plan_hash.clone(),
+        );
+        let request = ExecutionRequest::new(DesiredResult::Counts {
+            shots: record.shots,
+        });
+        let outcome = provider_outcome(
+            &circuit,
+            &request,
+            &context_for_outcome,
+            &self.config.id,
+            &record.device,
+            record.external_id.as_deref().unwrap_or_default(),
+            &result,
+            0,
+            Path::new(&record.state_dir),
+        )?;
+        Ok(Some(outcome))
     }
+}
+
+fn attempt_provider_options(record: &ProviderAttemptRecord) -> (Option<String>, Option<String>) {
+    let config = ProvidersConfig::load(Path::new(&record.config_path)).ok();
+    match config
+        .as_ref()
+        .and_then(|config| config.get(&record.provider))
+    {
+        Some(provider) => (provider.channel.clone(), provider.instance.clone()),
+        None => (None, None),
+    }
+}
+
+fn attempt_fixture_kind(provider: &str) -> &'static str {
+    if provider == "ibm-quantum" {
+        "ibm-target"
+    } else {
+        "braket-device"
+    }
+}
+
+/// Reconcile status for a persisted provider attempt without resubmitting.
+/// Uses only the durable external identity and the supported device/session.
+pub fn poll_provider_attempt(record: &ProviderAttemptRecord) -> Result<Value> {
+    record.validate()?;
+    let external_id = record.external_id.as_ref().ok_or_else(|| {
+        RuntimeError::unknown_submission(
+            "provider attempt has no external identity; automatic resubmission is forbidden",
+        )
+        .with_detail("provider_code", "SUBMISSION_UNKNOWN")
+    })?;
+    let (channel, instance) = attempt_provider_options(record);
+    let config = ProvidersConfig::load(Path::new(&record.config_path))?;
+    let provider = config
+        .get(&record.provider)
+        .ok_or_else(|| not_configured_error().with_detail("provider", record.provider.clone()))?;
+    let value = invoke_bridge(
+        json!({
+            "protocol_version": BRIDGE_PROTOCOL_VERSION,
+            "request_id": next_request_id(),
+            "command": "reconcile",
+            "provider": record.provider,
+            "fixture": {"path": record.fixture_path, "kind": attempt_fixture_kind(&record.provider)},
+            "timeout_seconds": 120,
+            "credential": {"env_var": record.credential_env},
+            "device": provider_device_wire(provider, &record.device),
+            "state_dir": record.state_dir,
+            "attempt": {"attempt_id": record.attempt_id},
+            "provider_options": {"channel": channel, "instance": instance},
+        }),
+        120,
+    )?;
+    if let Some(value) = value.get("attempt_id") {
+        let _ = value;
+    }
+    let _ = external_id;
+    Ok(value)
+}
+
+pub fn result_provider_attempt(record: &ProviderAttemptRecord) -> Result<Value> {
+    record.validate()?;
+    if record.external_id.is_none() {
+        return Err(RuntimeError::unknown_submission(
+            "provider attempt has no external identity; results cannot be fetched",
+        )
+        .with_detail("provider_code", "SUBMISSION_UNKNOWN"));
+    }
+    let (channel, instance) = attempt_provider_options(record);
+    let config = ProvidersConfig::load(Path::new(&record.config_path))?;
+    let provider = config
+        .get(&record.provider)
+        .ok_or_else(|| not_configured_error().with_detail("provider", record.provider.clone()))?;
+    invoke_bridge(
+        json!({
+            "protocol_version": BRIDGE_PROTOCOL_VERSION,
+            "request_id": next_request_id(),
+            "command": "result",
+            "provider": record.provider,
+            "fixture": {"path": record.fixture_path, "kind": attempt_fixture_kind(&record.provider)},
+            "circuit": record.canonical_circuit,
+            "shots": record.shots,
+            "seed": record.seed,
+            "timeout_seconds": 300,
+            "credential": {"env_var": record.credential_env},
+            "device": provider_device_wire(provider, &record.device),
+            "state_dir": record.state_dir,
+            "attempt": {"attempt_id": record.attempt_id},
+            "provider_options": {"channel": channel, "instance": instance},
+        }),
+        300,
+    )
+}
+
+pub fn cancel_provider_attempt(record: &ProviderAttemptRecord) -> Result<Value> {
+    record.validate()?;
+    if record.external_id.is_none() {
+        return Err(RuntimeError::unknown_submission(
+            "provider attempt has no external identity; cancellation is not possible",
+        )
+        .with_detail("provider_code", "SUBMISSION_UNKNOWN"));
+    }
+    let (channel, instance) = attempt_provider_options(record);
+    let config = ProvidersConfig::load(Path::new(&record.config_path))?;
+    let provider = config
+        .get(&record.provider)
+        .ok_or_else(|| not_configured_error().with_detail("provider", record.provider.clone()))?;
+    invoke_bridge(
+        json!({
+            "protocol_version": BRIDGE_PROTOCOL_VERSION,
+            "request_id": next_request_id(),
+            "command": "cancel",
+            "provider": record.provider,
+            "fixture": {"path": record.fixture_path, "kind": attempt_fixture_kind(&record.provider)},
+            "timeout_seconds": 120,
+            "credential": {"env_var": record.credential_env},
+            "device": provider_device_wire(provider, &record.device),
+            "state_dir": record.state_dir,
+            "attempt": {"attempt_id": record.attempt_id},
+            "provider_options": {"channel": channel, "instance": instance},
+        }),
+        120,
+    )
+}
+
+/// Create a provider outcome from a raw normalized bridge result. Used by the
+/// common reconcile path after a restart.
+pub fn outcome_from_provider_result(
+    record: &ProviderAttemptRecord,
+    result: &Value,
+) -> Result<ExecutionOutcome> {
+    let circuit = canonical_to_circuit(&record.canonical_circuit)?;
+    let request = ExecutionRequest::new(DesiredResult::Counts {
+        shots: record.shots,
+    });
+    let context = ExecuteContext::new(
+        record.seed,
+        record.attempt_id.clone(),
+        record.plan_hash.clone(),
+    );
+    provider_outcome(
+        &circuit,
+        &request,
+        &context,
+        &record.provider,
+        &record.device,
+        record.external_id.as_deref().unwrap_or_default(),
+        result,
+        0,
+        Path::new(&record.state_dir),
+    )
+}
+
+pub fn settle_provider_outcome(
+    store: &Store,
+    job_id: &str,
+    outcome: &ExecutionOutcome,
+    at_unix: u64,
+) -> Result<()> {
+    settle_provider_usage(store, job_id, outcome, at_unix)
+}
+
+fn credential_env_name(admission: &ProviderAdmission) -> Result<&str> {
+    admission
+        .credential_ref
+        .strip_prefix("env:")
+        .ok_or_else(|| RuntimeError::security("admission credential reference is invalid"))
+}
+
+fn default_provider_refusal(provider: &str) -> RuntimeError {
+    RuntimeError::unsupported(
+        "provider execution requires an explicit, armed provider admission on the durable job path; the generic runner never submits provider jobs by default",
+    )
+    .with_detail("provider_code", "PROVIDER_REQUIRES_EXPLICIT_PATH")
+    .with_detail("provider", provider.to_string())
+}
+
+fn provider_refusal_before_send(code: &str) -> bool {
+    matches!(
+        code,
+        "AUTH_REQUIRED"
+            | "AUTHORIZATION_REQUIRED"
+            | "LIVE_REFUSED"
+            | "DEVICE_NOT_ALLOWED"
+            | "COST_UNKNOWN"
+            | "COST_STALE"
+            | "COST_EXCEEDED"
+            | "INVALID_REQUEST"
+            | "UNSUPPORTED"
+            | "NOT_CONFIGURED"
+            | "NO_FIXTURE"
+            | "SDK_NOT_INSTALLED"
+    )
+}
+
+fn provider_external_id(provider: &str, value: &Value) -> Option<String> {
+    let key = if provider == "aws-braket" {
+        "task_arn"
+    } else {
+        "job_id"
+    };
+    value
+        .get(key)
+        .and_then(Value::as_str)
+        .filter(|text| !text.is_empty() && text.len() <= 512)
+        .map(str::to_string)
+}
+
+fn provider_device_wire(config: &ProviderConfig, device: &str) -> Value {
+    let mut wire = json!({"name": device, "arn": device});
+    if let Some(region) = &config.region {
+        wire["region"] = json!(region);
+    }
+    if let Some(bucket) = &config.s3_bucket {
+        wire["s3_bucket"] = json!(bucket);
+    }
+    if let Some(prefix) = &config.s3_prefix {
+        wire["s3_prefix"] = json!(prefix);
+    }
+    wire
+}
+
+fn canonical_to_circuit(value: &Value) -> Result<Circuit> {
+    let qasm = value
+        .get("qasm")
+        .and_then(Value::as_str)
+        .ok_or_else(|| RuntimeError::storage("persisted provider circuit has no QASM"))?;
+    qrt_core::qasm::parse_qasm_with_limits(qasm, &Limits::default())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn provider_outcome(
+    circuit: &Circuit,
+    request: &ExecutionRequest,
+    context: &ExecuteContext,
+    provider: &str,
+    device: &str,
+    external_id: &str,
+    result: &Value,
+    estimated_cost_microusd: u64,
+    _state_dir: &Path,
+) -> Result<ExecutionOutcome> {
+    let shots = match &request.desired {
+        DesiredResult::Counts { shots } => *shots,
+        _ => {
+            return Err(RuntimeError::unsupported(
+                "provider execution only supports counts",
+            ))
+        }
+    };
+    let counts_value = result
+        .get("counts")
+        .and_then(|counts| counts.get("counts"))
+        .and_then(Value::as_object)
+        .ok_or_else(|| {
+            RuntimeError::backend_unavailable("provider result has no normalized counts")
+                .with_detail("provider_code", "RESULT_MALFORMED")
+        })?;
+    let mut counts = BTreeMap::new();
+    for (key, value) in counts_value {
+        let count = value.as_u64().ok_or_else(|| {
+            RuntimeError::backend_unavailable("provider result count is malformed")
+                .with_detail("provider_code", "RESULT_MALFORMED")
+        })?;
+        counts.insert(key.clone(), count);
+    }
+    let counts = Counts::new(circuit.clbits, shots, counts)?;
+    let transport = result
+        .get("transport")
+        .and_then(Value::as_str)
+        .unwrap_or("live_sdk");
+    let (backend_kind, mode) = if matches!(transport, "intercepted_offline" | "fixture_simulation")
+    {
+        (BackendKind::Simulator, ExecutionMode::IdealSimulation)
+    } else {
+        (BackendKind::Hardware, ExecutionMode::Hardware)
+    };
+    let now = crate::time::now_unix();
+    let mut provenance = Provenance::new(
+        qrt_core::hash_circuit(circuit),
+        format!("provider-{provider}"),
+        backend_kind,
+        mode,
+        unix_to_rfc3339(context.started_unix),
+        unix_to_rfc3339(now),
+        shots,
+    );
+    provenance.seed = Some(context.seed);
+    provenance.requested_shots = Some(shots);
+    provenance.compiler_version = Some(crate::compiler::COMPILER_VERSION.to_string());
+    provenance.plan_hash = Some(context.plan_hash.clone());
+    provenance.estimated_cost_microusd = if estimated_cost_microusd > 0 {
+        Some(estimated_cost_microusd)
+    } else {
+        None
+    };
+    provenance.actual_cost_microusd = provider_reported_cost(result);
+    provenance.cost_source = Some(if provenance.actual_cost_microusd.is_some() {
+        "provider_reported_usage".to_string()
+    } else {
+        "provider_usage_unknown_until_reconciled".to_string()
+    });
+    provenance.notes = vec![
+        format!("provider={provider}; device={device}; external_id={external_id}"),
+        format!("provider_transport={transport}"),
+        format!(
+            "provider result schema=normalized_counts; bit_order={}",
+            qrt_core::BIT_ORDER
+        ),
+    ];
+    if matches!(transport, "intercepted_offline" | "fixture_simulation") {
+        provenance.notes.push(
+            "offline intercepted SDK transport: labeled simulation, NOT a hardware measurement and NOT a provider charge"
+                .to_string(),
+        );
+    }
+    let outcome = ExecutionOutcome {
+        result: ExecutionResult::Counts { counts },
+        provenance,
+    };
+    outcome.validate()?;
+    Ok(outcome)
+}
+
+fn provider_reported_cost(result: &Value) -> Option<u64> {
+    let usage = result.get("usage")?;
+    if usage.get("status").and_then(Value::as_str) != Some("REPORTED") {
+        return None;
+    }
+    usage
+        .get("usage")
+        .and_then(|usage| usage.get("billing_microusd"))
+        .and_then(Value::as_u64)
+}
+
+fn settle_provider_usage(
+    store: &Store,
+    job_id: &str,
+    outcome: &ExecutionOutcome,
+    at_unix: u64,
+) -> Result<()> {
+    if let Some(actual) = outcome.provenance.actual_cost_microusd {
+        store.settle_provider_budget(job_id, Some(actual), at_unix, "provider_actual_usage")?;
+    } else {
+        store.settle_provider_budget(job_id, None, at_unix, "provider_usage_unknown")?;
+        store.record_provider_incident(
+            job_id,
+            "provider_usage_unknown",
+            "reserved funds retained until a late usage report is reconciled",
+            at_unix,
+        )?;
+    }
+    Ok(())
 }
 
 /// Build a registry containing local backends plus provider backends for
@@ -1307,6 +2371,195 @@ pub struct RegistryWithProviders {
     pub registry: crate::backend::Registry,
     pub config_path: Option<PathBuf>,
     pub provider_count: usize,
+}
+
+/// Resolve the explicit provider admission referenced by an execution request
+/// and all runtime-local references needed by the common provider lifecycle.
+///
+/// Called only at execution time (never from the pure planner). It validates
+/// the admission, configuration, live arming, tenant/device allowlists, quote
+/// age and positive global budget before any reservation or provider write.
+/// Global provider budget from the configured document, if one exists. Used by
+/// the local job service so HTTP/SDK queued provider jobs can admit a bounded
+/// reservation; the durable store still enforces the global cap atomically.
+pub fn configured_provider_budget(explicit_config: Option<&Path>) -> Result<u64> {
+    match resolve_config_path(explicit_config)? {
+        Some(path) => Ok(ProvidersConfig::load(&path)?.provider_budget_microusd),
+        None => Ok(0),
+    }
+}
+
+pub fn execution_data_for_request(
+    request: &ExecutionRequest,
+    request_fingerprint: &str,
+    store: Option<Arc<Store>>,
+    job_id: Option<&str>,
+) -> Result<Option<ProviderExecutionData>> {
+    if provider_backend_option(request, AUTHORIZATION_BACKEND_OPTION).is_none() {
+        return Ok(None);
+    }
+    let now = crate::time::now_unix();
+    let admission = admission::admission_from_request(request, request_fingerprint, now)?
+        .ok_or_else(|| {
+            RuntimeError::security("provider admission reference disappeared during execution")
+                .with_detail("provider_code", "ADMISSION_REQUIRED")
+        })?;
+    if request.policy.mode == ExecutionModePolicy::Simulation {
+        return Err(RuntimeError::security(
+            "provider admission cannot be used with simulation mode",
+        )
+        .with_detail("provider_code", "ADMISSION_SCOPE"));
+    }
+    if request.policy.mode == ExecutionModePolicy::Hardware
+        && admission.scope == ExecutionModePolicy::Simulation
+    {
+        return Err(RuntimeError::security(
+            "provider admission does not permit hardware execution",
+        )
+        .with_detail("provider_code", "ADMISSION_SCOPE"));
+    }
+    let config_path = match provider_backend_option(request, CONFIG_BACKEND_OPTION) {
+        Some(path) => {
+            let path = PathBuf::from(path);
+            if !path.is_file() {
+                return Err(not_configured_error()
+                    .with_detail("provider_code", "NOT_CONFIGURED")
+                    .with_detail("path", path.to_string_lossy().to_string()));
+            }
+            path
+        }
+        None => resolve_config_path(None)?.ok_or_else(not_configured_error)?,
+    };
+    let config = ProvidersConfig::load(&config_path)?;
+    let provider = config.get(&admission.provider).ok_or_else(|| {
+        not_configured_error()
+            .with_detail("provider", admission.provider.clone())
+            .with_detail("reason", "provider is not present in the configuration")
+    })?;
+    if !provider.enabled {
+        return Err(not_configured_error()
+            .with_detail("provider", provider.id.clone())
+            .with_detail("reason", "provider is disabled"));
+    }
+    if !provider.live || !config.allow_live_qpu {
+        return Err(RuntimeError::security(
+            "provider live access is not configured and armed in providers.json",
+        )
+        .with_detail("provider_code", "LIVE_REFUSED")
+        .with_detail("provider", provider.id.clone()));
+    }
+    let expected_ref = provider.credential_ref.clone().ok_or_else(|| {
+        RuntimeError::security("live provider configuration has no credential reference")
+            .with_detail("provider_code", "AUTH_REQUIRED")
+    })?;
+    if expected_ref != admission.credential_ref {
+        return Err(RuntimeError::security(
+            "admission credential reference does not match the provider configuration",
+        )
+        .with_detail("provider_code", "ADMISSION_CREDENTIAL"));
+    }
+    let fixture = match provider_backend_option(request, FIXTURE_BACKEND_OPTION) {
+        Some(path) => PathBuf::from(path),
+        None => provider
+            .offline_fixture
+            .as_ref()
+            .map(|path| resolve_relative(&config_path, path))
+            .unwrap_or_default(),
+    };
+    if fixture.as_os_str().is_empty() || !fixture.is_file() {
+        return Err(RuntimeError::backend_unavailable(
+            "provider execution requires a versioned target/device fixture for capability validation",
+        )
+        .with_detail("provider_code", "NO_FIXTURE"));
+    }
+    let device = provider_backend_option(request, DEVICE_BACKEND_OPTION)
+        .map(str::to_string)
+        .or_else(|| {
+            if provider.id == "aws-braket" {
+                provider.device_arn.clone()
+            } else {
+                provider.device.clone()
+            }
+        })
+        .or_else(|| provider.device_arn.clone())
+        .or_else(|| provider.device.clone())
+        .ok_or_else(|| {
+            RuntimeError::security("no provider device was selected for live execution")
+                .with_detail("provider_code", "DEVICE_NOT_ALLOWED")
+        })?;
+    if !admission.allows_device(&device) {
+        return Err(RuntimeError::security(
+            "selected provider device is not in the admission allowlist",
+        )
+        .with_detail("provider_code", "DEVICE_NOT_ALLOWED"));
+    }
+    if !provider.device_allowlist.is_empty()
+        && !provider
+            .device_allowlist
+            .iter()
+            .any(|allowed| allowed == &device)
+    {
+        return Err(RuntimeError::security(
+            "selected provider device is not in the provider configuration allowlist",
+        )
+        .with_detail("provider_code", "DEVICE_NOT_ALLOWED"));
+    }
+    let tenant = provider_backend_option(request, TENANT_BACKEND_OPTION)
+        .map(str::to_string)
+        .unwrap_or_else(|| admission.tenant.clone());
+    if tenant != admission.tenant {
+        return Err(RuntimeError::security(
+            "request tenant does not match the provider admission tenant",
+        )
+        .with_detail("provider_code", "TENANT_MISMATCH"));
+    }
+    if config.provider_budget_microusd == 0 {
+        return Err(RuntimeError::budget(
+            "provider spend is disabled; configure a positive provider_budget_microusd and an explicit admission",
+        )
+        .with_detail("provider_code", "UNBOUNDED_SPEND"));
+    }
+    let state_dir = provider_backend_option(request, STATE_DIR_BACKEND_OPTION)
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(".qrt").join("provider-attempts"));
+    let quote_age = match provider_backend_option(request, QUOTE_AGE_BACKEND_OPTION) {
+        Some(value) => value.parse::<u64>().map_err(|_| {
+            RuntimeError::invalid("provider quote age backend option is not an integer")
+        })?,
+        None => admission
+            .max_quote_age_seconds
+            .unwrap_or(provider.snapshot_ttl_seconds.max(1)),
+    };
+    let store = store.ok_or_else(|| {
+        RuntimeError::storage(
+            "provider execution requires the durable runtime store for budget and attempt records",
+        )
+    })?;
+    let job_id = job_id.ok_or_else(|| {
+        RuntimeError::storage(
+            "provider execution requires a durable logical job id; use the recorded/HTTP/SDK job path",
+        )
+    })?;
+    Ok(Some(ProviderExecutionData {
+        admission,
+        config_path,
+        state_dir,
+        fixture: Some(fixture),
+        device,
+        tenant,
+        budget_cap_microusd: config.provider_budget_microusd,
+        store: Some(store),
+        job_id: Some(job_id.to_string()),
+        request_fingerprint: request_fingerprint.to_string(),
+        max_quote_age_seconds: quote_age,
+    }))
+}
+
+/// Canonical wire form of a circuit for the provider bridge. Exposed for the
+/// durable provider attempt/reconcile tests and operator tooling; never used by
+/// the pure planner.
+pub fn canonical_circuit_for_test(circuit: &Circuit) -> Result<Value> {
+    canonical_circuit(circuit)
 }
 
 fn canonical_circuit(circuit: &Circuit) -> Result<Value> {

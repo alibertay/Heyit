@@ -1,0 +1,144 @@
+{
+ "cache_stats": {
+  "after": {
+   "bytes": 13464,
+   "enabled": true,
+   "entries": 2,
+   "evictions": 0,
+   "expired_entries": 0,
+   "hits": 423,
+   "max_bytes": 8388608,
+   "max_entries": 128,
+   "misses": 2,
+   "tamper_rejections": 0
+  },
+  "before": {
+   "bytes": 0,
+   "enabled": false,
+   "entries": 0,
+   "evictions": 0,
+   "expired_entries": 0,
+   "hits": 0,
+   "max_bytes": 8388608,
+   "max_entries": 128,
+   "misses": 0,
+   "tamper_rejections": 0
+  }
+ },
+ "checks": {
+  "adaptive_not_regressed_gt_10pct": true,
+  "bell_not_regressed_gt_10pct": true,
+  "cache_bytes_bounded": true,
+  "cache_entries_bounded": true,
+  "cache_on_hits_positive": true,
+  "cache_on_misses_bounded": true,
+  "compilations_drop": true,
+  "planner_hash_stable_cache_off": true,
+  "planner_hash_stable_cache_on": true,
+  "planner_reduction_ge_50pct": true,
+  "profile_cache_hits": true
+ },
+ "commands": {
+  "build_exit_code": 0,
+  "duration_seconds": 0.3760258999536745,
+  "example_exit_code": 0,
+  "stdout_sha256": "5094f9fd9c33ca58b43b6d81349da03360fe07bed4696e64bcb7f14731abc2b3"
+ },
+ "comparisons": {
+  "adaptive_e2e": {
+   "after_p50_seconds": 0.0001809,
+   "after_p95_seconds": 0.0002636,
+   "before_p50_seconds": 0.0004205,
+   "before_p95_seconds": 0.0005598,
+   "name": "adaptive_e2e",
+   "p50_reduction": 0.5697978596908442,
+   "regression_gt_10pct": false
+  },
+  "adaptive_prepare_plan_compile_hash": {
+   "after_p50_seconds": 5.47e-05,
+   "after_p95_seconds": 0.0003435,
+   "before_p50_seconds": 0.0002027,
+   "before_p95_seconds": 0.0003806,
+   "name": "adaptive_prepare_plan_compile_hash",
+   "p50_reduction": 0.7301430685742476,
+   "regression_gt_10pct": false
+  },
+  "bell_e2e": {
+   "after_p50_seconds": 0.0002667,
+   "after_p95_seconds": 0.000336,
+   "before_p50_seconds": 0.0005529,
+   "before_p95_seconds": 0.000783,
+   "name": "bell_e2e",
+   "p50_reduction": 0.5176342919153555,
+   "regression_gt_10pct": false
+  },
+  "bell_prepare_plan_compile_hash": {
+   "after_p50_seconds": 8.37e-05,
+   "after_p95_seconds": 0.0001033,
+   "before_p50_seconds": 0.0002442,
+   "before_p95_seconds": 0.0004326,
+   "name": "bell_prepare_plan_compile_hash",
+   "p50_reduction": 0.6572481572481572,
+   "regression_gt_10pct": false
+  },
+  "planner_20_plans": {
+   "after_p50_seconds": 0.00068085,
+   "after_p95_seconds": 0.000703,
+   "before_p50_seconds": 0.00329225,
+   "before_p95_seconds": 0.0061861,
+   "name": "planner_20_plans",
+   "p50_reduction": 0.7931961424557673,
+   "regression_gt_10pct": false
+  }
+ },
+ "generated_utc": "2026-11-30T21:37:11Z",
+ "limitations": [
+  "Warm in-process wall time on one uncontrolled Windows laptop; 12-15 repetitions.",
+  "Peak working set is process-wide, not an isolated cache allocation measurement.",
+  "Authorization, spend, tenant quota and final admission are never cached; correctness is covered by the registered Rust tests."
+ ],
+ "memory": {
+  "cache_bytes_after": 13464,
+  "cache_entries_after": 2,
+  "max_bytes": 8388608,
+  "max_entries": 128,
+  "peak_working_set_bytes": 5832704,
+  "samples": 6
+ },
+ "ok": true,
+ "profile_counters": {
+  "after": {
+   "alternative_rows": 350,
+   "availability_probes": 7,
+   "backend_estimates": 0,
+   "backend_support_checks": 0,
+   "cache_hits": 49,
+   "cache_misses": 1,
+   "candidate_backends": 0,
+   "circuit_hashes": 51,
+   "compilations": 1,
+   "plan_hashes": 0,
+   "request_fingerprints": 50
+  },
+  "before": {
+   "alternative_rows": 350,
+   "availability_probes": 350,
+   "backend_estimates": 0,
+   "backend_support_checks": 0,
+   "cache_hits": 0,
+   "cache_misses": 0,
+   "candidate_backends": 0,
+   "circuit_hashes": 100,
+   "compilations": 50,
+   "plan_hashes": 0,
+   "request_fingerprints": 50
+  }
+ },
+ "raw_artifact": "artifacts/runs/hr10_plan_cache/hr09_raw.json",
+ "residuals": [],
+ "schema": "qrt-hr10-plan-cache/1",
+ "source": {
+  "git_head": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+  "tree_dirty": true
+ }
+}

@@ -16,6 +16,9 @@
     "max_phase_l2_stim_complex64": 1e-5,
     "max_dynamic_tvd": 0.12
   },
+  "planner_scenarios": {
+    "min_count": 1000
+  },
   "cpu_dispatch": {
     "max_abs_error_f64": 1e-12
   },

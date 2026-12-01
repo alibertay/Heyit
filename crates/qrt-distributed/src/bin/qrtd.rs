@@ -526,6 +526,7 @@ async fn submit(args: SubmitArgs) -> DistResult<()> {
         max_provider_cost_microusd: Some(0),
         allow_approximation: false,
         objective: qrt_engine::request::PlanObjective::MinTime,
+        ..ExecutionPolicy::default()
     };
     let backend = if args.backend == "auto" {
         BackendSelection::Auto

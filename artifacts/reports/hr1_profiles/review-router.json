@@ -1,0 +1,135 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "review-router/router": {
+        "commands": 4,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 4,
+    "unique_commands": 4
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "adaptive_planner::tests"
+      ],
+      "command": "cargo test -p qrt-engine adaptive_planner::tests",
+      "duration_ms": 5265,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "40a3a9e45226c0d6d99a0f9081049f0822f16d4432e881f8a397d0e8961ddfc8",
+      "origin": "review-router/router",
+      "started_utc": "2026-11-30T15:27:12Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests"
+      ],
+      "command": "cargo test -p qrt-engine planner::tests",
+      "duration_ms": 176,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "f84dc89aebd7fc8b50f6cc74646ed805ded6125db4b2b9c2f2335060e40619b5",
+      "origin": "review-router/router",
+      "started_utc": "2026-11-30T15:27:17Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/e2e/test_api_parity.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
+      "duration_ms": 1070,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "9afaa2c9975497ed4a685b9bb12339e760c6e9fcc525a36f292e48d8cf31abd1",
+      "origin": "review-router/router",
+      "started_utc": "2026-11-30T15:27:17Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/adaptive/adaptive_v2.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/adaptive/adaptive_v2.py",
+      "duration_ms": 27165,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "8d04d1191cd142c6ca06c4701a34aa3ef4f8f6545e82e61747f07f2ecba84b25",
+      "origin": "review-router/router",
+      "started_utc": "2026-11-30T15:27:18Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 4,
+    "fail": 0,
+    "pass": 4,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261130T152711Z-hr1-verify-review-router-da8d7162",
+  "inherited_sr_contract_present": false,
+  "ledger": "hr1",
+  "ledger_problems": [],
+  "live_exempt": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "review-router",
+  "run_id": "20261130T152711Z-hr1-verify-review-router-da8d7162",
+  "schema": "qrt-hr1-profile/1",
+  "source": {
+    "fingerprint": "386a58702ed7a1f6dc75a032e2b0b768c727ce233d111efc6906e12bf555e0e9",
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "5e2114c19bd0ddeb0de299c98296d433e1c6a627935e8bf9a8dff0f5620ea261"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 18,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 12
+  },
+  "warnings": [
+    "HR19: no automated checks registered yet",
+    "HR20: no automated checks registered yet",
+    "HR21: no automated checks registered yet",
+    "HR22: no automated checks registered yet",
+    "HR23: no automated checks registered yet",
+    "HR24: no automated checks registered yet",
+    "HR25: no automated checks registered yet",
+    "HR26: no automated checks registered yet",
+    "HR27: no automated checks registered yet",
+    "HR28: no automated checks registered yet",
+    "HR29: no automated checks registered yet",
+    "HR30: no automated checks registered yet",
+    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+  ]
+}

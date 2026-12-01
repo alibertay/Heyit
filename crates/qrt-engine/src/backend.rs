@@ -16,7 +16,10 @@ use qrt_sim::{
     sample_statevector, state_vector_result, AdaptiveConfig, KernelMode, Rng,
 };
 
-use crate::capabilities::{BackendCapabilities, Connectivity};
+use crate::admission::{ProviderExecutionData, ReconcileContext};
+use crate::capabilities::{
+    BackendCapabilities, BackendProfile, Connectivity, CAPABILITY_SCHEMA_VERSION,
+};
 use crate::cost::{CostModel, ResourceEstimate};
 use crate::request::{
     BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy, ExecutionRequest,
@@ -28,6 +31,15 @@ use crate::time::{unix_to_rfc3339, Clock, SystemClock};
 pub struct BackendAvailability {
     pub available: bool,
     pub reason: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BackendAvailabilitySnapshot {
+    pub id: String,
+    pub available: bool,
+    pub reason: String,
+    pub cache_signature: Option<String>,
 }
 
 impl BackendAvailability {
@@ -54,6 +66,11 @@ pub struct ExecuteContext {
     pub deadline_unix: Option<u64>,
     pub cancel: CancelToken,
     pub clock: Arc<dyn Clock>,
+    /// Present only when the request explicitly references a validated provider
+    /// admission and the common runtime resolved its durable execution data.
+    /// Local backends ignore it; the provider adapter refuses to execute
+    /// without it.
+    pub provider: Option<ProviderExecutionData>,
 }
 
 impl ExecuteContext {
@@ -66,6 +83,7 @@ impl ExecuteContext {
             deadline_unix: None,
             cancel: CancelToken::new(),
             clock: Arc::new(SystemClock),
+            provider: None,
         }
     }
 }
@@ -100,9 +118,22 @@ pub trait Backend: Send + Sync {
     ) -> Result<ExecutionOutcome>;
 
     /// Optional idempotent lookup for an ambiguous submission. Local backends
-    /// return `None`; a mock can expose a stored result by attempt id.
-    fn reconcile(&self, _attempt_id: &str) -> Result<Option<ExecutionOutcome>> {
+    /// return `None`; a mock can expose a stored result by attempt id. Provider
+    /// adapters use the persisted, secret-free attempt context and return a
+    /// result only when durable provider evidence allows it.
+    fn reconcile(
+        &self,
+        _attempt_id: &str,
+        _context: &ReconcileContext,
+    ) -> Result<Option<ExecutionOutcome>> {
         Ok(None)
+    }
+
+    /// Optional semantic state that affects support/admission beyond the
+    /// immutable capability snapshot (for example cached GPU device facts).
+    /// Plan caching treats a changed signature as a cache miss.
+    fn cache_signature(&self) -> Option<String> {
+        None
     }
 }
 
@@ -407,15 +438,73 @@ impl Backend for LocalStateVectorBackend {
                     min_shots,
                     max_looks,
                 } => {
-                    let engine_config = crate::adaptive::config_from_options(
+                    let controller_config =
+                        crate::adaptive_controller::controller_config_from_options(
+                            *epsilon,
+                            *confidence,
+                            *max_shots,
+                            *min_shots,
+                            *max_looks,
+                            &request.backend_options,
+                        )?;
+                    if let Some(mut controller_config) = controller_config {
+                        controller_config.validate(observable.terms.len())?;
+                        controller_config.max_shots =
+                            controller_config.max_shots.min(self.limits.max_shots);
+                        let reservation = (*max_shots).min(self.limits.max_shots);
+                        let report = crate::adaptive_controller::run_controlled(
+                            &mut crate::adaptive::StatevectorTermSource::new(
+                                circuit,
+                                observable,
+                                context.seed,
+                                self.kernel,
+                                &self.limits,
+                                &context.cancel,
+                            ),
+                            &observable
+                                .terms
+                                .iter()
+                                .map(|term| term.coefficient)
+                                .collect::<Vec<_>>(),
+                            &controller_config,
+                            Some(context.seed),
+                            reservation,
+                            &context.cancel,
+                        )?;
+                        notes.push(format!(
+                            "adaptive_controller attainment={:?} stop_reason={} target_met={} claims_confidence={} pilot={} production={} total={} batches={} bias={:?} drift_events={} overhead_ms={:.6}",
+                            report.attainment,
+                            report.stop_reason,
+                            report.target_met,
+                            report.claims_confidence,
+                            report.pilot_shots,
+                            report.production_shots,
+                            report.total_shots,
+                            report.batches.len(),
+                            report.systematic_bias.status,
+                            report.drift.events,
+                            report.overhead.measured_seconds * 1000.0
+                        ));
+                        let completed = report.total_shots;
+                        let expectation = report.to_expectation(observable.terms.len())?;
+                        let termination = if report.target_met {
+                            TerminationReason::Completed
+                        } else {
+                            TerminationReason::Partial
+                        };
+                        (
+                            ExecutionResult::Expectation { expectation },
+                            completed,
+                            termination,
+                        )
+                    } else if let Some(engine_config) = crate::adaptive::config_from_options(
                         *epsilon,
                         *confidence,
                         *max_shots,
                         *min_shots,
                         *max_looks,
                         &request.backend_options,
-                    )?;
-                    if let Some(engine_config) = engine_config {
+                    )? {
                         let report = crate::adaptive::estimate_pauli_statevector(
                             circuit,
                             observable,
@@ -747,7 +836,11 @@ impl Backend for MockBackend {
         Ok(outcome)
     }
 
-    fn reconcile(&self, attempt_id: &str) -> Result<Option<ExecutionOutcome>> {
+    fn reconcile(
+        &self,
+        attempt_id: &str,
+        _context: &ReconcileContext,
+    ) -> Result<Option<ExecutionOutcome>> {
         Ok(self
             .stored_results
             .lock()
@@ -826,6 +919,7 @@ pub(crate) fn build_outcome(
 
 pub struct Registry {
     backends: Vec<Arc<dyn Backend>>,
+    capabilities_fingerprint: String,
 }
 
 impl Registry {
@@ -840,11 +934,62 @@ impl Registry {
                 )));
             }
         }
-        let mut registry = Self { backends };
+        let mut registry = Self {
+            backends,
+            capabilities_fingerprint: String::new(),
+        };
         registry
             .backends
             .sort_by(|a, b| a.capabilities().id.cmp(&b.capabilities().id));
+        registry.capabilities_fingerprint = registry.compute_capabilities_fingerprint()?;
         Ok(registry)
+    }
+
+    fn compute_capabilities_fingerprint(&self) -> Result<String> {
+        let snapshots: Vec<&BackendCapabilities> = self
+            .backends
+            .iter()
+            .map(|backend| backend.capabilities())
+            .collect();
+        Ok(qrt_core::hash_bytes(&serde_json::to_vec(&snapshots)?))
+    }
+
+    /// Stable semantic fingerprint of all registered capability snapshots.
+    /// Covers targets, methods, gates, topology, prices, queues, snapshot
+    /// timestamps/TTLs, calibration epochs and resource limits. A refreshed
+    /// snapshot or newly registered backend changes this value.
+    pub fn capabilities_fingerprint(&self) -> &str {
+        &self.capabilities_fingerprint
+    }
+
+    /// Current availability (including worker/process presence) and backend
+    /// specific mutable admission state. Plan caching must miss when this
+    /// changes; availability is deliberately not treated as immutable.
+    pub fn availability_signature(&self) -> String {
+        Self::availability_fingerprint(&self.availability_snapshots())
+    }
+
+    pub fn availability_snapshots(&self) -> Vec<BackendAvailabilitySnapshot> {
+        self.backends
+            .iter()
+            .map(|backend| {
+                let availability = backend.availability();
+                BackendAvailabilitySnapshot {
+                    id: backend.capabilities().id.clone(),
+                    available: availability.available,
+                    reason: availability.reason,
+                    cache_signature: backend.cache_signature(),
+                }
+            })
+            .collect()
+    }
+
+    pub fn availability_fingerprint(snapshots: &[BackendAvailabilitySnapshot]) -> String {
+        qrt_core::hash_bytes(&serde_json::to_vec(snapshots).unwrap_or_default())
+    }
+
+    pub fn backends(&self) -> &[Arc<dyn Backend>] {
+        &self.backends
     }
 
     pub fn local(limits: &Limits, snapshot_unix: u64) -> Result<Self> {
@@ -878,6 +1023,7 @@ impl Registry {
         self.backends.push(backend);
         self.backends
             .sort_by(|a, b| a.capabilities().id.cmp(&b.capabilities().id));
+        self.capabilities_fingerprint = self.compute_capabilities_fingerprint()?;
         Ok(())
     }
 
@@ -897,6 +1043,47 @@ impl Registry {
             .iter()
             .map(|b| b.capabilities().clone())
             .collect()
+    }
+
+    /// Typed profiles for every registered backend. Prices are checked integer
+    /// arithmetic for `shots`; unknown or stale values stay explicit. These are
+    /// observations for planning and are never authorization or admission.
+    pub fn backend_profiles(&self, shots: u64, now_unix: u64) -> Vec<BackendProfile> {
+        self.backends
+            .iter()
+            .map(|backend| {
+                let caps = backend.capabilities();
+                let availability = backend.availability();
+                BackendProfile {
+                    schema_version: CAPABILITY_SCHEMA_VERSION,
+                    capabilities: caps.clone(),
+                    available: availability.available,
+                    availability_reason: availability.reason,
+                    stale: caps.is_stale(now_unix),
+                    snapshot_age_seconds: now_unix.saturating_sub(caps.snapshot_unix),
+                    snapshot_expires_unix: caps
+                        .snapshot_unix
+                        .saturating_add(caps.snapshot_ttl_seconds),
+                    snapshot_source: caps.snapshot_source.clone(),
+                    evidence_class: caps.evidence_class,
+                    location: caps.region.clone(),
+                    concurrency: caps.concurrency.clone(),
+                    calibration: caps.calibration.clone(),
+                    calibration_stale: caps.calibration.is_stale(now_unix),
+                    max_memory_bytes: caps.max_memory_bytes,
+                    price: caps.price_quote(shots),
+                    price_fresh: caps.price_is_fresh(now_unix),
+                    observed_unix: now_unix,
+                    cache_signature: backend.cache_signature(),
+                }
+            })
+            .collect()
+    }
+
+    pub fn backend_profile(&self, id: &str, shots: u64, now_unix: u64) -> Option<BackendProfile> {
+        self.backend_profiles(shots, now_unix)
+            .into_iter()
+            .find(|profile| profile.capabilities.id == id)
     }
 }
 
@@ -982,6 +1169,7 @@ fn assert_conformance(backend: &dyn Backend, circuit: &Circuit, mut request: Exe
         deadline_unix: None,
         cancel: CancelToken::new(),
         clock: Arc::new(SystemClock),
+        provider: None,
     };
     let outcome = backend.execute(circuit, &request, &ctx).unwrap();
     outcome.validate().unwrap();
@@ -1142,9 +1330,13 @@ mod tests {
         let ctx = ExecuteContext::new(1, "attempt-lost", "plan");
         let err = backend.execute(&bell(), &request, &ctx).unwrap_err();
         assert_eq!(err.kind, ErrorKind::UnknownSubmission);
-        let recovered = backend.reconcile("attempt-lost").unwrap().unwrap();
+        let context = ReconcileContext::empty();
+        let recovered = backend
+            .reconcile("attempt-lost", &context)
+            .unwrap()
+            .unwrap();
         recovered.validate().unwrap();
-        assert!(backend.reconcile("other").unwrap().is_none());
+        assert!(backend.reconcile("other", &context).unwrap().is_none());
     }
 
     #[test]
@@ -1190,5 +1382,33 @@ mod tests {
         let mut caps = BackendCapabilities::mock(1, 0, 0.0, 8, 1000);
         caps.snapshot_ttl_seconds = 1;
         assert!(caps.is_stale(crate::time::now_unix()));
+    }
+
+    #[test]
+    fn backend_profiles_keep_unknown_price_and_staleness_explicit() {
+        let limits = Limits::small_for_tests();
+        let mut caps = BackendCapabilities::mock_with_id("mock-profile", 100, 7, 0.25, 8, 1000);
+        caps.cost.per_shot_microusd = None;
+        caps.snapshot_ttl_seconds = 10;
+        caps.evidence_class = crate::capabilities::EvidenceClass::OfflineFixture;
+        caps.region = Some("fixture-region".to_string());
+        let registry = Registry::new(vec![Arc::new(
+            MockBackend::new(caps, limits, MockFaults::default()).unwrap(),
+        )])
+        .unwrap();
+        let profile = registry.backend_profile("mock-profile", 100, 105).unwrap();
+        assert!(profile.available);
+        assert!(!profile.stale);
+        assert!(profile.price.is_none());
+        assert_eq!(profile.price_fresh, Some(true));
+        assert_eq!(profile.location.as_deref(), Some("fixture-region"));
+        assert_eq!(
+            profile.evidence_class,
+            crate::capabilities::EvidenceClass::OfflineFixture
+        );
+        assert!(profile.snapshot_expires_unix >= profile.observed_unix);
+        let stale = registry.backend_profile("mock-profile", 100, 200).unwrap();
+        assert!(stale.stale);
+        assert!(registry.backend_profile("missing", 100, 105).is_none());
     }
 }

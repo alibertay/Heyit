@@ -1,18 +1,67 @@
 # Execution Policy, Planning and Lifecycle Specification
 
-## Policy
+Schema version: 2. Legacy documents without `schema_version` load as the current
+version; `objective: "min_time"` remains a wire-compatible alias for
+`MAX_PERFORMANCE`, and `min_cost` is unchanged.
 
-Requests declare:
+## Policy axes
 
-- mode `simulation | hardware | either`;
-- optional backend allowlist;
-- optional wall deadline, memory cap, shot cap;
-- hard provider spend cap in integer micro-USD (default zero; no floating money);
-- approximation permission (default false);
-- objective `min-time | min-cost`.
+Requests declare independent axes:
 
-Validation rejects zero caps, malformed backend identifiers and state-vector
-requests in hardware mode. Hard constraints are checked before any scoring.
+- Execution mode `simulation | hardware | either`.
+- Scope `any | local_only | qpu_only`. `LOCAL_ONLY` excludes provider/hardware
+  candidates and `QPU_ONLY` excludes local/mock/simulator candidates. Scope is a
+  hard filter; manual selection cannot bypass it.
+- Objective `balanced` (default), `max_performance`, `min_cost`, `max_accuracy`,
+  `custom`. Legacy `min_time` is accepted and normalized to the
+  max-performance semantics. `balanced` uses explicit, deterministic normalized
+  weights (initial recommendation equal cost/time/quality).
+- `custom` requires `custom_weights: {cost, time, quality}` with finite,
+  nonnegative values not all zero. Weights are normalized by their positive sum.
+- Allocation `single` (default), `split`, `noise_aware_split`,
+  `redundant_validation`, `adaptive`, `hybrid`, `failover`. `single` is the
+  production default. Explicit `split`/`noise_aware_split` require declared
+  whole-circuit child shot budgets and execute through the verified split path.
+  The other allocation labels are accepted by the typed schema but are not
+  silently promoted; unsupported execution combinations return a typed
+  unsupported/invalid error.
+- `MANUAL` is the backend override (`backend: {backend: "id"}`), orthogonal to
+  the objective. Manual selection is still subject to availability, allowlist,
+  scope, capability, budget, deadline and quality hard filters.
+- Optional backend allowlist, wall deadline, memory cap, shot cap, hard provider
+  spend cap in integer micro-USD (default zero), approximation permission
+  (default false), optional hard `max_abs_error` and `min_quality_confidence`.
+
+Validation rejects zero caps, malformed backend identifiers, non-finite or
+negative weights, all-zero weights, unknown allocation/scope/objective values,
+incompatible scope/mode combinations, and state-vector requests in
+hardware/qpu-only scope.
+
+## Objective semantics
+
+All hard filters are applied before Pareto ranking. Normalization is min-max over
+the eligible candidate set for the comparable dimensions; equal dimension values
+map to a neutral 0 component. Unknown quality is never treated as perfect: for
+balanced/custom scoring it takes the worst normalized quality component, and
+`max_accuracy` rejects candidates whose required accuracy bound/confidence is
+unknown. Unknown cost or total qualified-result time is not zero; when a positive
+weight requires it, the candidate is ineligible (a manual override may still
+record an explicit unknown estimate without claiming a ranking).
+
+- `balanced`: lower weighted sum of normalized total qualified-result time,
+  total billable cost and quality error. Default equal weights.
+- `max_performance` / legacy `min_time`: total time to a qualified result
+  (queue + execution, with method-specific estimates), not gate-only speed.
+- `min_cost`: total billable job cost from the capability quote, including
+  activation, minimum and shot granularity.
+- `max_accuracy`: smallest known conservative absolute-error bound, then expected
+  error and confidence. Unknown required bounds are refused.
+- `custom`: normalized user weights over the same comparable dimensions.
+
+Selection is deterministic. Tie breaks are cost, time, conservative error,
+confidence then backend id. Automatic selection is restricted to the Pareto
+frontier; a manual override may select an eligible non-frontier candidate and
+records that fact.
 
 ## Capability snapshots
 
@@ -21,29 +70,33 @@ qubit/shot limits, mid-circuit/reset/conditional support, precision, liveness,
 cost components (or unknown), queue metadata (or unknown), timestamp and TTL.
 Unknown fields are rejected. Stale snapshots are not eligible. Hardware
 capabilities require a live path; mock capabilities require explicit allowlisting.
-Missing cost is `None`, never zero.
+Missing cost is `None`, never zero. Local external engines report their actual
+engine/method, eligibility and typed unsupported behavior.
 
 ## Planner
 
 The planner is pure/read-only. For each registered backend it:
 
-1. checks availability, snapshot freshness and allowlist;
+1. checks allocation executability, availability, snapshot freshness, allowlist
+   and scope;
 2. checks mode/result/gate/mid-circuit/capability support;
-3. estimates memory, CPU, queue and cost;
-4. rejects memory/deadline/cost violations, unknown queue when a deadline is
-   required, unknown cost under a hard money cap, and hardware with unknown cost;
-5. ranks eligible candidates deterministically by the requested objective and
-   backend id tie-break.
+3. estimates memory, CPU, queue, cost and candidate-specific quality features;
+4. rejects memory/deadline/cost/quality-bound violations, unknown metrics
+   required by the objective, and hardware with unknown cost;
+5. computes the normalized weights, Pareto frontier and deterministic policy
+   choice plus a baseline single-backend comparison.
 
-The plan records input/compiled/request hashes, backend/method/mode, result kind,
-seed, compilation steps, resource estimate with explicit uncertainty, reservation
-(memory, wall ms, cost, shots), decision reason, all candidate evaluations with
-rejection reasons, creation/expiry times, snapshot and runtime version. The plan
-hash is SHA-256 over canonical plan JSON.
+The plan records schema/router/policy versions, input/compiled/request/policy
+hashes, backend/method/mode, result kind, seed, compilation steps, resource
+estimate with explicit uncertainty, reservation, decision reason and trace,
+normalized weights, Pareto frontier, baseline comparison, all candidate
+evaluations with scope/quality/rejection reasons, creation/expiry times and
+runtime version. The plan hash is SHA-256 over canonical plan JSON.
 
-Before execution the plan is revalidated: TTL, circuit/request/seed/compiled hash,
-backend availability, snapshot identity/freshness, support, and memory/cost/
-deadline constraints. Expired or stale plans never dispatch.
+Before execution the plan is revalidated: supported plan schema version, TTL,
+circuit/request/seed/compiled hash, backend availability, scope, snapshot
+identity/freshness, support, and memory/cost/deadline constraints. Expired,
+scope-incompatible or stale plans never dispatch.
 
 ## Lifecycle
 
@@ -80,3 +133,5 @@ queued reservations.
 - An ambiguous submit is recorded as unknown and reconciled via an idempotent
   attempt lookup; no blind second submit.
 - Engine/provider adapters are absent or fail closed; no credentials are read.
+- Planning never creates a job, reserves money, reads credentials or calls a
+  network/provider.

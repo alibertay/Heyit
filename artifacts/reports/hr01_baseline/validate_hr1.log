@@ -1,0 +1,55 @@
+{
+  "blocked_chains": {},
+  "combined": {
+    "combined_distinct_tasks": 91,
+    "double_counted": false,
+    "hr1_total": 30,
+    "inherited_sr_contract_present": false,
+    "mapped_legacy_counted_as_tasks": false,
+    "v2_total": 61
+  },
+  "counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 0,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 30
+  },
+  "dag_fingerprint": "6e960b76414a5ad1e08860da3940e86c49881f98eb35c63537444cfda9d55b69",
+  "errors": [],
+  "ledger": "hr1",
+  "ok": true,
+  "task_count": 30,
+  "warnings": [
+    "HR04: no automated checks registered yet",
+    "HR05: no automated checks registered yet",
+    "HR06: no automated checks registered yet",
+    "HR07: no automated checks registered yet",
+    "HR08: no automated checks registered yet",
+    "HR09: no automated checks registered yet",
+    "HR10: no automated checks registered yet",
+    "HR11: no automated checks registered yet",
+    "HR12: no automated checks registered yet",
+    "HR13: no automated checks registered yet",
+    "HR14: no automated checks registered yet",
+    "HR15: no automated checks registered yet",
+    "HR16: no automated checks registered yet",
+    "HR17: no automated checks registered yet",
+    "HR18: no automated checks registered yet",
+    "HR19: no automated checks registered yet",
+    "HR20: no automated checks registered yet",
+    "HR21: no automated checks registered yet",
+    "HR22: no automated checks registered yet",
+    "HR23: no automated checks registered yet",
+    "HR24: no automated checks registered yet",
+    "HR25: no automated checks registered yet",
+    "HR26: no automated checks registered yet",
+    "HR27: no automated checks registered yet",
+    "HR28: no automated checks registered yet",
+    "HR29: no automated checks registered yet",
+    "HR30: no automated checks registered yet",
+    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+  ]
+}
+
+[stderr]

@@ -1,0 +1,2990 @@
+{
+ "backend_profiles": [
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qiskit-aer-local-bridge",
+    "source": "local pinned Qiskit Aer bridge",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qiskit-aer-local-bridge",
+     "source": "local pinned Qiskit Aer bridge",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 1,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "python:qiskit-aer-local-aer-mps",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-aer-mps",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 24,
+    "max_shots": 10000000,
+    "methods": [
+     "aer_mps"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_python_bridge"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "qiskit_aer_local_bridge",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "qiskit-aer"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 1,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "qiskit_aer_local_bridge",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qiskit-aer-local-bridge",
+    "source": "local pinned Qiskit Aer bridge",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qiskit-aer-local-bridge",
+     "source": "local pinned Qiskit Aer bridge",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 1,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "python:qiskit-aer-local-aer-noise",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-aer-noise",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 20,
+    "max_shots": 10000000,
+    "methods": [
+     "aer_noise"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_python_bridge"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "qiskit_aer_local_bridge",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "qiskit-aer"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 1,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "qiskit_aer_local_bridge",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": "1f2ba116116eead93f64103277f3ba32b3bcb328fdc5ef756478fbc60e474a19",
+   "calibration": {
+    "epoch": "hr04-gpu-warm-trace",
+    "source": "measured local RTX persistent-worker trace",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "hr04-gpu-warm-trace",
+     "source": "measured local RTX persistent-worker trace",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 8,
+     "max_queue_depth": 8
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "cuda:default",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-gpu-statevector",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": 1409286144,
+    "max_qubits": 24,
+    "max_shots": 10000000,
+    "methods": [
+     "cuda_state_vector"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "persistent_local_gpu_worker"
+    },
+    "region": null,
+    "results": [
+     "counts",
+     "state_vector"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "local_gpu_worker_snapshot",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "nvidia-cupy"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 8,
+    "max_queue_depth": 8
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": 1409286144,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "local_gpu_worker_snapshot",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qrt-compiler-0.1.0",
+    "source": "local deterministic engine build",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qrt-compiler-0.1.0",
+     "source": "local deterministic engine build",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": null,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "local-stabilizer",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "cx",
+     "cz",
+     "swap"
+    ],
+    "id": "local-stabilizer",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 256,
+    "max_shots": 10000000,
+    "methods": [
+     "stabilizer"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_in_process"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "local_runtime_build",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": true,
+    "supports_mid_circuit": true,
+    "supports_reset": true,
+    "vendor": "qrt"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": null,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "local_runtime_build",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qrt-compiler-0.1.0",
+    "source": "local deterministic engine build",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qrt-compiler-0.1.0",
+     "source": "local deterministic engine build",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": null,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "local-cpu",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-statevector",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": 536870912,
+    "max_qubits": 23,
+    "max_shots": 10000000,
+    "methods": [
+     "optimized_state_vector"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_in_process"
+    },
+    "region": null,
+    "results": [
+     "counts",
+     "expectation",
+     "state_vector"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "local_runtime_build",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": true,
+    "supports_mid_circuit": true,
+    "supports_reset": true,
+    "vendor": "qrt"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": null,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": 536870912,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "local_runtime_build",
+   "stale": false
+  }
+ ],
+ "candidate_features": [
+  {
+   "backend": "local-aer-mps",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "qiskit_aer_local_bridge",
+   "exact": false,
+   "expected_abs_error": null,
+   "gates": 8,
+   "measurements": 8,
+   "method": "aer_mps",
+   "notes": [
+    "approximate MPS path; truncation error depends on explicit options",
+    "requires allow_approximation opt-in"
+   ],
+   "quality_confidence": null,
+   "qubits": 8,
+   "requires_approximation": true,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": null
+  },
+  {
+   "backend": "local-aer-noise",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "qiskit_aer_local_bridge",
+   "exact": false,
+   "expected_abs_error": null,
+   "gates": 8,
+   "measurements": 8,
+   "method": "aer_noise",
+   "notes": [
+    "explicit simulated noise model; not calibrated hardware"
+   ],
+   "quality_confidence": null,
+   "qubits": 8,
+   "requires_approximation": true,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": null
+  },
+  {
+   "backend": "local-gpu-statevector",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "local_gpu_worker_snapshot",
+   "exact": true,
+   "expected_abs_error": 1e-13,
+   "gates": 8,
+   "measurements": 8,
+   "method": "cuda_state_vector",
+   "notes": [
+    "measured local GPU f64 parity; finite-precision bound only",
+    "not a hardware fidelity claim"
+   ],
+   "quality_confidence": 0.95,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 1e-12
+  },
+  {
+   "backend": "local-stabilizer",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "local_runtime_build",
+   "exact": true,
+   "expected_abs_error": 0.0,
+   "gates": 8,
+   "measurements": 8,
+   "method": "stabilizer",
+   "notes": [
+    "exact Clifford stabilizer sampling for eligible circuits"
+   ],
+   "quality_confidence": 0.999999,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": false,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 0.0
+  },
+  {
+   "backend": "local-statevector",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "local_runtime_build",
+   "exact": true,
+   "expected_abs_error": 0.0,
+   "gates": 8,
+   "measurements": 8,
+   "method": "optimized_state_vector",
+   "notes": [
+    "exact local state-vector arithmetic; f64 reference"
+   ],
+   "quality_confidence": 0.999999,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": false,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 0.0
+  }
+ ],
+ "checks": {
+  "activation_minimum_applied": true,
+  "all_traces_actual_local": true,
+  "candidate_features_present": true,
+  "checked_variable": true,
+  "clock_skew_stale": true,
+  "granularity_applied": true,
+  "holdout_coverage_ge_0_90": true,
+  "holdout_interval_samples_positive": true,
+  "holdout_rows_present": true,
+  "holdout_wilson_lower_ge_0_80": true,
+  "larger_quote_checked": true,
+  "model_version_conformal": true,
+  "no_skipped_workloads": true,
+  "ood_probe_refused": true,
+  "price_arithmetic": true,
+  "prior_gap_addressed": true,
+  "profile_evidence_typed": true,
+  "profiles_present": true,
+  "refusals_explicit": true,
+  "train_rows_present": true,
+  "unit_tests_pass": true,
+  "unknown_method_explicit": true,
+  "unknown_stays_unknown": true,
+  "validation_coverage_ge_0_90": true,
+  "validation_rows_present": true
+ },
+ "commands": {
+  "build_fit_exit_code": 0,
+  "build_traces_exit_code": 0,
+  "fit_exit_code": 0,
+  "fit_stdout_sha256": "7434ac47bfcd040d295a2912b781575ec910ba07c8c490ae4939d715ef62480f",
+  "traces_exit_code": 0,
+  "traces_stdout_sha256": "69ddf43f0225eb12cf318fa781de445229b9fc7b8b484f7885ec3f3292fb6f5d"
+ },
+ "coverage": {
+  "calibration_method": "split_conformal_absolute_residual",
+  "holdout": {
+   "coverage_wilson_lower": 0.9200068198603859,
+   "coverage_wilson_upper": 0.9936729148940739,
+   "interval_coverage": 0.9770114942528736,
+   "interval_samples": 87,
+   "mean_absolute_error_seconds": 0.0031990222415123493,
+   "median_absolute_percentage_error": 0.11759241372009371,
+   "refused_samples": 21,
+   "samples": 108,
+   "split": "holdout",
+   "unknown_samples": 0
+  },
+  "nominal": 0.95,
+  "prior_reviewed_artifact": {
+   "holdout_interval_coverage": 0.9090909090909091,
+   "model_version": "qrt-calibrated-adaptive-cost-v1",
+   "path": "artifacts/reports/adaptive_cost_calibration.json",
+   "validation_interval_coverage": 0.8181818181818182
+  },
+  "validation": {
+   "coverage_wilson_lower": 0.9296356592312203,
+   "coverage_wilson_upper": 0.9915326856947302,
+   "interval_coverage": 0.9752066115702479,
+   "interval_samples": 121,
+   "mean_absolute_error_seconds": 0.003999297733671169,
+   "median_absolute_percentage_error": 0.11693784463600987,
+   "refused_samples": 27,
+   "samples": 148,
+   "split": "validation",
+   "unknown_samples": 0
+  }
+ },
+ "distribution_shift": [
+  {
+   "families": [
+    "bell-counts-2q-1000",
+    "estimate-adaptive-bell-zz-512",
+    "estimate-exact-bell-zz",
+    "ghz-counts-12q-500",
+    "ghz-counts-16q-500",
+    "ghz-counts-20q-100",
+    "ghz-counts-8q-500",
+    "gpu-counts-8q-100",
+    "mps-ghz-4q-100",
+    "noise-bell-2q-100",
+    "stabilizer-ghz-16q-10",
+    "stabilizer-ghz-32q-10"
+   ],
+   "max_gates": 31,
+   "max_qubits": 32,
+   "max_shots": 1000,
+   "median_seconds": 0.00030055,
+   "methods": [
+    "aer-mps",
+    "aer-noise",
+    "cuda-statevector",
+    "optimized-statevector",
+    "stabilizer"
+   ],
+   "min_gates": 1,
+   "min_qubits": 2,
+   "min_shots": 1,
+   "samples": 256,
+   "split": "train"
+  },
+  {
+   "families": [
+    "bell-counts-2q-1000",
+    "estimate-adaptive-bell-zz-512",
+    "estimate-exact-bell-zz",
+    "ghz-counts-12q-500",
+    "ghz-counts-16q-500",
+    "ghz-counts-20q-100",
+    "ghz-counts-8q-500",
+    "gpu-counts-8q-100",
+    "mps-ghz-4q-100",
+    "noise-bell-2q-100",
+    "stabilizer-ghz-16q-10",
+    "stabilizer-ghz-32q-10"
+   ],
+   "max_gates": 31,
+   "max_qubits": 32,
+   "max_shots": 1000,
+   "median_seconds": 0.00033425,
+   "methods": [
+    "aer-mps",
+    "aer-noise",
+    "cuda-statevector",
+    "optimized-statevector",
+    "stabilizer"
+   ],
+   "min_gates": 1,
+   "min_qubits": 2,
+   "min_shots": 1,
+   "samples": 148,
+   "split": "validation"
+  },
+  {
+   "families": [
+    "bell-counts-2q-1000",
+    "estimate-adaptive-bell-zz-512",
+    "estimate-exact-bell-zz",
+    "ghz-counts-12q-500",
+    "ghz-counts-16q-500",
+    "ghz-counts-20q-100",
+    "ghz-counts-8q-500",
+    "gpu-counts-8q-100",
+    "mps-ghz-4q-100",
+    "noise-bell-2q-100",
+    "stabilizer-ghz-16q-10",
+    "stabilizer-ghz-32q-10"
+   ],
+   "max_gates": 31,
+   "max_qubits": 32,
+   "max_shots": 1000,
+   "median_seconds": 0.00033925000000000003,
+   "methods": [
+    "aer-mps",
+    "aer-noise",
+    "cuda-statevector",
+    "optimized-statevector",
+    "stabilizer"
+   ],
+   "min_gates": 1,
+   "min_qubits": 2,
+   "min_shots": 1,
+   "samples": 108,
+   "split": "holdout"
+  }
+ ],
+ "fit_document": {
+  "holdout_probes": [
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0004826,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0004497,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0003956,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0002854,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0002378,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0002424,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.000218,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0002476,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0002668,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "bell-counts-2q-1000",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014905479166666608
+    ],
+    "measured_seconds": 0.0002828,
+    "predicted_seconds": 0.00023029166666666665,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0002199,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0001958,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.000257,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0002052,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0002104,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0001796,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0001918,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0001992,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0001825,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-8q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001506597916666661
+    ],
+    "measured_seconds": 0.0001822,
+    "predicted_seconds": 0.00024634166666666666,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0005717,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0005563,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0004433,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0004763,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0005033,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0006084,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0003819,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0004091,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0005277,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-12q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0016750812499999942
+    ],
+    "measured_seconds": 0.0003839,
+    "predicted_seconds": 0.00041482499999999996,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0027374,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0033922,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0023642,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0023028,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0026256,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0024308,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0027463,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0023647,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.00235,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-16q-500",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0013824145833333389,
+     0.0039029270833333273
+    ],
+    "measured_seconds": 0.0031021,
+    "predicted_seconds": 0.002642670833333333,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.0289324,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.0290522,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.0284912,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.028208,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.0274874,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.0255084,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "ghz-counts-20q-100",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0267854,
+     0.02930591249999999
+    ],
+    "measured_seconds": 0.0290347,
+    "predicted_seconds": 0.028045656249999995,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002491,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0003991,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0003349,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0003603,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002571,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002582,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002376,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002465,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002131,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-16q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     2.6599999999999996e-05,
+     0.0003927
+    ],
+    "measured_seconds": 0.0002022,
+    "predicted_seconds": 0.00020965,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002208,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002338,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002328,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002344,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002431,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0003436,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002867,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002759,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002257,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 28,
+    "cost_microusd": 0,
+    "family": "stabilizer-ghz-32q-10",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     9.829166666666664e-05,
+     0.0004643916666666666
+    ],
+    "measured_seconds": 0.0002314,
+    "predicted_seconds": 0.00028134166666666664,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001916,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001481,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001937,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001447,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0002085,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001476,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001494,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001277,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001425,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-exact-bell-zz",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.001399910416666661
+    ],
+    "measured_seconds": 0.0001411,
+    "predicted_seconds": 0.00013965416666666662,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0001609,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.000153,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0001469,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0002027,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0002344,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0001851,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0002062,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0001779,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0002405,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 93,
+    "cost_microusd": 0,
+    "family": "estimate-adaptive-bell-zz-512",
+    "interval_method": "split_conformal_abs_residual_0.95",
+    "interval_seconds": [
+     0.0,
+     0.0014190270833333274
+    ],
+    "measured_seconds": 0.0003199,
+    "predicted_seconds": 0.00015877083333333335,
+    "status": "calibrated"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.2998582,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3199116,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3630274,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3645888,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3403897,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.349588,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "noise-bell-2q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3879132,
+    "predicted_seconds": 1.34814993125,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3333828,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3595897,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3629013,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.4343338,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3627616,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3787389,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "mps-ghz-4q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 1.3295354,
+    "predicted_seconds": 1.35654851875,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.0080132,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.0094571,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.0100128,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.0069543,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.0079957,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.008563,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   },
+   {
+    "calibration_samples": 9,
+    "cost_microusd": 0,
+    "family": "gpu-counts-8q-100",
+    "interval_method": null,
+    "interval_seconds": null,
+    "measured_seconds": 0.0128144,
+    "predicted_seconds": 0.008817225,
+    "status": "calibration_insufficient"
+   }
+  ],
+  "limitations": [
+   "This model predicts warm local job wall time, not provider queue or hardware latency.",
+   "Conformal marginal coverage requires exchangeability between calibration and holdout; family/time shift is reported and OOD queries are refused.",
+   "No calibrated hardware-fidelity claim is made."
+  ],
+  "probes": {
+   "clock_skew": {
+    "notes": "Clock skew: query time is earlier than the model fit time; refusing prediction.",
+    "seconds": null,
+    "status": "stale"
+   },
+   "ood": {
+    "interval_seconds": null,
+    "notes": "Query features are outside the training range; the prediction and interval are conservatively refused rather than extrapolated.",
+    "seconds": null,
+    "status": "out_of_distribution"
+   },
+   "unknown_method": {
+    "notes": "No measured local trace covers this backend/method; cost and time are unknown.",
+    "seconds": null,
+    "status": "unknown"
+   }
+  },
+  "report": {
+   "calibration_method": "split_conformal_absolute_residual",
+   "calibration_pools": [
+    {
+     "key": "*|aer-mps",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "*|aer-noise",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "*|cuda-statevector",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "*|optimized-statevector",
+     "quantile_seconds": 0.016163813989062546,
+     "samples": 93
+    },
+    {
+     "key": "*|stabilizer",
+     "quantile_seconds": 0.0004285458333295994,
+     "samples": 28
+    },
+    {
+     "key": "constant|local-aer-mps|aer-mps",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "constant|local-aer-noise|aer-noise",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "constant|local-gpu-statevector|cuda-statevector",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "constant|local-stabilizer|stabilizer",
+     "quantile_seconds": 0.00018305,
+     "samples": 28
+    },
+    {
+     "key": "constant|local-statevector|optimized-statevector",
+     "quantile_seconds": 0.0012602562499999942,
+     "samples": 93
+    },
+    {
+     "key": "local-aer-mps|aer-mps",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-aer-noise|aer-noise",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-gpu-statevector|cuda-statevector",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-stabilizer|stabilizer",
+     "quantile_seconds": 0.0004285458333295994,
+     "samples": 28
+    },
+    {
+     "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-statevector|optimized-statevector",
+     "quantile_seconds": 0.016163813989062546,
+     "samples": 93
+    },
+    {
+     "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-statevector|optimized-statevector|ghz-counts-16q-500",
+     "quantile_seconds": null,
+     "samples": 14
+    },
+    {
+     "key": "local-statevector|optimized-statevector|ghz-counts-20q-100",
+     "quantile_seconds": null,
+     "samples": 9
+    },
+    {
+     "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+     "quantile_seconds": null,
+     "samples": 14
+    }
+   ],
+   "fitted_unix": 1796048140,
+   "generated_by": "qrt-engine adaptive_cost",
+   "groups": [
+    {
+     "interval_coverage": 0.0,
+     "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+     "mean_absolute_error_seconds": 0.029621360937500008,
+     "median_absolute_percentage_error": 0.019840868175010407,
+     "samples": 16
+    },
+    {
+     "interval_coverage": 0.0,
+     "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+     "mean_absolute_error_seconds": 0.0261155890625,
+     "median_absolute_percentage_error": 0.021423089720612777,
+     "samples": 16
+    },
+    {
+     "interval_coverage": 0.0,
+     "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+     "mean_absolute_error_seconds": 0.0009178718750000001,
+     "median_absolute_percentage_error": 0.08078430005230612,
+     "samples": 16
+    },
+    {
+     "interval_coverage": 0.9583333333333334,
+     "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+     "mean_absolute_error_seconds": 8.397500000000001e-05,
+     "median_absolute_percentage_error": 0.22118414316395268,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+     "mean_absolute_error_seconds": 4.740138888888889e-05,
+     "median_absolute_percentage_error": 0.20180319821108628,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+     "mean_absolute_error_seconds": 5.8425694444444444e-05,
+     "median_absolute_percentage_error": 0.17796526318396708,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+     "mean_absolute_error_seconds": 4.1352083333333316e-05,
+     "median_absolute_percentage_error": 0.15275853025492667,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+     "mean_absolute_error_seconds": 1.5837499999999995e-05,
+     "median_absolute_percentage_error": 0.05750701009077942,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+     "mean_absolute_error_seconds": 7.537291666666667e-05,
+     "median_absolute_percentage_error": 0.1724890442460271,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-statevector|optimized-statevector|ghz-counts-16q-500",
+     "mean_absolute_error_seconds": 0.00025468020833333335,
+     "median_absolute_percentage_error": 0.09440937574044234,
+     "samples": 24
+    },
+    {
+     "interval_coverage": 0.75,
+     "key": "local-statevector|optimized-statevector|ghz-counts-20q-100",
+     "mean_absolute_error_seconds": 0.0009960765624999989,
+     "median_absolute_percentage_error": 0.02944815776273008,
+     "samples": 16
+    },
+    {
+     "interval_coverage": 1.0,
+     "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+     "mean_absolute_error_seconds": 4.695902777777778e-05,
+     "median_absolute_percentage_error": 0.2646089396271231,
+     "samples": 24
+    }
+   ],
+   "holdout": {
+    "coverage_wilson_lower": 0.9200068198603859,
+    "coverage_wilson_upper": 0.9936729148940739,
+    "interval_coverage": 0.9770114942528736,
+    "interval_samples": 87,
+    "mean_absolute_error_seconds": 0.0031990222415123493,
+    "median_absolute_percentage_error": 0.11759241372009371,
+    "refused_samples": 21,
+    "samples": 108,
+    "split": "holdout",
+    "unknown_samples": 0
+   },
+   "holdout_samples": 108,
+   "max_age_seconds": 2592000,
+   "model_version": "qrt-calibrated-adaptive-cost-v2-conformal",
+   "nominal_confidence": 0.95,
+   "non_actual_traces": 0,
+   "provenance": "Warm in-process QRT runtime job wall times on the local host. Planner cache enabled, same frozen request per family. No provider, cloud, paid resource or QPU was used. Local provider fee is explicit zero; electricity/equipment cost is excluded. GPU/Aer rows exist only when the local bridge executed.; fits=12; method_fits=10; cost_fits=12; calibration_pools=27; samples=512; fitted_unix=1796048140; max_age_seconds=2592000",
+   "schema_version": 1,
+   "train_samples": 256,
+   "unknown_policy": "Unknown cost/method is never zero. Provider prices are absent unless a measured trace explicitly carries them. Intervals are refused when independent calibration residuals are insufficient or the query is outside the training feature range.",
+   "validation": {
+    "coverage_wilson_lower": 0.9296356592312203,
+    "coverage_wilson_upper": 0.9915326856947302,
+    "interval_coverage": 0.9752066115702479,
+    "interval_samples": 121,
+    "mean_absolute_error_seconds": 0.003999297733671169,
+    "median_absolute_percentage_error": 0.11693784463600987,
+    "refused_samples": 27,
+    "samples": 148,
+    "split": "validation",
+    "unknown_samples": 0
+   },
+   "validation_samples": 148
+  },
+  "schema": "qrt-hr11-calibration/1",
+  "supported_methods": [
+   "*|aer-mps",
+   "*|aer-noise",
+   "*|cuda-statevector",
+   "*|optimized-statevector",
+   "*|stabilizer",
+   "local-aer-mps|aer-mps",
+   "local-aer-noise|aer-noise",
+   "local-gpu-statevector|cuda-statevector",
+   "local-stabilizer|stabilizer",
+   "local-statevector|optimized-statevector"
+  ],
+  "trace_counts": {
+   "calibration_validation": 148,
+   "holdout": 108,
+   "non_actual": 0,
+   "train": 256
+  },
+  "trace_path": "hr11_cost_traces.json",
+  "trace_set_sha256": "ef315a00470d8fa2397ddddad7560aa31dd9b217d5a423b6414382bcf975c594"
+ },
+ "generated_utc": "2026-11-30T14:16:12Z",
+ "limitations": [
+  "Warm in-process wall times on one uncontrolled Windows laptop; not provider queue or hardware latency.",
+  "Split-conformal marginal coverage assumes exchangeability between calibration and holdout rows; family/time shift is reported and OOD queries are refused.",
+  "Aer/GPU rows are actual local bridge executions only when present; provider fixture prices are synthetic/offline and never live data.",
+  "No claim of calibrated hardware fidelity or quantum advantage is made."
+ ],
+ "model": {
+  "calibration_method": "split_conformal_absolute_residual",
+  "calibration_pools": [
+   {
+    "key": "*|aer-mps",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "*|aer-noise",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "*|cuda-statevector",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "*|optimized-statevector",
+    "quantile_seconds": 0.016163813989062546,
+    "samples": 93
+   },
+   {
+    "key": "*|stabilizer",
+    "quantile_seconds": 0.0004285458333295994,
+    "samples": 28
+   },
+   {
+    "key": "constant|local-aer-mps|aer-mps",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "constant|local-aer-noise|aer-noise",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "constant|local-gpu-statevector|cuda-statevector",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "constant|local-stabilizer|stabilizer",
+    "quantile_seconds": 0.00018305,
+    "samples": 28
+   },
+   {
+    "key": "constant|local-statevector|optimized-statevector",
+    "quantile_seconds": 0.0012602562499999942,
+    "samples": 93
+   },
+   {
+    "key": "local-aer-mps|aer-mps",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-aer-noise|aer-noise",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-gpu-statevector|cuda-statevector",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-stabilizer|stabilizer",
+    "quantile_seconds": 0.0004285458333295994,
+    "samples": 28
+   },
+   {
+    "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-statevector|optimized-statevector",
+    "quantile_seconds": 0.016163813989062546,
+    "samples": 93
+   },
+   {
+    "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-statevector|optimized-statevector|ghz-counts-16q-500",
+    "quantile_seconds": null,
+    "samples": 14
+   },
+   {
+    "key": "local-statevector|optimized-statevector|ghz-counts-20q-100",
+    "quantile_seconds": null,
+    "samples": 9
+   },
+   {
+    "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+    "quantile_seconds": null,
+    "samples": 14
+   }
+  ],
+  "fitted_unix": 1796048140,
+  "generated_by": "qrt-engine adaptive_cost",
+  "groups": [
+   {
+    "interval_coverage": 0.0,
+    "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+    "mean_absolute_error_seconds": 0.029621360937500008,
+    "median_absolute_percentage_error": 0.019840868175010407,
+    "samples": 16
+   },
+   {
+    "interval_coverage": 0.0,
+    "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+    "mean_absolute_error_seconds": 0.0261155890625,
+    "median_absolute_percentage_error": 0.021423089720612777,
+    "samples": 16
+   },
+   {
+    "interval_coverage": 0.0,
+    "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+    "mean_absolute_error_seconds": 0.0009178718750000001,
+    "median_absolute_percentage_error": 0.08078430005230612,
+    "samples": 16
+   },
+   {
+    "interval_coverage": 0.9583333333333334,
+    "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+    "mean_absolute_error_seconds": 8.397500000000001e-05,
+    "median_absolute_percentage_error": 0.22118414316395268,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+    "mean_absolute_error_seconds": 4.740138888888889e-05,
+    "median_absolute_percentage_error": 0.20180319821108628,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+    "mean_absolute_error_seconds": 5.8425694444444444e-05,
+    "median_absolute_percentage_error": 0.17796526318396708,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+    "mean_absolute_error_seconds": 4.1352083333333316e-05,
+    "median_absolute_percentage_error": 0.15275853025492667,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+    "mean_absolute_error_seconds": 1.5837499999999995e-05,
+    "median_absolute_percentage_error": 0.05750701009077942,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+    "mean_absolute_error_seconds": 7.537291666666667e-05,
+    "median_absolute_percentage_error": 0.1724890442460271,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-statevector|optimized-statevector|ghz-counts-16q-500",
+    "mean_absolute_error_seconds": 0.00025468020833333335,
+    "median_absolute_percentage_error": 0.09440937574044234,
+    "samples": 24
+   },
+   {
+    "interval_coverage": 0.75,
+    "key": "local-statevector|optimized-statevector|ghz-counts-20q-100",
+    "mean_absolute_error_seconds": 0.0009960765624999989,
+    "median_absolute_percentage_error": 0.02944815776273008,
+    "samples": 16
+   },
+   {
+    "interval_coverage": 1.0,
+    "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+    "mean_absolute_error_seconds": 4.695902777777778e-05,
+    "median_absolute_percentage_error": 0.2646089396271231,
+    "samples": 24
+   }
+  ],
+  "holdout": {
+   "coverage_wilson_lower": 0.9200068198603859,
+   "coverage_wilson_upper": 0.9936729148940739,
+   "interval_coverage": 0.9770114942528736,
+   "interval_samples": 87,
+   "mean_absolute_error_seconds": 0.0031990222415123493,
+   "median_absolute_percentage_error": 0.11759241372009371,
+   "refused_samples": 21,
+   "samples": 108,
+   "split": "holdout",
+   "unknown_samples": 0
+  },
+  "holdout_samples": 108,
+  "max_age_seconds": 2592000,
+  "model_version": "qrt-calibrated-adaptive-cost-v2-conformal",
+  "nominal_confidence": 0.95,
+  "non_actual_traces": 0,
+  "provenance": "Warm in-process QRT runtime job wall times on the local host. Planner cache enabled, same frozen request per family. No provider, cloud, paid resource or QPU was used. Local provider fee is explicit zero; electricity/equipment cost is excluded. GPU/Aer rows exist only when the local bridge executed.; fits=12; method_fits=10; cost_fits=12; calibration_pools=27; samples=512; fitted_unix=1796048140; max_age_seconds=2592000",
+  "schema_version": 1,
+  "train_samples": 256,
+  "unknown_policy": "Unknown cost/method is never zero. Provider prices are absent unless a measured trace explicitly carries them. Intervals are refused when independent calibration residuals are insufficient or the query is outside the training feature range.",
+  "validation": {
+   "coverage_wilson_lower": 0.9296356592312203,
+   "coverage_wilson_upper": 0.9915326856947302,
+   "interval_coverage": 0.9752066115702479,
+   "interval_samples": 121,
+   "mean_absolute_error_seconds": 0.003999297733671169,
+   "median_absolute_percentage_error": 0.11693784463600987,
+   "refused_samples": 27,
+   "samples": 148,
+   "split": "validation",
+   "unknown_samples": 0
+  },
+  "validation_samples": 148
+ },
+ "negative_results": [
+  "The prior reviewed cost model reported validation coverage 0.818 and holdout 0.909 against nominal 0.95; both are retained as historical negative evidence.",
+  "Families with fewer than 19 independent calibration residuals (Aer/GPU in this run) refuse intervals instead of reporting an unreliable one."
+ ],
+ "ok": true,
+ "price_checks": {
+  "activation_minimum_applied": true,
+  "checked_variable": true,
+  "granularity_applied": true,
+  "larger_quote_checked": true,
+  "unknown_stays_unknown": true
+ },
+ "price_fixtures": {
+  "fixture": {
+   "calibration": {
+    "epoch": null,
+    "source": null,
+    "ttl_seconds": null,
+    "updated_unix": null
+   },
+   "concurrency": {
+    "max_concurrent_jobs": null,
+    "max_queue_depth": null
+   },
+   "connectivity": "full",
+   "cost": {
+    "fixed_microusd": 1000,
+    "minimum_microusd": 2000,
+    "per_shot_microusd": 3,
+    "quoted_unix": 100,
+    "shot_granularity": 100,
+    "source": "mock_price_not_a_real_charge"
+   },
+   "device_id": "mock-fixture",
+   "evidence_class": "synthetic_replay",
+   "gates": [
+    "id",
+    "x",
+    "y",
+    "z",
+    "h",
+    "s",
+    "sdg",
+    "t",
+    "tdg",
+    "rx",
+    "ry",
+    "rz",
+    "cx",
+    "cz",
+    "swap",
+    "cp"
+   ],
+   "id": "fixture-price",
+   "kind": "mock",
+   "live": false,
+   "max_memory_bytes": null,
+   "max_qubits": 8,
+   "max_shots": 10000,
+   "methods": [
+    "mock_state_vector"
+   ],
+   "precision": "f64",
+   "queue": {
+    "estimate_seconds": 0.5,
+    "known": true,
+    "source": "mock_virtual_clock"
+   },
+   "region": null,
+   "results": [
+    "counts"
+   ],
+   "schema_version": 1,
+   "snapshot_source": "mock_fixture",
+   "snapshot_ttl_seconds": 3600,
+   "snapshot_unix": 100,
+   "supports_conditionals": true,
+   "supports_mid_circuit": true,
+   "supports_reset": true,
+   "vendor": "qrt-test"
+  },
+  "quotes": [
+   {
+    "fresh": false,
+    "quote": {
+     "activation_microusd": 1000,
+     "billable_shots": 200,
+     "minimum_microusd": 2000,
+     "quoted_unix": 100,
+     "shot_granularity": 100,
+     "source": "mock_price_not_a_real_charge",
+     "total_microusd": 2000,
+     "variable_microusd": 600
+    },
+    "shots": 101
+   },
+   {
+    "fresh": false,
+    "quote": {
+     "activation_microusd": 1000,
+     "billable_shots": 1000,
+     "minimum_microusd": 2000,
+     "quoted_unix": 100,
+     "shot_granularity": 100,
+     "source": "mock_price_not_a_real_charge",
+     "total_microusd": 4000,
+     "variable_microusd": 3000
+    },
+    "shots": 1000
+   },
+   {
+    "fresh": false,
+    "quote": {
+     "activation_microusd": 1000,
+     "billable_shots": 0,
+     "minimum_microusd": 2000,
+     "quoted_unix": 100,
+     "shot_granularity": 100,
+     "source": "mock_price_not_a_real_charge",
+     "total_microusd": 2000,
+     "variable_microusd": 0
+    },
+    "shots": 0
+   }
+  ],
+  "unknown": {
+   "note": "unknown per-shot component must stay unknown, never zero",
+   "quote": null
+  }
+ },
+ "profile_evidence_classes": [
+  "measured_local"
+ ],
+ "schema": "qrt-hr11-calibration/2",
+ "source": {
+  "git_head": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+  "model_version": "qrt-calibrated-adaptive-cost-v2-conformal",
+  "trace_set_sha256": "ef315a00470d8fa2397ddddad7560aa31dd9b217d5a423b6414382bcf975c594",
+  "tree_dirty": true
+ },
+ "trace_counts": {
+  "calibration_validation": 148,
+  "holdout": 108,
+  "non_actual": 0,
+  "train": 256
+ },
+ "unit_tests": {
+  "adaptive_cost": {
+   "exit_code": 0,
+   "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n",
+   "stdout_sha256": "8b69a8f960b63648e82a87c77a1e69ab454bbb76b1a1de59f18eff374b22cdc3"
+  },
+  "backend_profiles": {
+   "exit_code": 0,
+   "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n",
+   "stdout_sha256": "8d41ca6738c8108c18e7cfcc263d8f9059b124c693ec6fddfce7e109779f8cdc"
+  },
+  "capabilities": {
+   "exit_code": 0,
+   "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n",
+   "stdout_sha256": "00ec4b6b88da1a5d9b8c4dc9fd72fabb7d88d5803b27a167cfb01d7e0da5ba8d"
+  }
+ },
+ "workloads": [
+  {
+   "backend": "local-statevector",
+   "family": "bell-counts-2q-1000",
+   "max_seconds": 0.0004826,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0001809,
+   "p50_seconds": 0.0002256,
+   "samples": 48
+  },
+  {
+   "backend": "local-statevector",
+   "family": "ghz-counts-8q-500",
+   "max_seconds": 0.00036,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0001747,
+   "p50_seconds": 0.0002104,
+   "samples": 48
+  },
+  {
+   "backend": "local-statevector",
+   "family": "ghz-counts-12q-500",
+   "max_seconds": 0.0006084,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0003127,
+   "p50_seconds": 0.0003877,
+   "samples": 48
+  },
+  {
+   "backend": "local-statevector",
+   "family": "ghz-counts-16q-500",
+   "max_seconds": 0.0038877,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0022,
+   "p50_seconds": 0.0025123,
+   "samples": 48
+  },
+  {
+   "backend": "local-statevector",
+   "family": "ghz-counts-20q-100",
+   "max_seconds": 0.0343384,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0241385,
+   "p50_seconds": 0.0277638,
+   "samples": 32
+  },
+  {
+   "backend": "local-stabilizer",
+   "family": "stabilizer-ghz-16q-10",
+   "max_seconds": 0.0004142,
+   "method": "stabilizer",
+   "min_seconds": 0.0001675,
+   "p50_seconds": 0.0002431,
+   "samples": 48
+  },
+  {
+   "backend": "local-stabilizer",
+   "family": "stabilizer-ghz-32q-10",
+   "max_seconds": 0.000406,
+   "method": "stabilizer",
+   "min_seconds": 0.0002087,
+   "p50_seconds": 0.000269,
+   "samples": 48
+  },
+  {
+   "backend": "local-statevector",
+   "family": "estimate-exact-bell-zz",
+   "max_seconds": 0.0002085,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0001275,
+   "p50_seconds": 0.0001356,
+   "samples": 48
+  },
+  {
+   "backend": "local-statevector",
+   "family": "estimate-adaptive-bell-zz-512",
+   "max_seconds": 0.0003586,
+   "method": "optimized-statevector",
+   "min_seconds": 0.0001333,
+   "p50_seconds": 0.0001589,
+   "samples": 48
+  },
+  {
+   "backend": "local-aer-noise",
+   "family": "noise-bell-2q-100",
+   "max_seconds": 1.3920524,
+   "method": "aer-noise",
+   "min_seconds": 1.2886179,
+   "p50_seconds": 1.3456297,
+   "samples": 32
+  },
+  {
+   "backend": "local-aer-mps",
+   "family": "mps-ghz-4q-100",
+   "max_seconds": 1.4343338,
+   "method": "aer-mps",
+   "min_seconds": 1.2857676,
+   "p50_seconds": 1.3490243,
+   "samples": 32
+  },
+  {
+   "backend": "local-gpu-statevector",
+   "family": "gpu-counts-8q-100",
+   "max_seconds": 0.0128144,
+   "method": "cuda-statevector",
+   "min_seconds": 0.0069543,
+   "p50_seconds": 0.008673,
+   "samples": 32
+  }
+ ]
+}

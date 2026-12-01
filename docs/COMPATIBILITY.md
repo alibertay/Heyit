@@ -9,7 +9,8 @@
 | Python | 3.13.1 for SDK tests; package declares >=3.9 |
 | SQLite | bundled via `rusqlite`/`libsqlite3-sys` |
 | CPU | 16 logical processors, 32 GiB class host (recorded in harness evidence) |
-| GPU/QPU | not verified; no live authorization |
+| GPU | actual local RTX 4060 CuPy/CUDA verified in this host evidence |
+| Live QPU | not verified; no live authorization (Q19/Q20 exempt) |
 
 Linux/macOS are supported in principle by the Rust code but were not executed in
 this environment. The assembly hot loop is x86-64 specific and falls back to
@@ -70,8 +71,8 @@ implemented and gated.
 | Feature discovery | `qrt-features/1` | CLI `features`, HTTP `/v1/features`, SDK `Runtime.features()` |
 | Version report | `qrt-version/1` | API `1.0.0`, IR `1` |
 | Plan response | documented in `docs/spec/schemas/qrt-plan.schema.json` | Stable hashes and explanations |
-| Python SDK | `qrt>=0.1.0` package, `py.typed` + `.pyi` | Additive `plan`, `submit`, `wait_job`, `job`, `jobs`, `cancel`, `features`, `version` |
-| Policy file | `ExecutionPolicy` JSON | `min_time`/`min_cost`; CLI also accepts hyphen forms |
+| Python SDK | `qrt>=0.1.0` package, `py.typed` + `.pyi` | Additive `plan`, `plan_split`, `run_split`, `submit`, `wait_job`, `job`, `qea`, `jobs`, `cancel`, `features`, `version`, provider offline/reconcile/result/cancel/attempt |
+| Policy file | `ExecutionPolicy` JSON schema `2` | Objectives `balanced`, `max-performance`, `min-cost`, `max-accuracy`, `custom`; legacy `min_time`/`min-cost` accepted |
 | Auth config | `schema_version: 1` | SHA-256 token digests only; replay window and tenant quotas |
 | Durable store | SQLite schema `1` | Existing v0.1.0 store opens directly |
 

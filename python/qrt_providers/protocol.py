@@ -32,6 +32,8 @@ COMMANDS = (
     "run-offline",
     "submit",
     "reconcile",
+    "result",
+    "cancel",
 )
 GATE_ARITY = {
     "id": 1,
@@ -366,7 +368,7 @@ def _validate_authorization(value: Any, path: str) -> None:
         value,
         path,
         ("armed", "owner", "allow_live", "device_allowlist", "max_cost_microusd"),
-        ("region",),
+        ("region", "s3_bucket", "s3_prefix"),
     )
     if _check_bool(value["armed"], f"{path}.armed") is not True:
         _fail(f"{path}.armed", "must be true to arm live access")
@@ -381,6 +383,7 @@ def _validate_authorization(value: Any, path: str) -> None:
         _check_matching(device, f"{path}.device_allowlist[{index}]", _SAFE_ARN, "device id/ARN")
     if "region" in value:
         _check_matching(value["region"], f"{path}.region", _SAFE_REGION, "region")
+    _validate_s3(value, path)
 
 
 def _validate_device(value: Any, path: str) -> None:
@@ -478,7 +481,7 @@ def validate_request(document: Any) -> dict[str, Any]:
             _fail("$.state_dir", "must not contain parent-directory segments")
     _validate_attempt(request.get("attempt"), "$.attempt")
     _validate_provider_options(request.get("provider_options"), "$.provider_options")
-    circuit_commands = {"plan", "run-offline", "submit"}
+    circuit_commands = {"plan", "run-offline", "submit", "result"}
     if request["command"] in circuit_commands and request.get("circuit") is None:
         _fail("$.circuit", "is required for this command")
     return request

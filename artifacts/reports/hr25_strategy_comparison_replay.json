@@ -1,0 +1,96 @@
+{
+  "comparison": {
+    "calibration_scenarios": 12,
+    "holdout_scenarios": 12,
+    "notes": [
+      "The learner only ranks the caller-provided eligible arms; it cannot override constraints, authorization, admission or budget.",
+      "The adaptive row is trained on train/calibration scenarios and evaluated once on the holdout; no holdout outcome selects a parameter.",
+      "Labelled expected rewards are replay evidence, not executed provider or QPU observations."
+    ],
+    "protocol_version": "qrt-adaptive-research/1",
+    "schema_version": 1,
+    "strategies": [
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.049999999999999996,
+        "mean_regret": 0.5,
+        "mean_reward": 0.29999999999999993,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "adaptive",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.049999999999999996,
+        "mean_regret": 0.5,
+        "mean_reward": 0.29999999999999993,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "cost_heuristic",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.049999999999999996,
+        "mean_regret": 0.5,
+        "mean_reward": 0.29999999999999993,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "pareto",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 4.333333333333333,
+        "mean_latency_seconds": 0.01833333333333333,
+        "mean_regret": 0.6166666666666667,
+        "mean_reward": 0.18333333333333332,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "split",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 5.0,
+        "mean_latency_seconds": 0.019999999999999997,
+        "mean_regret": 0.6,
+        "mean_reward": 0.19999999999999998,
+        "promotion": "BASELINE_RETAINED",
+        "scenarios": 12,
+        "strategy": "static_best",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 10.0,
+        "mean_latency_seconds": 0.009999999999999998,
+        "mean_regret": 0.0,
+        "mean_reward": 0.7999999999999999,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "time_heuristic",
+        "target_attainment": 1.0
+      }
+    ],
+    "train_scenarios": 36
+  },
+  "drift_scenarios": 12,
+  "evidence": "frozen_labelled_replay",
+  "families": [
+    "bell",
+    "qaoa",
+    "sweep",
+    "unseen-drift",
+    "vqe"
+  ],
+  "notes": [
+    "Replay rewards are labelled synthetic evidence and are not provider or QPU observations.",
+    "No holdout outcome selected a strategy parameter."
+  ],
+  "schema": "qrt-research/hr25-strategy-comparison/1"
+}

@@ -1,6 +1,8 @@
-# QRT Quickstart
+# Heyit Quickstart
 
-QRT is a local-first quantum runtime. The default path is local CPU simulation
+Heyit - Smart Quantum Runtime - is a provider-neutral, local-first runtime. It
+unifies local CPU/GPU/simulator execution with explicitly authorized cloud and
+hardware providers, with Smart Quantum Routing as the primary differentiator. The default path is local CPU simulation
 with a zero provider-spend cap; it does not contact a provider, read credentials
 or require an account.
 

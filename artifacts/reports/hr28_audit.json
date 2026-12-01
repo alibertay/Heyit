@@ -1,0 +1,177 @@
+{
+  "schema": "qrt-hr28-audit/1",
+  "status": "PASS",
+  "problems": [],
+  "checks": {
+    "cargo_packages": 135,
+    "cargo_lock_sha256": "3f0c7f3c4c83115546a275e38c9ddaa015e0b83f189461507b394e93ceb52ccb",
+    "requirements_tools_lock_sha256": "c0efa0651282bfd82f8407d83b0f6662d1465b0d313c5b2cbd9cbaca53f2c1a0",
+    "sbom": {
+      "path": "artifacts/reports/sbom.cdx.json",
+      "sha256": "36b5ee8625f5371434f9e2a73610cac833a4487d660791747949e08618201616",
+      "components": 205,
+      "cargo_components": 135,
+      "python_components": 70,
+      "license_findings": {
+        "unknown_license_metadata": 70,
+        "disallowed": []
+      }
+    },
+    "advisories": {
+      "exit_code": 0,
+      "source": "OSV",
+      "network_used": true,
+      "components_checked": 205,
+      "high_critical": [],
+      "moderate_or_unknown": [
+        {
+          "id": "RUSTSEC-2026-0459",
+          "modified": "2026-11-17T13:41:05.770775Z",
+          "package": "libsqlite3-sys",
+          "version": "0.30.1",
+          "ecosystem": "crates.io",
+          "severity": "UNKNOWN",
+          "summary": "`libsqlite3-sys` via C SQLite CVE-2026-119375",
+          "aliases": [
+            "BIT-sqlite-2026-119375",
+            "CVE-2026-119375",
+            "GHSA-72w2-rjgg-q729",
+            "RUSTSEC-2026-0502"
+          ],
+          "withdrawn": null
+        },
+        {
+          "id": "RUSTSEC-2025-0134",
+          "modified": "2025-12-05T19:07:59.622592Z",
+          "package": "rustls-pemfile",
+          "version": "1.0.4",
+          "ecosystem": "crates.io",
+          "severity": "UNKNOWN",
+          "summary": "rustls-pemfile is unmaintained",
+          "aliases": [],
+          "withdrawn": null
+        },
+        {
+          "id": "GHSA-r6v5-fh4h-64xc",
+          "modified": "2026-09-10T03:50:35.583241Z",
+          "package": "time",
+          "version": "0.3.39",
+          "ecosystem": "crates.io",
+          "severity": "MODERATE",
+          "summary": "time vulnerable to stack exhaustion Denial of Service attack",
+          "aliases": [
+            "CVE-2026-25727",
+            "RUSTSEC-2026-0009"
+          ],
+          "withdrawn": null
+        },
+        {
+          "id": "RUSTSEC-2026-0009",
+          "modified": "2026-02-06T09:17:04.230802Z",
+          "package": "time",
+          "version": "0.3.39",
+          "ecosystem": "crates.io",
+          "severity": "UNKNOWN",
+          "summary": "Denial of Service via Stack Exhaustion",
+          "aliases": [
+            "CVE-2026-25727",
+            "GHSA-r6v5-fh4h-64xc"
+          ],
+          "withdrawn": null
+        }
+      ],
+      "limitation": null
+    },
+    "unsafe": {
+      "occurrences": [
+        {
+          "file": "crates/qrt-sim/src/asm_kernel.rs",
+          "line": 23,
+          "text": "unsafe extern \"C\" {"
+        },
+        {
+          "file": "crates/qrt-sim/src/asm_kernel.rs",
+          "line": 183,
+          "text": "unsafe {"
+        },
+        {
+          "file": "crates/qrt-sim/src/complex.rs",
+          "line": 135,
+          "text": "let raw = unsafe { std::slice::from_raw_parts(pair.as_ptr() as *const f64, 4) };"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 349,
+          "text": "unsafe fn apply_1q_avx2_block("
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 368,
+          "text": "unsafe fn cmul(m: (__m256d, __m256d), x: __m256d) -> __m256d {"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 408,
+          "text": "unsafe fn apply_1q_sse2_block("
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 416,
+          "text": "unsafe fn cmul(m_re: __m128d, m_im: __m128d, sign_mask: __m128d, x: __m128d) -> __m128d {"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 503,
+          "text": "unsafe { apply_1q_sse2_block(data, stride, matrix, cancel) }"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 517,
+          "text": "unsafe { apply_1q_avx2_block(data, stride, matrix, cancel) }"
+        }
+      ],
+      "files": [
+        "crates/qrt-sim/src/asm_kernel.rs",
+        "crates/qrt-sim/src/complex.rs",
+        "crates/qrt-sim/src/statevector.rs"
+      ],
+      "unexpected": [],
+      "allowlist": [
+        "crates/qrt-sim/src/asm_kernel.rs",
+        "crates/qrt-sim/src/complex.rs",
+        "crates/qrt-sim/src/statevector.rs"
+      ],
+      "review": "Reviewed: SIMD AVX2/SSE2 blocks use checked strides/masks with scalar differential tests; the x86-64 assembly leaf function documents its pointer/stride contract and is parity-tested; the test-only C64 unsafe slice is layout-asserted. No new FFI is introduced by E01/E02."
+    },
+    "secret_scan": {
+      "hits": [],
+      "clean": true
+    },
+    "owner_assembly": {
+      "path": "crates/qrt-sim/src/asm_kernel.rs",
+      "sha256": "e8bedcb4f7f37bdb3fe636cd9ab64e4149984a550753639b7a058179b4ea5ef0",
+      "bytes": 7793,
+      "preserved": true
+    },
+    "gitignore": {
+      "missing": []
+    }
+  },
+  "source": {
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "cargo_lock_sha256": "3f0c7f3c4c83115546a275e38c9ddaa015e0b83f189461507b394e93ceb52ccb"
+  },
+  "limitations": [
+    "Windows host: ASAN/UBSAN, libFuzzer/cargo-fuzz and Miri are unavailable in the pinned Rust 1.85 toolchain; bounded deterministic fuzzing and sanitizer-free differential tests are used instead.",
+    "Dependency advisories were queried from the read-only OSV API without credentials; provider/QPU/cloud execution was not used.",
+    "The time 0.3.39 moderate advisory and libsqlite3-sys bundled-SQLite advisory remain accepted limitations on the pinned toolchain; see docs/reports/SECURITY_AUDIT_V2.md and the advisory evidence.",
+    "rustls-pemfile 1.0.4 is unmaintained without a known vulnerability in this operator-PEM-only usage."
+  ],
+  "provider_network_used": false,
+  "live_provider_calls": false,
+  "credentials_read": false,
+  "secrets_printed": false,
+  "duration_seconds": 15.65,
+  "generated_utc": "2026-11-30T21:53:09Z"
+}

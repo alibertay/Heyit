@@ -14,12 +14,17 @@ use qrt_core::{
     CancelToken, Circuit, ErrorKind, ExecutionOutcome, JobId, Limits, Result, RuntimeError,
 };
 
+use crate::admission::{ProviderReconcileReport, ReconcileContext};
 use crate::analyze::{analyze, Analysis};
 use crate::backend::{Backend, ExecuteContext, Registry};
-use crate::compiler::{optimize, Compiled};
+use crate::compiler::Compiled;
 use crate::lifecycle::{JobRecord, JobState, NewJob};
-use crate::planner::{ExecutionPlan, Planner};
-use crate::request::{BackendSelection, ExecutionRequest};
+use crate::planner::{ExecutionPlan, PlanProfile, Planner, PlannerCacheStats};
+use crate::request::{AllocationPolicy, BackendSelection, DesiredResult, ExecutionRequest};
+use crate::split::{
+    execute_split, plan_whole_shot_split, target_from_capabilities, CompiledLayout,
+    ParentSplitPlan, SplitExecution, SplitPlanInput,
+};
 use crate::store::Store;
 use crate::time::{now_unix, Clock, SystemClock};
 
@@ -74,12 +79,33 @@ pub struct QrtRuntime {
     store: Option<Arc<Store>>,
     clock: Arc<dyn Clock>,
     recovered_unknown: u64,
+    owner_id: String,
+}
+
+fn runtime_owner_id() -> String {
+    format!(
+        "qrt-{}-{}",
+        std::process::id(),
+        JobId::generate().as_str().trim_start_matches("job-")
+    )
+}
+
+fn runtime_registry(limits: &Limits, now: u64) -> Result<Registry> {
+    match crate::providers::configured_registry(limits, now, None) {
+        Ok(with) => Ok(with.registry),
+        Err(error)
+            if error.details.get("provider_code").map(String::as_str) == Some("NOT_CONFIGURED") =>
+        {
+            Registry::local_v2(limits, now)
+        }
+        Err(error) => Err(error),
+    }
 }
 
 impl QrtRuntime {
     pub fn new(limits: Limits) -> Result<Self> {
         let now = now_unix();
-        let registry = Registry::local_v2(&limits, now)?;
+        let registry = runtime_registry(&limits, now)?;
         Ok(Self {
             planner: Planner::new(limits),
             limits,
@@ -87,12 +113,13 @@ impl QrtRuntime {
             store: None,
             clock: Arc::new(SystemClock),
             recovered_unknown: 0,
+            owner_id: runtime_owner_id(),
         })
     }
 
     pub fn with_store(limits: Limits, path: &Path) -> Result<Self> {
         let now = now_unix();
-        let registry = Registry::local_v2(&limits, now)?;
+        let registry = runtime_registry(&limits, now)?;
         let store = Arc::new(Store::open(path)?);
         let recovery = store.recover()?;
         Ok(Self {
@@ -102,6 +129,7 @@ impl QrtRuntime {
             store: Some(store),
             clock: Arc::new(SystemClock),
             recovered_unknown: recovery.unknown_after_restart,
+            owner_id: runtime_owner_id(),
         })
     }
 
@@ -118,6 +146,7 @@ impl QrtRuntime {
             store,
             clock,
             recovered_unknown: 0,
+            owner_id: runtime_owner_id(),
         }
     }
 
@@ -153,6 +182,13 @@ impl QrtRuntime {
         let circuit = qrt_core::qasm::parse_qasm_with_limits(source, &self.limits)?;
         let analysis = self.analyze(&circuit)?;
         Ok((circuit, analysis))
+    }
+
+    /// Typed backend profiles with actual availability, price quote, snapshot
+    /// freshness, calibration metadata and evidence class. This is planning
+    /// evidence, never authorization or admission.
+    pub fn backend_profiles(&self, shots: u64) -> Vec<crate::capabilities::BackendProfile> {
+        self.registry.backend_profiles(shots, self.clock.now_unix())
     }
 
     pub fn backends(&self) -> Vec<BackendInfo> {
@@ -194,12 +230,23 @@ impl QrtRuntime {
     }
 
     /// Resolve the seed, bind parameters, plan and compile without creating a job
-    /// or performing any side effect.
+    /// or performing any side effect. The compiled artifact comes from the same
+    /// planner evaluation instead of being compiled a second time.
     pub fn prepare_job(
         &self,
         circuit: &Circuit,
         request: &ExecutionRequest,
     ) -> Result<PreparedJob> {
+        Ok(self.prepare_job_profiled(circuit, request)?.0)
+    }
+
+    /// Prepare a job and return the planner stage profile. The profile does not
+    /// alter the plan or its hash.
+    pub fn prepare_job_profiled(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+    ) -> Result<(PreparedJob, PlanProfile)> {
         circuit.validate(&self.limits)?;
         request.validate(&self.limits)?;
         let bound = circuit.bind(&request.bindings)?;
@@ -209,21 +256,153 @@ impl QrtRuntime {
             request.seed = Some(generate_seed());
         }
         let now = self.clock.now_unix();
-        let plan = self.planner.plan(&self.registry, &bound, &request, now)?;
-        let compiled = optimize(&bound, &self.limits)?;
+        let (plan, compiled, mut profile) =
+            self.planner
+                .plan_detailed(&self.registry, &bound, &request, now)?;
+        let plan_hash_started = std::time::Instant::now();
         let plan_hash = plan.hash()?;
-        Ok(PreparedJob {
-            original: circuit.clone(),
-            bound,
-            compiled,
-            request,
-            plan,
-            plan_hash,
+        profile.counters.plan_hashes = profile.counters.plan_hashes.saturating_add(1);
+        let elapsed = u64::try_from(plan_hash_started.elapsed().as_nanos()).unwrap_or(u64::MAX);
+        profile.stages.assembly_and_hash_nanos = profile
+            .stages
+            .assembly_and_hash_nanos
+            .saturating_add(elapsed);
+        profile.stages.total_nanos = profile.stages.total_nanos.saturating_add(elapsed);
+        Ok((
+            PreparedJob {
+                original: circuit.clone(),
+                bound,
+                compiled,
+                request,
+                plan,
+                plan_hash,
+            },
+            profile,
+        ))
+    }
+
+    /// Pure planning without compiling a second artifact or serializing a plan
+    /// hash. No job, reservation or provider call is created.
+    pub fn plan(&self, circuit: &Circuit, request: &ExecutionRequest) -> Result<ExecutionPlan> {
+        circuit.validate(&self.limits)?;
+        request.validate(&self.limits)?;
+        let bound = circuit.bind(&request.bindings)?;
+        bound.validate(&self.limits)?;
+        let mut request = request.clone();
+        if request.seed.is_none() {
+            request.seed = Some(generate_seed());
+        }
+        let now = self.clock.now_unix();
+        self.planner.plan(&self.registry, &bound, &request, now)
+    }
+
+    /// Build a versioned whole-shot parent/child plan. The target backend is
+    /// selected by the same router used for single-backend execution, then each
+    /// child receives an exact shot budget and deterministic distinct seed.
+    pub fn plan_split(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+        child_shots: &[u64],
+    ) -> Result<ParentSplitPlan> {
+        circuit.validate(&self.limits)?;
+        request.validate(&self.limits)?;
+        if matches!(request.policy.allocation, AllocationPolicy::Single) {
+            return Err(RuntimeError::invalid(
+                "split planning requires allocation split or noise_aware_split",
+            ));
+        }
+        let bound = circuit.bind(&request.bindings)?;
+        bound.validate(&self.limits)?;
+        let mut request = request.clone();
+        if request.seed.is_none() {
+            request.seed = Some(generate_seed());
+        }
+        let seed = request
+            .seed
+            .ok_or_else(|| RuntimeError::internal("split seed was not resolved"))?;
+        let probe_shots = child_shots
+            .iter()
+            .copied()
+            .max()
+            .ok_or_else(|| RuntimeError::invalid("split plan requires child shot budgets"))?;
+        let mut probe = request.clone();
+        probe.desired = DesiredResult::Counts { shots: probe_shots };
+        probe.policy.allocation = AllocationPolicy::Single;
+        let now = self.clock.now_unix();
+        let (selected, compiled, _) =
+            self.planner
+                .plan_detailed(&self.registry, &bound, &probe, now)?;
+        let caps = self
+            .registry
+            .get(&selected.backend)
+            .map(|backend| backend.capabilities().clone())
+            .ok_or_else(|| RuntimeError::internal("selected split backend disappeared"))?;
+        if !caps.supports_result("counts") {
+            return Err(RuntimeError::unsupported(
+                "selected split target does not support counts",
+            ));
+        }
+        let target = target_from_capabilities(&caps);
+        let layout = CompiledLayout {
+            compiled_hash: qrt_core::hash_circuit(&compiled.circuit),
+            qubit_map: (0..bound.qubits).collect(),
+            clbit_map: (0..bound.clbits).collect(),
+            output_bit_order: qrt_core::BIT_ORDER.to_string(),
+            measurement_basis: "z".to_string(),
+        };
+        let replayable = matches!(caps.kind, qrt_core::BackendKind::Simulator);
+        plan_whole_shot_split(SplitPlanInput {
+            circuit: &bound,
+            request: &request,
+            target,
+            layout,
+            child_shots: child_shots.to_vec(),
+            seed,
+            now_unix: now,
+            replayable,
         })
     }
 
-    pub fn plan(&self, circuit: &Circuit, request: &ExecutionRequest) -> Result<ExecutionPlan> {
-        Ok(self.prepare_job(circuit, request)?.plan)
+    /// Plan and execute a whole-shot split through the common runtime. Every
+    /// child is an independent full-circuit job; results are pooled only after
+    /// identity, mapping, seed and shot verification.
+    pub fn run_split(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+        child_shots: &[u64],
+    ) -> Result<SplitExecution> {
+        let plan = self.plan_split(circuit, request, child_shots)?;
+        let bound = circuit.bind(&request.bindings)?;
+        let mut base = request.clone();
+        if base.seed.is_none() {
+            base.seed = Some(plan.parent_seed);
+        }
+        execute_split(self, &bound, &plan, &base, &CancelToken::new())
+    }
+
+    /// Execute an already prepared plan after the same revalidation used by
+    /// `run`. This is the in-process benchmark/embedding path; it does not create
+    /// a durable job or grant any provider authorization.
+    pub fn run_prepared(
+        &self,
+        prepared: &PreparedJob,
+        cancel: CancelToken,
+    ) -> Result<ExecutionOutcome> {
+        self.execute_direct(prepared, cancel)
+    }
+
+    pub fn planner_cache_stats(&self) -> PlannerCacheStats {
+        self.planner.cache_stats()
+    }
+
+    pub fn set_planner_cache_enabled(&self, enabled: bool) {
+        self.planner.set_cache_enabled(enabled);
+    }
+
+    pub fn clear_planner_cache(&self) {
+        self.planner.clear_cache();
     }
 
     /// Create a durable job record for a prepared plan and enqueue it. This is
@@ -256,7 +435,46 @@ impl QrtRuntime {
             prepared.plan.reservation.cost_microusd,
             now,
         )?;
+        let _ = store.save_plan_snapshot(id.as_str(), &prepared.plan, now);
         Ok(id)
+    }
+
+    pub fn job_plan_snapshot(&self, job_id: &str) -> Result<Option<ExecutionPlan>> {
+        self.store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("no durable store configured"))?
+            .load_plan_snapshot(job_id)
+    }
+
+    /// Build a QEA record for a durable job from its lifecycle ledger, stored
+    /// plan snapshot, provider attempt and budget entry. Unknown/partial fields
+    /// stay explicit. Tenant identity is required for the observation contract.
+    pub fn qea_job(&self, job_id: &str, tenant: &str) -> Result<crate::qea::QeaRecord> {
+        let store = self
+            .store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("QEA requires the durable job ledger"))?;
+        let record = store.get_job(job_id)?;
+        let plan = store.load_plan_snapshot(job_id)?;
+        let budget = store.provider_budget_entry(job_id)?;
+        let attempt = store.load_provider_attempt_by_job(job_id)?;
+        crate::qea::build_qea(crate::qea::QeaInput {
+            job: &record,
+            tenant,
+            plan: plan.as_ref(),
+            budget: budget.as_ref(),
+            attempt: attempt.as_ref(),
+        })
+    }
+
+    /// Build per-child QEA records for a split execution. This is an observation
+    /// surface, not a second execution path.
+    pub fn qea_split(
+        &self,
+        execution: &crate::split::SplitExecution,
+        tenant: &str,
+    ) -> Result<Vec<crate::qea::QeaRecord>> {
+        crate::qea::build_split_child_qea(execution, tenant, self.clock.now_unix())
     }
 
     pub fn enqueue_job(&self, id: &JobId) -> Result<()> {
@@ -304,6 +522,29 @@ impl QrtRuntime {
         );
         store.begin_attempt(job_id.as_str(), &attempt_id, None, self.clock.now_unix())?;
         store.mark_running(job_id.as_str(), self.clock.now_unix())?;
+        store.acquire_job_lease(
+            job_id.as_str(),
+            &self.owner_id,
+            self.clock.now_unix().saturating_add(30),
+        )?;
+
+        let provider_data = match crate::providers::execution_data_for_request(
+            &prepared.request,
+            &prepared.plan.request_fingerprint,
+            self.store.clone(),
+            Some(job_id.as_str()),
+        ) {
+            Ok(data) => data,
+            Err(error) => {
+                let _ = store.commit_failure(
+                    job_id.as_str(),
+                    &attempt_id,
+                    &error,
+                    self.clock.now_unix(),
+                );
+                return Err(error);
+            }
+        };
 
         let now = self.clock.now_unix();
         if let Err(e) = self.planner.revalidate(
@@ -333,6 +574,7 @@ impl QrtRuntime {
             deadline_unix: deadline,
             cancel: cancel.clone(),
             clock: self.clock.clone(),
+            provider: provider_data,
         };
         let backend = self.registry.get(&prepared.plan.backend).ok_or_else(|| {
             RuntimeError::backend_unavailable("planned backend is not registered")
@@ -379,7 +621,13 @@ impl QrtRuntime {
                     &error,
                     self.clock.now_unix(),
                 );
-                match backend.reconcile(&attempt_id) {
+                let persisted = store.load_provider_attempt(&attempt_id).ok().flatten();
+                let reconcile_context = ReconcileContext {
+                    store: Some(store.clone()),
+                    provider_attempt: persisted,
+                    budget_cap_microusd: 0,
+                };
+                match backend.reconcile(&attempt_id, &reconcile_context) {
                     Ok(Some(mut outcome)) => {
                         normalize_provenance(&mut outcome, prepared)?;
                         store.reconcile(
@@ -418,6 +666,12 @@ impl QrtRuntime {
         prepared: &PreparedJob,
         external_cancel: CancelToken,
     ) -> Result<ExecutionOutcome> {
+        let provider_data = crate::providers::execution_data_for_request(
+            &prepared.request,
+            &prepared.plan.request_fingerprint,
+            self.store.clone(),
+            None,
+        )?;
         let now = self.clock.now_unix();
         self.planner.revalidate(
             &prepared.plan,
@@ -444,6 +698,7 @@ impl QrtRuntime {
             deadline_unix: deadline,
             cancel: external_cancel.clone(),
             clock: self.clock.clone(),
+            provider: provider_data,
         };
         let backend = self.registry.get(&prepared.plan.backend).ok_or_else(|| {
             RuntimeError::backend_unavailable("planned backend is not registered")
@@ -486,15 +741,27 @@ impl QrtRuntime {
                 let result = backend.execute(circuit, request, ctx);
                 let _ = tx.send(result);
             });
+            let mut last_lease_renew = self.clock.now_unix();
             loop {
                 match rx.recv_timeout(Duration::from_millis(20)) {
                     Ok(result) => return result,
                     Err(RecvTimeoutError::Timeout) => {
+                        let now = self.clock.now_unix();
+                        if let (Some(job_id), Some(store)) = (job_id, self.store.as_ref()) {
+                            if now >= last_lease_renew.saturating_add(5) {
+                                let _ = store.renew_job_lease(
+                                    job_id.as_str(),
+                                    &self.owner_id,
+                                    now.saturating_add(30),
+                                );
+                                last_lease_renew = now;
+                            }
+                        }
                         if cancel.is_cancelled() {
                             continue;
                         }
                         if let Some(deadline) = deadline {
-                            if self.clock.now_unix() >= deadline {
+                            if now >= deadline {
                                 *timed_out = true;
                                 cancel.cancel();
                             }
@@ -535,6 +802,203 @@ impl QrtRuntime {
                 recovered_from_unknown: false,
             })
         }
+    }
+
+    /// Common reconciliation path for a durable job with provider evidence.
+    /// Never resubmits. Late results after a terminal local timeout/cancel are
+    /// recorded as operator-visible incidents without overwriting the local
+    /// result; unknown submissions remain unresolved rather than failed.
+    pub fn reconcile_job(&self, job_id: &str) -> Result<ProviderReconcileReport> {
+        let store = self.store.as_ref().ok_or_else(|| {
+            RuntimeError::storage("provider reconciliation requires the durable store")
+        })?;
+        let record = store.get_job(job_id)?;
+        let attempt = match store.load_provider_attempt_by_job(job_id)? {
+            Some(attempt) => attempt,
+            None => {
+                let mut report = ProviderReconcileReport::new("NOT_PROVIDER_JOB");
+                report.job_id = Some(job_id.to_string());
+                report.notes.push(
+                    "no durable provider attempt is associated with this job; nothing was submitted"
+                        .to_string(),
+                );
+                return Ok(report);
+            }
+        };
+        let mut report = ProviderReconcileReport::new("UNKNOWN");
+        report.job_id = Some(job_id.to_string());
+        report.provider = Some(attempt.provider.clone());
+        report.attempt_id = Some(attempt.attempt_id.clone());
+        report.external_id = attempt.external_id.clone();
+        report.budget_reserved_microusd = store
+            .provider_budget_entry(job_id)?
+            .filter(|entry| entry.state == "reserved" || entry.state == "uncertain")
+            .map(|entry| entry.reserved_microusd);
+
+        if record.state.is_terminal() {
+            let status = crate::providers::poll_provider_attempt(&attempt)?;
+            let mapped = status
+                .get("status")
+                .and_then(serde_json::Value::as_str)
+                .unwrap_or("UNKNOWN");
+            report.status = format!("TERMINAL_LOCAL_{}", record.state.as_str().to_uppercase());
+            report.terminal = true;
+            report.usage = status.get("usage").cloned();
+            if mapped == "COMPLETED" || mapped == "PARTIAL" {
+                let result = crate::providers::result_provider_attempt(&attempt)?;
+                let outcome = crate::providers::outcome_from_provider_result(&attempt, &result)?;
+                let digest = {
+                    use sha2::{Digest, Sha256};
+                    let payload = serde_json::to_vec(&result)?;
+                    let mut text = String::with_capacity(64);
+                    for byte in Sha256::digest(&payload) {
+                        text.push_str(&format!("{byte:02x}"));
+                    }
+                    text
+                };
+                store.record_late_provider_result(job_id, &digest, self.clock.now_unix())?;
+                crate::providers::settle_provider_outcome(
+                    store,
+                    job_id,
+                    &outcome,
+                    self.clock.now_unix(),
+                )?;
+                report.late_result = true;
+                report.status = "LATE_PROVIDER_RESULT_OBSERVED".to_string();
+                report.notes.push(
+                    "a provider result arrived after the local job was terminal; the local result was not overwritten and the late usage was reconciled"
+                        .to_string(),
+                );
+            } else {
+                report.notes.push(
+                    "provider status was checked after the local job became terminal; cancellation is not proof of no execution or charge"
+                        .to_string(),
+                );
+            }
+            report.unresolved = record.state == JobState::TimedOut
+                || record.state == JobState::Cancelled
+                || record.state == JobState::SubmissionUnknown;
+            return Ok(report);
+        }
+
+        let backend_id = format!("provider-{}", attempt.provider);
+        let backend = self.registry.get(&backend_id).ok_or_else(|| {
+            RuntimeError::backend_unavailable(format!(
+                "provider backend '{backend_id}' is not registered in this runtime"
+            ))
+        })?;
+        let context = ReconcileContext {
+            store: Some(store.clone()),
+            provider_attempt: Some(attempt.clone()),
+            budget_cap_microusd: 0,
+        };
+        match backend.reconcile(&attempt.attempt_id, &context) {
+            Ok(Some(outcome)) => {
+                let at = self.clock.now_unix();
+                match record.state {
+                    JobState::SubmissionUnknown => {
+                        store.reconcile(job_id, &attempt.attempt_id, &outcome, at)?;
+                    }
+                    state if !state.is_terminal() => {
+                        store.commit_result(job_id, &attempt.attempt_id, &outcome, at)?;
+                    }
+                    _ => {}
+                }
+                crate::providers::settle_provider_outcome(store, job_id, &outcome, at)?;
+                report.status = "RECONCILED".to_string();
+                report.terminal = true;
+                report.outcome = Some(outcome);
+            }
+            Ok(None) => {
+                report.status = "UNRESOLVED".to_string();
+                report.unresolved = true;
+                report.notes.push(
+                    "provider did not report a decodable terminal result; the attempt remains operator-visible and is never blindly resubmitted"
+                        .to_string(),
+                );
+            }
+            Err(error) => {
+                let code = error
+                    .details
+                    .get("provider_code")
+                    .map(String::as_str)
+                    .unwrap_or_default();
+                report.status = if code == "SUBMISSION_UNKNOWN" {
+                    "SUBMISSION_UNKNOWN".to_string()
+                } else {
+                    "RECONCILE_FAILED".to_string()
+                };
+                report.unresolved = true;
+                report
+                    .notes
+                    .push(format!("{}: {}", error.code, error.message));
+            }
+        }
+        Ok(report)
+    }
+
+    /// Request provider cancellation for a durable attempt, then surface the
+    /// local cancellation request. Cancellation is not treated as proof that no
+    /// provider execution or charge occurred.
+    pub fn cancel_provider_job(&self, job_id: &str) -> Result<ProviderReconcileReport> {
+        let store = self.store.as_ref().ok_or_else(|| {
+            RuntimeError::storage("provider cancellation requires the durable store")
+        })?;
+        let record = store.get_job(job_id)?;
+        if record.state.is_terminal() {
+            return Err(RuntimeError::invalid(format!(
+                "job is already terminal: {}",
+                record.state.as_str()
+            )));
+        }
+        let attempt = store.load_provider_attempt_by_job(job_id)?.ok_or_else(|| {
+            RuntimeError::storage("no durable provider attempt is associated with this job")
+        })?;
+        let value = crate::providers::cancel_provider_attempt(&attempt)?;
+        store.record_provider_incident(
+            job_id,
+            "provider_cancel_requested",
+            "cancellation was requested; it is not proof of no execution or charge",
+            self.clock.now_unix(),
+        )?;
+        let _ = store.request_cancel(job_id, self.clock.now_unix());
+        let mut report = ProviderReconcileReport::new(
+            value
+                .get("status")
+                .and_then(serde_json::Value::as_str)
+                .unwrap_or("CANCEL_REQUESTED"),
+        );
+        report.job_id = Some(job_id.to_string());
+        report.provider = Some(attempt.provider.clone());
+        report.attempt_id = Some(attempt.attempt_id.clone());
+        report.external_id = attempt.external_id.clone();
+        report.usage = value.get("usage").cloned();
+        report.notes.push(
+            "cancellation was requested; the durable budget reservation is retained until usage is known"
+                .to_string(),
+        );
+        Ok(report)
+    }
+
+    pub fn provider_attempt(
+        &self,
+        job_id: &str,
+    ) -> Result<Option<crate::admission::ProviderAttemptRecord>> {
+        self.store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("no durable store configured"))?
+            .load_provider_attempt_by_job(job_id)
+    }
+
+    pub fn provider_incidents(
+        &self,
+        job_id: &str,
+        limit: usize,
+    ) -> Result<Vec<crate::store::ProviderIncident>> {
+        self.store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("no durable store configured"))?
+            .provider_incidents(job_id, limit)
     }
 
     pub fn list_jobs(&self, limit: usize) -> Result<Vec<crate::store::JobSummary>> {

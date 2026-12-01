@@ -134,6 +134,19 @@ def main() -> int:
         assert any(entry["id"] == result["job_id"] for entry in jobs)
         checks.append("jobs-get-list")
 
+        qea = assert_ok(
+            run(["--json", "--store", str(store), "qea", result["job_id"], "--tenant", "tenant-a"]),
+            "qea",
+        )
+        assert qea["qea"]["job_id"] == result["job_id"]
+        assert qea["qea"]["evidence"] == "actual_local"
+        assert qea["qea"]["provenance"]["contains_circuit_data"] is False
+        assert qea["qea"]["provenance"]["contains_secrets"] is False
+        assert qea["qea"]["record_id"] == qea["qea"]["record_hash"]
+        assert qea["reconciliation"]["reserved_matches_job"] is True
+        assert qea["reconciliation"]["actual_matches_ledger"] is True
+        checks.append("qea")
+
         exact = assert_ok(
             run(["--json", "estimate", str(prep), "--observable", "ZZ", "--seed", "7"]),
             "estimate-exact",

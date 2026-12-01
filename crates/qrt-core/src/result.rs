@@ -382,6 +382,8 @@ pub struct Provenance {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub approximation: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub calibration_id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub estimated_cost_microusd: Option<u64>,
@@ -424,6 +426,7 @@ impl Provenance {
             plan_hash: None,
             capability_snapshot_utc: None,
             approximation: None,
+            engine: None,
             calibration_id: None,
             estimated_cost_microusd: None,
             actual_cost_microusd: None,

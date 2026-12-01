@@ -1,14 +1,17 @@
 {
   "blocked_chains": {},
-  "done": 23,
+  "done": 59,
   "errors": [],
   "live_exempt": 2,
   "mandatory_blocked": 0,
-  "mandatory_done": 23,
+  "mandatory_done": 59,
   "mandatory_failed": 0,
   "mandatory_total": 59,
   "ok": true,
-  "research_decisions": {},
-  "source_commit": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+  "research_decisions": {
+    "A13": "BASELINE_RETAINED",
+    "A19": "INCONCLUSIVE"
+  },
+  "source_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
   "warnings": []
 }

@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "executed": 40,
-  "skipped_blocks": 77,
+  "executed": 42,
+  "skipped_blocks": 95,
   "failures": [],
   "evidence": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\reports\\e03_docs_check.json"
 }

@@ -1,0 +1,67 @@
+{
+  "schema": "qrt-hr02-pre-reconcile-manifest/1",
+  "generated_utc": "2026-11-30T10:25:00Z",
+  "policy": "The E01-E04 reruns refreshed some tracked evidence paths. Original tracked blobs are recorded here and the working-tree files were restored to HEAD so historical evidence remains untouched. Rerun logs remain under artifacts/runs and are linked from harness/tasks_v2.json.",
+  "files": [
+    {
+      "path": "artifacts/reports/adaptive_hybrid_qaoa.json",
+      "original_blob_sha1": "07ccefaba4b4fe947a4a8661779990dd621f2a72",
+      "rerun_sha256": "117c798b60777606b89c74d4c663948458fe08daffd2c993a1e9ea4a53ce476e",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/doctor_v2.json",
+      "original_blob_sha1": "8d4e39b44c814dd2c8932c2d2dd7598cb90a6dc0",
+      "rerun_sha256": "f9795066748d0ac75c6e328d79fef3c4773eb28accb0489fe13d6e06c22106be",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/e01_sdk.json",
+      "original_blob_sha1": "2f98b254d261d013d90b232fe11a9aee911fb8d9",
+      "rerun_sha256": "37f49468a7eeb623eecc431876f225a40eca0c0697dbed88fc69db46779e0a59",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/e03_docs_check.json",
+      "original_blob_sha1": "9f0b9305fa371f5aefa3cc8ef4f4379f30bb443a",
+      "rerun_sha256": "230e960396174248d49f02b095178ff1fe4a7116a34002de0cf173b8186b9ddc",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/e04_dependency_advisories.json",
+      "original_blob_sha1": "12bbd8c777b356b621412d37bda338bb6acf1893",
+      "rerun_sha256": "652257d87a0228baf281e660468df8dab99b8a04ce5a8e4fb8e8a26efb2befa3",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/e04_fuzz.json",
+      "original_blob_sha1": "3c9414f97fb34c271758c58dce31ad8b30307fe6",
+      "rerun_sha256": "c8d4cb9d5a840b560a62b3da3631ee64f0c3db4809137a09c1ffd5340500a1aa",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/e04_sbom.json",
+      "original_blob_sha1": "12f7db2992d954fe6371781f9fc7addce4c6be89",
+      "rerun_sha256": "d9888bceb7d9e23309aeaa3117ad861659e522fb659f1eb36953f98d1cb56612",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/providers_sdk.json",
+      "original_blob_sha1": "0043fb7a149b7fd93da2f12d55fb0789695de0ea",
+      "rerun_sha256": "a598f5b347c53e3e2a37dbeb2ad80b0519734927124a8e10a88f994abd512bf7",
+      "action": "restored_to_head"
+    },
+    {
+      "path": "artifacts/reports/sbom.cdx.json",
+      "original_blob_sha1": "cf3fda5b838cc3f4ae8e1e5e4538df3baeb7988e",
+      "rerun_sha256": "ecf07baca5ed6ac5f6177e3e8c302e69498b7342a1104e900f478abe9004b9c6",
+      "action": "restored_to_head"
+    }
+  ],
+  "status_files_intentionally_updated": [
+    "docs/STATUS_V2.md",
+    "artifacts/reports/status_v2.json",
+    "harness/tasks_v2.json",
+    ".harness/state_v2.json"
+  ]
+}

@@ -137,7 +137,7 @@ def main() -> int:
     }
     REPORTS.mkdir(parents=True, exist_ok=True)
     output = REPORTS / "e06_release_verify.json"
-    output.write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+    output.write_text(json.dumps(build.public_sanitize(evidence), indent=2), encoding="utf-8")
     print(
         json.dumps(
             {

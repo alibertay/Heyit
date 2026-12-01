@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "suite": "provider-capability-matrix",
+  "pinned_sdk": {
+    "ibm-quantum": {
+      "qiskit": "2.6.2",
+      "qiskit-aer": "0.18.4",
+      "qiskit-ibm-runtime": "0.52.1"
+    },
+    "aws-braket": {
+      "amazon-braket-default-simulator": "1.43.2",
+      "amazon-braket-sdk": "1.128.2",
+      "boto3": "1.44.13",
+      "botocore": "1.44.13"
+    }
+  },
+  "cases": {
+    "missing_configuration": {
+      "exit_code": 8,
+      "ok": false,
+      "error_code": "NOT_CONFIGURED"
+    },
+    "offline_fixture_only": {
+      "state": "OFFLINE_CONTRACT_VERIFIED",
+      "configured": true,
+      "live_configured": false,
+      "live_verified": false,
+      "fixture_present": true,
+      "discoverable": true,
+      "capability_source": "offline_fixture_snapshot",
+      "execution_permission": "offline_fixture_simulation_only",
+      "result_kinds": [
+        "counts"
+      ]
+    },
+    "live_configured_without_fixture": {
+      "state": "CONFIGURED_NOT_VERIFIED",
+      "live_configured": true,
+      "live_verified": false,
+      "fixture_present": false,
+      "discoverable": false,
+      "capability_source": "none",
+      "execution_permission": "live_configured_requires_explicit_admission"
+    },
+    "live_configured_with_fixture": {
+      "state": "OFFLINE_CONTRACT_VERIFIED",
+      "live_configured": true,
+      "live_verified": false,
+      "fixture_present": true,
+      "capability_source": "offline_fixture_snapshot",
+      "execution_permission": "live_configured_requires_explicit_admission",
+      "result_kinds": [
+        "counts"
+      ]
+    },
+    "offline_discovery": {
+      "source": "offline_fixture_snapshot",
+      "evidence_class": "offline_fixture_not_live",
+      "network_used": false,
+      "auth_used": false,
+      "live": false,
+      "result_kinds": [
+        "counts"
+      ]
+    },
+    "unavailable_fixture": {
+      "state": "NOT_CONFIGURED",
+      "execution_permission": "unavailable",
+      "unavailable_reason": "NOT_CONFIGURED",
+      "fixture_present": false
+    },
+    "braket_live_configured_with_fixture": {
+      "state": "OFFLINE_CONTRACT_VERIFIED",
+      "live_configured": true,
+      "live_verified": false,
+      "capability_source": "offline_fixture_snapshot",
+      "execution_permission": "live_configured_requires_explicit_admission"
+    }
+  },
+  "result_kinds": [
+    "counts"
+  ],
+  "live_verified": false,
+  "network_used": false,
+  "auth_used": false,
+  "notes": [
+    "A configured offline fixture is a capability snapshot, never live QPU availability.",
+    "Discovery is opt-in, fixture-backed and typed; planning itself remains no-network.",
+    "Live execution additionally requires an armed admission, a fresh quote and a positive global budget."
+  ]
+}
+

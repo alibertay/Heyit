@@ -25,8 +25,10 @@ and `cargo test --workspace`.
 - New `qrt version` and `qrt features` commands, `GET /v1/version` and
   `GET /v1/features`, and `Runtime.version()` / `Runtime.features()` in Python.
 - `--policy PATH` on `plan`/`run`/`estimate` and `Policy.from_file()` in Python.
-  JSON objective values use `min_time`/`min_cost`; CLI flags accept both hyphen
-  and underscore forms.
+  Policy schema `2` adds `balanced`, `max-performance`, `min-cost`,
+  `max-accuracy` and `custom` objectives plus allocation/scope axes. Legacy
+  `min_time`/`min_cost` documents remain accepted; CLI flags accept hyphen and
+  underscore forms.
 - Python planning (`Runtime.plan`) and durable jobs (`submit`, `wait_job`, `job`,
   `jobs`, `cancel`) are available; jobs require `Runtime.with_store(path)`.
 - Offline provider discovery/plan/run is available without credentials. Live

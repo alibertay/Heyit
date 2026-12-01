@@ -4,6 +4,6 @@
     "two-workers-12-jobs",
     "cancel-endpoint",
     "restart-no-duplicate-terminal",
-    "restart-states:queued,submission_unknown"
+    "restart-states:queued,running"
   ]
 }

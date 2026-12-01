@@ -35,8 +35,35 @@ RUNS_DIR = ROOT / "artifacts" / "runs"
 REPORTS_DIR = ROOT / "artifacts" / "reports"
 PYTOOLS = ROOT / ".venv-tools" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
+HR1_TASKS_PATH = HARNESS / "tasks_hr1.json"
+HR1_CHECKS_PATH = HARNESS / "hr1_checks.json"
+HR1_CONFIG_PATH = HARNESS / "config_hr1.json"
+HR1_STATE_PATH = ROOT / ".harness" / "state_hr1.json"
+HR1_CHECKPOINT_PATH = ROOT / ".harness" / "checkpoint_hr1.json"
+HR1_STATUS_PATH = REPORTS_DIR / "hr1_status.json"
+HR1_PROFILE_DIR = REPORTS_DIR / "hr1_profiles"
+
 STATUSES = {"TODO", "IN_PROGRESS", "FAILED", "DONE", "MANDATORY_ENV_BLOCKED", "LIVE_EXEMPT"}
 RESEARCH_DECISIONS = {"PROMOTED", "BASELINE_RETAINED", "INCONCLUSIVE"}
+
+HR1_STATUSES = {"TODO", "IN_PROGRESS", "FAILED", "DONE", "BLOCKED_ENV"}
+HR1_SCOPES = {
+    "foundation", "performance", "gpu-native", "planner", "provider",
+    "router", "adaptive", "release",
+}
+HR1_EXPECTED_IDS = [f"HR{index:02d}" for index in range(1, 31)]
+HR1_REQUIRED_FIELDS = (
+    "id", "title", "depends_on", "scope", "source_refs", "mapped_legacy_ids",
+    "implementation_files", "acceptance", "checks", "status", "evidence",
+    "blockers", "attempts",
+)
+HR1_TRANSITIONS = {
+    "TODO": {"TODO", "IN_PROGRESS", "DONE", "FAILED", "BLOCKED_ENV"},
+    "IN_PROGRESS": {"TODO", "IN_PROGRESS", "DONE", "FAILED", "BLOCKED_ENV"},
+    "FAILED": {"TODO", "IN_PROGRESS", "DONE", "FAILED", "BLOCKED_ENV"},
+    "BLOCKED_ENV": {"TODO", "IN_PROGRESS", "DONE", "FAILED", "BLOCKED_ENV"},
+    "DONE": {"TODO", "IN_PROGRESS", "DONE", "FAILED", "BLOCKED_ENV"},
+}
 
 _old_spec = importlib.util.spec_from_file_location("qrt_harness_v1", HARNESS / "run_v1.py")
 old = importlib.util.module_from_spec(_old_spec)
@@ -88,6 +115,540 @@ def load_config() -> dict:
     if config.get("schema_version") != 2:
         raise ValueError("unsupported v2 harness config schema")
     return config
+
+
+def load_hr1_tasks(path: Path = HR1_TASKS_PATH) -> list[dict]:
+    tasks = load_json(path)
+    if not isinstance(tasks, list):
+        raise ValueError("HR1 ledger must be a JSON array")
+    return tasks
+
+
+def load_hr1_checks() -> dict:
+    if not HR1_CHECKS_PATH.exists():
+        return {}
+    return load_json(HR1_CHECKS_PATH)
+
+
+def load_hr1_config() -> dict:
+    config = load_json(HR1_CONFIG_PATH)
+    if config.get("schema_version") != 3:
+        raise ValueError("unsupported HR1 harness config schema")
+    return config
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def sanitize_text(text: str) -> str:
+    """Remove owner-specific absolute paths before writing curated evidence."""
+    value = redact(text)
+    for absolute, replacement in (
+        (str(ROOT), "<repo>"),
+        (str(ROOT.parent), "<workspace>"),
+        (str(Path.home()), "<home>"),
+    ):
+        value = value.replace(absolute, replacement)
+        value = value.replace(absolute.replace("\\", "\\\\"), replacement)
+    value = re.sub(r"[A-Za-z]:\\Users\\[^\\\s\"']+", "<home>", value)
+    value = re.sub(r"/home/[^/\s\"']+", "<home>", value)
+    value = re.sub(
+        r"(?:qrt|tmp)-(?:clean|parity|sdk|docs|hr\d*|release|security|mixture|qaoa|scenarios|advanced|product|cudaq)[A-Za-z0-9_-]*-[A-Za-z0-9]{6,}",
+        "<tmp>",
+        value,
+    )
+    return value
+
+
+def sanitize_value(value):
+    if isinstance(value, str):
+        return sanitize_text(value)
+    if isinstance(value, list):
+        return [sanitize_value(item) for item in value]
+    if isinstance(value, dict):
+        return {sanitize_text(str(key)): sanitize_value(item) for key, item in value.items()}
+    return value
+
+
+def inherited_sr_contract_present() -> bool:
+    candidates = [
+        ROOT / "plan" / "QRT_SMART_ROUTING_AGENT_ROADMAP.md",
+        ROOT / "docs" / "QRT_SMART_ROUTING_AGENT_ROADMAP.md",
+        ROOT.parent / "plan" / "QRT_SMART_ROUTING_AGENT_ROADMAP.md",
+    ]
+    return any(path.is_file() for path in candidates)
+
+
+def verify_evidence_entry(entry: dict, root: Path = ROOT) -> list[str]:
+    """Validate one evidence record, including optional curated artifact hash."""
+    errors: list[str] = []
+    if not isinstance(entry, dict):
+        return ["evidence entry is not an object"]
+    if entry.get("status") != "pass":
+        errors.append("evidence entry is not passing")
+    if entry.get("exit_code") != 0:
+        errors.append("evidence entry exit code is not zero")
+    if not entry.get("command"):
+        errors.append("evidence entry lacks command")
+    log_hash = str(entry.get("log_sha256") or "")
+    if not re.fullmatch(r"[0-9a-f]{64}", log_hash):
+        errors.append("evidence entry lacks a valid log_sha256")
+    path_value = entry.get("evidence_file") or entry.get("artifact")
+    if path_value:
+        candidate = Path(str(path_value))
+        if not candidate.is_absolute():
+            candidate = root / candidate
+        try:
+            resolved = candidate.resolve()
+            resolved.relative_to(root.resolve())
+        except (OSError, ValueError):
+            return errors + [f"evidence path is outside the repository: {path_value}"]
+        if not resolved.is_file():
+            return errors + [f"evidence file is missing: {path_value}"]
+        declared = str(entry.get("evidence_sha256") or "")
+        if declared:
+            if not re.fullmatch(r"[0-9a-f]{64}", declared):
+                errors.append("evidence_sha256 is not a lowercase sha256")
+            elif sha256_file(resolved) != declared:
+                errors.append(f"evidence file hash mismatch: {path_value}")
+    return errors
+
+
+def hr1_dag_fingerprint(tasks: list[dict]) -> str:
+    normalized = [
+        {
+            "id": task.get("id"),
+            "depends_on": sorted(task.get("depends_on", [])),
+            "scope": task.get("scope"),
+        }
+        for task in sorted(tasks, key=lambda item: str(item.get("id")))
+    ]
+    return sha256_text(json.dumps(normalized, sort_keys=True, separators=(",", ":")))
+
+
+def hr1_counts(tasks: list[dict]) -> dict:
+    return {
+        status: sum(1 for task in tasks if task.get("status") == status)
+        for status in sorted(HR1_STATUSES)
+    }
+
+
+def hr1_validate(
+    tasks: list[dict],
+    v1_tasks: list[dict] | None = None,
+    v2_tasks: list[dict] | None = None,
+    root: Path = ROOT,
+    check_evidence: bool = True,
+) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not isinstance(tasks, list):
+        return ["HR1 ledger must be a JSON array"], warnings
+    ids = [task.get("id") for task in tasks if isinstance(task, dict)]
+    if sorted(ids) != sorted(HR1_EXPECTED_IDS):
+        missing = sorted(set(HR1_EXPECTED_IDS) - set(ids))
+        extra = sorted(set(ids) - set(HR1_EXPECTED_IDS))
+        if missing:
+            errors.append(f"HR1 ledger is missing ids: {missing}")
+        if extra:
+            errors.append(f"HR1 ledger has unexpected ids: {extra}")
+    if len(ids) != len(set(ids)):
+        errors.append("HR1 task ids are not unique")
+    by_id = {task.get("id"): task for task in tasks if isinstance(task, dict) and task.get("id")}
+    v1_ids = {task.get("id") for task in (v1_tasks or [])}
+    v2_ids = {task.get("id") for task in (v2_tasks or [])}
+    sr_referenced = False
+    for task in tasks:
+        if not isinstance(task, dict):
+            errors.append("HR1 task record is not an object")
+            continue
+        task_id = task.get("id")
+        if not isinstance(task_id, str) or not task_id:
+            errors.append("HR1 task has no id")
+            continue
+        for key in HR1_REQUIRED_FIELDS:
+            if key not in task:
+                errors.append(f"{task_id}: missing field {key}")
+        if task.get("status") not in HR1_STATUSES:
+            errors.append(f"{task_id}: invalid HR1 status {task.get('status')!r}")
+        if task.get("scope") not in HR1_SCOPES:
+            errors.append(f"{task_id}: invalid HR1 scope {task.get('scope')!r}")
+        if not isinstance(task.get("attempts"), int) or task.get("attempts", -1) < 0:
+            errors.append(f"{task_id}: attempts must be a non-negative integer")
+        acceptance = task.get("acceptance")
+        if not isinstance(acceptance, list) or not acceptance:
+            errors.append(f"{task_id}: acceptance must be a non-empty list")
+        source_refs = task.get("source_refs")
+        if not isinstance(source_refs, list) or not source_refs:
+            errors.append(f"{task_id}: source_refs must be a non-empty list")
+        implementation = task.get("implementation_files")
+        if not isinstance(implementation, list):
+            errors.append(f"{task_id}: implementation_files must be a list")
+            implementation = []
+        deps = task.get("depends_on")
+        if not isinstance(deps, list):
+            errors.append(f"{task_id}: depends_on must be a list")
+            deps = []
+        if len(deps) != len(set(deps)):
+            errors.append(f"{task_id}: duplicate dependencies")
+        for dep in deps:
+            if dep not in by_id:
+                errors.append(f"{task_id}: dependency {dep!r} does not exist")
+            if dep == task_id:
+                errors.append(f"{task_id}: task cannot depend on itself")
+        checks = task.get("checks")
+        if not isinstance(checks, list):
+            errors.append(f"{task_id}: checks must be a list")
+            checks = []
+        evidence = task.get("evidence")
+        if not isinstance(evidence, list):
+            errors.append(f"{task_id}: evidence must be a list")
+            evidence = []
+        blockers = task.get("blockers")
+        if not isinstance(blockers, list):
+            errors.append(f"{task_id}: blockers must be a list")
+        mapped = task.get("mapped_legacy_ids")
+        if not isinstance(mapped, list) or not mapped:
+            errors.append(f"{task_id}: mapped_legacy_ids must be a non-empty list")
+        else:
+            for legacy in mapped:
+                if not isinstance(legacy, str) or not legacy:
+                    errors.append(f"{task_id}: invalid mapped legacy id {legacy!r}")
+                    continue
+                if legacy.startswith("SR"):
+                    sr_referenced = True
+                    continue
+                if legacy not in v1_ids and legacy not in v2_ids:
+                    errors.append(f"{task_id}: mapped legacy id {legacy!r} is not in v1/v2 ledgers")
+        if task.get("status") == "DONE":
+            if not evidence:
+                errors.append(f"{task_id}: DONE without evidence")
+            if not implementation:
+                errors.append(f"{task_id}: DONE without implementation_files")
+            for relative in implementation:
+                if not isinstance(relative, str) or relative.startswith("external:"):
+                    continue
+                if not (root / relative).exists():
+                    errors.append(f"{task_id}: implementation file is missing: {relative}")
+            if not any(entry.get("evidence_file") or entry.get("artifact") for entry in evidence if isinstance(entry, dict)):
+                errors.append(f"{task_id}: DONE requires at least one curated evidence_file/artifact")
+            if check_evidence:
+                for entry in evidence:
+                    for problem in verify_evidence_entry(entry, root):
+                        errors.append(f"{task_id}: {problem}")
+            if task.get("attempts", 0) < 1:
+                errors.append(f"{task_id}: DONE requires at least one recorded attempt")
+            for dep in deps:
+                if by_id.get(dep, {}).get("status") != "DONE":
+                    errors.append(f"{task_id}: DONE while dependency {dep} is not DONE")
+        elif task.get("status") == "BLOCKED_ENV":
+            if not blockers:
+                errors.append(f"{task_id}: BLOCKED_ENV requires a blocker reason")
+        elif task.get("status") == "FAILED":
+            if not blockers and not evidence:
+                errors.append(f"{task_id}: FAILED requires evidence or blocker detail")
+        elif not checks:
+            warnings.append(f"{task_id}: no automated checks registered yet")
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(node: str) -> None:
+        if node in visited:
+            return
+        if node in visiting:
+            errors.append(f"HR1 dependency cycle at {node}")
+            return
+        visiting.add(node)
+        for dep in by_id.get(node, {}).get("depends_on", []):
+            if dep in by_id:
+                visit(dep)
+        visiting.remove(node)
+        visited.add(node)
+
+    for task_id in by_id:
+        visit(task_id)
+    if sr_referenced and not inherited_sr_contract_present():
+        warnings.append(
+            "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+        )
+    return errors, warnings
+
+
+def hr1_transition_errors(previous: list[dict], updated: list[dict]) -> list[str]:
+    errors: list[str] = []
+    old_by_id = {task.get("id"): task for task in previous if isinstance(task, dict)}
+    new_by_id = {task.get("id"): task for task in updated if isinstance(task, dict)}
+    for task_id in sorted(set(old_by_id) | set(new_by_id)):
+        before = old_by_id.get(task_id)
+        after = new_by_id.get(task_id)
+        if before is None:
+            errors.append(f"{task_id}: task was added without an explicit migration")
+            continue
+        if after is None:
+            errors.append(f"{task_id}: task was removed")
+            continue
+        old_status = before.get("status")
+        new_status = after.get("status")
+        if old_status == new_status:
+            continue
+        allowed = HR1_TRANSITIONS.get(old_status, set())
+        if new_status not in allowed:
+            errors.append(f"{task_id}: invalid transition {old_status} -> {new_status}")
+    return errors
+
+
+def hr1_eligible(tasks: list[dict]) -> list[dict]:
+    by_id = {task["id"]: task for task in tasks}
+    ready = []
+    for task in tasks:
+        if task.get("status") not in {"TODO", "IN_PROGRESS", "FAILED"}:
+            continue
+        if all(by_id.get(dep, {}).get("status") == "DONE" for dep in task.get("depends_on", [])):
+            ready.append(task)
+    ready.sort(key=lambda task: task["id"])
+    return ready
+
+
+def hr1_blocked_chains(tasks: list[dict]) -> dict[str, list[str]]:
+    by_id = {task["id"]: task for task in tasks}
+    chains: dict[str, list[str]] = {}
+    for task in tasks:
+        if task.get("status") == "DONE":
+            continue
+        reasons = []
+        for dep in task.get("depends_on", []):
+            dep_task = by_id.get(dep, {})
+            if dep_task.get("status") in {"BLOCKED_ENV", "FAILED"}:
+                reasons.append(f"dependency {dep} is {dep_task.get('status')}")
+        if task.get("status") == "BLOCKED_ENV":
+            reasons.extend(task.get("blockers", []))
+        if reasons:
+            chains[task["id"]] = reasons
+    return chains
+
+
+def build_hr1_status(tasks: list[dict], generated_utc: str | None = None) -> dict:
+    counts = hr1_counts(tasks)
+    scope_counts: dict[str, dict[str, int]] = {}
+    for task in tasks:
+        scope = str(task.get("scope"))
+        scope_counts.setdefault(scope, {})
+        status = str(task.get("status"))
+        scope_counts[scope][status] = scope_counts[scope].get(status, 0) + 1
+    pending = [
+        {
+            "id": task.get("id"),
+            "status": task.get("status"),
+            "title": task.get("title"),
+            "blockers": task.get("blockers", []),
+        }
+        for task in sorted(tasks, key=lambda item: str(item.get("id")))
+        if task.get("status") != "DONE"
+    ]
+    return {
+        "schema": "qrt-hr1-status/1",
+        "ledger": "harness/tasks_hr1.json",
+        "generated_utc": generated_utc or utc_now(),
+        "task_count": len(tasks),
+        "mandatory": sum(1 for task in tasks if task.get("mandatory", True)),
+        "counts": counts,
+        "scope_counts": {scope: scope_counts[scope] for scope in sorted(scope_counts)},
+        "dag_fingerprint": hr1_dag_fingerprint(tasks),
+        "statuses": {task["id"]: task.get("status") for task in sorted(tasks, key=lambda item: item["id"])},
+        "pending": pending,
+        "mapped_legacy_ids": sorted({legacy for task in tasks for legacy in task.get("mapped_legacy_ids", [])}),
+        "inherited_sr_contract_present": inherited_sr_contract_present(),
+        "live_exempt": [],
+    }
+
+
+def render_hr1_status_markdown(status: dict) -> str:
+    counts = status["counts"]
+    lines = [
+        "# HR1 Completion Status",
+        "",
+        f"Generated (UTC): {status['generated_utc']}",
+        "",
+        "Derived from `harness/tasks_hr1.json`. `LIVE_EXEMPT` is reserved for the",
+        "inherited v2 Q19/Q20 tasks and is not used for HR work. Inherited SR",
+        "contract: " + ("present" if status["inherited_sr_contract_present"] else "MISSING (unverified)") + ".",
+        "",
+        "| Metric | Count |",
+        "|---|---:|",
+        f"| Total HR tasks | {status['task_count']} |",
+        f"| DONE | {counts.get('DONE', 0)} |",
+        f"| TODO/IN_PROGRESS | {counts.get('TODO', 0) + counts.get('IN_PROGRESS', 0)} |",
+        f"| BLOCKED_ENV | {counts.get('BLOCKED_ENV', 0)} |",
+        f"| FAILED | {counts.get('FAILED', 0)} |",
+        f"| DAG fingerprint | `{status['dag_fingerprint']}` |",
+        "",
+        "## Tasks not DONE",
+        "",
+    ]
+    if not status["pending"]:
+        lines.append("None.")
+    else:
+        for task in status["pending"]:
+            detail = f" — {'; '.join(task['blockers'])}" if task["blockers"] else ""
+            lines.append(f"- **{task['id']}** {task['status']} — {task['title']}{detail}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def combined_ledger_status(v2_tasks: list[dict], hr_tasks: list[dict]) -> dict:
+    v2_ids = {task.get("id") for task in v2_tasks}
+    hr_ids = {task.get("id") for task in hr_tasks}
+    if v2_ids & hr_ids:
+        raise ValueError(f"ledger ids overlap: {sorted(v2_ids & hr_ids)}")
+    mapped = {legacy for task in hr_tasks for legacy in task.get("mapped_legacy_ids", [])}
+    v2_by_id = {task.get("id"): task for task in v2_tasks}
+    mapped_status = {
+        legacy: (v2_by_id.get(legacy) or {}).get("status", "NOT_IN_V2")
+        for legacy in sorted(mapped)
+        if not legacy.startswith("SR")
+    }
+    return {
+        "schema": "qrt-ledger-status/1",
+        "v2": {
+            "total": len(v2_tasks),
+            "counts": {
+                status: sum(1 for task in v2_tasks if task.get("status") == status)
+                for status in sorted(STATUSES)
+            },
+            "ids": sorted(v2_ids),
+        },
+        "hr1": {
+            "total": len(hr_tasks),
+            "counts": hr1_counts(hr_tasks),
+            "ids": sorted(hr_ids),
+        },
+        "combined_distinct_tasks": len(v2_ids | hr_ids),
+        "double_counted": False,
+        "mapped_legacy_ids": sorted(mapped),
+        "mapped_legacy_status": mapped_status,
+        "mapped_legacy_counted_as_tasks": False,
+        "inherited_sr_contract_present": inherited_sr_contract_present(),
+    }
+
+
+def collect_hr1_profile_commands(config: dict, profile_name: str, stack: tuple[str, ...] = ()) -> list[dict]:
+    profiles = config.get("profiles", {})
+    if profile_name not in profiles:
+        raise ValueError(f"unknown HR1 profile {profile_name}")
+    if profile_name in stack:
+        raise ValueError(f"HR1 profile cycle: {' -> '.join(stack + (profile_name,))}")
+    profile = profiles[profile_name]
+    entries: list[dict] = []
+    for included in profile.get("include_profiles", []):
+        entries.extend(collect_hr1_profile_commands(config, included, stack + (profile_name,)))
+    for group_name, commands in sorted(profile.get("groups", {}).items()):
+        for argv in commands:
+            if not isinstance(argv, list) or not argv:
+                raise ValueError(f"invalid command in HR1 profile {profile_name}/{group_name}")
+            entries.append({
+                "origin": f"{profile_name}/{group_name}",
+                "group": group_name,
+                "argv": [str(part) for part in argv],
+            })
+    return entries
+
+
+def aggregate_profile_commands(entries: list[dict]) -> dict:
+    unique: list[dict] = []
+    duplicates: list[dict] = []
+    first_origin: dict[tuple[str, ...], str] = {}
+    groups: dict[str, dict[str, int]] = {}
+    for entry in entries:
+        group = entry["origin"]
+        groups.setdefault(group, {"commands": 0, "duplicates": 0})
+        groups[group]["commands"] += 1
+        key = tuple(entry["argv"])
+        if key in first_origin:
+            groups[group]["duplicates"] += 1
+            duplicates.append({
+                "command": " ".join(entry["argv"]),
+                "first_origin": first_origin[key],
+                "duplicate_origin": group,
+            })
+            continue
+        first_origin[key] = group
+        unique.append(entry)
+    return {
+        "profile_commands": len(entries),
+        "unique_commands": len(unique),
+        "duplicate_commands": duplicates,
+        "groups": groups,
+        "unique": unique,
+    }
+
+
+def write_hr1_state(patch: dict) -> None:
+    state = {}
+    if HR1_STATE_PATH.exists():
+        try:
+            state = load_json(HR1_STATE_PATH)
+        except Exception:
+            state = {"note": "corrupt HR1 checkpoint state replaced"}
+    state.update(patch)
+    state["updated_utc"] = utc_now()
+    atomic_write_json(HR1_STATE_PATH, state)
+
+
+def write_hr1_checkpoint(tasks: list[dict], extra: dict | None = None) -> dict:
+    status = build_hr1_status(tasks)
+    checkpoint = {
+        "schema": "qrt-hr1-checkpoint/1",
+        "updated_utc": status["generated_utc"],
+        "ledger": "harness/tasks_hr1.json",
+        "ledger_sha256": sha256_file(HR1_TASKS_PATH) if HR1_TASKS_PATH.exists() else None,
+        "dag_fingerprint": status["dag_fingerprint"],
+        "counts": status["counts"],
+        "statuses": status["statuses"],
+        "next": (hr1_eligible(tasks) or [None])[0],
+        "last": extra or {},
+    }
+    atomic_write_json(HR1_CHECKPOINT_PATH, sanitize_value(checkpoint))
+    return checkpoint
+
+
+def current_source_fingerprint() -> dict:
+    head = None
+    porcelain = ""
+    git = shutil.which("git")
+    if git and (ROOT / ".git").exists():
+        try:
+            head = subprocess.run(
+                [git, "rev-parse", "HEAD"],
+                capture_output=True, text=True, timeout=10, cwd=str(ROOT),
+            ).stdout.strip() or None
+            porcelain = subprocess.run(
+                [git, "status", "--porcelain"],
+                capture_output=True, text=True, timeout=10, cwd=str(ROOT),
+            ).stdout
+        except Exception:
+            head = None
+            porcelain = ""
+    ledger_hash = sha256_file(HR1_TASKS_PATH) if HR1_TASKS_PATH.exists() else None
+    fingerprint = sha256_text(f"{head or 'no-commit'}\n{porcelain}\n{ledger_hash or 'no-ledger'}")
+    return {
+        "git_commit": head,
+        "git_dirty": bool(porcelain.strip()),
+        "ledger_sha256": ledger_hash,
+        "fingerprint": fingerprint,
+    }
+
+
+def hr1_summary_task(task: dict) -> dict:
+    return {key: task.get(key) for key in (
+        "id", "title", "status", "scope", "depends_on", "acceptance",
+        "attempts", "evidence", "blockers", "next_action", "last_tested_tree",
+        "source_refs", "mapped_legacy_ids", "implementation_files",
+    )}
 
 
 def v2_validate(tasks: list[dict], v1_tasks: list[dict] | None = None) -> tuple[list[str], list[str]]:
@@ -311,6 +872,8 @@ def cmd_doctor(args) -> int:
 
 
 def cmd_validate(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr1":
+        return cmd_validate_hr1(args)
     tasks = load_tasks()
     v1 = load_json(V1_TASKS_PATH)
     errors, warnings = v2_validate(tasks, v1)
@@ -327,6 +890,8 @@ def cmd_validate(args) -> int:
 
 
 def cmd_next(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr1":
+        return cmd_next_hr1(args)
     tasks = load_tasks()
     errors, _ = v2_validate(tasks)
     if errors:
@@ -354,6 +919,8 @@ def task_checks(task: dict, checks_map: dict) -> list[list[str]]:
 
 
 def cmd_task(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr1":
+        return cmd_task_hr1(args)
     tasks = load_tasks()
     errors, _ = v2_validate(tasks)
     if errors:
@@ -392,7 +959,7 @@ def cmd_task(args) -> int:
     evidence = []
     for r in results:
         evidence.append({
-            "run_id": run_id, "command": r["command"], "exit_code": r["exit_code"],
+            "run_id": run_id, "command": sanitize_text(r["command"]), "exit_code": r["exit_code"],
             "status": r["status"], "started_utc": r["started_utc"],
             "duration_ms": r["duration_ms"], "log_sha256": r["log_sha256"],
             "stdout_path": r["stdout_path"], "stderr_path": r["stderr_path"],
@@ -424,7 +991,370 @@ def cmd_task(args) -> int:
     return 0 if overall == "PASS" else 1
 
 
+def cmd_validate_hr1(args) -> int:
+    tasks = load_hr1_tasks()
+    v1 = load_json(V1_TASKS_PATH)
+    v2 = load_tasks()
+    errors, warnings = hr1_validate(tasks, v1, v2)
+    combined = combined_ledger_status(v2, tasks)
+    result = {
+        "ok": not errors,
+        "ledger": "hr1",
+        "task_count": len(tasks),
+        "counts": hr1_counts(tasks),
+        "dag_fingerprint": hr1_dag_fingerprint(tasks),
+        "errors": errors,
+        "warnings": warnings,
+        "blocked_chains": hr1_blocked_chains(tasks),
+        "combined": {
+            "v2_total": combined["v2"]["total"],
+            "hr1_total": combined["hr1"]["total"],
+            "combined_distinct_tasks": combined["combined_distinct_tasks"],
+            "double_counted": combined["double_counted"],
+            "mapped_legacy_counted_as_tasks": combined["mapped_legacy_counted_as_tasks"],
+            "inherited_sr_contract_present": combined["inherited_sr_contract_present"],
+        },
+    }
+    print(json.dumps(result, indent=2, sort_keys=True))
+    write_hr1_state({"last_ledger_validation": {"ok": not errors, "errors": errors, "warnings": warnings}})
+    if HR1_TASKS_PATH.exists():
+        write_hr1_checkpoint(tasks, {"action": "validate-ledger", "ok": not errors})
+    return 0 if not errors else 1
+
+
+def cmd_next_hr1(args) -> int:
+    tasks = load_hr1_tasks()
+    v1 = load_json(V1_TASKS_PATH)
+    v2 = load_tasks()
+    errors, warnings = hr1_validate(tasks, v1, v2)
+    if errors:
+        print(json.dumps({"ok": False, "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    ready = hr1_eligible(tasks)
+    result = {
+        "ok": True,
+        "ledger": "hr1",
+        "next": hr1_summary_task(ready[0]) if ready else None,
+        "eligible": [hr1_summary_task(task) for task in ready[:12]],
+        "blocked_chains": hr1_blocked_chains(tasks),
+        "warnings": warnings,
+        "counts": hr1_counts(tasks),
+        "dag_fingerprint": hr1_dag_fingerprint(tasks),
+    }
+    print(json.dumps(sanitize_value(result), indent=2, sort_keys=True))
+    write_hr1_state({"last_next": result["next"]})
+    write_hr1_checkpoint(tasks, {"action": "next", "next_id": (result["next"] or {}).get("id")})
+    return 0
+
+
+def save_hr1_tasks(tasks: list[dict], previous: list[dict]) -> tuple[list[str], list[str]]:
+    transition_errors = hr1_transition_errors(previous, tasks)
+    errors, warnings = hr1_validate(tasks, load_json(V1_TASKS_PATH), load_tasks())
+    errors = transition_errors + errors
+    if errors:
+        return errors, warnings
+    atomic_write_json(HR1_TASKS_PATH, tasks)
+    return errors, warnings
+
+
+def cmd_task_hr1(args) -> int:
+    tasks = load_hr1_tasks()
+    previous = json.loads(json.dumps(tasks))
+    errors, _ = hr1_validate(tasks, load_json(V1_TASKS_PATH), load_tasks())
+    if errors:
+        print(json.dumps({"ok": False, "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    task = next((item for item in tasks if item["id"] == args.task), None)
+    if not task:
+        print(json.dumps({"ok": False, "error": f"unknown HR1 task {args.task}"}, indent=2))
+        return 1
+    checks = task_checks(task, load_hr1_checks())
+    if not checks:
+        print(json.dumps({"ok": False, "task": task["id"], "error": "no registered HR1 checks"}, indent=2))
+        return 2
+    config = load_hr1_config()
+    facts = system_facts()
+    source = current_source_fingerprint()
+    run_id, run_dir = make_run_dir(f"hr1-task-{task['id']}")
+    atomic_write_json(run_dir / "environment.json", {
+        "run_id": run_id, "task": task["id"], "ledger": "hr1",
+        "created_utc": utc_now(), "source": source, "environment": facts,
+    })
+    results = []
+    for argv in checks:
+        print(f"[hr1 task {task['id']}] {' '.join(argv)}", file=sys.stderr)
+        results.append(execute(argv, run_dir, config["command_timeout_seconds"], facts))
+        if results[-1]["status"] != "pass":
+            break
+    failed = any(result["status"] == "fail" for result in results)
+    timed_out = any(result["status"] == "timeout" for result in results)
+    blocked = any(result["status"] == "blocked" for result in results)
+    overall = "PASS" if len(results) == len(checks) and not failed and not timed_out and not blocked else (
+        "BLOCKED_ENV" if blocked else "FAIL"
+    )
+    task["attempts"] = int(task.get("attempts", 0)) + 1
+    task["last_tested_tree"] = source["git_commit"]
+    task["last_source_fingerprint"] = source["fingerprint"]
+    evidence = []
+    for result in results:
+        evidence.append({
+            "run_id": run_id,
+            "command": sanitize_text(result["command"]),
+            "exit_code": result["exit_code"],
+            "status": result["status"],
+            "started_utc": result["started_utc"],
+            "duration_ms": result["duration_ms"],
+            "log_sha256": result["log_sha256"],
+            "stdout_path": result["stdout_path"],
+            "stderr_path": result["stderr_path"],
+            "source_fingerprint": source["fingerprint"],
+            "environment": result["environment"],
+        })
+    if overall == "PASS":
+        task["status"] = "DONE"
+        task["evidence"] = evidence
+        task["blockers"] = []
+        task["next_action"] = None
+    elif overall == "BLOCKED_ENV":
+        task["status"] = "BLOCKED_ENV"
+        task["evidence"] = (task.get("evidence") or []) + evidence
+        task["blockers"] = [result["stderr_path"] for result in results if result["status"] == "blocked"]
+        task["next_action"] = "Retry after the documented environment/dependency recovery."
+    else:
+        task["status"] = "FAILED"
+        task["evidence"] = (task.get("evidence") or []) + evidence
+        task["next_action"] = "Inspect logs, repair, rerun the registered HR1 checks."
+    summary = {
+        "ok": overall == "PASS", "ledger": "hr1", "task": task["id"],
+        "status": task["status"], "overall": overall, "run_id": run_id,
+        "source": source, "results": sanitize_value(results),
+        "evidence_path": os.path.relpath(run_dir, ROOT),
+    }
+    atomic_write_json(run_dir / "evidence.json", sanitize_value(summary))
+    evidence_path = os.path.relpath(run_dir / "evidence.json", ROOT)
+    evidence_hash = sha256_file(run_dir / "evidence.json")
+    for entry in evidence:
+        entry["evidence_file"] = evidence_path
+        entry["evidence_sha256"] = evidence_hash
+    errors, warnings = save_hr1_tasks(tasks, previous)
+    if errors:
+        print(json.dumps({"ok": False, "task": task["id"], "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    write_hr1_state({
+        "last_task": {"id": task["id"], "overall": overall, "run_id": run_id},
+        "warnings": warnings,
+    })
+    write_hr1_checkpoint(tasks, {"action": "task", "task": task["id"], "overall": overall, "run_id": run_id})
+    print(json.dumps(sanitize_value(summary), indent=2, sort_keys=True))
+    return 0 if overall == "PASS" else 1
+
+
+def cmd_verify_hr1(profile_name: str) -> int:
+    config = load_hr1_config()
+    v1 = load_json(V1_TASKS_PATH)
+    v2 = load_tasks()
+    tasks = load_hr1_tasks()
+    errors, warnings = hr1_validate(tasks, v1, v2)
+    if errors:
+        print(json.dumps({"ok": False, "ledger": "hr1", "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    profile = config.get("profiles", {}).get(profile_name)
+    if profile is None:
+        print(json.dumps({"ok": False, "error": f"unknown HR1 profile {profile_name}"}, indent=2))
+        return 1
+    try:
+        entries = collect_hr1_profile_commands(config, profile_name)
+        aggregation = aggregate_profile_commands(entries)
+    except ValueError as error:
+        print(json.dumps({"ok": False, "error": str(error)}, indent=2))
+        return 1
+    run_id, run_dir = make_run_dir(f"hr1-verify-{profile_name}")
+    facts = system_facts()
+    source = current_source_fingerprint()
+    atomic_write_json(run_dir / "environment.json", {
+        "run_id": run_id, "profile": profile_name, "ledger": "hr1",
+        "created_utc": utc_now(), "source": source, "environment": facts,
+    })
+    mandatory_gate = bool(profile.get("mandatory_ledger_hr1") or profile.get("mandatory_ledger"))
+    ledger_problems = [
+        f"{task['id']} is {task['status']}" for task in tasks
+        if mandatory_gate and task.get("status") != "DONE"
+    ]
+    result_entries = []
+    if mandatory_gate and ledger_problems:
+        ok = False
+        overall = "FAIL"
+    else:
+        for entry in aggregation["unique"]:
+            argv = entry["argv"]
+            print(f"[hr1 verify {profile_name}] {' '.join(argv)}", file=sys.stderr)
+            result = execute(
+                argv, run_dir,
+                int(profile.get("timeout_seconds", config["command_timeout_seconds"])),
+                facts,
+            )
+            result_entries.append({
+                "origin": entry["origin"],
+                "group": entry["group"],
+                "command": sanitize_text(result["command"]),
+                "argv": [sanitize_text(part) for part in result["argv"]],
+                "exit_code": result["exit_code"],
+                "status": result["status"],
+                "timed_out": result["timed_out"],
+                "started_utc": result["started_utc"],
+                "duration_ms": result["duration_ms"],
+                "log_sha256": result["log_sha256"],
+                "stdout_path": result["stdout_path"],
+                "stderr_path": result["stderr_path"],
+            })
+        failed = [item for item in result_entries if item["status"] == "fail"]
+        timed_out = [item for item in result_entries if item["status"] == "timeout"]
+        blocked = [item for item in result_entries if item["status"] == "blocked"]
+        allow_blocked = bool(profile.get("allow_blocked"))
+        ok = not failed and not timed_out and (not blocked or allow_blocked)
+        overall = "FAIL" if (failed or timed_out) else ("BLOCKED_ENV" if blocked else "PASS")
+    counts = {
+        "executed": len(result_entries),
+        "pass": sum(1 for item in result_entries if item["status"] == "pass"),
+        "fail": sum(1 for item in result_entries if item["status"] == "fail"),
+        "timeout": sum(1 for item in result_entries if item["status"] == "timeout"),
+        "blocked": sum(1 for item in result_entries if item["status"] == "blocked"),
+        "deduplicated": len(aggregation["duplicate_commands"]),
+    }
+    summary = {
+        "schema": "qrt-hr1-profile/1",
+        "ok": ok, "ledger": "hr1", "profile": profile_name, "overall": overall,
+        "run_id": run_id, "source": source,
+        "counts": counts,
+        "aggregation": {
+            "profile_commands": aggregation["profile_commands"],
+            "unique_commands": aggregation["unique_commands"],
+            "duplicate_commands": aggregation["duplicate_commands"],
+            "groups": aggregation["groups"],
+        },
+        "commands": result_entries,
+        "ledger_problems": ledger_problems,
+        "task_counts": hr1_counts(tasks),
+        "live_exempt": [],
+        "inherited_sr_contract_present": inherited_sr_contract_present(),
+        "warnings": warnings,
+        "evidence_path": os.path.relpath(run_dir, ROOT),
+    }
+    atomic_write_json(run_dir / "evidence.json", sanitize_value(summary))
+    HR1_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+    curated = sanitize_value(summary)
+    atomic_write_json(HR1_PROFILE_DIR / f"{profile_name}.json", curated)
+    write_hr1_state({"last_verify": {
+        "profile": profile_name, "overall": overall, "ok": ok, "run_id": run_id,
+        "counts": counts,
+    }})
+    write_hr1_checkpoint(tasks, {
+        "action": "verify", "profile": profile_name, "overall": overall, "ok": ok, "run_id": run_id,
+    })
+    print(json.dumps(curated, indent=2, sort_keys=True))
+    return 0 if ok else 1
+
+
+def cmd_report_hr1(args) -> int:
+    tasks = load_hr1_tasks()
+    v1 = load_json(V1_TASKS_PATH)
+    v2 = load_tasks()
+    errors, warnings = hr1_validate(tasks, v1, v2)
+    status = build_hr1_status(tasks)
+    combined = combined_ledger_status(v2, tasks)
+    atomic_write_json(HR1_STATUS_PATH, sanitize_value(status))
+    atomic_write_text(ROOT / "docs" / "STATUS_HR1.md", render_hr1_status_markdown(status))
+    atomic_write_json(REPORTS_DIR / "hr1_combined_status.json", sanitize_value(combined))
+    summary = {
+        "ok": not errors,
+        "ledger": "hr1",
+        "task_count": len(tasks),
+        "counts": hr1_counts(tasks),
+        "dag_fingerprint": status["dag_fingerprint"],
+        "combined_distinct_tasks": combined["combined_distinct_tasks"],
+        "double_counted": combined["double_counted"],
+        "errors": errors,
+        "warnings": warnings,
+        "blocked_chains": hr1_blocked_chains(tasks),
+        "status_artifact": "artifacts/reports/hr1_status.json",
+        "combined_artifact": "artifacts/reports/hr1_combined_status.json",
+    }
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    write_hr1_state({"last_report": summary})
+    write_hr1_checkpoint(tasks, {"action": "report", "ok": not errors})
+    return 0 if not errors else 1
+
+
+def cmd_resume_hr1(args) -> int:
+    tasks = load_hr1_tasks()
+    v1 = load_json(V1_TASKS_PATH)
+    v2 = load_tasks()
+    errors, warnings = hr1_validate(tasks, v1, v2)
+    ready = hr1_eligible(tasks) if not errors else []
+    state = {}
+    checkpoint = {}
+    for path, target in ((HR1_STATE_PATH, "state"), (HR1_CHECKPOINT_PATH, "checkpoint")):
+        if path.exists():
+            try:
+                loaded = load_json(path)
+            except Exception as error:
+                loaded = {"checkpoint_error": str(error)}
+            if target == "state":
+                state = loaded
+            else:
+                checkpoint = loaded
+    result = {
+        "ok": not errors,
+        "ledger": "hr1",
+        "environment": system_facts(),
+        "source": current_source_fingerprint(),
+        "ledger_errors": errors,
+        "ledger_warnings": warnings,
+        "next": hr1_summary_task(ready[0]) if ready else None,
+        "blocked_chains": hr1_blocked_chains(tasks),
+        "counts": hr1_counts(tasks),
+        "dag_fingerprint": hr1_dag_fingerprint(tasks),
+        "checkpoint": checkpoint,
+        "last_state": state,
+        "combined": combined_ledger_status(v2, tasks),
+        "live_exempt": [],
+    }
+    print(json.dumps(sanitize_value(result), indent=2, sort_keys=True))
+    write_hr1_state({"last_resume": {"next": result["next"], "at": utc_now()}})
+    write_hr1_checkpoint(tasks, {"action": "resume", "next_id": (result["next"] or {}).get("id")})
+    return 0 if not errors else 1
+
+
+def cmd_block_hr1(args) -> int:
+    tasks = load_hr1_tasks()
+    previous = json.loads(json.dumps(tasks))
+    task = next((item for item in tasks if item["id"] == args.task), None)
+    if not task:
+        print(json.dumps({"ok": False, "error": "unknown HR1 task"}, indent=2))
+        return 1
+    if len(args.reason) < 20:
+        print(json.dumps({"ok": False, "error": "substantive blocker reason required"}, indent=2))
+        return 1
+    task["status"] = "BLOCKED_ENV"
+    task["blockers"] = [args.reason]
+    task["next_action"] = "Provide the documented external environment requirement or retry setup."
+    errors, warnings = save_hr1_tasks(tasks, previous)
+    if errors:
+        print(json.dumps({"ok": False, "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    write_hr1_state({"last_block": {"task": task["id"], "reason": args.reason}})
+    write_hr1_checkpoint(tasks, {"action": "block", "task": task["id"], "warnings": warnings})
+    print(json.dumps({"ok": True, "task": task["id"], "status": task["status"]}, indent=2))
+    return 0
+
+
 def cmd_verify(args) -> int:
+    try:
+        hr_config = load_hr1_config()
+    except FileNotFoundError:
+        hr_config = {}
+    if args.profile in (hr_config.get("profiles") or {}):
+        return cmd_verify_hr1(args.profile)
     config = load_config()
     profile_name = args.profile
     profiles = config.get("profiles", {})
@@ -469,6 +1399,8 @@ def cmd_verify(args) -> int:
 
 
 def cmd_block(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr1":
+        return cmd_block_hr1(args)
     tasks = load_tasks()
     task = next((t for t in tasks if t["id"] == args.task), None)
     if not task:
@@ -521,6 +1453,8 @@ def build_status() -> str:
 
 
 def cmd_report(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr1":
+        return cmd_report_hr1(args)
     tasks = load_tasks()
     errors, warnings = v2_validate(tasks, load_json(V1_TASKS_PATH))
     markdown = build_status()
@@ -546,6 +1480,8 @@ def cmd_report(args) -> int:
 
 
 def cmd_resume(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr1":
+        return cmd_resume_hr1(args)
     tasks = load_tasks()
     errors, warnings = v2_validate(tasks, load_json(V1_TASKS_PATH))
     ready = eligible_tasks(tasks) if not errors else []
@@ -571,20 +1507,26 @@ def cmd_resume(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="QRT v2 completion harness")
+    parser = argparse.ArgumentParser(description="QRT completion harness (v2 + HR1 ledgers)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor")
-    sub.add_parser("validate-ledger")
-    sub.add_parser("next")
+
+    def ledger_option(command_parser):
+        command_parser.add_argument("--ledger", choices=["v2", "hr1"], default="v2")
+
+    ledger_option(sub.add_parser("validate-ledger"))
+    ledger_option(sub.add_parser("next"))
     task = sub.add_parser("task")
     task.add_argument("--task", required=True)
+    ledger_option(task)
     verify = sub.add_parser("verify")
     verify.add_argument("--profile", required=True)
-    sub.add_parser("report")
-    sub.add_parser("resume")
+    ledger_option(sub.add_parser("report"))
+    ledger_option(sub.add_parser("resume"))
     block = sub.add_parser("block")
     block.add_argument("--task", required=True)
     block.add_argument("--reason", required=True)
+    ledger_option(block)
     args = parser.parse_args(argv)
     handlers = {
         "doctor": cmd_doctor, "validate-ledger": cmd_validate, "next": cmd_next,

@@ -1,0 +1,75 @@
+{
+  "schema": "qrt-hr17-router/1",
+  "ok": true,
+  "checks": [
+    "cli-http-policy-parity",
+    "http-policy-execution"
+  ],
+  "cli_http_same_backend": true,
+  "gpu": {
+    "detail": {
+      "counts": {
+        "00": 266,
+        "11": 246
+      },
+      "device": {
+        "clock_rate_khz": 2250000,
+        "compute_capability": "8.9",
+        "context_id": "30256:NVIDIA GeForce RTX 4060 Laptop GPU:1796070365302530300",
+        "context_init_count": 1,
+        "context_init_seconds": 0.1112929999944754,
+        "cupy_version": "14.2.0",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "device_index": 0,
+        "driver_version": 13030,
+        "free_memory_bytes": 7446986752,
+        "gates": 2,
+        "multiprocessors": 24,
+        "numpy_version": "2.5.5",
+        "pid": 30256,
+        "qubits": 2,
+        "runtime_version": 13020,
+        "timings": {
+          "context_init_seconds": 0.1112929999944754,
+          "cupy_import_seconds": 0.45813430001726374,
+          "d2h_bytes": 32,
+          "d2h_seconds": 0.0010232999920845032,
+          "device_free_after_bytes": 7446986752,
+          "device_free_before_bytes": 7446986752,
+          "device_memory_used_bytes": 0,
+          "device_total_memory_bytes": 8585216000,
+          "gates": 2,
+          "h2d_bytes": 64,
+          "h2d_seconds": 0.000533499987795949,
+          "host_allocation_seconds": 1.5900004655122757e-05,
+          "kernel_cuda_event_seconds": 0.2664402770996094,
+          "kernel_wall_seconds": 0.26652990002185106,
+          "memory_pool_total_bytes": 7168,
+          "memory_pool_used_bytes": 512,
+          "module_import_seconds": 0.4581356000271626,
+          "parse_qasm_seconds": 0.0005504000000655651,
+          "qasm_parser": "fast",
+          "qiskit_import_seconds": 0.0,
+          "qiskit_imported": false,
+          "qubits": 2,
+          "run_total_seconds": 0.38024179998319596,
+          "sampling_seconds": 0.00021959998412057757,
+          "script_wall_seconds": 0.38029220001772046,
+          "serialization_seconds": 3.6999990697950125e-05,
+          "state_bytes": 64
+        },
+        "total_memory_bytes": 8585216000
+      },
+      "ok": true,
+      "statevector_check": true
+    },
+    "status": "PASS"
+  },
+  "http_max_accuracy_backend": "local-statevector",
+  "manual_and_scope_tests": "see planner::tests and policy checks",
+  "source": {
+    "binary": "target\\debug\\qrt.exe",
+    "binary_sha256": "0887470a6ea291372056de166f03acef10f275876f0d3ed9c31a735e641c0574"
+  },
+  "live_calls_made": false
+}

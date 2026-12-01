@@ -6,14 +6,16 @@ use std::path::Path;
 use std::sync::Mutex;
 use std::time::Duration;
 
-use rusqlite::{params, Connection, OptionalExtension, Transaction};
+use rusqlite::{params, Connection, OptionalExtension, Transaction, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
 use qrt_core::{ErrorKind, ExecutionOutcome, JobId, Result, RuntimeError};
 
+use crate::admission::ProviderAttemptRecord;
 use crate::lifecycle::{
     CommitDisposition, JobEvent, JobRecord, JobState, NewJob, LIFECYCLE_SCHEMA_VERSION,
 };
+use crate::planner::ExecutionPlan;
 use crate::time::unix_to_rfc3339;
 
 const SCHEMA_VERSION: i64 = 1;
@@ -40,6 +42,61 @@ pub struct RecoveryReport {
     pub unknown_after_restart: u64,
     pub queued_preserved: u64,
     pub cancelled_preserved: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProviderBudgetEntry {
+    pub job_id: String,
+    pub reserved_microusd: u64,
+    pub actual_microusd: Option<u64>,
+    pub state: String,
+    pub updated_unix: u64,
+    pub source: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProviderIncident {
+    pub id: u64,
+    pub job_id: String,
+    pub kind: String,
+    pub detail: Option<String>,
+    pub at_unix: u64,
+}
+
+fn decode_provider_attempt(payload: Option<String>) -> Result<Option<ProviderAttemptRecord>> {
+    match payload {
+        Some(payload) => {
+            let record: ProviderAttemptRecord = serde_json::from_str(&payload)
+                .map_err(|_| RuntimeError::storage("stored provider attempt record is corrupt"))?;
+            record.validate()?;
+            Ok(Some(record))
+        }
+        None => Ok(None),
+    }
+}
+
+fn provider_reserved_total(conn: &Connection) -> Result<u64> {
+    let total: i64 = conn
+        .query_row(
+            "SELECT COALESCE(SUM(amount_microusd), 0) FROM provider_budget WHERE state IN ('reserved', 'uncertain')",
+            [],
+            |row| row.get(0),
+        )
+        .map_err(sql_error)?;
+    Ok(total.max(0) as u64)
+}
+
+fn provider_reserved_total_tx(tx: &Transaction<'_>) -> Result<u64> {
+    let total: i64 = tx
+        .query_row(
+            "SELECT COALESCE(SUM(amount_microusd), 0) FROM provider_budget WHERE state IN ('reserved', 'uncertain')",
+            [],
+            |row| row.get(0),
+        )
+        .map_err(sql_error)?;
+    Ok(total.max(0) as u64)
 }
 
 pub struct Store {
@@ -240,6 +297,46 @@ impl Store {
         )?;
         tx.commit().map_err(sql_error)?;
         Ok(())
+    }
+
+    /// Persist the immutable plan snapshot used for QEA decision evidence. The
+    /// snapshot contains no circuit, credential or provider receipt payload and
+    /// is not used as authorization.
+    pub fn save_plan_snapshot(
+        &self,
+        job_id: &str,
+        plan: &ExecutionPlan,
+        at_unix: u64,
+    ) -> Result<()> {
+        let payload = serde_json::to_string(plan)?;
+        let conn = self.lock()?;
+        conn.execute(
+            "INSERT INTO plan_snapshots (job_id, plan_json, created_unix) VALUES (?1, ?2, ?3)
+             ON CONFLICT(job_id) DO UPDATE SET plan_json = excluded.plan_json, created_unix = excluded.created_unix",
+            params![job_id, payload, at_unix as i64],
+        )
+        .map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn load_plan_snapshot(&self, job_id: &str) -> Result<Option<ExecutionPlan>> {
+        let conn = self.lock()?;
+        let payload: Option<String> = conn
+            .query_row(
+                "SELECT plan_json FROM plan_snapshots WHERE job_id = ?1",
+                params![job_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        match payload {
+            Some(payload) => {
+                let plan: ExecutionPlan = serde_json::from_str(&payload)
+                    .map_err(|_| RuntimeError::storage("stored plan snapshot is corrupt"))?;
+                Ok(Some(plan))
+            }
+            None => Ok(None),
+        }
     }
 
     pub fn enqueue(&self, id: &str, at_unix: u64) -> Result<()> {
@@ -454,6 +551,8 @@ impl Store {
             ],
         )
         .map_err(sql_error)?;
+        tx.execute("DELETE FROM job_leases WHERE job_id = ?1", params![id])
+            .map_err(sql_error)?;
         insert_event(
             &tx,
             id,
@@ -517,6 +616,10 @@ impl Store {
             params![id, target.as_str(), error_json, at_unix as i64],
         )
         .map_err(sql_error)?;
+        if target.is_terminal() {
+            tx.execute("DELETE FROM job_leases WHERE job_id = ?1", params![id])
+                .map_err(sql_error)?;
+        }
         insert_event(
             &tx,
             id,
@@ -586,6 +689,8 @@ impl Store {
             ],
         )
         .map_err(sql_error)?;
+        tx.execute("DELETE FROM job_leases WHERE job_id = ?1", params![id])
+            .map_err(sql_error)?;
         insert_event(
             &tx,
             id,
@@ -658,6 +763,22 @@ impl Store {
         let now = crate::time::now_unix();
         let mut unknown = 0u64;
         for id in in_flight {
+            let lease_active: Option<i64> = tx
+                .query_row(
+                    "SELECT expires_unix FROM job_leases WHERE job_id = ?1",
+                    params![id],
+                    |row| row.get(0),
+                )
+                .optional()
+                .map_err(sql_error)?;
+            if lease_active
+                .map(|expires| expires as u64 > now)
+                .unwrap_or(false)
+            {
+                // Another live process holds a renewable lease; do not claim it
+                // as a crash from a mere status/reconcile reader.
+                continue;
+            }
             let current = read_state(&tx, &id)?;
             if current.can_transition(JobState::SubmissionUnknown) {
                 tx.execute(
@@ -683,6 +804,452 @@ impl Store {
             queued_preserved: queued,
             cancelled_preserved: cancelled,
         })
+    }
+
+    // ---- Worker leases ----------------------------------------------------------
+    //
+    // A short renewable lease prevents a second process that merely opens the
+    // same store (for status/reconcile) from classifying another live process's
+    // in-flight job as a crash. Recovery only claims jobs whose lease is absent
+    // or expired.
+
+    pub fn acquire_job_lease(&self, job_id: &str, owner: &str, expires_unix: u64) -> Result<()> {
+        if owner.is_empty() || owner.len() > 128 {
+            return Err(RuntimeError::invalid("worker lease owner is invalid"));
+        }
+        let conn = self.lock()?;
+        conn.execute(
+            "INSERT INTO job_leases (job_id, owner, expires_unix) VALUES (?1, ?2, ?3)
+             ON CONFLICT(job_id) DO UPDATE SET owner = excluded.owner, expires_unix = excluded.expires_unix",
+            params![job_id, owner, expires_unix as i64],
+        )
+        .map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn renew_job_lease(&self, job_id: &str, owner: &str, expires_unix: u64) -> Result<bool> {
+        let conn = self.lock()?;
+        let changed = conn
+            .execute(
+                "UPDATE job_leases SET expires_unix = ?3 WHERE job_id = ?1 AND owner = ?2",
+                params![job_id, owner, expires_unix as i64],
+            )
+            .map_err(sql_error)?;
+        Ok(changed > 0)
+    }
+
+    pub fn release_job_lease(&self, job_id: &str) -> Result<()> {
+        let conn = self.lock()?;
+        conn.execute("DELETE FROM job_leases WHERE job_id = ?1", params![job_id])
+            .map_err(sql_error)?;
+        Ok(())
+    }
+
+    // ---- Provider budget ledger -------------------------------------------------
+    //
+    // Reserved provider funds are global across active jobs and child attempts.
+    // Unknown/uncertain attempts keep their reservation until a late actual
+    // usage arrives; failed admission before any provider write releases it
+    // explicitly. All arithmetic is checked integer micro-USD.
+
+    pub fn provider_budget_total_reserved(&self) -> Result<u64> {
+        let conn = self.lock()?;
+        provider_reserved_total(&conn)
+    }
+
+    pub fn try_reserve_provider_budget(
+        &self,
+        job_id: &str,
+        amount_microusd: u64,
+        cap_microusd: u64,
+        at_unix: u64,
+        source: &str,
+    ) -> Result<u64> {
+        if cap_microusd == 0 {
+            return Err(RuntimeError::budget(
+                "provider budget cap is zero; zero-spend default refuses reservations",
+            )
+            .with_detail("provider_code", "UNBOUNDED_SPEND"));
+        }
+        if amount_microusd > i64::MAX as u64 {
+            return Err(RuntimeError::budget(
+                "provider reservation amount is outside the durable integer range",
+            )
+            .with_detail("provider_code", "PROVIDER_BUDGET_OVERFLOW"));
+        }
+        let mut conn = self.lock()?;
+        let tx = conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(sql_error)?;
+        let existing: Option<(i64, String)> = tx
+            .query_row(
+                "SELECT amount_microusd, state FROM provider_budget WHERE job_id = ?1",
+                params![job_id],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        if let Some((existing_amount, state)) = existing {
+            if state == "reserved" || state == "uncertain" {
+                if existing_amount as u64 == amount_microusd {
+                    return provider_reserved_total_tx(&tx);
+                }
+                return Err(RuntimeError::budget(
+                    "job already holds a different provider reservation",
+                ));
+            }
+            let total = provider_reserved_total_tx(&tx)?;
+            let next = total
+                .checked_add(amount_microusd)
+                .ok_or_else(|| RuntimeError::budget("provider budget reservation overflows u64"))?;
+            if next > cap_microusd {
+                return Err(RuntimeError::budget(format!(
+                    "provider reservation {amount_microusd} would exceed the global cap {cap_microusd}"
+                ))
+                .with_detail("provider_code", "PROVIDER_BUDGET_EXHAUSTED"));
+            }
+            tx.execute(
+                "UPDATE provider_budget SET amount_microusd = ?2, actual_microusd = NULL, state = 'reserved', updated_unix = ?3, source = ?4 WHERE job_id = ?1",
+                params![job_id, amount_microusd as i64, at_unix as i64, source],
+            )
+            .map_err(sql_error)?;
+            tx.execute(
+                "INSERT INTO provider_incidents (job_id, kind, detail, at_unix) VALUES (?1, 'provider_reservation_retried', ?2, ?3)",
+                params![job_id, source, at_unix as i64],
+            )
+            .map_err(sql_error)?;
+            tx.commit().map_err(sql_error)?;
+            return Ok(next);
+        }
+        let total = provider_reserved_total_tx(&tx)?;
+        let next = total
+            .checked_add(amount_microusd)
+            .ok_or_else(|| RuntimeError::budget("provider budget reservation overflows u64"))?;
+        if next > cap_microusd {
+            return Err(RuntimeError::budget(format!(
+                "provider reservation {amount_microusd} would exceed the global cap {cap_microusd}"
+            ))
+            .with_detail("provider_code", "PROVIDER_BUDGET_EXHAUSTED"));
+        }
+        tx.execute(
+            "INSERT INTO provider_budget (job_id, amount_microusd, actual_microusd, state, updated_unix, source)
+             VALUES (?1, ?2, NULL, 'reserved', ?3, ?4)",
+            params![job_id, amount_microusd as i64, at_unix as i64, source],
+        )
+        .map_err(sql_error)?;
+        tx.commit().map_err(sql_error)?;
+        Ok(next)
+    }
+
+    pub fn settle_provider_budget(
+        &self,
+        job_id: &str,
+        actual_microusd: Option<u64>,
+        at_unix: u64,
+        source: &str,
+    ) -> Result<()> {
+        let mut conn = self.lock()?;
+        let tx = conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(sql_error)?;
+        let existing: Option<(i64, Option<i64>, String)> = tx
+            .query_row(
+                "SELECT amount_microusd, actual_microusd, state FROM provider_budget WHERE job_id = ?1",
+                params![job_id],
+                |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        if actual_microusd
+            .map(|actual| actual > i64::MAX as u64)
+            .unwrap_or(false)
+        {
+            return Err(RuntimeError::budget(
+                "provider actual usage is outside the durable integer range",
+            )
+            .with_detail("provider_code", "PROVIDER_BUDGET_OVERFLOW"));
+        }
+        let Some((reserved, previous_actual, state)) = existing else {
+            return Err(RuntimeError::storage(
+                "no durable provider reservation exists for this job",
+            ));
+        };
+        let reserved = reserved as u64;
+        let actual = actual_microusd.or(previous_actual.map(|value| value as u64));
+        let new_state = if actual.is_some() {
+            "settled"
+        } else {
+            "uncertain"
+        };
+        if let Some(actual) = actual {
+            if actual > reserved {
+                tx.execute(
+                    "INSERT INTO provider_incidents (job_id, kind, detail, at_unix) VALUES (?1, 'provider_overspend', ?2, ?3)",
+                    params![
+                        job_id,
+                        format!("actual {actual} exceeds reserved {reserved} ({source})"),
+                        at_unix as i64
+                    ],
+                )
+                .map_err(sql_error)?;
+            }
+        } else if state == "released" || state == "settled" {
+            return Err(RuntimeError::storage(
+                "cannot reopen a settled provider reservation as uncertain",
+            ));
+        }
+        tx.execute(
+            "UPDATE provider_budget SET actual_microusd = ?2, state = ?3, updated_unix = ?4, source = ?5 WHERE job_id = ?1",
+            params![
+                job_id,
+                actual.map(|value| value as i64),
+                new_state,
+                at_unix as i64,
+                source
+            ],
+        )
+        .map_err(sql_error)?;
+        tx.commit().map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn release_provider_budget(&self, job_id: &str, at_unix: u64, reason: &str) -> Result<()> {
+        let mut conn = self.lock()?;
+        let tx = conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(sql_error)?;
+        let state: Option<String> = tx
+            .query_row(
+                "SELECT state FROM provider_budget WHERE job_id = ?1",
+                params![job_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        match state.as_deref() {
+            Some("reserved") | Some("uncertain") => {
+                tx.execute(
+                    "UPDATE provider_budget SET state = 'released', updated_unix = ?2, source = ?3 WHERE job_id = ?1",
+                    params![job_id, at_unix as i64, reason],
+                )
+                .map_err(sql_error)?;
+            }
+            Some(_) => {}
+            None => return Ok(()),
+        }
+        tx.commit().map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn provider_budget_entry(&self, job_id: &str) -> Result<Option<ProviderBudgetEntry>> {
+        let conn = self.lock()?;
+        conn.query_row(
+            "SELECT job_id, amount_microusd, actual_microusd, state, updated_unix, source FROM provider_budget WHERE job_id = ?1",
+            params![job_id],
+            |row| {
+                Ok(ProviderBudgetEntry {
+                    job_id: row.get(0)?,
+                    reserved_microusd: row.get::<_, i64>(1)? as u64,
+                    actual_microusd: row.get::<_, Option<i64>>(2)?.map(|value| value as u64),
+                    state: row.get(3)?,
+                    updated_unix: row.get::<_, i64>(4)? as u64,
+                    source: row.get(5)?,
+                })
+            },
+        )
+        .optional()
+        .map_err(sql_error)
+    }
+
+    pub fn record_provider_incident(
+        &self,
+        job_id: &str,
+        kind: &str,
+        detail: &str,
+        at_unix: u64,
+    ) -> Result<()> {
+        if kind.is_empty() || kind.len() > 64 {
+            return Err(RuntimeError::invalid("provider incident kind is invalid"));
+        }
+        let conn = self.lock()?;
+        conn.execute(
+            "INSERT INTO provider_incidents (job_id, kind, detail, at_unix) VALUES (?1, ?2, ?3, ?4)",
+            params![job_id, kind, detail.chars().take(512).collect::<String>(), at_unix as i64],
+        )
+        .map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn provider_incidents(&self, job_id: &str, limit: usize) -> Result<Vec<ProviderIncident>> {
+        let conn = self.lock()?;
+        let limit = limit.clamp(1, 1000) as i64;
+        let mut stmt = conn
+            .prepare(
+                "SELECT id, job_id, kind, detail, at_unix FROM provider_incidents WHERE job_id = ?1 ORDER BY id ASC LIMIT ?2",
+            )
+            .map_err(sql_error)?;
+        let rows = stmt
+            .query_map(params![job_id, limit], |row| {
+                Ok(ProviderIncident {
+                    id: row.get::<_, i64>(0)? as u64,
+                    job_id: row.get(1)?,
+                    kind: row.get(2)?,
+                    detail: row.get(3)?,
+                    at_unix: row.get::<_, i64>(4)? as u64,
+                })
+            })
+            .map_err(sql_error)?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row.map_err(sql_error)?);
+        }
+        Ok(out)
+    }
+
+    // ---- Provider attempts ------------------------------------------------------
+
+    pub fn save_provider_attempt(
+        &self,
+        record: &ProviderAttemptRecord,
+        at_unix: u64,
+    ) -> Result<()> {
+        record.validate()?;
+        let payload = serde_json::to_string(record)?;
+        if payload.len() > 4 * 1024 * 1024 {
+            return Err(RuntimeError::budget(
+                "provider attempt record exceeds the size limit",
+            ));
+        }
+        let conn = self.lock()?;
+        conn.execute(
+            "INSERT INTO provider_attempts (attempt_id, job_id, provider, record_json, updated_unix)
+             VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(attempt_id) DO UPDATE SET record_json = excluded.record_json, updated_unix = excluded.updated_unix",
+            params![
+                record.attempt_id,
+                record.job_id,
+                record.provider,
+                payload,
+                at_unix as i64
+            ],
+        )
+        .map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn load_provider_attempt(&self, attempt_id: &str) -> Result<Option<ProviderAttemptRecord>> {
+        let conn = self.lock()?;
+        let payload: Option<String> = conn
+            .query_row(
+                "SELECT record_json FROM provider_attempts WHERE attempt_id = ?1",
+                params![attempt_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        decode_provider_attempt(payload)
+    }
+
+    pub fn load_provider_attempt_by_job(
+        &self,
+        job_id: &str,
+    ) -> Result<Option<ProviderAttemptRecord>> {
+        let conn = self.lock()?;
+        let payload: Option<String> = conn
+            .query_row(
+                "SELECT record_json FROM provider_attempts WHERE job_id = ?1 ORDER BY updated_unix DESC, attempt_id ASC LIMIT 1",
+                params![job_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        decode_provider_attempt(payload)
+    }
+
+    pub fn set_provider_external_id(
+        &self,
+        attempt_id: &str,
+        external_id: &str,
+        at_unix: u64,
+    ) -> Result<()> {
+        if external_id.is_empty() || external_id.len() > 512 {
+            return Err(RuntimeError::invalid("external provider id is invalid"));
+        }
+        let mut conn = self.lock()?;
+        let tx = conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(sql_error)?;
+        let payload: Option<String> = tx
+            .query_row(
+                "SELECT record_json FROM provider_attempts WHERE attempt_id = ?1",
+                params![attempt_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        let Some(payload) = payload else {
+            return Err(RuntimeError::storage(
+                "no provider attempt record exists for this attempt",
+            ));
+        };
+        let mut record: ProviderAttemptRecord = serde_json::from_str(&payload)
+            .map_err(|_| RuntimeError::storage("stored provider attempt record is corrupt"))?;
+        if let Some(existing) = &record.external_id {
+            if existing != external_id {
+                return Err(RuntimeError::storage(
+                    "provider attempt already has a different external handle",
+                ));
+            }
+        }
+        record.external_id = Some(external_id.to_string());
+        let payload = serde_json::to_string(&record)?;
+        tx.execute(
+            "UPDATE provider_attempts SET record_json = ?2, updated_unix = ?3 WHERE attempt_id = ?1",
+            params![attempt_id, payload, at_unix as i64],
+        )
+        .map_err(sql_error)?;
+        tx.commit().map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn set_provider_transport(
+        &self,
+        attempt_id: &str,
+        transport: &str,
+        at_unix: u64,
+    ) -> Result<()> {
+        if transport.is_empty() || transport.len() > 64 {
+            return Err(RuntimeError::invalid("provider transport label is invalid"));
+        }
+        let Some(mut record) = self.load_provider_attempt(attempt_id)? else {
+            return Err(RuntimeError::storage(
+                "no provider attempt record exists for this attempt",
+            ));
+        };
+        record.transport = transport.to_string();
+        self.save_provider_attempt(&record, at_unix)
+    }
+
+    pub fn record_late_provider_result(
+        &self,
+        job_id: &str,
+        result_digest: &str,
+        at_unix: u64,
+    ) -> Result<()> {
+        let conn = self.lock()?;
+        let tx = conn.unchecked_transaction().map_err(sql_error)?;
+        let state = read_state(&tx, job_id)?;
+        insert_event(
+            &tx,
+            job_id,
+            at_unix,
+            Some(state),
+            state,
+            "late_provider_result_observed",
+            Some(&result_digest.chars().take(128).collect::<String>()),
+        )?;
+        tx.commit().map_err(sql_error)?;
+        Ok(())
     }
 
     pub fn integrity_check(&self) -> Result<String> {
@@ -779,6 +1346,44 @@ fn init_schema(conn: &mut Connection) -> Result<()> {
                     detail TEXT
                  );
                  CREATE INDEX IF NOT EXISTS idx_events_job ON events(job_id, seq);
+         CREATE TABLE IF NOT EXISTS plan_snapshots (
+            job_id TEXT PRIMARY KEY,
+            plan_json TEXT NOT NULL,
+            created_unix INTEGER NOT NULL
+         );
+                 CREATE TABLE IF NOT EXISTS plan_snapshots (
+                    job_id TEXT PRIMARY KEY,
+                    plan_json TEXT NOT NULL,
+                    created_unix INTEGER NOT NULL
+                 );
+                 CREATE TABLE IF NOT EXISTS provider_budget (
+                    job_id TEXT PRIMARY KEY,
+                    amount_microusd INTEGER NOT NULL,
+                    actual_microusd INTEGER,
+                    state TEXT NOT NULL,
+                    updated_unix INTEGER NOT NULL,
+                    source TEXT
+                 );
+                 CREATE TABLE IF NOT EXISTS provider_incidents (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    job_id TEXT NOT NULL,
+                    kind TEXT NOT NULL,
+                    detail TEXT,
+                    at_unix INTEGER NOT NULL
+                 );
+                 CREATE TABLE IF NOT EXISTS provider_attempts (
+                    attempt_id TEXT PRIMARY KEY,
+                    job_id TEXT NOT NULL,
+                    provider TEXT NOT NULL,
+                    record_json TEXT NOT NULL,
+                    updated_unix INTEGER NOT NULL
+                 );
+                 CREATE INDEX IF NOT EXISTS idx_provider_attempt_job ON provider_attempts(job_id);
+                 CREATE TABLE IF NOT EXISTS job_leases (
+                    job_id TEXT PRIMARY KEY,
+                    owner TEXT NOT NULL,
+                    expires_unix INTEGER NOT NULL
+                 );
                  INSERT INTO meta (key, value) VALUES ('schema_version', '1');",
             )
             .map_err(sql_error)?;
@@ -817,7 +1422,40 @@ fn create_tables(conn: &mut Connection) -> Result<()> {
             reason TEXT NOT NULL,
             detail TEXT
          );
-         CREATE INDEX IF NOT EXISTS idx_events_job ON events(job_id, seq);",
+         CREATE INDEX IF NOT EXISTS idx_events_job ON events(job_id, seq);
+         CREATE TABLE IF NOT EXISTS plan_snapshots (
+            job_id TEXT PRIMARY KEY,
+            plan_json TEXT NOT NULL,
+            created_unix INTEGER NOT NULL
+         );
+         CREATE TABLE IF NOT EXISTS provider_budget (
+            job_id TEXT PRIMARY KEY,
+            amount_microusd INTEGER NOT NULL,
+            actual_microusd INTEGER,
+            state TEXT NOT NULL,
+            updated_unix INTEGER NOT NULL,
+            source TEXT
+         );
+         CREATE TABLE IF NOT EXISTS provider_incidents (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            job_id TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            detail TEXT,
+            at_unix INTEGER NOT NULL
+         );
+         CREATE TABLE IF NOT EXISTS provider_attempts (
+            attempt_id TEXT PRIMARY KEY,
+            job_id TEXT NOT NULL,
+            provider TEXT NOT NULL,
+            record_json TEXT NOT NULL,
+            updated_unix INTEGER NOT NULL
+         );
+         CREATE INDEX IF NOT EXISTS idx_provider_attempt_job ON provider_attempts(job_id);
+         CREATE TABLE IF NOT EXISTS job_leases (
+            job_id TEXT PRIMARY KEY,
+            owner TEXT NOT NULL,
+            expires_unix INTEGER NOT NULL
+         );",
     )
     .map_err(sql_error)?;
     Ok(())
@@ -1183,6 +1821,185 @@ mod tests {
             .reconcile(job.id.as_str(), "other", &outcome, 7)
             .unwrap_err();
         assert_eq!(stale.kind, ErrorKind::InvalidInput);
+    }
+
+    #[test]
+    fn recovery_respects_active_worker_leases_and_expires_crashed_ones() {
+        let store = Store::open_in_memory().unwrap();
+        let active = new_job();
+        store.create_job(&active).unwrap();
+        prepare_attempt(&store, active.id.as_str(), "attempt-active");
+        let now = crate::time::now_unix();
+        store
+            .acquire_job_lease(active.id.as_str(), "worker-live", now + 60)
+            .unwrap();
+        let crashed = new_job();
+        store.create_job(&crashed).unwrap();
+        prepare_attempt(&store, crashed.id.as_str(), "attempt-crashed");
+        store
+            .acquire_job_lease(crashed.id.as_str(), "worker-dead", now.saturating_sub(1))
+            .unwrap();
+        let report = store.recover().unwrap();
+        assert_eq!(report.unknown_after_restart, 1);
+        assert_eq!(
+            store.get_job(active.id.as_str()).unwrap().state,
+            JobState::Running
+        );
+        assert_eq!(
+            store.get_job(crashed.id.as_str()).unwrap().state,
+            JobState::SubmissionUnknown
+        );
+        assert!(!store
+            .renew_job_lease(active.id.as_str(), "other-worker", now + 120)
+            .unwrap());
+        assert!(store
+            .renew_job_lease(active.id.as_str(), "worker-live", now + 120)
+            .unwrap());
+    }
+
+    #[test]
+    fn provider_budget_reservation_is_atomic_and_bounded() {
+        let store = Store::open_in_memory().unwrap();
+        let job_a = JobId::generate();
+        let job_b = JobId::generate();
+        store
+            .try_reserve_provider_budget(job_a.as_str(), 600, 1000, 1, "test")
+            .unwrap();
+        assert_eq!(store.provider_budget_total_reserved().unwrap(), 600);
+        let error = store
+            .try_reserve_provider_budget(job_b.as_str(), 500, 1000, 2, "test")
+            .unwrap_err();
+        assert_eq!(error.kind, ErrorKind::Budget);
+        assert_eq!(store.provider_budget_total_reserved().unwrap(), 600);
+        // Retaining funds for an uncertain attempt still counts against the cap.
+        store
+            .settle_provider_budget(job_a.as_str(), None, 3, "unknown_usage")
+            .unwrap();
+        assert_eq!(store.provider_budget_total_reserved().unwrap(), 600);
+        let error = store
+            .try_reserve_provider_budget(job_b.as_str(), 500, 1000, 4, "test")
+            .unwrap_err();
+        assert_eq!(error.kind, ErrorKind::Budget);
+        // A late known actual releases the retention and records an overspend.
+        store
+            .settle_provider_budget(job_a.as_str(), Some(700), 5, "late_usage")
+            .unwrap();
+        assert_eq!(store.provider_budget_total_reserved().unwrap(), 0);
+        assert!(store
+            .provider_incidents(job_a.as_str(), 10)
+            .unwrap()
+            .iter()
+            .any(|incident| incident.kind == "provider_overspend"));
+        store
+            .try_reserve_provider_budget(job_b.as_str(), 1000, 1000, 6, "test")
+            .unwrap();
+        assert_eq!(store.provider_budget_total_reserved().unwrap(), 1000);
+    }
+
+    #[test]
+    fn concurrent_provider_reservations_never_exceed_the_cap() {
+        let store = std::sync::Arc::new(Store::open_in_memory().unwrap());
+        let mut handles = Vec::new();
+        for index in 0..8u64 {
+            let store = store.clone();
+            handles.push(std::thread::spawn(move || {
+                let id = JobId::generate();
+                store.try_reserve_provider_budget(id.as_str(), 300, 1000, index, "concurrent")
+            }));
+        }
+        let results: Vec<_> = handles
+            .into_iter()
+            .map(|handle| handle.join().unwrap())
+            .collect();
+        let accepted = results.iter().filter(|result| result.is_ok()).count();
+        assert_eq!(accepted, 3);
+        assert_eq!(store.provider_budget_total_reserved().unwrap(), 900);
+        assert!(results
+            .iter()
+            .filter(|result| result.is_err())
+            .all(|result| result.as_ref().unwrap_err().kind == ErrorKind::Budget));
+    }
+
+    #[test]
+    fn provider_budget_overflow_cannot_wrap() {
+        let store = Store::open_in_memory().unwrap();
+        let job = JobId::generate();
+        let error = store
+            .try_reserve_provider_budget(job.as_str(), u64::MAX, u64::MAX, 1, "test")
+            .unwrap_err();
+        assert_eq!(error.kind, ErrorKind::Budget);
+        store
+            .try_reserve_provider_budget(job.as_str(), i64::MAX as u64, i64::MAX as u64, 2, "test")
+            .unwrap();
+        let job_b = JobId::generate();
+        let error = store
+            .try_reserve_provider_budget(job_b.as_str(), 1, i64::MAX as u64, 3, "test")
+            .unwrap_err();
+        assert_eq!(error.kind, ErrorKind::Budget);
+        assert_eq!(
+            store.provider_budget_total_reserved().unwrap(),
+            i64::MAX as u64
+        );
+    }
+
+    #[test]
+    fn provider_attempt_records_round_trip_and_late_results_are_visible() {
+        let store = Store::open_in_memory().unwrap();
+        let job = JobId::generate();
+        store.create_job(&new_job_with_id(&job)).unwrap();
+        let record = crate::admission::ProviderAttemptRecord {
+            schema_version: crate::admission::PROVIDER_ATTEMPT_SCHEMA_VERSION,
+            job_id: job.as_str().to_string(),
+            attempt_id: "att-provider-1".to_string(),
+            provider: "ibm-quantum".to_string(),
+            device: "offline-ibm-5q-line-fixture".to_string(),
+            config_path: "providers.json".to_string(),
+            fixture_path: "fixture.json".to_string(),
+            state_dir: "state".to_string(),
+            credential_env: "QRT_TEST_TOKEN".to_string(),
+            shots: 10,
+            seed: 3,
+            request_fingerprint: "c".repeat(64),
+            plan_hash: "d".repeat(64),
+            canonical_circuit: serde_json::json!({"num_qubits": 2}),
+            external_id: None,
+            transport: "intercepted_offline".to_string(),
+        };
+        record.validate().unwrap();
+        store.save_provider_attempt(&record, 1).unwrap();
+        assert_eq!(
+            store
+                .load_provider_attempt_by_job(job.as_str())
+                .unwrap()
+                .unwrap(),
+            record
+        );
+        store
+            .set_provider_external_id("att-provider-1", "job-offline-1", 2)
+            .unwrap();
+        assert_eq!(
+            store
+                .load_provider_attempt("att-provider-1")
+                .unwrap()
+                .unwrap()
+                .external_id
+                .as_deref(),
+            Some("job-offline-1")
+        );
+        store
+            .record_late_provider_result(job.as_str(), &"e".repeat(64), 3)
+            .unwrap();
+        let job_record = store.get_job(job.as_str()).unwrap();
+        assert!(job_record
+            .events
+            .iter()
+            .any(|event| event.reason == "late_provider_result_observed"));
+    }
+
+    fn new_job_with_id(id: &JobId) -> NewJob {
+        let mut job = new_job();
+        job.id = id.clone();
+        job
     }
 
     #[test]

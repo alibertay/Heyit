@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "model_version": "qrt-calibrated-adaptive-cost-v2-conformal",
+  "generated_by": "qrt-engine adaptive_cost",
+  "provenance": "Wall-clock CLI invocations on the local host; process startup included. No provider, cloud or paid resource was used. Local provider fee is zero; electricity/equipment cost is not included. GPU/Aer rows are present only when the real local bridge executed.; fits=11; method_fits=10; cost_fits=11; calibration_pools=26; samples=55; fitted_unix=1796074426; max_age_seconds=315360000",
+  "train_samples": 33,
+  "validation_samples": 11,
+  "holdout_samples": 11,
+  "non_actual_traces": 0,
+  "calibration_method": "split_conformal_absolute_residual",
+  "nominal_confidence": 0.95,
+  "fitted_unix": 1796074426,
+  "max_age_seconds": 315360000,
+  "calibration_pools": [
+    {
+      "key": "*|aer-mps",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "*|aer-noise",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "*|cuda-statevector",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "*|optimized-statevector",
+      "samples": 6,
+      "quantile_seconds": null
+    },
+    {
+      "key": "*|stabilizer",
+      "samples": 2,
+      "quantile_seconds": null
+    },
+    {
+      "key": "constant|local-aer-mps|aer-mps",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "constant|local-aer-noise|aer-noise",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "constant|local-gpu-statevector|cuda-statevector",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "constant|local-stabilizer|stabilizer",
+      "samples": 2,
+      "quantile_seconds": null
+    },
+    {
+      "key": "constant|local-statevector|optimized-statevector",
+      "samples": 6,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-aer-mps|aer-mps",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-aer-noise|aer-noise",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-gpu-statevector|cuda-statevector",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-stabilizer|stabilizer",
+      "samples": 2,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector",
+      "samples": 6,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector|bell-counts-2q-100",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+      "samples": 1,
+      "quantile_seconds": null
+    },
+    {
+      "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+      "samples": 1,
+      "quantile_seconds": null
+    }
+  ],
+  "groups": [
+    {
+      "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.029076516666666663,
+      "median_absolute_percentage_error": 0.023584980001781806,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.027438433333333068,
+      "median_absolute_percentage_error": 0.018959050308980964,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.07297698333333347,
+      "median_absolute_percentage_error": 0.07428594893036647,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.007493683333333331,
+      "median_absolute_percentage_error": 0.23280201623853997,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0041197000000000004,
+      "median_absolute_percentage_error": 0.12416356355059532,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|bell-counts-2q-100",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.00506011666666667,
+      "median_absolute_percentage_error": 0.18422662068161683,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0035598333333333367,
+      "median_absolute_percentage_error": 0.12355658940329001,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0012635000000000007,
+      "median_absolute_percentage_error": 0.06087411049005699,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0007825000000000002,
+      "median_absolute_percentage_error": 0.04204555435895813,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0025161333333333334,
+      "median_absolute_percentage_error": 0.07600830804365377,
+      "interval_coverage": 0.0
+    },
+    {
+      "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
+      "samples": 3,
+      "mean_absolute_error_seconds": 0.0028151500000000024,
+      "median_absolute_percentage_error": 0.08546170696712263,
+      "interval_coverage": 0.0
+    }
+  ],
+  "validation": {
+    "split": "validation",
+    "samples": 11,
+    "interval_samples": 0,
+    "refused_samples": 11,
+    "unknown_samples": 0,
+    "mean_absolute_error_seconds": 0.010773878787878766,
+    "median_absolute_percentage_error": 0.09258321399881249,
+    "interval_coverage": 0.0,
+    "coverage_wilson_lower": 0.0,
+    "coverage_wilson_upper": 1.0
+  },
+  "holdout": {
+    "split": "holdout",
+    "samples": 11,
+    "interval_samples": 0,
+    "refused_samples": 11,
+    "unknown_samples": 0,
+    "mean_absolute_error_seconds": 0.017790221212121208,
+    "median_absolute_percentage_error": 0.06818407712951002,
+    "interval_coverage": 0.0,
+    "coverage_wilson_lower": 0.0,
+    "coverage_wilson_upper": 1.0
+  },
+  "unknown_policy": "Unknown cost/method is never zero. Provider prices are absent unless a measured trace explicitly carries them. Intervals are refused when independent calibration residuals are insufficient or the query is outside the training feature range."
+}

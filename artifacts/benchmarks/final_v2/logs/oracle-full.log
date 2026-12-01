@@ -1,7 +1,7 @@
 {
   "schema": "qrt-oracle-v2/1",
   "ok": true,
-  "generated_utc": "2026-11-30T09:02:27Z",
+  "generated_utc": "2026-11-30T21:33:35Z",
   "seed": 20261128,
   "counts": {
     "unitary": 2000,

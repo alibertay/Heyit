@@ -1,0 +1,90 @@
+{
+  "bell_mixture": {
+    "a_only_invalid_probability": 0.0207,
+    "absolute_error": 1.4999999999987246e-05,
+    "analytic_a_only_invalid_probability": 0.02,
+    "analytic_invalid_probability": 0.088,
+    "counts": {
+      "a": {
+        "00": 9741,
+        "01": 205,
+        "10": 209,
+        "11": 9845
+      },
+      "b": {
+        "00": 9074,
+        "01": 1021,
+        "10": 968,
+        "11": 8937
+      },
+      "c": {
+        "00": 7076,
+        "01": 2999,
+        "10": 2997,
+        "11": 6928
+      }
+    },
+    "fidelity_claimed": false,
+    "mixture_invalid_probability": 0.08798500000000001,
+    "mixture_probabilities": {
+      "00": 0.45705,
+      "01": 0.04462,
+      "10": 0.043365,
+      "11": 0.454965
+    },
+    "seeds": {
+      "a": 11,
+      "b": 12,
+      "c": 13
+    },
+    "shots_per_stratum": 20000,
+    "weights": {
+      "a": 0.4,
+      "b": 0.5,
+      "c": 0.1
+    }
+  },
+  "generated_utc": "2026-11-30T17:20:19Z",
+  "limitations": [
+    "Aer noise model is an explicit readout-error fixture, not calibrated hardware",
+    "coverage check is an independent NumPy simulation under stated independence assumptions",
+    "Bell correlations alone are not a fidelity certificate"
+  ],
+  "refusals": {
+    "cross_validation_pooling": "typed unsupported in Rust tests",
+    "fidelity_from_bell_counts": "typed unsupported in Rust tests",
+    "unknown_bias_total_error": "typed unsupported in Rust tests",
+    "untested_mitigation": "typed unsupported in Rust tests"
+  },
+  "rust_checks": [
+    {
+      "command": "cargo test -p qrt-engine aggregation::tests",
+      "duration_seconds": 0.16,
+      "exit_code": 0,
+      "log_path": "artifacts/runs/hr19_22_evidence/hr21_aggregation_tests.log",
+      "log_sha256": "6f3b093f7434f20836fcdf50df73a60f4a8b814492ad91fe446e5ea102c544fa",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n",
+      "stdout": "\nrunning 7 tests\ntest aggregation::tests::bell_circuit_identity_is_hashable_and_fidelity_is_refused ... ok\ntest aggregation::tests::semantic_hash_ignores_seed_and_shots_but_not_bindings ... ok\ntest aggregation::tests::asymmetric_mapping_and_mitigation_are_refused ... ok\ntest aggregation::tests::equivalent_pooling_sums_validated_counts_and_rejects_mismatch ... ok\ntest aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability ... ok\ntest aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias ... ok\ntest aggregation::tests::duplicate_partial_and_drift_are_rejected ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 185 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n"
+    }
+  ],
+  "schema": "hr19-22-evidence/1",
+  "source": {
+    "repo_relative_root": "."
+  },
+  "status": "PASS",
+  "task": "HR21",
+  "weighted_observable_coverage": {
+    "confidence": 0.95,
+    "coverage": 1.0,
+    "covered": 400,
+    "mean_half_width": 0.06619687783176696,
+    "observable": "Z0Z1 parity with target mix",
+    "shots_per_stratum": 2000,
+    "trials": 400,
+    "truth": -0.059999999999999984,
+    "weights": [
+      0.4,
+      0.6
+    ]
+  }
+}

@@ -6,6 +6,7 @@
     "plan-is-read-only",
     "run-bell",
     "jobs-get-list",
+    "qea",
     "estimates",
     "statevector",
     "typed-errors",

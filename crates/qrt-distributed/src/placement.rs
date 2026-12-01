@@ -349,7 +349,15 @@ pub fn route(req: RouteRequest<'_>) -> DistResult<PlacementCandidate> {
             let transfer_penalty = req.payload_bytes as f64 / (1024.0 * 1024.0) * 0.01;
             let load_penalty = node.inflight as f64 * 0.05;
             let base = match req.request.policy.objective {
-                PlanObjective::MinTime => {
+                PlanObjective::MinTime
+                | PlanObjective::MaxPerformance
+                | PlanObjective::Balanced
+                | PlanObjective::MaxAccuracy
+                | PlanObjective::Custom => {
+                    // Distributed placement retains the legacy single-node
+                    // latency heuristic. The engine Smart Router owns the full
+                    // multi-objective policy; only cost-primary requests use a
+                    // different distributed scoring dimension.
                     estimate.estimated_queue_seconds.unwrap_or(0.0) + estimate.estimated_cpu_seconds
                 }
                 PlanObjective::MinCost => {

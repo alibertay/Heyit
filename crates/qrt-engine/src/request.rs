@@ -7,6 +7,8 @@ use sha2::{Digest, Sha256};
 
 use qrt_core::{Circuit, Limits, PauliSum, Result, RuntimeError};
 
+pub const POLICY_SCHEMA_VERSION: u32 = 2;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum ExecutionModePolicy {
@@ -16,17 +18,237 @@ pub enum ExecutionModePolicy {
     Either,
 }
 
+/// Versioned objective axis. `BALANCED` is the default; `MinTime` remains a
+/// wire-compatible legacy alias with the same selection semantics as
+/// `MaxPerformance`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum PlanObjective {
     #[default]
-    MinTime,
+    Balanced,
+    #[serde(alias = "max-performance")]
+    MaxPerformance,
+    #[serde(alias = "min-cost")]
     MinCost,
+    #[serde(alias = "max-accuracy")]
+    MaxAccuracy,
+    Custom,
+    /// Legacy alias retained for existing clients and policy files.
+    #[serde(alias = "min-time", alias = "time")]
+    MinTime,
+}
+
+impl PlanObjective {
+    pub fn parse(text: &str) -> Result<Self> {
+        let normalized = text.trim().to_ascii_lowercase().replace('-', "_");
+        match normalized.as_str() {
+            "balanced" | "balance" => Ok(Self::Balanced),
+            "max_performance" | "performance" => Ok(Self::MaxPerformance),
+            "min_cost" | "cost" => Ok(Self::MinCost),
+            "max_accuracy" | "accuracy" => Ok(Self::MaxAccuracy),
+            "custom" => Ok(Self::Custom),
+            "min_time" | "time" => Ok(Self::MinTime),
+            other => Err(RuntimeError::invalid(format!(
+                "unknown objective '{other}'; expected balanced, max-performance, min-cost, max-accuracy, custom, min-time or min-cost"
+            ))),
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Balanced => "balanced",
+            Self::MaxPerformance => "max_performance",
+            Self::MinCost => "min_cost",
+            Self::MaxAccuracy => "max_accuracy",
+            Self::Custom => "custom",
+            Self::MinTime => "min_time",
+        }
+    }
+
+    pub fn is_legacy(self) -> bool {
+        matches!(self, Self::MinTime)
+    }
+
+    pub fn uses_time(self) -> bool {
+        matches!(
+            self,
+            Self::Balanced | Self::MaxPerformance | Self::MinTime | Self::Custom
+        )
+    }
+
+    pub fn uses_cost(self) -> bool {
+        matches!(self, Self::Balanced | Self::MinCost | Self::Custom)
+    }
+
+    pub fn uses_quality(self) -> bool {
+        matches!(self, Self::Balanced | Self::MaxAccuracy | Self::Custom)
+    }
+}
+
+/// Deterministic, normalized objective weights. Values are finite and
+/// nonnegative; at least one must be positive.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ObjectiveWeights {
+    pub cost: f64,
+    pub time: f64,
+    pub quality: f64,
+}
+
+impl Default for ObjectiveWeights {
+    fn default() -> Self {
+        Self {
+            cost: 1.0,
+            time: 1.0,
+            quality: 1.0,
+        }
+    }
+}
+
+impl ObjectiveWeights {
+    pub fn new(cost: f64, time: f64, quality: f64) -> Result<Self> {
+        let weights = Self {
+            cost,
+            time,
+            quality,
+        };
+        weights.validate()?;
+        Ok(weights)
+    }
+
+    pub fn validate(&self) -> Result<()> {
+        let values = [self.cost, self.time, self.quality];
+        if values
+            .iter()
+            .any(|value| !value.is_finite() || *value < 0.0)
+        {
+            return Err(RuntimeError::invalid(
+                "objective weights must be finite and nonnegative",
+            ));
+        }
+        if values.iter().all(|value| *value == 0.0) {
+            return Err(RuntimeError::invalid(
+                "objective weights must not all be zero",
+            ));
+        }
+        Ok(())
+    }
+
+    pub fn sum(&self) -> f64 {
+        self.cost + self.time + self.quality
+    }
+
+    /// Normalize to a unit sum. A neutral dimension stays 0.0 and does not
+    /// fabricate a preference.
+    pub fn normalized(&self) -> Result<Self> {
+        self.validate()?;
+        let sum = self.sum();
+        if !sum.is_finite() || sum <= 0.0 {
+            return Err(RuntimeError::invalid(
+                "objective weights cannot be normalized",
+            ));
+        }
+        Ok(Self {
+            cost: self.cost / sum,
+            time: self.time / sum,
+            quality: self.quality / sum,
+        })
+    }
+}
+
+/// Allocation axis. Only `SINGLE` is executable by the HR17 single-backend
+/// router; the remaining typed policies are carried through the public schema
+/// and rejected with a typed unsupported error until the split/aggregation
+/// tasks are implemented.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum AllocationPolicy {
+    #[default]
+    Single,
+    Split,
+    #[serde(alias = "noise-aware-split")]
+    NoiseAwareSplit,
+    #[serde(alias = "redundant-validation")]
+    RedundantValidation,
+    Adaptive,
+    Hybrid,
+    Failover,
+}
+
+impl AllocationPolicy {
+    pub fn parse(text: &str) -> Result<Self> {
+        let normalized = text.trim().to_ascii_lowercase().replace('-', "_");
+        match normalized.as_str() {
+            "single" => Ok(Self::Single),
+            "split" => Ok(Self::Split),
+            "noise_aware_split" => Ok(Self::NoiseAwareSplit),
+            "redundant_validation" => Ok(Self::RedundantValidation),
+            "adaptive" => Ok(Self::Adaptive),
+            "hybrid" => Ok(Self::Hybrid),
+            "failover" => Ok(Self::Failover),
+            other => Err(RuntimeError::invalid(format!(
+                "unknown allocation '{other}'"
+            ))),
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Single => "single",
+            Self::Split => "split",
+            Self::NoiseAwareSplit => "noise_aware_split",
+            Self::RedundantValidation => "redundant_validation",
+            Self::Adaptive => "adaptive",
+            Self::Hybrid => "hybrid",
+            Self::Failover => "failover",
+        }
+    }
+
+    pub fn is_single(self) -> bool {
+        matches!(self, Self::Single)
+    }
+}
+
+/// Scope axis. `LOCAL_ONLY` excludes provider/hardware candidates and
+/// `QPU_ONLY` excludes local/mock/simulator candidates. Scope is a hard filter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ExecutionScope {
+    #[default]
+    Any,
+    #[serde(alias = "local-only")]
+    LocalOnly,
+    #[serde(alias = "qpu-only")]
+    QpuOnly,
+}
+
+impl ExecutionScope {
+    pub fn parse(text: &str) -> Result<Self> {
+        let normalized = text.trim().to_ascii_lowercase().replace('-', "_");
+        match normalized.as_str() {
+            "any" | "auto" => Ok(Self::Any),
+            "local" | "local_only" => Ok(Self::LocalOnly),
+            "qpu" | "qpu_only" | "hardware" => Ok(Self::QpuOnly),
+            other => Err(RuntimeError::invalid(format!("unknown scope '{other}'"))),
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Any => "any",
+            Self::LocalOnly => "local_only",
+            Self::QpuOnly => "qpu_only",
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ExecutionPolicy {
+    /// Explicit schema version. Omitted legacy documents default to the
+    /// current version and are normalized on validation.
+    #[serde(default = "policy_schema_version")]
+    pub schema_version: u32,
     #[serde(default)]
     pub mode: ExecutionModePolicy,
     #[serde(default)]
@@ -41,6 +263,24 @@ pub struct ExecutionPolicy {
     pub allow_approximation: bool,
     #[serde(default)]
     pub objective: PlanObjective,
+    /// Custom objective weights. Required for `CUSTOM`, optional otherwise.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub custom_weights: Option<ObjectiveWeights>,
+    #[serde(default)]
+    pub allocation: AllocationPolicy,
+    #[serde(default)]
+    pub scope: ExecutionScope,
+    /// Optional hard absolute-error bound. Applied as a hard filter; candidates
+    /// with unknown accuracy are rejected when this bound is required.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_abs_error: Option<f64>,
+    /// Optional minimum quality confidence required with the error bound.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_quality_confidence: Option<f64>,
+}
+
+fn policy_schema_version() -> u32 {
+    POLICY_SCHEMA_VERSION
 }
 
 fn zero_cost() -> Option<u64> {
@@ -50,6 +290,7 @@ fn zero_cost() -> Option<u64> {
 impl Default for ExecutionPolicy {
     fn default() -> Self {
         Self {
+            schema_version: POLICY_SCHEMA_VERSION,
             mode: ExecutionModePolicy::Simulation,
             backend_allowlist: Vec::new(),
             max_wall_seconds: None,
@@ -57,13 +298,42 @@ impl Default for ExecutionPolicy {
             max_shots: None,
             max_provider_cost_microusd: Some(0),
             allow_approximation: false,
-            objective: PlanObjective::MinTime,
+            objective: PlanObjective::Balanced,
+            custom_weights: None,
+            allocation: AllocationPolicy::Single,
+            scope: ExecutionScope::Any,
+            max_abs_error: None,
+            min_quality_confidence: None,
         }
     }
 }
 
 impl ExecutionPolicy {
+    /// Effective weights for scoring. Legacy objectives map to deterministic
+    /// one-hot or equal weights; custom weights are normalized here.
+    pub fn normalized_weights(&self) -> Result<ObjectiveWeights> {
+        match self.objective {
+            PlanObjective::Balanced => ObjectiveWeights::default().normalized(),
+            PlanObjective::MaxPerformance | PlanObjective::MinTime => {
+                ObjectiveWeights::new(0.0, 1.0, 0.0)?.normalized()
+            }
+            PlanObjective::MinCost => ObjectiveWeights::new(1.0, 0.0, 0.0)?.normalized(),
+            PlanObjective::MaxAccuracy => ObjectiveWeights::new(0.0, 0.0, 1.0)?.normalized(),
+            PlanObjective::Custom => self
+                .custom_weights
+                .as_ref()
+                .ok_or_else(|| RuntimeError::invalid("custom objective requires custom_weights"))?
+                .normalized(),
+        }
+    }
+
     pub fn validate(&self) -> Result<()> {
+        if self.schema_version == 0 || self.schema_version > POLICY_SCHEMA_VERSION {
+            return Err(RuntimeError::unsupported(format!(
+                "unsupported execution policy schema version {}",
+                self.schema_version
+            )));
+        }
         if self.max_wall_seconds == Some(0) {
             return Err(RuntimeError::invalid("max_wall_seconds must be positive"));
         }
@@ -85,7 +355,46 @@ impl ExecutionPolicy {
                 ));
             }
         }
+        if let Some(weights) = &self.custom_weights {
+            weights.validate()?;
+        }
+        if matches!(self.objective, PlanObjective::Custom) && self.custom_weights.is_none() {
+            return Err(RuntimeError::invalid(
+                "custom objective requires custom_weights",
+            ));
+        }
+        if let Some(error) = self.max_abs_error {
+            if !error.is_finite() || error <= 0.0 {
+                return Err(RuntimeError::invalid(
+                    "max_abs_error must be finite and positive",
+                ));
+            }
+        }
+        if let Some(confidence) = self.min_quality_confidence {
+            if !(0.0..1.0).contains(&confidence) {
+                return Err(RuntimeError::invalid(
+                    "min_quality_confidence must be in [0, 1)",
+                ));
+            }
+        }
+        match (self.scope, self.mode) {
+            (ExecutionScope::LocalOnly, ExecutionModePolicy::Hardware) => {
+                return Err(RuntimeError::invalid(
+                    "local-only scope is incompatible with hardware mode",
+                ))
+            }
+            (ExecutionScope::QpuOnly, ExecutionModePolicy::Simulation) => {
+                return Err(RuntimeError::invalid(
+                    "qpu-only scope is incompatible with simulation mode",
+                ))
+            }
+            _ => {}
+        }
         Ok(())
+    }
+
+    pub fn manual_selection(&self, request: &ExecutionRequest) -> bool {
+        request.backend.id().is_some()
     }
 
     pub fn memory_budget(&self, limits: &Limits) -> u64 {
@@ -291,11 +600,27 @@ impl ExecutionRequest {
             }
         }
         if matches!(self.desired, DesiredResult::StateVector)
-            && matches!(self.policy.mode, ExecutionModePolicy::Hardware)
+            && (matches!(self.policy.mode, ExecutionModePolicy::Hardware)
+                || matches!(self.policy.scope, ExecutionScope::QpuOnly))
         {
             return Err(RuntimeError::invalid(
-                "state-vector results are local-only and cannot be requested in hardware mode",
+                "state-vector results are local-only and cannot be requested in hardware/qpu-only scope",
             ));
+        }
+        for (key, value) in &self.backend_options {
+            if key.is_empty()
+                || key.len() > 64
+                || !key
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+            {
+                return Err(RuntimeError::invalid("invalid backend option key"));
+            }
+            if value.len() > 1024 || value.contains('\0') || value.contains('\n') {
+                return Err(RuntimeError::invalid(
+                    "invalid backend option value; paths and identifiers must be single-line and bounded",
+                ));
+            }
         }
         Ok(())
     }
@@ -337,7 +662,135 @@ mod tests {
         let policy = ExecutionPolicy::default();
         assert_eq!(policy.mode, ExecutionModePolicy::Simulation);
         assert_eq!(policy.max_provider_cost_microusd, Some(0));
+        assert_eq!(policy.objective, PlanObjective::Balanced);
+        assert_eq!(policy.allocation, AllocationPolicy::Single);
+        assert_eq!(policy.scope, ExecutionScope::Any);
+        assert_eq!(policy.schema_version, POLICY_SCHEMA_VERSION);
         assert!(policy.validate().is_ok());
+    }
+
+    #[test]
+    fn legacy_objectives_and_schema_migrate() {
+        let legacy: ExecutionPolicy = serde_json::from_str(
+            r#"{"mode":"simulation","max_provider_cost_microusd":0,"objective":"min_time"}"#,
+        )
+        .unwrap();
+        assert_eq!(legacy.objective, PlanObjective::MinTime);
+        assert_eq!(legacy.schema_version, POLICY_SCHEMA_VERSION);
+        legacy.validate().unwrap();
+        let cost: ExecutionPolicy = serde_json::from_str(r#"{"objective":"min_cost"}"#).unwrap();
+        assert_eq!(cost.objective, PlanObjective::MinCost);
+        let old_schema = ExecutionPolicy {
+            schema_version: 1,
+            ..ExecutionPolicy::default()
+        };
+        old_schema.validate().unwrap();
+        let future = ExecutionPolicy {
+            schema_version: POLICY_SCHEMA_VERSION + 1,
+            ..ExecutionPolicy::default()
+        };
+        assert_eq!(
+            future.validate().unwrap_err().kind,
+            qrt_core::ErrorKind::Unsupported
+        );
+    }
+
+    #[test]
+    fn custom_weights_validate_and_normalize_deterministically() {
+        let weights = ObjectiveWeights::new(1.0, 2.0, 3.0).unwrap();
+        let normalized = weights.normalized().unwrap();
+        assert!((normalized.sum() - 1.0).abs() < 1e-12);
+        assert!((normalized.cost - 1.0 / 6.0).abs() < 1e-12);
+        let policy = ExecutionPolicy {
+            objective: PlanObjective::Custom,
+            custom_weights: Some(weights),
+            ..ExecutionPolicy::default()
+        };
+        policy.validate().unwrap();
+        let a = policy.normalized_weights().unwrap();
+        let b = policy.normalized_weights().unwrap();
+        assert_eq!(a, b);
+        for bad in [
+            ObjectiveWeights {
+                cost: f64::NAN,
+                time: 1.0,
+                quality: 0.0,
+            },
+            ObjectiveWeights {
+                cost: -1.0,
+                time: 1.0,
+                quality: 0.0,
+            },
+            ObjectiveWeights {
+                cost: 0.0,
+                time: 0.0,
+                quality: 0.0,
+            },
+        ] {
+            let mut invalid = policy.clone();
+            invalid.custom_weights = Some(bad);
+            assert!(invalid.validate().is_err());
+        }
+        let mut missing = policy.clone();
+        missing.custom_weights = None;
+        assert!(missing.validate().is_err());
+        let infinite = ObjectiveWeights {
+            time: f64::INFINITY,
+            ..ObjectiveWeights::default()
+        };
+        assert!(infinite.normalized().is_err());
+    }
+
+    #[test]
+    fn allocation_and_scope_parsing_is_typed() {
+        assert_eq!(
+            AllocationPolicy::parse("NOISE_AWARE_SPLIT").unwrap(),
+            AllocationPolicy::NoiseAwareSplit
+        );
+        assert!(AllocationPolicy::parse("teleport").is_err());
+        assert_eq!(
+            ExecutionScope::parse("local-only").unwrap(),
+            ExecutionScope::LocalOnly
+        );
+        assert_eq!(
+            ExecutionScope::parse("qpu_only").unwrap(),
+            ExecutionScope::QpuOnly
+        );
+        let mut hard_local = ExecutionPolicy {
+            mode: ExecutionModePolicy::Hardware,
+            scope: ExecutionScope::LocalOnly,
+            ..ExecutionPolicy::default()
+        };
+        assert!(hard_local.validate().is_err());
+        let mut qpu_sim = ExecutionPolicy {
+            mode: ExecutionModePolicy::Simulation,
+            scope: ExecutionScope::QpuOnly,
+            ..ExecutionPolicy::default()
+        };
+        assert!(qpu_sim.validate().is_err());
+        hard_local.mode = ExecutionModePolicy::Either;
+        hard_local.validate().unwrap();
+        qpu_sim.mode = ExecutionModePolicy::Hardware;
+        qpu_sim.validate().unwrap();
+    }
+
+    #[test]
+    fn quality_bounds_and_statevector_scope_are_validated() {
+        let limits = Limits::default();
+        let mut policy = ExecutionPolicy {
+            max_abs_error: Some(-1.0),
+            ..ExecutionPolicy::default()
+        };
+        assert!(policy.validate().is_err());
+        policy.max_abs_error = Some(f64::NAN);
+        assert!(policy.validate().is_err());
+        policy.max_abs_error = Some(0.1);
+        policy.min_quality_confidence = Some(1.0);
+        assert!(policy.validate().is_err());
+        let mut req = ExecutionRequest::new(DesiredResult::StateVector);
+        req.policy.scope = ExecutionScope::QpuOnly;
+        req.policy.mode = ExecutionModePolicy::Hardware;
+        assert!(req.validate(&limits).is_err());
     }
 
     #[test]

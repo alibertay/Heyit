@@ -2,11 +2,16 @@
 //! lifecycle, durable store, runtime orchestration, workflow and local workers.
 
 pub mod adaptive;
+pub mod adaptive_controller;
 pub mod adaptive_cost;
 pub mod adaptive_eval;
 pub mod adaptive_planner;
+pub mod adaptive_research;
 pub mod adaptive_workflow;
+pub mod admission;
 pub mod advanced;
+pub mod aggregation;
+pub mod allocation;
 pub mod analyze;
 pub mod backend;
 pub mod capabilities;
@@ -18,18 +23,26 @@ pub mod lifecycle;
 pub mod noise_proxy;
 pub mod planner;
 pub mod providers;
+pub mod qea;
 pub mod request;
 pub mod runtime;
+pub mod split;
 pub mod store;
 pub mod time;
 pub mod workflow;
 
 pub use adaptive::{
     estimate_pauli_statevector, run_adaptive, AdaptiveEngineConfig, AdaptiveEngineReport,
-    AllocationPolicy, StopRule,
+    AllocationPolicy as AdaptiveAllocationPolicy, StopRule,
+};
+pub use adaptive_controller::{
+    controller_config_from_options, run_controlled, AttainmentStatus, ControllerBatch,
+    ControllerConfig, ControllerReport, ControllerTerm, SystematicBiasStatus,
+    CONTROLLER_SCHEMA_VERSION, CONTROLLER_VERSION,
 };
 pub use adaptive_cost::{
-    CalibratedCostModel, CostPrediction, CostQuery, CostStatus, CostTrace, CostTraceSet,
+    CalibratedCostModel, CostPrediction, CostQuery, CostSource, CostStatus, CostTrace,
+    CostTraceSet, COST_MODEL_VERSION, COST_TRACE_SCHEMA_VERSION,
 };
 pub use adaptive_eval::{
     evaluate_statevector_holdout, evaluate_synthetic_holdout, CalibrationReport,
@@ -39,17 +52,37 @@ pub use adaptive_planner::{
     plan_pareto, AdaptivePlanOutcome, BanditConfig, OnlineBandit, ParetoPlan, PlanCandidate,
     PlanConstraints, PlanObjective as ParetoObjective,
 };
+pub use adaptive_research::{
+    compare_strategies, ArmStats, ContextFeatures, ContextState, ContextualPolicy, ResearchArm,
+    ResearchConfig, ResearchDecision, ResearchScenario, ResearchState, StrategyComparison,
+    StrategyMetrics, RESEARCH_PROTOCOL_VERSION, RESEARCH_SCHEMA_VERSION,
+};
 pub use adaptive_workflow::{
     run_hybrid, AdaptiveEvaluator, ExactEvaluator, GradientDescentOptimizer, HybridBudget,
     HybridOutcome, HybridSpec, OptimizerCallback, SweepOptimizer,
 };
+pub use admission::{
+    ProviderAdmission, ProviderAttemptRecord, ProviderExecutionData, ProviderReconcileReport,
+    ReconcileContext,
+};
+pub use aggregation::{
+    analyze_mixture, estimate_weighted_observable, pool_equivalent_counts, semantic_request_hash,
+    BiasStatus, CountStratum, MixtureEstimate, OutcomeObservable, PooledCounts, ResultIdentity,
+    StratifiedEstimate, StratifiedEstimateRequest, TargetIdentity,
+};
+pub use allocation::{
+    solve_allocation, AllocationBackend, AllocationObjective, AllocationRequest,
+    AllocationSolution, OptimalityDisclosure, OptimalityStatus,
+};
 pub use analyze::{analyze, Analysis};
 pub use backend::{
-    check_support, discover_optional, Backend, BackendAvailability, DiscoveryEntry, ExecuteContext,
-    LocalStabilizerBackend, LocalStateVectorBackend, MockBackend, MockFaults, Registry,
+    check_support, discover_optional, Backend, BackendAvailability, BackendAvailabilitySnapshot,
+    DiscoveryEntry, ExecuteContext, LocalStabilizerBackend, LocalStateVectorBackend, MockBackend,
+    MockFaults, Registry,
 };
 pub use capabilities::{
-    BackendCapabilities, BackendMethod, Connectivity, CostDescriptor, QueueDescriptor,
+    BackendCapabilities, BackendMethod, BackendProfile, CalibrationDescriptor, CandidateFeatures,
+    ConcurrencyDescriptor, Connectivity, CostDescriptor, CostQuote, EvidenceClass, QueueDescriptor,
     ResultCapability,
 };
 pub use compiler::{lower_to, optimize, Compiled, ConnectivityTarget, Lowered, COMPILER_VERSION};
@@ -60,17 +93,32 @@ pub use noise_proxy::{
     estimate_with_mps_proxy, estimate_with_noise_proxy, rank_calibrations, CalibrationSnapshot,
     NoiseAwareRanking, NoiseProxyEstimate, NoiseProxyOptions,
 };
-pub use planner::{CandidateEvaluation, ExecutionPlan, PlanReservation, Planner};
+pub use planner::{
+    CandidateEvaluation, ExecutionPlan, PlanCounters, PlanProfile, PlanReservation,
+    PlanStageProfile, Planner, PlannerCacheConfig, PlannerCacheStats,
+};
 pub use providers::{
     configured_registry, plan_provider, provider_status, provider_statuses, run_offline_provider,
     submit_provider, ProviderAuthorization, ProviderOfflineRun, ProviderRunOptions, ProviderStatus,
     RegistryWithProviders,
 };
+pub use qea::{
+    build_qea, build_split_child_qea, classify_training_sources, reconcile_money, replay,
+    InsertOutcome, ModelGate, ModelProvenance, ObservationStoreConfig, QeaAlternative, QeaDecision,
+    QeaDriftStatus, QeaEvidenceSource, QeaInput, QeaMoney, QeaObservationStore, QeaProvenance,
+    QeaQuality, QeaRecord, QeaReplay, QeaStage, QeaTimelineEvent, TrainingSetClassification,
+    QEA_PROTOCOL_VERSION, QEA_SCHEMA_VERSION,
+};
 pub use request::{
-    BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy, ExecutionPolicy,
-    ExecutionRequest, PlanObjective,
+    AllocationPolicy, BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy,
+    ExecutionPolicy, ExecutionRequest, ExecutionScope, ObjectiveWeights, PlanObjective,
+    POLICY_SCHEMA_VERSION,
 };
 pub use runtime::{BackendInfo, DoctorReport, PreparedJob, QrtRuntime, RunReport};
+pub use split::{
+    execute_split, plan_whole_shot_split, ChildExecution, ChildPlan, CompiledLayout,
+    ParentSplitPlan, SplitExecution, SplitPlanInput,
+};
 pub use store::{JobSummary, RecoveryReport, Store};
 pub use time::{now_unix, unix_to_rfc3339, Clock, SystemClock};
 pub use workflow::{

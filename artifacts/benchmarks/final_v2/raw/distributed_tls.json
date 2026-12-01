@@ -1,6 +1,6 @@
 {
   "task": "R04,R05,R08",
-  "generated_utc": "2026-11-30T08:59:36Z",
+  "generated_utc": "2026-11-30T21:30:17Z",
   "environment": {
     "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.13.1",
@@ -18,12 +18,12 @@
     {
       "name": "build",
       "status": "PASS",
-      "duration_ms": 185.84
+      "duration_ms": 218.5
     },
     {
       "name": "certgen",
       "status": "PASS",
-      "duration_ms": 1033.76,
+      "duration_ms": 1052.1,
       "detail": {
         "workers": 2
       }
@@ -31,27 +31,27 @@
     {
       "name": "coordinator_start",
       "status": "PASS",
-      "duration_ms": 58.54,
+      "duration_ms": 57.64,
       "detail": {
-        "port": 64262,
-        "health_port": 64263
+        "port": 57545,
+        "health_port": 57546
       }
     },
     {
       "name": "two_worker_processes_online",
       "status": "PASS",
-      "duration_ms": 126.07,
+      "duration_ms": 78.69,
       "detail": {
         "pids": [
-          14508,
-          28468
+          28584,
+          30540
         ]
       }
     },
     {
       "name": "python_tls_submit_idempotent",
       "status": "PASS",
-      "duration_ms": 91.23,
+      "duration_ms": 103.58,
       "detail": {
         "counts": {
           "00": 103,
@@ -62,25 +62,25 @@
     {
       "name": "health_readiness_metrics",
       "status": "PASS",
-      "duration_ms": 56.54
+      "duration_ms": 82.65
     },
     {
       "name": "worker_kill_and_supervisor_restart",
       "status": "PASS",
-      "duration_ms": 615.16,
+      "duration_ms": 574.85,
       "detail": {
-        "victim_pid": 28468
+        "victim_pid": 28584
       }
     },
     {
       "name": "plaintext_untrusted_expired_rejected",
       "status": "PASS",
-      "duration_ms": 59.3
+      "duration_ms": 45.26
     },
     {
       "name": "log_and_metrics_redaction",
       "status": "PASS",
-      "duration_ms": 31.05,
+      "duration_ms": 31.52,
       "detail": {
         "log_files": 4
       }
@@ -88,11 +88,11 @@
     {
       "name": "backup_restore_roundtrip",
       "status": "PASS",
-      "duration_ms": 949.94,
+      "duration_ms": 909.9,
       "detail": {
         "terminal": 2
       }
     }
   ],
-  "total_duration_ms": 7585.91
+  "total_duration_ms": 7533.89
 }

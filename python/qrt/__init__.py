@@ -27,6 +27,7 @@ from ._qrt import (
     IR_VERSION,
     RUNTIME_VERSION,
 )
+from .qiskit import QiskitInputError, QiskitUnavailable, circuit_from_qiskit
 
 __all__ = [
     "Circuit",
@@ -34,6 +35,8 @@ __all__ = [
     "Policy",
     "Pauli",
     "Provenance",
+    "QiskitInputError",
+    "QiskitUnavailable",
     "QrtBackendUnavailable",
     "QrtBudget",
     "QrtCancelled",
@@ -49,6 +52,7 @@ __all__ = [
     "SampleResult",
     "IR_VERSION",
     "RUNTIME_VERSION",
+    "circuit_from_qiskit",
 ]
 
 __version__ = RUNTIME_VERSION

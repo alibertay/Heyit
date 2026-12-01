@@ -116,6 +116,44 @@ def main() -> int:
             assert planned["data"]["plan_hash"]
             checks.append("plan")
 
+            status, split_planned = request(
+                port,
+                "POST",
+                "/v1/plan",
+                {
+                    "qasm": BELL,
+                    "shots": 100,
+                    "seed": 42,
+                    "allocation": "split",
+                    "split_shots": [40, 60],
+                },
+            )
+            assert status == 200 and split_planned["ok"], split_planned
+            assert split_planned["data"]["split_plan"]["requested_shots"] == 100
+            checks.append("split-plan")
+
+            status, split_run = request(
+                port,
+                "POST",
+                "/v1/split/run",
+                {
+                    "qasm": BELL,
+                    "shots": 100,
+                    "seed": 42,
+                    "allocation": "split",
+                    "split_shots": [40, 60],
+                },
+            )
+            assert status == 200 and split_run["ok"], split_run
+            pooled = split_run["data"]["pooled"]
+            assert pooled["counts"]["shots"] == 100
+            assert pooled["observed_shots"] == 100
+            assert set(pooled["counts"]["counts"]) <= {"00", "11"}
+            child_qea = split_run["data"]["qea_children"]
+            assert len(child_qea) == 2
+            assert all(child["parent_id"] == split_run["data"]["plan"]["parent_id"] for child in child_qea)
+            checks.append("split-run")
+
             status, submitted = request(
                 port,
                 "POST",
@@ -143,6 +181,16 @@ def main() -> int:
             status, result_payload = request(port, "GET", f"/v1/jobs/{job_id}/result")
             assert status == 200 and result_payload["ok"]
             assert result_payload["data"]["provenance"]["selected_backend"].startswith("local-")
+            status, qea_payload = request(port, "GET", f"/v1/jobs/{job_id}/qea")
+            assert status == 200 and qea_payload["ok"], qea_payload
+            qea = qea_payload["data"]
+            assert qea["job_id"] == job_id
+            assert qea["evidence"] == "actual_local"
+            assert qea["provenance"]["contains_circuit_data"] is False
+            assert qea["provenance"]["contains_secrets"] is False
+            assert qea["record_id"] == qea["record_hash"]
+            assert qea["decision"]["rejected_alternatives"]
+            checks.append("jobs-qea")
             status, listed = request(port, "GET", "/v1/jobs")
             assert status == 200 and any(entry["id"] == job_id for entry in listed["data"])
             checks.append("jobs-result-list")

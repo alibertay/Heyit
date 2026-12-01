@@ -16,8 +16,9 @@ use qrt_core::{Circuit, ExecutionResult, Limits, PauliSum, Result, RuntimeError}
 use qrt_engine::executor::{JobService, ServiceConfig};
 use qrt_engine::providers::{self, ProviderAuthorization, ProviderRunOptions};
 use qrt_engine::request::{
-    BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy, ExecutionPolicy,
-    ExecutionRequest, PlanObjective,
+    AllocationPolicy, BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy,
+    ExecutionPolicy, ExecutionRequest, ExecutionScope, ObjectiveWeights, PlanObjective,
+    POLICY_SCHEMA_VERSION,
 };
 use qrt_engine::QrtRuntime;
 
@@ -25,7 +26,7 @@ use qrt_engine::QrtRuntime;
 #[command(
     name = "qrt",
     version,
-    about = "QRT - local quantum runtime with explainable planning and typed results",
+    about = "Heyit - Smart Quantum Runtime: unified local, cloud and hardware execution with intelligent routing",
     disable_help_subcommand = true
 )]
 struct Cli {
@@ -70,6 +71,8 @@ enum Commands {
         #[command(subcommand)]
         command: JobsCommand,
     },
+    /// Quantum Execution Analysis for a durable job
+    Qea(QeaArgs),
     /// Run the local benchmark suite and write a JSON report
     Benchmark {
         #[arg(long, default_value = "quick")]
@@ -180,6 +183,20 @@ struct PolicyCommand {
     backend_options: Vec<String>,
     #[arg(long)]
     objective: Option<String>,
+    #[arg(long)]
+    allocation: Option<String>,
+    #[arg(long)]
+    scope: Option<String>,
+    #[arg(long)]
+    cost_weight: Option<f64>,
+    #[arg(long)]
+    time_weight: Option<f64>,
+    #[arg(long)]
+    quality_weight: Option<f64>,
+    #[arg(long)]
+    max_abs_error: Option<f64>,
+    #[arg(long)]
+    min_quality_confidence: Option<f64>,
 }
 
 #[derive(Debug, Args)]
@@ -190,6 +207,9 @@ struct PlanCommand {
     policy: PolicyCommand,
     #[arg(long, default_value_t = 1000)]
     shots: u64,
+    /// Explicit comma-separated whole-circuit child shot budgets (e.g. 40000,50000,10000)
+    #[arg(long, value_name = "CSV")]
+    split_shots: Option<String>,
 }
 
 #[derive(Debug, Args)]
@@ -204,6 +224,9 @@ struct RunCommand {
     measure_all: bool,
     #[arg(long, help = "Return a local state vector instead of counts")]
     statevector: bool,
+    /// Explicit comma-separated whole-circuit child shot budgets (e.g. 40000,50000,10000)
+    #[arg(long, value_name = "CSV")]
+    split_shots: Option<String>,
 }
 
 #[derive(Debug, Args)]
@@ -240,16 +263,40 @@ enum JobsCommand {
     },
 }
 
+#[derive(Debug, Args)]
+struct QeaArgs {
+    /// Durable logical job id
+    job: String,
+    #[arg(long, default_value = "local")]
+    tenant: String,
+}
+
 #[derive(Debug, Subcommand)]
 enum ProviderCommand {
     /// Offline provider SDK/configuration status; never reads credential values
     Doctor(ProviderDoctorArgs),
+    /// Opt-in offline capability discovery from a local fixture; never network
+    Discover(ProviderDiscoverArgs),
     /// Dry-run provider ISA lowering against a local target/device fixture
     Plan(ProviderWorkArgs),
     /// Execute an explicit offline fixture simulation (never hardware)
     RunOffline(ProviderWorkArgs),
     /// Gated live submission; dry-run unless --arm-live and authorization are supplied
     Submit(ProviderSubmitArgs),
+    /// Reconcile a durable provider job without resubmitting
+    Reconcile(ProviderJobArgs),
+    /// Poll provider status for a durable provider job
+    Poll(ProviderJobArgs),
+    /// Fetch the normalized result for a durable provider job
+    Result(ProviderJobArgs),
+    /// Request provider cancellation for a durable provider job
+    Cancel(ProviderJobArgs),
+}
+
+#[derive(Debug, Args)]
+struct ProviderJobArgs {
+    /// Durable logical job id
+    job: String,
 }
 
 #[derive(Debug, Args)]
@@ -258,6 +305,16 @@ struct ProviderDoctorArgs {
     provider: Option<String>,
     #[arg(long, value_name = "PATH")]
     config: Option<PathBuf>,
+}
+
+#[derive(Debug, Args)]
+struct ProviderDiscoverArgs {
+    #[arg(long)]
+    provider: Option<String>,
+    #[arg(long, value_name = "PATH")]
+    config: Option<PathBuf>,
+    #[arg(long, value_name = "PATH")]
+    fixture: Option<PathBuf>,
 }
 
 #[derive(Debug, Args)]
@@ -367,7 +424,8 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
         Commands::Run(cmd) => cmd_run(cli, cmd),
         Commands::Estimate(cmd) => cmd_estimate(cli, cmd),
         Commands::Jobs { command } => cmd_jobs(cli, command),
-        Commands::Provider { command } => cmd_provider(command),
+        Commands::Qea(args) => cmd_qea(cli, args),
+        Commands::Provider { command } => cmd_provider(cli, command),
         Commands::Benchmark { suite, output } => bench::run(cli.json, suite, output),
         Commands::OracleStatevectors { input } => cmd_oracle_statevectors(input),
         Commands::OracleCounts { input } => cmd_oracle_counts(input),
@@ -391,7 +449,7 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
                 max_memory_bytes: max_memory_mb
                     .checked_mul(1024 * 1024)
                     .ok_or_else(|| RuntimeError::invalid("max memory is too large"))?,
-                max_cost_microusd: 0,
+                max_cost_microusd: providers::configured_provider_budget(None).unwrap_or(0),
             };
             let service = JobService::new(Arc::new(runtime), config)?;
             let options = server::ServerOptions {
@@ -568,16 +626,28 @@ fn build_policy(args: &PolicyCommand) -> Result<ExecutionPolicy> {
         };
     }
     if let Some(objective) = &args.objective {
-        policy.objective = match objective.as_str() {
-            "min-time" | "time" => PlanObjective::MinTime,
-            "min-cost" | "cost" => PlanObjective::MinCost,
-            other => {
-                return Err(RuntimeError::invalid(format!(
-                    "unknown objective '{other}'; expected min-time or min-cost"
-                )))
-            }
-        };
+        policy.objective = PlanObjective::parse(objective)?;
     }
+    if let Some(allocation) = &args.allocation {
+        policy.allocation = AllocationPolicy::parse(allocation)?;
+    }
+    if let Some(scope) = &args.scope {
+        policy.scope = ExecutionScope::parse(scope)?;
+    }
+    if args.cost_weight.is_some() || args.time_weight.is_some() || args.quality_weight.is_some() {
+        policy.custom_weights = Some(ObjectiveWeights::new(
+            args.cost_weight.unwrap_or(0.0),
+            args.time_weight.unwrap_or(0.0),
+            args.quality_weight.unwrap_or(0.0),
+        )?);
+    }
+    if args.max_abs_error.is_some() {
+        policy.max_abs_error = args.max_abs_error;
+    }
+    if args.min_quality_confidence.is_some() {
+        policy.min_quality_confidence = args.min_quality_confidence;
+    }
+    policy.schema_version = POLICY_SCHEMA_VERSION;
     if let Some(mb) = args.max_memory_mb {
         policy.max_memory_bytes = Some(
             mb.checked_mul(1024 * 1024)
@@ -919,6 +989,26 @@ fn cmd_analyze(cli: &Cli, cmd: &QasmCommand) -> Result<CommandOutput> {
     Ok(CommandOutput { human, json: value })
 }
 
+fn parse_split_shots(text: &str) -> Result<Vec<u64>> {
+    let mut shots = Vec::new();
+    for part in text.split(',') {
+        let trimmed = part.trim();
+        let value = trimmed
+            .parse::<u64>()
+            .map_err(|_| RuntimeError::invalid("split shot budgets must be positive integers"))?;
+        if value == 0 {
+            return Err(RuntimeError::invalid(
+                "split shot budgets must be positive integers",
+            ));
+        }
+        shots.push(value);
+    }
+    if shots.is_empty() {
+        return Err(RuntimeError::invalid("split shot list is empty"));
+    }
+    Ok(shots)
+}
+
 fn cmd_plan(cli: &Cli, cmd: &PlanCommand) -> Result<CommandOutput> {
     let runtime = QrtRuntime::new(Limits::default())?;
     let limits = Limits::default();
@@ -929,6 +1019,40 @@ fn cmd_plan(cli: &Cli, cmd: &PlanCommand) -> Result<CommandOutput> {
         &cmd.qasm.params,
         &cmd.policy.backend,
     )?;
+    if !matches!(request.policy.allocation, AllocationPolicy::Single) {
+        let child_shots = cmd.split_shots.as_deref().ok_or_else(|| {
+            RuntimeError::invalid(
+                "split planning requires explicit --split-shots with exactly the requested total",
+            )
+        })?;
+        let child_shots = parse_split_shots(child_shots)?;
+        let plan = runtime.plan_split(&circuit, &request, &child_shots)?;
+        let value = serde_json::to_value(&plan)?;
+        let mut human = String::new();
+        human.push_str(&format!(
+            "split plan {}: parent={} children={} shots={}/{} target={}\n",
+            plan.hash()?,
+            plan.parent_id,
+            plan.children.len(),
+            plan.reserved_shots,
+            plan.requested_shots,
+            plan.identity.target.backend_id
+        ));
+        for child in &plan.children {
+            human.push_str(&format!(
+                "child {} attempt {} shots={} seed={}\n",
+                child.child_id, child.attempt_id, child.shots, child.seed
+            ));
+        }
+        human.push_str(&format!(
+            "identity: basis={} mapping={} noise={} source={}\n",
+            plan.identity.measurement_basis,
+            plan.identity.output_mapping_hash,
+            plan.identity.target.noise_semantics,
+            plan.identity.target.evidence_class
+        ));
+        return Ok(CommandOutput { human, json: value });
+    }
     if !circuit.has_measurements() {
         // Plan still works for circuits that intend explicit measure_all; the
         // execution contract remains explicit. Report an actionable note.
@@ -944,6 +1068,14 @@ fn cmd_plan(cli: &Cli, cmd: &PlanCommand) -> Result<CommandOutput> {
         "plan_hash": prepared.plan_hash,
         "compiled_hash": prepared.plan.compiled_hash,
         "explanation": prepared.plan.decision_reason,
+        "decision_trace": prepared.plan.decision_trace,
+        "frontier": prepared.plan.frontier,
+        "baseline_backend": prepared.plan.baseline_backend,
+        "baseline_reason": prepared.plan.baseline_reason,
+        "objective": prepared.plan.objective,
+        "allocation": prepared.plan.allocation,
+        "scope": prepared.plan.scope,
+        "manual_selection": prepared.plan.manual_selection,
         "compilation": prepared.compiled.steps
     });
     let mut human = String::new();
@@ -956,7 +1088,26 @@ fn cmd_plan(cli: &Cli, cmd: &PlanCommand) -> Result<CommandOutput> {
             .as_str()
             .unwrap_or("?")
     ));
+    human.push_str(&format!(
+        "policy: objective={} allocation={} scope={} manual={}\n",
+        prepared.plan.objective.as_str(),
+        prepared.plan.allocation.as_str(),
+        prepared.plan.scope.as_str(),
+        prepared.plan.manual_selection
+    ));
     human.push_str(&format!("reason: {}\n", prepared.plan.decision_reason));
+    if !prepared.plan.decision_trace.is_empty() {
+        human.push_str(&format!(
+            "trace:\n  {}\n",
+            prepared.plan.decision_trace.join("\n  ")
+        ));
+    }
+    human.push_str(&format!(
+        "baseline: {} ({})\nfrontier: {:?}\n",
+        prepared.plan.baseline_backend.as_deref().unwrap_or("none"),
+        prepared.plan.baseline_reason.as_deref().unwrap_or("none"),
+        prepared.plan.frontier
+    ));
     human.push_str(&format!(
         "estimate: cpu={:.6}s queue={:?}s cost={:?} micro-USD memory={} bytes shots={}\n",
         prepared.plan.resource.estimated_cpu_seconds,
@@ -1003,6 +1154,54 @@ fn cmd_run(cli: &Cli, cmd: &RunCommand) -> Result<CommandOutput> {
         DesiredResult::Counts { shots: cmd.shots }
     };
     let request = build_request(desired, &cmd.policy, &cmd.qasm.params, &cmd.policy.backend)?;
+    if !matches!(request.policy.allocation, AllocationPolicy::Single) {
+        if cmd.statevector {
+            return Err(RuntimeError::unsupported(
+                "state-vector requests cannot be split into shot jobs",
+            ));
+        }
+        let child_shots = cmd.split_shots.as_deref().ok_or_else(|| {
+            RuntimeError::invalid(
+                "split execution requires explicit --split-shots with exactly the requested total",
+            )
+        })?;
+        let child_shots = parse_split_shots(child_shots)?;
+        let execution = runtime.run_split(&circuit, &request, &child_shots)?;
+        let qea_children = runtime.qea_split(&execution, "local")?;
+        let mut value = serde_json::to_value(&execution)?;
+        value["qea_children"] = serde_json::to_value(&qea_children)?;
+        let mut human = String::new();
+        human.push_str(&format!(
+            "split parent: {} plan {} revision {}\n",
+            execution.plan.parent_id, execution.plan_hash, execution.plan.revision
+        ));
+        human.push_str(&format!(
+            "shots: requested={} observed={} children={}\n",
+            execution.pooled.requested_shots,
+            execution.pooled.observed_shots,
+            execution.children.len()
+        ));
+        human.push_str(&format!(
+            "target: {} noise={} basis={}\n",
+            execution.target.backend_id,
+            execution.target.noise_semantics,
+            execution.plan.identity.measurement_basis
+        ));
+        for child in &execution.children {
+            human.push_str(&format!(
+                "child {} shots={} seed={} backend={}\n",
+                child.child.child_id,
+                child.observed_shots,
+                child.child.seed,
+                child.selected_backend
+            ));
+        }
+        for (bits, count) in &execution.pooled.counts.counts {
+            human.push_str(&format!("{bits} {count}\n"));
+        }
+        human.push_str(&format!("bias: {:?}\n", execution.pooled.bias));
+        return Ok(CommandOutput { human, json: value });
+    }
     let report = runtime.run(&circuit, &request)?;
     let value = serde_json::to_value(&report)?;
     let mut human = String::new();
@@ -1224,7 +1423,7 @@ fn provider_options(args: &ProviderWorkArgs, allow_unknown: bool) -> Result<Prov
     })
 }
 
-fn cmd_provider(command: &ProviderCommand) -> Result<CommandOutput> {
+fn cmd_provider(cli: &Cli, command: &ProviderCommand) -> Result<CommandOutput> {
     match command {
         ProviderCommand::Doctor(args) => {
             let statuses = providers::provider_statuses(args.config.as_deref())?;
@@ -1269,6 +1468,41 @@ fn cmd_provider(command: &ProviderCommand) -> Result<CommandOutput> {
                 }
             }
             Ok(CommandOutput { human, json: value })
+        }
+        ProviderCommand::Discover(args) => {
+            let ids: Vec<&str> = match &args.provider {
+                Some(id) => {
+                    if !providers::PROVIDER_IDS.contains(&id.as_str()) {
+                        return Err(RuntimeError::invalid(format!(
+                            "unknown provider '{id}'; expected ibm-quantum or aws-braket"
+                        )));
+                    }
+                    vec![id.as_str()]
+                }
+                None => providers::PROVIDER_IDS.to_vec(),
+            };
+            let mut snapshots = Vec::new();
+            let mut human = String::new();
+            for id in ids {
+                let snapshot = providers::discover_provider(
+                    id,
+                    args.config.as_deref(),
+                    args.fixture.as_deref(),
+                )?;
+                human.push_str(&format!(
+                    "{:<12} source={} evidence={} network_used={} auth_used={}\n",
+                    id,
+                    snapshot.source,
+                    snapshot.evidence_class,
+                    snapshot.network_used,
+                    snapshot.auth_used
+                ));
+                snapshots.push(snapshot);
+            }
+            Ok(CommandOutput {
+                human,
+                json: serde_json::to_value(&snapshots)?,
+            })
         }
         ProviderCommand::Plan(args) => {
             let config_path = require_provider_config(args.config.as_deref())?;
@@ -1420,7 +1654,84 @@ fn cmd_provider(command: &ProviderCommand) -> Result<CommandOutput> {
             );
             Ok(CommandOutput { human, json: value })
         }
+        ProviderCommand::Reconcile(args) | ProviderCommand::Poll(args) => {
+            let runtime = load_runtime(cli)?;
+            let report = runtime.reconcile_job(&args.job)?;
+            let human = format!(
+                "provider reconcile: job={} status={} terminal={} unresolved={} late_result={}\n",
+                args.job, report.status, report.terminal, report.unresolved, report.late_result
+            );
+            Ok(CommandOutput {
+                human,
+                json: serde_json::to_value(&report)?,
+            })
+        }
+        ProviderCommand::Result(args) => {
+            let runtime = load_runtime(cli)?;
+            let report = runtime.reconcile_job(&args.job)?;
+            let record = runtime.get_job(&args.job)?;
+            let value = json!({
+                "reconcile": report,
+                "job": record,
+            });
+            let human = format!(
+                "provider result: job={} state={} has_result={}\n",
+                args.job,
+                record.state.as_str(),
+                record.result.is_some()
+            );
+            Ok(CommandOutput { human, json: value })
+        }
+        ProviderCommand::Cancel(args) => {
+            let runtime = load_runtime(cli)?;
+            let report = runtime.cancel_provider_job(&args.job)?;
+            let human = format!(
+                "provider cancel requested: job={} status={} (not proof of no charge)\n",
+                args.job, report.status
+            );
+            Ok(CommandOutput {
+                human,
+                json: serde_json::to_value(&report)?,
+            })
+        }
     }
+}
+
+fn cmd_qea(cli: &Cli, args: &QeaArgs) -> Result<CommandOutput> {
+    qrt_core::JobId::parse(args.job.clone())?;
+    if args.tenant.is_empty() || args.tenant.len() > 128 {
+        return Err(RuntimeError::invalid("tenant id is invalid"));
+    }
+    let runtime = load_runtime(cli)?;
+    let qea = runtime.qea_job(&args.job, &args.tenant)?;
+    qea.verify()?;
+    let reconciliation = {
+        let job = runtime.get_job(&args.job)?;
+        let budget = runtime
+            .store()
+            .map(|store| store.provider_budget_entry(&args.job))
+            .transpose()?
+            .flatten();
+        qrt_engine::reconcile_money(&qea, &job, budget.as_ref())
+    };
+    let human = format!(
+        "{}reconciliation: reserved={} actual={} unknown_explicit={} consistent={}{}\n",
+        qea.human_summary(),
+        reconciliation.reserved_matches_job,
+        reconciliation.actual_matches_ledger,
+        reconciliation.unknown_is_explicit,
+        reconciliation.consistent(),
+        if reconciliation.issues.is_empty() {
+            String::new()
+        } else {
+            format!(" issues={:?}", reconciliation.issues)
+        }
+    );
+    let value = serde_json::json!({
+        "qea": qea,
+        "reconciliation": reconciliation,
+    });
+    Ok(CommandOutput { human, json: value })
 }
 
 fn cmd_jobs(cli: &Cli, command: &JobsCommand) -> Result<CommandOutput> {
@@ -1529,6 +1840,13 @@ mod tests {
             allow_approximation: false,
             backend_options: Vec::new(),
             objective: Some("min-time".to_string()),
+            allocation: None,
+            scope: None,
+            cost_weight: None,
+            time_weight: None,
+            quality_weight: None,
+            max_abs_error: None,
+            min_quality_confidence: None,
         };
         assert!(build_policy(&args).is_err());
     }

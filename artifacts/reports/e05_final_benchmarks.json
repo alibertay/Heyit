@@ -56,161 +56,161 @@
     },
     {
       "name": "cpu-dispatch",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_dispatch_check.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_dispatch_check.py",
       "exit_code": 0,
       "duration_seconds": 1.548,
       "log_sha256": "fbd6e9c08122c00effcbb19028df9a8325b36359a15886592b058945ebd22b06"
     },
     {
       "name": "cpu-scaling",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_scaling.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_scaling.py",
       "exit_code": 0,
       "duration_seconds": 5.192,
       "log_sha256": "9ca373428aea81216f4b77f230fd4e7b5782d5cd2e2bf45745eb86ebba9128f8"
     },
     {
       "name": "stabilizer",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/stabilizer_perf.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/stabilizer_perf.py",
       "exit_code": 0,
       "duration_seconds": 4.12,
       "log_sha256": "b8326ed17df514f2abc46593419bed58cc338d9e64e1ac939e7a772cd84e6c5a"
     },
     {
       "name": "competitive-cpu",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/final_competitive.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/final_competitive.py",
       "exit_code": 0,
       "duration_seconds": 9.112,
       "log_sha256": "6e19c3e229f4adbee7e15ed6ae432ba46ffd8e16300e4ec430c0cd04fa8c6aea"
     },
     {
       "name": "cli-full-suite",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe --json benchmark --suite full --output C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json",
+      "command": "<repo>\\target\\release\\qrt.exe --json benchmark --suite full --output <repo>\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json",
       "exit_code": 0,
       "duration_seconds": 2.047,
       "log_sha256": "6cdd3e472d0d5d7345e659fe133c8768a23fcb2ea91244b3b5fa93661f06a415"
     },
     {
       "name": "gpu",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/bench/final_gpu.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/final_gpu.py",
       "exit_code": 0,
       "duration_seconds": 111.581,
       "log_sha256": "c048ba99984aecaeea7803dec343b55ab061d1ef1310577a6975ca7deba93efa"
     },
     {
       "name": "distributed-tls",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/distributed/tls_topology.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/distributed/tls_topology.py",
       "exit_code": 0,
       "duration_seconds": 7.783,
       "log_sha256": "18ec35daa9b45efcba39288ad1e59e5e23c2d5890bb41f975c12e8b99c335950"
     },
     {
       "name": "distributed-gpu-routing",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/distributed/gpu_routing.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/distributed/gpu_routing.py",
       "exit_code": 0,
       "duration_seconds": 2.756,
       "log_sha256": "3dbee5dcbf2b44ee5f8aa6f1d21beba772f280e877048cd892c370eee6740593"
     },
     {
       "name": "distributed-fault-injection",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/distributed/fault_injection.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/distributed/fault_injection.py",
       "exit_code": 0,
       "duration_seconds": 51.072,
       "log_sha256": "72f7ea3f9e4bfaa38720539dc228ca997449b579d96fdf301338d02ba33cb072"
     },
     {
       "name": "providers-offline",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/providers/provider_offline_tests.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_offline_tests.py",
       "exit_code": 0,
       "duration_seconds": 30.53,
       "log_sha256": "cad791f35eb8f63a3780acd3874617fabea645e2d6cffed3ef756a0cfe8ba4d0"
     },
     {
       "name": "providers-egress-trap",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/providers/provider_egress_trap.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_egress_trap.py",
       "exit_code": 0,
       "duration_seconds": 11.187,
       "log_sha256": "d34f8ae249382ea3b920972752b7320e27f53e82cbd79862e50768b34d13fb60"
     },
     {
       "name": "qir",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/qir/qir_tests.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/qir/qir_tests.py",
       "exit_code": 0,
       "duration_seconds": 2.337,
       "log_sha256": "880d688719ee06725ea4155d2d33163bc6a7a842baa9ac7191f5c0ca111b4286"
     },
     {
       "name": "advanced-sim",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
       "exit_code": 0,
       "duration_seconds": 4.157,
       "log_sha256": "00d309102b130a4f47e5ecc6b711e5d26b7da08dc45458caa86e21702f483477"
     },
     {
       "name": "adaptive-cost-traces",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/adaptive/measure_costs.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/adaptive/measure_costs.py",
       "exit_code": 0,
       "duration_seconds": 25.977,
       "log_sha256": "70416ca7d68f112be7b64d6ef34f1059edb53e9b6ca03866523fe0ccc9389b28"
     },
     {
       "name": "adaptive-research",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/adaptive/adaptive_v2.py --repeat 1",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/adaptive/adaptive_v2.py --repeat 1",
       "exit_code": 0,
       "duration_seconds": 38.83,
       "log_sha256": "77f8dd9f1f9842c6d89f463a3e9e710bcdcf2f75dea0b28bf7266d79961dad5f"
     },
     {
       "name": "oracle-full",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/oracle/oracle_v2.py --count 2000 --cli C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/oracle/oracle_v2.py --count 2000 --cli <repo>\\target\\debug\\qrt.exe",
       "exit_code": 0,
       "duration_seconds": 4.489,
       "log_sha256": "81d9595fd4a23357650af3ef98a169de5a6092996b1c44cdcf81380ed56a107a"
     },
     {
       "name": "e2e-test_cli",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/e2e/test_cli.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_cli.py",
       "exit_code": 0,
       "duration_seconds": 0.41,
       "log_sha256": "39cb8eb24929492faf91267720fe9a4ef4146784e593b9653d0139981fa32e87"
     },
     {
       "name": "e2e-test_http",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/e2e/test_http.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_http.py",
       "exit_code": 0,
       "duration_seconds": 0.394,
       "log_sha256": "d4008e2983cdc368d4d5fb2a122fc3d857ecaf0accaaac2b258f50f8280c82c4"
     },
     {
       "name": "e2e-test_workers",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/e2e/test_workers.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_workers.py",
       "exit_code": 0,
       "duration_seconds": 2.21,
       "log_sha256": "79bdc2aea8f9264ac8280c714805ab1bfd81638f686f552dd004c53f0c535e7e"
     },
     {
       "name": "e2e-test_api_parity",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/e2e/test_api_parity.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_api_parity.py",
       "exit_code": 0,
       "duration_seconds": 0.989,
       "log_sha256": "d2ea917a2f652067b319cb862a81e3a2ff7ab88ae890c3703a3fd005dc1d64f0"
     },
     {
       "name": "security-suite",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/security/security_suite.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/security/security_suite.py",
       "exit_code": 0,
       "duration_seconds": 1.006,
       "log_sha256": "8653b2b138912cdd9bfb38bc27ac8837f73c1ed062e8def8789b2ef060f8d41b"
     },
     {
       "name": "security-fuzz",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/security/fuzz_v2.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/security/fuzz_v2.py",
       "exit_code": 0,
       "duration_seconds": 9.609,
       "log_sha256": "905f404418c222a611444267fd01278d4d739fa4adaf09d22396a44759c3361c"
     },
     {
       "name": "docs-check",
-      "command": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe tests/docs/check_docs.py",
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/docs/check_docs.py",
       "exit_code": 0,
       "duration_seconds": 23.857,
       "log_sha256": "eace8406b6db9cefa7142e8da77538ddd2fa3c96a7ea3beabfd621089d252c88"
@@ -366,7 +366,7 @@
     {
       "name": "cpu-dispatch",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/bench/cpu_dispatch_check.py"
       ],
       "exit_code": 0,
@@ -387,7 +387,7 @@
     {
       "name": "cpu-scaling",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/bench/cpu_scaling.py"
       ],
       "exit_code": 0,
@@ -408,7 +408,7 @@
     {
       "name": "stabilizer",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/bench/stabilizer_perf.py"
       ],
       "exit_code": 0,
@@ -429,7 +429,7 @@
     {
       "name": "competitive-cpu",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/bench/final_competitive.py"
       ],
       "exit_code": 0,
@@ -450,13 +450,13 @@
     {
       "name": "cli-full-suite",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+        "<repo>\\target\\release\\qrt.exe",
         "--json",
         "benchmark",
         "--suite",
         "full",
         "--output",
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json"
+        "<repo>\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json"
       ],
       "exit_code": 0,
       "duration_seconds": 2.047,
@@ -470,7 +470,7 @@
     {
       "name": "gpu",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/bench/final_gpu.py"
       ],
       "exit_code": 0,
@@ -491,7 +491,7 @@
     {
       "name": "distributed-tls",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/distributed/tls_topology.py"
       ],
       "exit_code": 0,
@@ -512,7 +512,7 @@
     {
       "name": "distributed-gpu-routing",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/distributed/gpu_routing.py"
       ],
       "exit_code": 0,
@@ -533,7 +533,7 @@
     {
       "name": "distributed-fault-injection",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/distributed/fault_injection.py"
       ],
       "exit_code": 0,
@@ -554,7 +554,7 @@
     {
       "name": "providers-offline",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/providers/provider_offline_tests.py"
       ],
       "exit_code": 0,
@@ -575,7 +575,7 @@
     {
       "name": "providers-egress-trap",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/providers/provider_egress_trap.py"
       ],
       "exit_code": 0,
@@ -596,7 +596,7 @@
     {
       "name": "qir",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/qir/qir_tests.py"
       ],
       "exit_code": 0,
@@ -617,7 +617,7 @@
     {
       "name": "advanced-sim",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/advanced/advanced_sim_tests.py"
       ],
       "exit_code": 0,
@@ -638,7 +638,7 @@
     {
       "name": "adaptive-cost-traces",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/adaptive/measure_costs.py"
       ],
       "exit_code": 0,
@@ -659,7 +659,7 @@
     {
       "name": "adaptive-research",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/adaptive/adaptive_v2.py",
         "--repeat",
         "1"
@@ -707,12 +707,12 @@
     {
       "name": "oracle-full",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/oracle/oracle_v2.py",
         "--count",
         "2000",
         "--cli",
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\debug\\qrt.exe"
+        "<repo>\\target\\debug\\qrt.exe"
       ],
       "exit_code": 0,
       "duration_seconds": 4.489,
@@ -732,7 +732,7 @@
     {
       "name": "e2e-test_cli",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/e2e/test_cli.py"
       ],
       "exit_code": 0,
@@ -747,7 +747,7 @@
     {
       "name": "e2e-test_http",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/e2e/test_http.py"
       ],
       "exit_code": 0,
@@ -762,7 +762,7 @@
     {
       "name": "e2e-test_workers",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/e2e/test_workers.py"
       ],
       "exit_code": 0,
@@ -777,7 +777,7 @@
     {
       "name": "e2e-test_api_parity",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/e2e/test_api_parity.py"
       ],
       "exit_code": 0,
@@ -792,7 +792,7 @@
     {
       "name": "security-suite",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/security/security_suite.py"
       ],
       "exit_code": 0,
@@ -807,7 +807,7 @@
     {
       "name": "security-fuzz",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/security/fuzz_v2.py"
       ],
       "exit_code": 0,
@@ -828,7 +828,7 @@
     {
       "name": "docs-check",
       "command": [
-        "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
         "tests/docs/check_docs.py"
       ],
       "exit_code": 0,

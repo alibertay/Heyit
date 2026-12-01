@@ -335,5 +335,21 @@
   "A16": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
   "A17": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
   "A18": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
-  "A19": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]}
+  "A19": {"commands": [["python", "tests/adaptive/adaptive_v2.py"]]},
+  "E01": {"commands": [
+    ["python", "tests/e2e/test_api_parity.py"],
+    ["python", "tests/sdk/test_sdk.py"],
+    ["python", "tests/e2e/test_cli.py"],
+    ["python", "tests/e2e/test_http.py"]
+  ]},
+  "E02": {"commands": [
+    ["python", "tests/security/test_http_multiuser.py"]
+  ]},
+  "E03": {"commands": [["python", "tests/docs/check_docs.py"]]},
+  "E04": {"commands": [
+    ["python", "tests/security/fuzz_v2.py"],
+    ["python", "scripts/security/generate_sbom.py"],
+    ["python", "scripts/security/osv_check.py", "--offline"],
+    ["python", "tests/security/security_suite.py"]
+  ]}
 }

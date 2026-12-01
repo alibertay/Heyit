@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 30,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 0
+  },
+  "dag_fingerprint": "6e960b76414a5ad1e08860da3940e86c49881f98eb35c63537444cfda9d55b69",
+  "last": {
+    "action": "validate-ledger",
+    "ok": true
+  },
+  "ledger": "harness/tasks_hr1.json",
+  "ledger_sha256": "7f5b01e379cab3176accede764cf1762ac2576fe48cfc95b293974b35f3f39a7",
+  "next": null,
+  "schema": "<tmp>/1",
+  "statuses": {
+    "HR01": "DONE",
+    "HR02": "DONE",
+    "HR03": "DONE",
+    "HR04": "DONE",
+    "HR05": "DONE",
+    "HR06": "DONE",
+    "HR07": "DONE",
+    "HR08": "DONE",
+    "HR09": "DONE",
+    "HR10": "DONE",
+    "HR11": "DONE",
+    "HR12": "DONE",
+    "HR13": "DONE",
+    "HR14": "DONE",
+    "HR15": "DONE",
+    "HR16": "DONE",
+    "HR17": "DONE",
+    "HR18": "DONE",
+    "HR19": "DONE",
+    "HR20": "DONE",
+    "HR21": "DONE",
+    "HR22": "DONE",
+    "HR23": "DONE",
+    "HR24": "DONE",
+    "HR25": "DONE",
+    "HR26": "DONE",
+    "HR27": "DONE",
+    "HR28": "DONE",
+    "HR29": "DONE",
+    "HR30": "DONE"
+  },
+  "updated_utc": "2026-12-01T05:50:18Z"
+}

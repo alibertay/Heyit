@@ -1,0 +1,10 @@
+{
+  "counterfactual_alternative_evidence": "counterfactual_estimate",
+  "credential_env_present": false,
+  "fixture_path_present": false,
+  "intercepted_provider_evidence": "intercepted_provider",
+  "local_evidence": "actual_local",
+  "raw_circuit_present": false,
+  "raw_external_id_present": false,
+  "schema": "qrt-research/hr24-qea-labels/1"
+}

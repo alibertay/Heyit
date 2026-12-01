@@ -1,0 +1,179 @@
+{
+  "decision": "BASELINE_RETAINED",
+  "negative_evidence": [
+    "Drift and correlation can violate independence; the controller detects abrupt batch-mean drift and suspends confidence claims but cannot guarantee detection of gradual or correlated drift.",
+    "The anytime confidence sequence remains conservative at these small budgets."
+  ],
+  "protocol": {
+    "confidence": 0.95,
+    "config_hash": "9c1f50d6fac1be635b7e54a14d050f8b7b718f6e640f7b99772e5640d91ddfbd",
+    "epsilon": 0.3,
+    "max_looks": 6,
+    "max_shots": 512,
+    "min_shots": 32,
+    "min_term_shots": 4,
+    "note": "Frozen before execution; no parameter was selected from observed outcomes.",
+    "pilot_shots": 8,
+    "replications_per_family": 2000,
+    "seed_base": 7000000
+  },
+  "schema": "qrt-research/hr23-controller-calibration/1",
+  "workloads": [
+    {
+      "strategies": [
+        {
+          "coverage": 0.992,
+          "coverage_wilson_lower_99": 0.9858589446057364,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "fixed_n_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 0.9995,
+          "coverage_wilson_lower_99": 0.996373610984107,
+          "mean_shots": 128.0,
+          "replications": 2000,
+          "strategy": "prespecified_looks_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_uniform",
+          "target_attainment": 0.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_variance_replanned",
+          "target_attainment": 0.0
+        }
+      ],
+      "truth": 0.0,
+      "truth_source": "analytic independent Bernoulli model",
+      "workload": "p=0.5"
+    },
+    {
+      "strategies": [
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "fixed_n_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "replications": 2000,
+          "strategy": "prespecified_looks_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_uniform",
+          "target_attainment": 0.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_variance_replanned",
+          "target_attainment": 0.0
+        }
+      ],
+      "truth": 0.98,
+      "truth_source": "analytic independent Bernoulli model",
+      "workload": "rare-p=0.99"
+    },
+    {
+      "strategies": [
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "fixed_n_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 128.0,
+          "replications": 2000,
+          "strategy": "prespecified_looks_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_uniform",
+          "target_attainment": 0.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_variance_replanned",
+          "target_attainment": 0.0
+        }
+      ],
+      "truth": -1.0,
+      "truth_source": "analytic independent Bernoulli model",
+      "workload": "degenerate-p=0.0"
+    },
+    {
+      "strategies": [
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "fixed_n_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "prespecified_looks_uniform",
+          "target_attainment": 1.0
+        },
+        {
+          "coverage": 1.0,
+          "coverage_wilson_lower_99": 0.9973021600294223,
+          "mean_shots": 512.0,
+          "replications": 2000,
+          "strategy": "anytime_uniform",
+          "target_attainment": 0.0
+        },
+        {
+          "coverage": 0.9605,
+          "coverage_wilson_lower_99": 0.9490645675952832,
+          "mean_shots": 491.776,
+          "replications": 2000,
+          "strategy": "anytime_variance_replanned",
+          "target_attainment": 0.0
+        }
+      ],
+      "truth": -0.060000000000000026,
+      "truth_source": "analytic independent Bernoulli model",
+      "workload": "weighted-disparate"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "actual_local_children": {
+    "backends": [
+      "local-statevector"
+    ],
+    "bias": "unknown",
+    "observed_shots": 100000,
+    "observed_weights": {
+      "child-0-fdb2a5983332676b": 0.4,
+      "child-1-8362f15bb044b761": 0.5,
+      "child-2-530323db16dac8d7": 0.1
+    },
+    "pooled_counts": {
+      "00": 50155,
+      "11": 49845
+    }
+  },
+  "generated_utc": "2026-11-30T17:11:24Z",
+  "limitations": [
+    "local ideal simulation; no hardware claim",
+    "100k is exact requested shot conservation, not a provider allocation"
+  ],
+  "rust_checks": [
+    {
+      "command": "cargo test -p qrt-engine split::tests",
+      "duration_seconds": 0.192,
+      "exit_code": 0,
+      "log_path": "artifacts/runs/hr19_22_evidence/hr19_split_tests.log",
+      "log_sha256": "97b3a9680302f5829111f0997fe92c61bbea6f668a5fd28989e3ee5e44abf396",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n",
+      "stdout": "\nrunning 5 tests\ntest split::tests::statevector_exact_and_overflow_are_rejected ... ok\ntest split::tests::duplicate_children_and_bad_mapping_are_rejected ... ok\ntest split::tests::binding_mismatch_and_target_layout_mismatch_are_rejected ... ok\ntest split::tests::hundred_thousand_bell_plan_conserves_shots_and_seeds ... ok\ntest split::tests::dynamic_feed_forward_executes_inside_each_child ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 187 filtered out; finished in 0.01s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n"
+    },
+    {
+      "command": "cargo test -p qrt-engine --test split_runtime",
+      "duration_seconds": 0.195,
+      "exit_code": 0,
+      "log_path": "artifacts/runs/hr19_22_evidence/hr19_split_runtime.log",
+      "log_sha256": "5216e983194f6c33a414d6270ae7c41b85817251df35c01003cab7bfd44f3ac0",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n",
+      "stdout": "\nrunning 5 tests\ntest exact_statevector_and_wrong_totals_are_typed_rejections ... ok\ntest split_results_keep_code_metadata_out_of_aggregation ... ok\ntest dynamic_feed_forward_remains_inside_each_shot ... ok\ntest lost_acknowledgement_is_reconciled_before_pooling ... ok\ntest hundred_thousand_shot_bell_split_executes_whole_children_and_conserves_shots ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s\n\n"
+    }
+  ],
+  "schema": "hr19-22-evidence/1",
+  "source": {
+    "repo_relative_root": "."
+  },
+  "statevector_split_rejected": true,
+  "status": "PASS",
+  "synthetic_100k_plan": {
+    "child_attempts": [
+      "att-9aed1eb5f24fb718dd3af361",
+      "att-d7d807f086aed51c6a9bfb07",
+      "att-7412d50866d2b00e614c7676"
+    ],
+    "child_seeds": [
+      5250561962876745382,
+      3919930244185596943,
+      5704149203866180270
+    ],
+    "child_shots": [
+      40000,
+      50000,
+      10000
+    ],
+    "measurement_basis": "z",
+    "output_mapping_hash": "c64170403ebe51ae8589ca124c459bb4762e727b32e56df44628a2bcf52c0dff",
+    "parent_id": "a8fff3d792ced49989458cec6181251b5e09ffd4d20bbad479673423c0a7a15a",
+    "plan_hash": "5c5028a5d67a5723ce59b7c840affb9848cb7ea80aa6f88d9cf11000435cec38",
+    "requested_shots": 100000,
+    "reserved_shots": 100000,
+    "target": {
+      "backend_id": "local-statevector",
+      "calibration_epoch": "qrt-compiler-0.1.0",
+      "device_id": "local-cpu",
+      "evidence_class": "measured_local",
+      "noise_semantics": "ideal_simulation:optimized-statevector",
+      "result_semantics": "counts/z-basis"
+    }
+  },
+  "task": "HR19"
+}

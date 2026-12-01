@@ -1,0 +1,1762 @@
+{
+  "schema": "qrt-hr28-public-scan/1",
+  "status": "PASS",
+  "generated_utc": "2026-12-01T05:44:30Z",
+  "new_curated_files_scanned": [
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "SECURITY.md",
+    "docs/FEATURE_MATRIX.md",
+    "docs/COMMANDS.md",
+    "docs/SDK.md",
+    "docs/HTTP_SERVICE.md",
+    "docs/QUICKSTART.md",
+    "docs/EXAMPLES.md",
+    "docs/API.md",
+    "docs/COMPATIBILITY.md",
+    "docs/MIGRATION_V0_1.md",
+    "docs/LIMITATIONS.md",
+    "docs/PROVIDERS_ONBOARDING.md",
+    "docs/reports/HR1_CERTIFICATION.md",
+    "docs/reports/HR1_PERFORMANCE.md",
+    "docs/reports/HR1_PROVIDER.md",
+    "docs/reports/HR1_REVIEW.md",
+    "docs/reports/HR1_ROUTER.md",
+    "docs/STATUS_HR1.md",
+    "docs/STATUS_V2.md",
+    "docs/HANDOFF_HR1.md",
+    "artifacts/reports/hr26_product.json",
+    "artifacts/reports/hr27_planner_scenarios.json",
+    "artifacts/reports/hr27_cudaq.json",
+    "artifacts/reports/hr27_final.json",
+    "artifacts/reports/hr28_boundaries.json",
+    "artifacts/reports/hr28_audit.json",
+    "artifacts/reports/hr18_cudaq.json",
+    "artifacts/reports/e04_dependency_advisories.json",
+    "artifacts/reports/e04_sbom.json",
+    "artifacts/reports/sbom.cdx.json",
+    "artifacts/reports/e05_final_benchmarks.json",
+    "artifacts/reports/e06_release.json",
+    "artifacts/reports/e06_release_verify.json",
+    "artifacts/reports/status_v2.json",
+    "artifacts/reports/hr1_status.json"
+  ],
+  "new_curated_findings": [],
+  "new_secret_findings": [],
+  "historical_tracked_findings": [
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": ".harness/state_v2.json",
+      "line": 20,
+      "sample": "\"repo_root\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": ".harness/state_v2.json",
+      "line": 24,
+      "sample": "\"tool_venv\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/adaptive_comparison.json",
+      "line": 11,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/pre_e05_cpu_dispatch.json",
+      "line": 29,
+      "sample": "\"stderr_tail\": \"   Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\\n    Finished `release` profile [optimized] target(s) in",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/pre_e05_cpu_dispatch.json",
+      "line": 33,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\cpu_bench.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/pre_e05_cpu_dispatch.json",
+      "line": 107,
+      "sample": "\"stderr_tail\": \"   Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\\n    Finished `release` profile [optimized] target(s) in",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/pre_e05_oracle_v2.json",
+      "line": 28,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/pre_e05_stabilizer_perf.json",
+      "line": 24,
+      "sample": "\"stderr_tail\": \"   Compiling once_cell v1.21.4\\n   Compiling ring v0.17.14\\n   Compiling getrandom v0.2.17\\n   Compiling untrusted v0.9.0\\n   Compiling zeroize v1.9.2\\n   Compiling",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/pre_e05_stabilizer_perf.json",
+      "line": 40,
+      "sample": "\"stderr_tail\": \"   Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\\n    Finished `release` profile [optimized] target(s) in",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/v1_oracle_full.json",
+      "line": 6,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/historical/v1_oracle_quick.json",
+      "line": 6,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/adaptive-research.log",
+      "line": 1,
+      "sample": "Compiling qrt-engine v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-engine)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/build-debug-cli.log",
+      "line": 1,
+      "sample": "Compiling qrt-cli v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-cli)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/build-debug-examples.log",
+      "line": 1,
+      "sample": "Compiling qrt-sim v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-sim)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/build-debug-qrtd.log",
+      "line": 1,
+      "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/build-release-cli.log",
+      "line": 1,
+      "sample": "Compiling qrt-engine v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-engine)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/build-release-cli.log",
+      "line": 2,
+      "sample": "Compiling qrt-cli v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-cli)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/build-release-qrtd.log",
+      "line": 1,
+      "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/logs/cpu-dispatch.log",
+      "line": 33,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\cpu_bench.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log",
+      "line": 24,
+      "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log",
+      "line": 65,
+      "sample": "evidence: C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\reports\\distributed_fault_injection.json",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log",
+      "line": 7,
+      "sample": "evidence: C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\reports\\distributed_gpu_routing.json",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/distributed-tls.log",
+      "line": 11,
+      "sample": "evidence: C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\reports\\distributed_tls_topology.json",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/logs/docs-check.log",
+      "line": 6,
+      "sample": "\"evidence\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\e03_docs_check.json\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/logs/e2e-test_cli.log",
+      "line": 16,
+      "sample": "\"binary\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/logs/oracle-full.log",
+      "line": 28,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/providers-offline.log",
+      "line": 36,
+      "sample": "test_http_provider_status_and_offline_run (__main__.Q17IntegrationTests.test_http_provider_status_and_offline_run) ... C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Pytho",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/providers-offline.log",
+      "line": 39,
+      "sample": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/quality-no-default-features.log",
+      "line": 1,
+      "sample": "Compiling qrt-sim v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-sim)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
+      "line": 1,
+      "sample": "Compiling qrt-sim v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-sim)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path",
+      "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
+      "line": 2,
+      "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_backends.json",
+      "line": 4,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_doctor.json",
+      "line": 4,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_features.json",
+      "line": 4,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_identity.json",
+      "line": 5,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_identity.json",
+      "line": 16,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_identity.json",
+      "line": 27,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_identity.json",
+      "line": 39,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cli_version.json",
+      "line": 4,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/cpu_dispatch.json",
+      "line": 33,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\cpu_bench.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/distributed_gpu.json",
+      "line": 27,
+      "sample": "\"   Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/docs_check.json",
+      "line": 1568,
+      "sample": "\"stderr_tail\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe: No module named mypy\\n\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/raw/oracle_v2.json",
+      "line": 28,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 126,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 147,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 168,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 189,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 210,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 216,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\benchmarks\\\\final_v2\\\\raw\\\\cli_suite_full.json\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 230,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 251,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 272,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 293,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 314,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 335,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 356,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 377,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 398,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 419,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 467,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 472,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 492,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 507,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 522,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 537,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 552,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 567,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "line": 588,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/cpu_dispatch.json",
+      "line": 33,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\cpu_bench.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/distributed_gpu_routing.json",
+      "line": 27,
+      "sample": "\"   Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/doctor_v2.json",
+      "line": 19,
+      "sample": "\"repo_root\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/doctor_v2.json",
+      "line": 23,
+      "sample": "\"tool_venv\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e01_api_parity.json",
+      "line": 24,
+      "sample": "\"binary\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 7,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/fuzz_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 14,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe scripts/security/generate_sbom.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 21,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe scripts/security/osv_check.py --timeout 30\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 93,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/security_suite.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 100,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/test_http_multiuser.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 107,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_api_parity.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 114,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 118,
+      "sample": "\"stderr_tail\": \"le_retries_reuse_the_same_token) ... ok\\ntest_conformance_matrix_cost_policy_and_hardware_only (__main__.Q16ConformanceTests.test_conformance_matrix_cost_policy_and",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e04_security_audit.json",
+      "line": 121,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 38,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/sdk/test_sdk.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 46,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_cli.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 54,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_http.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 62,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_api_parity.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 70,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/security_suite.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 78,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/test_http_multiuser.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 86,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/fuzz_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e0_quality_gates.json",
+      "line": 94,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/docs/check_docs.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/oracle_full.json",
+      "line": 6,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/oracle_quick.json",
+      "line": 6,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/oracle_v2.json",
+      "line": 28,
+      "sample": "\"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 60,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py H01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 107,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe -m unittest discover -s harness/tests\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 151,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py H03\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 195,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py H04\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 731,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 740,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py S04\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 757,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/oracle/oracle.py --count 100 --seed 20261128 --cli C:\\\\Users\\\\Ali Bertay SOLA",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 1249,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py B01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 1691,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py P05\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 1993,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_cli.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2247,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py A05\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2322,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py G01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2462,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py Q01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2479,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/provider_contract/contract_test.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2646,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py Q07\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2690,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/sdk/test_sdk.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2734,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_http.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2778,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_workers.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2846,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py D05\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2890,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py D06\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2931,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2941,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/oracle/oracle.py --count 1000 --seed 20261128 --cli C:\\\\Users\\\\Ali Bertay SOL",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 2985,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/security_suite.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 3061,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py T03\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 3107,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py T04\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 3154,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe scripts/package_release.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks.json",
+      "line": 3198,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py T06\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 60,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py H01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 107,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe -m unittest discover -s harness/tests\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 151,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py H03\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 195,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py H04\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 731,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 740,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py S04\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 757,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/oracle/oracle.py --count 100 --seed 20261128 --cli C:\\\\Users\\\\Ali Bertay SOLA",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 1249,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py B01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 1691,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py P05\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 1993,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_cli.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2247,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py A05\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2322,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py G01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2462,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py Q01\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2479,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/provider_contract/contract_test.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2646,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py Q07\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2690,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/sdk/test_sdk.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2734,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_http.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2778,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_workers.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2846,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py D05\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2890,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py D06\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2931,
+      "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2941,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/oracle/oracle.py --count 1000 --seed 20261128 --cli C:\\\\Users\\\\Ali Bertay SOL",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 2985,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/security_suite.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 3061,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py T03\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 3107,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py T04\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 3154,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe scripts/package_release.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v1.json",
+      "line": 3198,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/check_files.py T06\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 14,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe harness/run.py doctor\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 31,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/tooling/audit_check.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 76,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe -m unittest discover -s harness/tests_v2 -v\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 121,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/tooling/audit_check.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 203,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/tooling/check_toolchain.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 298,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/security/security_suite.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 346,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/oracle/oracle_v2.py --count 2000 --clifford-count 1000 --dynamic-co",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 409,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/tooling/f01_qft.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 547,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/qir/qir_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 594,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/tooling/f05_compat.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 658,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/bench/cpu_competitive.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 738,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/bench/cpu_dispatch_check.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 801,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/bench/cpu_scaling.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 864,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/bench/stabilizer_perf.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 973,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/advanced/advanced_sim_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1019,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/advanced/advanced_sim_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1066,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/advanced/advanced_sim_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1083,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/advanced/advanced_e2e.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1100,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/sdk/test_sdk.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1147,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/bench/cpu_competitive.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1164,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_benchmark.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1210,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_probe.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1227,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/tooling/check_toolchain.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1273,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_probe.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1319,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_parity.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1366,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_parity.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1412,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_benchmark.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1457,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_docs_check.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1474,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/gpu/gpu_probe.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1520,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1537,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1583,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1600,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1645,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1662,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1707,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1724,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1769,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1786,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1832,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1849,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_egress_trap.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1896,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1913,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/sdk/test_sdk.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1958,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe tests/providers/provider_offline_tests.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 1975,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/e2e/test_cli.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2320,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/distributed/fault_injection.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2384,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/distributed/gpu_routing.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2446,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/distributed/acceptance.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2492,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2540,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2586,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2633,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2678,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2725,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2772,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2819,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "harness/tasks_v2.json",
+      "line": 2867,
+      "sample": "\"command\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe tests/adaptive/adaptive_v2.py\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret",
+      "pattern": "aws-access-key",
+      "file": "tests/providers/provider_offline_tests.py",
+      "line": 246,
+      "sample": "\" <redacted>\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret",
+      "pattern": "aws-access-key",
+      "file": "tests/providers/provider_offline_tests.py",
+      "line": 251,
+      "sample": "self.assertNotIn(\"<redacted>\", text)",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret",
+      "pattern": "aws-access-key",
+      "file": "tests/security/audit_v2.py",
+      "line": 117,
+      "sample": "if match.group(0) == \"<redacted>\":",
+      "classification": "historical_tracked"
+    }
+  ],
+  "historical_finding_count": 207,
+  "historical_exposure": {
+    "description": "Pre-existing tracked curated reports contain earlier workstation absolute paths. They are retained as historical evidence and are not presented as sanitized bytes.",
+    "affected_files": [
+      ".harness/state_v2.json",
+      "artifacts/benchmarks/adaptive_comparison.json",
+      "artifacts/benchmarks/final_v2/historical/pre_e05_cpu_dispatch.json",
+      "artifacts/benchmarks/final_v2/historical/pre_e05_oracle_v2.json",
+      "artifacts/benchmarks/final_v2/historical/pre_e05_stabilizer_perf.json",
+      "artifacts/benchmarks/final_v2/historical/v1_oracle_full.json",
+      "artifacts/benchmarks/final_v2/historical/v1_oracle_quick.json",
+      "artifacts/benchmarks/final_v2/logs/adaptive-research.log",
+      "artifacts/benchmarks/final_v2/logs/build-debug-cli.log",
+      "artifacts/benchmarks/final_v2/logs/build-debug-examples.log",
+      "artifacts/benchmarks/final_v2/logs/build-debug-qrtd.log",
+      "artifacts/benchmarks/final_v2/logs/build-release-cli.log",
+      "artifacts/benchmarks/final_v2/logs/build-release-qrtd.log",
+      "artifacts/benchmarks/final_v2/logs/cpu-dispatch.log",
+      "artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log",
+      "artifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log",
+      "artifacts/benchmarks/final_v2/logs/distributed-tls.log",
+      "artifacts/benchmarks/final_v2/logs/docs-check.log",
+      "artifacts/benchmarks/final_v2/logs/e2e-test_cli.log",
+      "artifacts/benchmarks/final_v2/logs/oracle-full.log",
+      "artifacts/benchmarks/final_v2/logs/providers-offline.log",
+      "artifacts/benchmarks/final_v2/logs/quality-no-default-features.log",
+      "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
+      "artifacts/benchmarks/final_v2/raw/cli_backends.json",
+      "artifacts/benchmarks/final_v2/raw/cli_doctor.json",
+      "artifacts/benchmarks/final_v2/raw/cli_features.json",
+      "artifacts/benchmarks/final_v2/raw/cli_identity.json",
+      "artifacts/benchmarks/final_v2/raw/cli_version.json",
+      "artifacts/benchmarks/final_v2/raw/cpu_dispatch.json",
+      "artifacts/benchmarks/final_v2/raw/distributed_gpu.json",
+      "artifacts/benchmarks/final_v2/raw/docs_check.json",
+      "artifacts/benchmarks/final_v2/raw/oracle_v2.json",
+      "artifacts/benchmarks/final_v2/summary/final_summary.json",
+      "artifacts/reports/cpu_dispatch.json",
+      "artifacts/reports/distributed_gpu_routing.json",
+      "artifacts/reports/doctor_v2.json",
+      "artifacts/reports/e01_api_parity.json",
+      "artifacts/reports/e04_security_audit.json",
+      "artifacts/reports/e0_quality_gates.json",
+      "artifacts/reports/oracle_full.json",
+      "artifacts/reports/oracle_quick.json",
+      "artifacts/reports/oracle_v2.json",
+      "harness/tasks.json",
+      "harness/tasks_v1.json",
+      "harness/tasks_v2.json",
+      "tests/providers/provider_offline_tests.py",
+      "tests/security/audit_v2.py"
+    ],
+    "rotation_advice": "No credential value was identified. If any real token/receipt was ever committed, rotate it at the provider, remove it from future distribution, and follow the owner repository history policy; this agent did not rewrite git history."
+  },
+  "release_manifest_present": false,
+  "network_used": false,
+  "secrets_printed": false
+}

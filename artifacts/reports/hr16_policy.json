@@ -1,0 +1,749 @@
+{
+  "schema": "qrt-hr16-policy/1",
+  "ok": true,
+  "checks": [
+    "plan-default",
+    "plan-balanced",
+    "plan-max-performance",
+    "plan-min-time-legacy",
+    "plan-min-cost",
+    "plan-max-accuracy",
+    "plan-custom",
+    "plan-local-only",
+    "deterministic-default-plan",
+    "reject-custom-without-weights",
+    "reject-all-zero-weights",
+    "reject-nan-weight",
+    "reject-split-not-single-backend",
+    "reject-qpu-only-no-fallback"
+  ],
+  "default_objective": "balanced",
+  "legacy_alias": "min_time",
+  "plans": {
+    "balanced": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=balanced allocation=single scope=any manual=false",
+        "normalized weights cost=0.333333 time=0.333333 quality=0.333333",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.3333333333333333,
+        "quality": 0.3333333333333333,
+        "time": 0.3333333333333333
+      },
+      "objective": "balanced",
+      "scope": "any"
+    },
+    "custom": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=custom allocation=single scope=local_only manual=false",
+        "normalized weights cost=0.166667 time=0.333333 quality=0.500000",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.16666666666666666,
+        "quality": 0.5,
+        "time": 0.3333333333333333
+      },
+      "objective": "custom",
+      "scope": "local_only"
+    },
+    "default": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=balanced allocation=single scope=any manual=false",
+        "normalized weights cost=0.333333 time=0.333333 quality=0.333333",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.3333333333333333,
+        "quality": 0.3333333333333333,
+        "time": 0.3333333333333333
+      },
+      "objective": "balanced",
+      "scope": "any"
+    },
+    "local-only": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=balanced allocation=single scope=local_only manual=false",
+        "normalized weights cost=0.333333 time=0.333333 quality=0.333333",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.3333333333333333,
+        "quality": 0.3333333333333333,
+        "time": 0.3333333333333333
+      },
+      "objective": "balanced",
+      "scope": "local_only"
+    },
+    "max-accuracy": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=max_accuracy allocation=single scope=any manual=false",
+        "normalized weights cost=0.000000 time=0.000000 quality=1.000000",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.0,
+        "quality": 1.0,
+        "time": 0.0
+      },
+      "objective": "max_accuracy",
+      "scope": "any"
+    },
+    "max-performance": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=max_performance allocation=single scope=any manual=false",
+        "normalized weights cost=0.000000 time=1.000000 quality=0.000000",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.0,
+        "quality": 0.0,
+        "time": 1.0
+      },
+      "objective": "max_performance",
+      "scope": "any"
+    },
+    "min-cost": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=min_cost allocation=single scope=any manual=false",
+        "normalized weights cost=1.000000 time=0.000000 quality=0.000000",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 1.0,
+        "quality": 0.0,
+        "time": 0.0
+      },
+      "objective": "min_cost",
+      "scope": "any"
+    },
+    "min-time-legacy": {
+      "allocation": "single",
+      "alternatives": [
+        {
+          "backend": "local-aer-mps",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-noise",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": false,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-aer-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-cudaq",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "scope": "local"
+        },
+        {
+          "backend": "local-gpu-statevector",
+          "dominated_by": null,
+          "eligible": false,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "scope": "local"
+        },
+        {
+          "backend": "local-stabilizer",
+          "dominated_by": "local-statevector",
+          "eligible": true,
+          "frontier": false,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        },
+        {
+          "backend": "local-statevector",
+          "dominated_by": null,
+          "eligible": true,
+          "frontier": true,
+          "quality_known": true,
+          "rejection_reason": null,
+          "scope": "local"
+        }
+      ],
+      "backend": "local-statevector",
+      "baseline_backend": "local-statevector",
+      "decision_trace": [
+        "policy schema 2 objective=min_time allocation=single scope=any manual=false",
+        "normalized weights cost=0.000000 time=1.000000 quality=0.000000",
+        "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
+        "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+        "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
+        "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+      ],
+      "frontier": [
+        "local-statevector"
+      ],
+      "manual_selection": false,
+      "method": "optimized_state_vector",
+      "normalized_weights": {
+        "cost": 0.0,
+        "quality": 0.0,
+        "time": 1.0
+      },
+      "objective": "min_time",
+      "scope": "any"
+    }
+  },
+  "source": {
+    "binary": "target\\debug\\qrt.exe",
+    "binary_sha256": "0887470a6ea291372056de166f03acef10f275876f0d3ed9c31a735e641c0574"
+  },
+  "live_calls_made": false
+}

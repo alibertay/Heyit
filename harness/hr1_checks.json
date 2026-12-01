@@ -1,0 +1,575 @@
+{
+  "HR01": {
+    "commands": [
+      [
+        "python",
+        "tests/tooling/hr1_audit.py",
+        "--check"
+      ]
+    ]
+  },
+  "HR02": {
+    "commands": [
+      [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_hr1",
+        "-v"
+      ],
+      [
+        "python",
+        "harness/run.py",
+        "validate-ledger"
+      ],
+      [
+        "python",
+        "harness/run.py",
+        "validate-ledger",
+        "--ledger",
+        "hr1"
+      ]
+    ]
+  },
+  "HR03": {
+    "commands": [
+      [
+        "python",
+        "tests/bench/hr1_baseline.py",
+        "--profile",
+        "quick"
+      ]
+    ]
+  },
+  "HR04": {
+    "commands": [
+      [
+        "python",
+        "tests/gpu/hr04_profile.py"
+      ]
+    ]
+  },
+  "HR05": {
+    "commands": [
+      [
+        "python",
+        "tests/gpu/hr05_persistent.py"
+      ]
+    ]
+  },
+  "HR06": {
+    "commands": [
+      [
+        "python",
+        "tests/gpu/hr06_admission.py"
+      ]
+    ]
+  },
+  "HR07": {
+    "commands": [
+      [
+        "python",
+        "tests/bench/hr07_native_profile.py"
+      ]
+    ]
+  },
+  "HR08": {
+    "commands": [
+      [
+        "python",
+        "tests/bench/hr08_fair_compare.py"
+      ]
+    ]
+  },
+  "HR09": {
+    "commands": [
+      [
+        "python",
+        "tests/bench/hr09_planner_attribution.py"
+      ]
+    ]
+  },
+  "HR10": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests"
+      ],
+      [
+        "python",
+        "tests/bench/hr10_plan_cache.py"
+      ]
+    ]
+  },
+  "HR11": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "adaptive_cost::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "capabilities::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "backend::tests"
+      ],
+      [
+        "python",
+        "tests/bench/hr11_calibration.py"
+      ]
+    ]
+  },
+  "HR13": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "admission::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests::provider_budget"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests::concurrent_provider"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle",
+        "admission_and_budget"
+      ]
+    ]
+  },
+  "HR14": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/providers/provider_runtime_tests.py"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/providers/provider_runtime_egress_trap.py"
+      ]
+    ]
+  },
+  "HR15": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle",
+        "ambiguous_submission"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle",
+        "cancellation_is_requested"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle",
+        "malformed_result"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle",
+        "braket_generic_run"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests::recovery_respects"
+      ]
+    ]
+  },
+  "HR16": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "request::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests"
+      ],
+      [
+        "python",
+        "tests/tooling/hr16_18_evidence.py"
+      ]
+    ]
+  },
+  "HR17": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests"
+      ],
+      [
+        "@PYTOOLS@",
+        "tests/providers/provider_runtime_tests.py",
+        "RouterProviderSelectionTests"
+      ],
+      [
+        "python",
+        "tests/tooling/hr16_18_evidence.py"
+      ]
+    ]
+  },
+  "HR18": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "advanced::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "capabilities::tests"
+      ],
+      [
+        "python",
+        "tests/advanced/cudaq_wsl_tests.py"
+      ],
+      [
+        "python",
+        "tests/tooling/hr16_18_evidence.py"
+      ]
+    ]
+  },
+  "HR19": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "split::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "split_runtime"
+      ],
+      [
+        "python",
+        "tests/split/hr19_22_evidence.py",
+        "--task",
+        "HR19"
+      ],
+      [
+        "python",
+        "tests/e2e/test_http.py"
+      ]
+    ]
+  },
+  "HR20": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "allocation::tests"
+      ],
+      [
+        "python",
+        "tests/split/hr19_22_evidence.py",
+        "--task",
+        "HR20"
+      ]
+    ]
+  },
+  "HR21": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "aggregation::tests"
+      ],
+      [
+        "python",
+        "tests/split/hr19_22_evidence.py",
+        "--task",
+        "HR21"
+      ]
+    ]
+  },
+  "HR22": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-distributed",
+        "--test",
+        "split"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle",
+        "split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts"
+      ],
+      [
+        "python",
+        "tests/split/hr19_22_evidence.py",
+        "--task",
+        "HR22"
+      ]
+    ]
+  },
+  "HR23": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "adaptive_controller::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "noise_proxy::tests::aer_depolarizing_proxy_matches_reference_when_bridge_is_available"
+      ],
+      [
+        "python",
+        "tests/adaptive/hr23_25_evidence.py",
+        "--task",
+        "HR23"
+      ]
+    ]
+  },
+  "HR24": {
+    "commands": [
+      [
+        "cargo",
+        "build",
+        "-p",
+        "qrt-cli"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "qea::tests"
+      ],
+      [
+        "python",
+        "tests/adaptive/hr23_25_evidence.py",
+        "--task",
+        "HR24"
+      ],
+      [
+        "python",
+        "tests/e2e/test_cli.py"
+      ],
+      [
+        "python",
+        "tests/e2e/test_http.py"
+      ]
+    ]
+  },
+  "HR25": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "adaptive_research::tests"
+      ],
+      [
+        "python",
+        "tests/adaptive/hr23_25_evidence.py",
+        "--task",
+        "HR25"
+      ]
+    ]
+  },
+  "HR26": {
+    "commands": [
+      [
+        "python",
+        "tests/product/hr26_product.py"
+      ],
+      [
+        "python",
+        "tests/docs/check_docs.py"
+      ]
+    ]
+  },
+  "HR27": {
+    "commands": [
+      [
+        "python",
+        "tests/bench/hr27_final.py",
+        "--timeboxed"
+      ]
+    ]
+  },
+  "HR28": {
+    "commands": [
+      [
+        "python",
+        "tests/security/hr28_boundaries.py"
+      ],
+      [
+        "python",
+        "tests/security/hr28_public_scan.py"
+      ],
+      [
+        "python",
+        "tests/security/hr28_audit.py"
+      ],
+      [
+        "python",
+        "tests/security/security_suite.py"
+      ],
+      [
+        "python",
+        "tests/security/test_http_multiuser.py"
+      ],
+      [
+        "python",
+        "tests/security/fuzz_v2.py"
+      ],
+      [
+        "python",
+        "tests/distributed/tls_topology.py"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "admission::tests"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "store::tests::provider_budget_reservation_is_atomic_and_bounded"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "asm_kernel::tests"
+      ]
+    ]
+  },
+  "HR29": {
+    "commands": [
+      [
+        "python",
+        "tests/release/hr29_review.py"
+      ],
+      [
+        "python",
+        "tests/security/hr28_public_scan.py"
+      ],
+      [
+        "python",
+        "tests/docs/check_docs.py"
+      ]
+    ]
+  },
+  "HR30": {
+    "commands": [
+      [
+        "python",
+        "tests/release/hr30_certify.py"
+      ]
+    ]
+  }
+}

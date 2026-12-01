@@ -24,6 +24,10 @@ mod imp {
         fn qrt_asm_apply_1q(data: *mut f64, len: usize, stride: usize, m: *const f64);
     }
 
+    // XMM6-XMM15 are callee-saved on Windows x64. The loop uses XMM6-XMM11 as
+    // scratch, so both ABI entry points allocate a save area and restore it in
+    // the common epilogue. Saving the caller-saved SysV registers too keeps one
+    // shared loop/return path; the cost is negligible against the hot loop.
     #[cfg(target_os = "windows")]
     core::arch::global_asm!(
         r#"
@@ -37,6 +41,17 @@ qrt_asm_apply_1q:
     push r13
     push r14
     push r15
+    sub rsp, 160
+    movaps [rsp + 0], xmm6
+    movaps [rsp + 16], xmm7
+    movaps [rsp + 32], xmm8
+    movaps [rsp + 48], xmm9
+    movaps [rsp + 64], xmm10
+    movaps [rsp + 80], xmm11
+    movaps [rsp + 96], xmm12
+    movaps [rsp + 112], xmm13
+    movaps [rsp + 128], xmm14
+    movaps [rsp + 144], xmm15
     mov r11, r9
     mov r10, r8
     mov r9, rdx
@@ -60,6 +75,17 @@ qrt_asm_apply_1q:
     push r13
     push r14
     push r15
+    sub rsp, 160
+    movaps [rsp + 0], xmm6
+    movaps [rsp + 16], xmm7
+    movaps [rsp + 32], xmm8
+    movaps [rsp + 48], xmm9
+    movaps [rsp + 64], xmm10
+    movaps [rsp + 80], xmm11
+    movaps [rsp + 96], xmm12
+    movaps [rsp + 112], xmm13
+    movaps [rsp + 128], xmm14
+    movaps [rsp + 144], xmm15
     mov r11, rcx
     mov r10, rdx
     mov r9, rsi
@@ -122,6 +148,17 @@ qrt_asm_apply_1q:
     lea r12, [r12 + r10*2]
     jmp .Lqrt_outer
 .Lqrt_done:
+    movaps xmm6, [rsp + 0]
+    movaps xmm7, [rsp + 16]
+    movaps xmm8, [rsp + 32]
+    movaps xmm9, [rsp + 48]
+    movaps xmm10, [rsp + 64]
+    movaps xmm11, [rsp + 80]
+    movaps xmm12, [rsp + 96]
+    movaps xmm13, [rsp + 112]
+    movaps xmm14, [rsp + 128]
+    movaps xmm15, [rsp + 144]
+    add rsp, 160
     pop r15
     pop r14
     pop r13

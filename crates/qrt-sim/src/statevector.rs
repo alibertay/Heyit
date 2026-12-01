@@ -548,6 +548,54 @@ fn apply_1q_chunk(
     apply_1q_dispatch(data, stride, matrix, kernel, cancel)
 }
 
+fn diagonal_2q(matrix: &Matrix4) -> Option<[C64; 4]> {
+    for (row, values) in matrix.iter().enumerate() {
+        for (column, value) in values.iter().enumerate() {
+            if row != column && *value != C64::ZERO {
+                return None;
+            }
+        }
+    }
+    Some([matrix[0][0], matrix[1][1], matrix[2][2], matrix[3][3]])
+}
+
+fn apply_2q_diagonal_block(
+    data: &mut [C64],
+    q0: usize,
+    q1: usize,
+    diagonal: &[C64; 4],
+    cancel: &CancelToken,
+) -> Result<()> {
+    let mask0 = 1usize << q0;
+    let mask1 = 1usize << q1;
+    let both = mask0 | mask1;
+    let high = q0.max(q1);
+    let scan_limit = 1usize << high;
+    let low_mask = mask0.min(mask1);
+    let period = scan_limit << 1;
+    let len = data.len();
+    let mut counter = 0u32;
+    let mut period_base = 0usize;
+    while period_base < len {
+        for inner in 0..scan_limit {
+            if inner & low_mask != 0 {
+                continue;
+            }
+            let base = period_base + inner;
+            data[base] = diagonal[0] * data[base];
+            data[base | mask1] = diagonal[1] * data[base | mask1];
+            data[base | mask0] = diagonal[2] * data[base | mask0];
+            data[base | both] = diagonal[3] * data[base | both];
+            counter += 1;
+            if counter % 8192 == 0 && cancel.is_cancelled() {
+                return Err(RuntimeError::cancelled("execution cancelled"));
+            }
+        }
+        period_base += period;
+    }
+    Ok(())
+}
+
 fn apply_2q_block(
     data: &mut [C64],
     q0: usize,
@@ -766,14 +814,17 @@ impl StateVector {
         } else {
             1
         };
+        let diagonal = diagonal_2q(matrix);
         if threads > 1 {
             let chunk_periods = periods.div_ceil(threads);
             let chunk_len = chunk_periods * period;
             let results: Vec<Result<()>> = std::thread::scope(|scope| {
                 let mut handles = Vec::new();
                 for chunk in self.data.chunks_mut(chunk_len) {
-                    handles
-                        .push(scope.spawn(move || apply_2q_block(chunk, q0, q1, matrix, cancel)));
+                    handles.push(scope.spawn(move || match diagonal {
+                        Some(diagonal) => apply_2q_diagonal_block(chunk, q0, q1, &diagonal, cancel),
+                        None => apply_2q_block(chunk, q0, q1, matrix, cancel),
+                    }));
                 }
                 handles
                     .into_iter()
@@ -789,7 +840,10 @@ impl StateVector {
             }
             return Ok(());
         }
-        apply_2q_block(&mut self.data, q0, q1, matrix, cancel)
+        match diagonal {
+            Some(diagonal) => apply_2q_diagonal_block(&mut self.data, q0, q1, &diagonal, cancel),
+            None => apply_2q_block(&mut self.data, q0, q1, matrix, cancel),
+        }
     }
 
     /// Apply an arbitrary local operator of arity 1-4 (and, defensively, up to

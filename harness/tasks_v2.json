@@ -2901,7 +2901,7 @@
       "No GIL deadlock",
       "External execution never default"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
@@ -2912,10 +2912,79 @@
       "R08",
       "A18"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
+        "duration_ms": 1017,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "9afaa2c9975497ed4a685b9bb12339e760c6e9fcc525a36f292e48d8cf31abd1",
+        "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+        "started_utc": "2026-11-30T10:15:16Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+        "duration_ms": 75440,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "32b69ae3ee6f599748f0ddb2ff71377024737a9772cd706b510f8b560df7dbde",
+        "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+        "started_utc": "2026-11-30T10:15:17Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_cli.py",
+        "duration_ms": 451,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "c110542bb155cb4642f3e1190fbb3af8cf8ce3bab08a5aeb8b80caf26986ba41",
+        "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+        "started_utc": "2026-11-30T10:16:32Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_http.py",
+        "duration_ms": 429,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "7c5aec880c5ae54cb600fea5f4d5b061297b3cb1a97cabdb95a988da71e32bad",
+        "run_id": "20261130T101516Z-task-E01-6c3f63a9",
+        "started_utc": "2026-11-30T10:16:33Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101516Z-task-E01-6c3f63a9\\stdout.log"
+      }
+    ],
     "id": "E01",
     "last_commit": null,
-    "last_tested_tree": null,
+    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
     "mandatory": true,
     "next_action": null,
     "research_decision": null,
@@ -2925,7 +2994,7 @@
       "D02",
       "X05"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Unify CLI/SDK/HTTP and feature discovery"
   },
@@ -2935,16 +3004,34 @@
       "Token rotation/payload caps",
       "No custom auth crypto"
     ],
-    "attempts": 0,
+    "attempts": 2,
     "blockers": [],
     "checks": [],
     "depends_on": [
       "E01"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/test_http_multiuser.py",
+        "duration_ms": 1572,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "72aa4b9e427603e5646e08dd99b6b95b03d6a1585a568d17edfcaf68b1a8e8b4",
+        "run_id": "20261130T101656Z-task-E02-52815d4f",
+        "started_utc": "2026-11-30T10:16:56Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101656Z-task-E02-52815d4f\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101656Z-task-E02-52815d4f\\stdout.log"
+      }
+    ],
     "id": "E02",
     "last_commit": null,
-    "last_tested_tree": null,
+    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
     "mandatory": true,
     "next_action": null,
     "research_decision": null,
@@ -2952,7 +3039,7 @@
     "source_task_ids": [
       "D04"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Secure multi-user HTTP TLS/auth/ownership/quotas"
   },
@@ -2962,17 +3049,35 @@
       "Provider examples dry-run",
       "Live steps future-authorized"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
       "E01",
       "Q18"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/docs/check_docs.py",
+        "duration_ms": 24320,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "c0b912dec2b81d0372a085913f36b08975379035ec2331938ba507204bbe3464",
+        "run_id": "20261130T101702Z-task-E03-bc8c8407",
+        "started_utc": "2026-11-30T10:17:02Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101702Z-task-E03-bc8c8407\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101702Z-task-E03-bc8c8407\\stdout.log"
+      }
+    ],
     "id": "E03",
     "last_commit": null,
-    "last_tested_tree": null,
+    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
     "mandatory": true,
     "next_action": null,
     "research_decision": null,
@@ -2980,7 +3085,7 @@
     "source_task_ids": [
       "D05"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "User docs, compatibility, onboarding, tutorials, migration"
   },
@@ -2990,17 +3095,86 @@
       "No unresolved high/critical",
       "Dependency advisory/SBOM"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
       "E02",
       "R06"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/fuzz_v2.py",
+        "duration_ms": 9932,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "2fdb8eaad3c5e50ee5fb4ede93dbe071bd82d1b80b1a7ebcfaf6a24c49fe0d9b",
+        "run_id": "20261130T101731Z-task-E04-a494d0c1",
+        "started_utc": "2026-11-30T10:17:31Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/security/generate_sbom.py",
+        "duration_ms": 264,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "16dc8efccb5ada87aba7e0cd1bda027ea315af2c39bccb44aefe1d5e6cc9d622",
+        "run_id": "20261130T101731Z-task-E04-a494d0c1",
+        "started_utc": "2026-11-30T10:17:41Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/security/osv_check.py --offline",
+        "duration_ms": 1751,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "21e348a65a80b4b9b5452f2d050d996963b660ef3367e6d9ac3c40b0a448cce4",
+        "run_id": "20261130T101731Z-task-E04-a494d0c1",
+        "started_utc": "2026-11-30T10:17:41Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+        "duration_ms": 1025,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "exit_code": 0,
+        "log_sha256": "e273e84fa4d6e2c8be36e10466e04647facc592b3c2ba06e09dd3ba656c7b65a",
+        "run_id": "20261130T101731Z-task-E04-a494d0c1",
+        "started_utc": "2026-11-30T10:17:43Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261130T101731Z-task-E04-a494d0c1\\stdout.log"
+      }
+    ],
     "id": "E04",
     "last_commit": null,
-    "last_tested_tree": null,
+    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
     "mandatory": true,
     "next_action": null,
     "research_decision": null,
@@ -3008,7 +3182,7 @@
     "source_task_ids": [
       "T02"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Adversarial/fault/fuzz suite and independent security audit"
   },
@@ -3018,7 +3192,7 @@
       "Historical measurements preserved",
       "Actual GPU/distributed/provider offline"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
@@ -3027,7 +3201,16 @@
       "A19",
       "E01"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "HR27 integrated benchmark",
+        "exit_code": 0,
+        "status": "pass",
+        "run_id": "hr1-hr27",
+        "log_sha256": "11dbb755e2dfd16e4d7640cb230248d2fc593266c314374b91400b0ac9ab7dd8",
+        "evidence_file": "artifacts/reports/hr27_final.json"
+      }
+    ],
     "id": "E05",
     "last_commit": null,
     "last_tested_tree": null,
@@ -3038,7 +3221,7 @@
     "source_task_ids": [
       "T03"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Final benchmarks and scientific certification"
   },
@@ -3048,7 +3231,7 @@
       "CPU build sans optional SDKs",
       "No public publish"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
@@ -3056,7 +3239,16 @@
       "E04",
       "E05"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "HR29 clean-room release",
+        "exit_code": 0,
+        "status": "pass",
+        "run_id": "hr1-hr29",
+        "log_sha256": "94a71cb532791ba612c68b6ffe1caddc296cddc7c6ecb6d2d1b1e33535bc123b",
+        "evidence_file": "artifacts/reports/e06_release.json"
+      }
+    ],
     "id": "E06",
     "last_commit": null,
     "last_tested_tree": null,
@@ -3067,7 +3259,7 @@
     "source_task_ids": [
       "T05"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Release binaries/extras/wheel/source/launcher/checksums/SBOM"
   },
@@ -3077,13 +3269,22 @@
       "New regressions for findings",
       "Rerun final tree"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
       "E06"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "HR29 independent review",
+        "exit_code": 0,
+        "status": "pass",
+        "run_id": "hr1-hr29-review",
+        "log_sha256": "98386d686da24e92cba61663c12e5a6781cf95e33f9adbc327c707cc42a8a0d7",
+        "evidence_file": "artifacts/reports/hr29_review.json"
+      }
+    ],
     "id": "E07",
     "last_commit": null,
     "last_tested_tree": null,
@@ -3094,7 +3295,7 @@
     "source_task_ids": [
       "T06"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Fresh reviewer pass and fix findings"
   },
@@ -3104,7 +3305,7 @@
       "Live exemptions recorded",
       "No other deferrals"
     ],
-    "attempts": 0,
+    "attempts": 1,
     "blockers": [],
     "checks": [],
     "depends_on": [
@@ -3112,7 +3313,16 @@
       "Q19",
       "Q20"
     ],
-    "evidence": [],
+    "evidence": [
+      {
+        "command": "HR30 final certification",
+        "exit_code": 0,
+        "status": "pass",
+        "run_id": "hr1-hr30",
+        "log_sha256": "6b7a9fcd0ae7da6958079e77d90fb24f80c9cc7590a1199f33af9b6238986f06",
+        "evidence_file": "docs/reports/HR1_CERTIFICATION.md"
+      }
+    ],
     "id": "E08",
     "last_commit": null,
     "last_tested_tree": null,
@@ -3123,7 +3333,7 @@
     "source_task_ids": [
       "T06"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "task_class": "implementation",
     "title": "Final certification and handoff"
   }

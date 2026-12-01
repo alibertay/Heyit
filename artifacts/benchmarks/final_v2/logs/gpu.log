@@ -14,8 +14,12 @@
     "notes": [
       "method=cuda-statevector",
       "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
-      "GPU metadata={\"backend\":\"local-gpu-statevector\",\"cupy_version\":\"14.2.0\",\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\",\"memory\":[7446986752,8585216000],\"precision\":\"complex128\"}",
-      "real CuPy/CUDA execution; no CPU fallback"
+      "GPU worker pid=17924",
+      "GPU worker context_id=17924:NVIDIA GeForce RTX 4060 Laptop GPU:1796074177873138000",
+      "GPU worker persistent=true",
+      "GPU metadata={\"clock_rate_khz\":2250000,\"compute_capability\":\"8.9\",\"context_id\":\"17924:NVIDIA GeForce RTX 4060 Laptop GPU:1796074177873138000\",\"context_init_count\":1,\"context_init_seconds\":0.030948799976613373,\"cupy_version\":\"14.2.0\",\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\",\"device_index\":0,\"driver_version\":13030,\"free_memory_bytes\":7446986752,\"gates\":2,\"multiprocessors\":24,\"numpy_version\":\"2.5.5\",\"pid\":17924,\"qubits\":2,\"runtime_version\":13020,\"timings\":{\"context_init_seconds\":0.030948799976613373,\"cupy_import_seconds\":0.527645299967844,\"d2h_bytes\":32,\"d2h_seconds\":0.0020795000018551946,\"device_free_after_bytes\":7446986752,\"device_free_before_bytes\":7446986752,\"device_memory_used_bytes\":0,\"device_total_memory_bytes\":8585216000,\"gates\":2,\"h2d_bytes\":64,\"h2d_seconds\":0.0004611000185832381,\"host_allocation_seconds\":0.000014699995517730711,\"kernel_cuda_event_seconds\":0.2562228088378906,\"kernel_wall_seconds\":0.2563271999824792,\"memory_pool_total_bytes\":7168,\"memory_pool_used_bytes\":512,\"module_import_seconds\":0.5276470999815501,\"parse_qasm_seconds\":0.000768599973525852,\"qasm_parser\":\"fast\",\"qiskit_import_seconds\":0.0,\"qiskit_imported\":false,\"qubits\":2,\"run_total_seconds\":0.2612197999842465,\"sampling_seconds\":0.001458100043237209,\"state_bytes\":64},\"total_memory_bytes\":8585216000}",
+      "real CuPy/CUDA execution through a persistent worker; no CPU fallback",
+      "GPU stage timings={\"context_init_seconds\":0.030948799976613373,\"cupy_import_seconds\":0.527645299967844,\"d2h_bytes\":32,\"d2h_seconds\":0.0020795000018551946,\"device_free_after_bytes\":7446986752,\"device_free_before_bytes\":7446986752,\"device_memory_used_bytes\":0,\"device_total_memory_bytes\":8585216000,\"gates\":2,\"h2d_bytes\":64,\"h2d_seconds\":0.0004611000185832381,\"host_allocation_seconds\":0.000014699995517730711,\"kernel_cuda_event_seconds\":0.2562228088378906,\"kernel_wall_seconds\":0.2563271999824792,\"memory_pool_total_bytes\":7168,\"memory_pool_used_bytes\":512,\"module_import_seconds\":0.5276470999815501,\"parse_qasm_seconds\":0.000768599973525852,\"qasm_parser\":\"fast\",\"qiskit_import_seconds\":0.0,\"qiskit_imported\":false,\"qubits\":2,\"run_total_seconds\":0.2612197999842465,\"sampling_seconds\":0.001458100043237209,\"state_bytes\":64}"
     ],
     "correlated": true
   },
@@ -26,11 +30,8 @@
       "typed": true,
       "error": {
         "code": "QRT-E-BACKEND-UNAVAILABLE",
-        "details": {
-          "backend": "local-gpu-statevector"
-        },
         "kind": "backend_unavailable",
-        "message": "requested backend 'local-gpu-statevector' is not eligible: backend does not support classical conditionals"
+        "message": "selected backend 'local-gpu-statevector' has no usable estimate"
       }
     },
     {
@@ -39,38 +40,35 @@
       "typed": true,
       "error": {
         "code": "QRT-E-BACKEND-UNAVAILABLE",
-        "details": {
-          "backend": "local-gpu-statevector"
-        },
         "kind": "backend_unavailable",
-        "message": "requested backend 'local-gpu-statevector' is not eligible: 25 qubits exceed backend limit 24"
+        "message": "selected backend 'local-gpu-statevector' has no usable estimate"
       }
     }
   ],
   "benchmark": [
     {
       "qubits": 8,
-      "cpu_median_seconds": 0.012541599979158491,
-      "gpu_median_seconds": 2.4284899000194855,
-      "measured_gpu_speedup": 0.005164361597327566
+      "cpu_median_seconds": 0.01208110002335161,
+      "gpu_median_seconds": 1.019139499985613,
+      "measured_gpu_speedup": 0.011854216251575135
     },
     {
       "qubits": 12,
-      "cpu_median_seconds": 0.012994000047910959,
-      "gpu_median_seconds": 2.581560000020545,
-      "measured_gpu_speedup": 0.0050333906815288225
+      "cpu_median_seconds": 0.0141361000132747,
+      "gpu_median_seconds": 1.1512106000445783,
+      "measured_gpu_speedup": 0.012279334478615215
     },
     {
       "qubits": 16,
-      "cpu_median_seconds": 0.018961200024932623,
-      "gpu_median_seconds": 2.5061885000322945,
-      "measured_gpu_speedup": 0.007565751747998321
+      "cpu_median_seconds": 0.021455999987665564,
+      "gpu_median_seconds": 1.1348010000074282,
+      "measured_gpu_speedup": 0.018907279767576092
     },
     {
       "qubits": 20,
-      "cpu_median_seconds": 0.19344760000240058,
-      "gpu_median_seconds": 2.5660511000314727,
-      "measured_gpu_speedup": 0.07538727502348957
+      "cpu_median_seconds": 0.19118899997556582,
+      "gpu_median_seconds": 1.2345856999745592,
+      "measured_gpu_speedup": 0.15486085735441907
     }
   ]
 }

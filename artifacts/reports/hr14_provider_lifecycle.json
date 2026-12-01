@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "task": "HR14",
+  "suite": "hr12-hr15-provider",
+  "generated_utc": "2026-11-30T12:38:24Z",
+  "source_fingerprint": {
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "8c896dde5de160b47b8cc7eb999eb353afb26276ae01d0ce1f4abb4124108f6e",
+    "fingerprint": "8ca4ef34ef59dc136290b622ebf3f0d25e8f1f30c4528b0bf0569aa4798197f4"
+  },
+  "commands": [
+    {
+      "command": "cargo test -p qrt-engine --test provider_lifecycle",
+      "exit_code": 0,
+      "duration_seconds": 124.89,
+      "log": "artifacts/reports/hr14_1.log",
+      "log_sha256": "abd0b144e35f4f9c45db58a801dc06aeead208e18349c19281bd69cc54f40ea9",
+      "test_summary": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 124.74s"
+      ]
+    },
+    {
+      "command": "python tests/providers/provider_runtime_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 106.85,
+      "log": "artifacts/reports/hr14_2.log",
+      "log_sha256": "31dd26f2aaf78ba402a95f513cf11d09e87af7daef241ee5f281e45754b1999a",
+      "test_summary": [
+        "\"ok\": true,"
+      ]
+    },
+    {
+      "command": "python tests/providers/provider_runtime_egress_trap.py",
+      "exit_code": 0,
+      "duration_seconds": 24.22,
+      "log": "artifacts/reports/hr14_3.log",
+      "log_sha256": "7cad82fe99d3f88d1cfc27061c2fc0755432bb35ae6f72a6bf7bcf00d49efdb3",
+      "test_summary": [
+        "\"ok\": true,"
+      ]
+    }
+  ],
+  "network_used": false,
+  "live_calls_made": false,
+  "credentials_used": false,
+  "notes": [
+    "All provider SDK transport was intercepted offline; no live QPU path was exercised.",
+    "Curated evidence excludes credential values and personal absolute paths."
+  ]
+}

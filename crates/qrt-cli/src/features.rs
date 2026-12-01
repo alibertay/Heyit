@@ -86,6 +86,11 @@ pub fn feature_report(runtime: &QrtRuntime) -> Value {
     let optional_capabilities: Vec<Value> = [
         ("noise", "aer-noise", "local-aer-noise"),
         ("mps", "aer-mps", "local-aer-mps"),
+        (
+            "aer_statevector",
+            "aer-statevector",
+            "local-aer-statevector",
+        ),
         ("gpu", "cuda-statevector", "local-gpu-statevector"),
     ]
     .into_iter()
@@ -116,6 +121,30 @@ pub fn feature_report(runtime: &QrtRuntime) -> Value {
             "credential_present": status["credential_present"],
         })
     }))
+    .chain({
+        let cudaq = qrt_engine::advanced::cudaq_status();
+        let available = cudaq
+            .get("available")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        [
+            json!({
+                "id": "local-cudaq",
+                "kind": "external_engine",
+                "available": available,
+                "detail": cudaq.get("reason").cloned().unwrap_or(Value::Null),
+                "method": "cudaq-statevector",
+                "claim": cudaq.get("claim").cloned().unwrap_or(Value::Null),
+            }),
+            json!({
+                "id": "local-stim-clifford",
+                "kind": "external_engine",
+                "available": false,
+                "detail": "no parity-certified Stim execution backend is registered; pinned Stim remains an oracle/benchmark dependency",
+                "method": "stim-clifford",
+            }),
+        ]
+    })
     .collect();
     let qir_available = qir::importer_available();
     json!({
@@ -144,13 +173,16 @@ pub fn feature_report(runtime: &QrtRuntime) -> Value {
                 },
             },
             "json_ir": {"supported": true, "schema": "qrt-ir/1"},
+            "qiskit": {"supported": true, "mode": "optional Python conversion; pip install qiskit", "validation": "logical qubit/clbit index and measurement mapping"},
         },
         "methods": {
             "statevector": true,
             "stabilizer": true,
             "noise": method_available(&backends, "aer-noise"),
             "mps": method_available(&backends, "aer-mps"),
+            "aer_statevector": method_available(&backends, "aer-statevector"),
             "gpu": method_available(&backends, "cuda-statevector"),
+            "cudaq": method_available(&backends, "cudaq-statevector"),
         },
         "backends": backends,
         "optional_capabilities": optional_capabilities,
@@ -169,10 +201,15 @@ pub fn feature_report(runtime: &QrtRuntime) -> Value {
             "non_loopback_requires_tls_and_auth": true,
         },
         "policy": {
+            "schema_version": qrt_engine::request::POLICY_SCHEMA_VERSION,
             "default_mode": "simulation",
             "modes": ["simulation", "hardware", "either"],
             "default_max_provider_cost_microusd": 0,
-            "objectives": ["min-time", "min-cost"],
+            "default_objective": "balanced",
+            "default_allocation": "single",
+            "objectives": ["balanced", "max-performance", "min-cost", "max-accuracy", "custom", "min-time"],
+            "allocations": ["single", "split", "noise-aware-split", "redundant-validation", "adaptive", "hybrid", "failover"],
+            "scopes": ["any", "local-only", "qpu-only"],
             "config_file_supported": true,
         },
         "external_execution": {

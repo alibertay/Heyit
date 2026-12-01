@@ -1,0 +1,111 @@
+{
+  "schema": "qrt-research/hr23-controller-evidence/1",
+  "generated_utc": "2026-11-30T18:36:19Z",
+  "checks": {
+    "focused_tests_pass": true,
+    "four_workload_families": true,
+    "replications_per_family_ge_2000": true,
+    "equal_precision_and_confidence_strategies": true,
+    "coverage_floor_ge_0_92": true,
+    "statevector_truth_source_exact": true,
+    "statevector_compares_original_hoeffding_and_variance": true,
+    "statevector_coverage_floor_ge_0_92": true,
+    "aer_noise_actual_run_within_tolerance": true,
+    "aer_noise_is_labelled_proxy_not_hardware": true,
+    "aer_noise_controller_interval_covers_analytic_reference": true,
+    "aer_noise_controller_reports_unknown_systematic_bias": true
+  },
+  "all_checks_pass": true,
+  "tests": [
+    {
+      "command": "cargo test -p qrt-engine adaptive_controller::tests::preregistered_controller_calibration_writes_evidence",
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_tail": "\nrunning 1 test\ntest adaptive_controller::tests::preregistered_controller_calibration_writes_evidence ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 212 filtered out; finished in 20.99s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+    },
+    {
+      "command": "cargo test -p qrt-engine adaptive_controller::tests::statevector_controller_uses_exact_truth_and_reports_unmet_targets",
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_tail": "\nrunning 1 test\ntest adaptive_controller::tests::statevector_controller_uses_exact_truth_and_reports_unmet_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 212 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+    },
+    {
+      "command": "cargo test -p qrt-engine noise_proxy::tests::aer_depolarizing_proxy_matches_reference_when_bridge_is_available",
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_tail": "\nrunning 1 test\ntest noise_proxy::tests::aer_depolarizing_proxy_matches_reference_when_bridge_is_available ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 212 filtered out; finished in 2.41s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+    },
+    {
+      "command": "cargo test -p qrt-engine adaptive_controller::tests::aer_noise_actual_controller_run_reports_sampling_interval_not_hardware_truth",
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_tail": "\nrunning 1 test\ntest adaptive_controller::tests::aer_noise_actual_controller_run_reports_sampling_interval_not_hardware_truth ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 212 filtered out; finished in 5.06s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+    }
+  ],
+  "calibration": {
+    "protocol": {
+      "confidence": 0.95,
+      "config_hash": "9c1f50d6fac1be635b7e54a14d050f8b7b718f6e640f7b99772e5640d91ddfbd",
+      "epsilon": 0.3,
+      "max_looks": 6,
+      "max_shots": 512,
+      "min_shots": 32,
+      "min_term_shots": 4,
+      "note": "Frozen before execution; no parameter was selected from observed outcomes.",
+      "pilot_shots": 8,
+      "replications_per_family": 2000,
+      "seed_base": 7000000
+    },
+    "coverage_by_workload_strategy": {
+      "p=0.5:fixed_n_uniform": 0.992,
+      "p=0.5:prespecified_looks_uniform": 0.9995,
+      "p=0.5:anytime_uniform": 1.0,
+      "p=0.5:anytime_variance_replanned": 1.0,
+      "rare-p=0.99:fixed_n_uniform": 1.0,
+      "rare-p=0.99:prespecified_looks_uniform": 1.0,
+      "rare-p=0.99:anytime_uniform": 1.0,
+      "rare-p=0.99:anytime_variance_replanned": 1.0,
+      "degenerate-p=0.0:fixed_n_uniform": 1.0,
+      "degenerate-p=0.0:prespecified_looks_uniform": 1.0,
+      "degenerate-p=0.0:anytime_uniform": 1.0,
+      "degenerate-p=0.0:anytime_variance_replanned": 1.0,
+      "weighted-disparate:fixed_n_uniform": 1.0,
+      "weighted-disparate:prespecified_looks_uniform": 1.0,
+      "weighted-disparate:anytime_uniform": 1.0,
+      "weighted-disparate:anytime_variance_replanned": 0.9605
+    },
+    "negative_evidence": [
+      "Drift and correlation can violate independence; the controller detects abrupt batch-mean drift and suspends confidence claims but cannot guarantee detection of gradual or correlated drift.",
+      "The anytime confidence sequence remains conservative at these small budgets."
+    ],
+    "decision": "BASELINE_RETAINED"
+  },
+  "statevector_coverage_floor": 0.9955,
+  "aer_noise": {
+    "proxy_value": 0.8118,
+    "analytic_reference": 0.81,
+    "absolute_difference": 0.0017999999999999128,
+    "tolerance": 0.02,
+    "label": "proxy_simulated_noise_not_hardware"
+  },
+  "aer_noise_controller": {
+    "value": 0.8108723958333334,
+    "interval": {
+      "confidence": 0.95,
+      "lower": 0.718930340084028,
+      "upper": 0.9028144515826386
+    },
+    "analytic_reference": 0.81,
+    "attainment": "precision_attained",
+    "total_shots": 6656,
+    "label": "measured_local_proxy_not_hardware"
+  },
+  "source_hashes": {
+    "crates/qrt-engine/src/adaptive_controller.rs": "f932b163b370f11ecd0007fd4d1a9167234f228512ce42bb78a03e86c577bbe1",
+    "crates/qrt-engine/src/adaptive.rs": "7b77437200406578f1e7a72a095777375f3c084de6788ad866b768104f8d823d"
+  }
+}

@@ -1,0 +1,20 @@
+
+running 7 tests
+test ambiguous_submission_survives_restart_and_is_never_resubmitted ... ok
+test admission_and_budget_refusals_have_no_provider_side_effects ... ok
+test braket_cancellation_uses_the_real_task_boundary_and_retains_funds has been running for over 60 seconds
+test braket_generic_run_reports_unknown_usage_and_late_billing_incident has been running for over 60 seconds
+test cancellation_is_requested_but_never_treated_as_no_bill has been running for over 60 seconds
+test ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced has been running for over 60 seconds
+test malformed_result_does_not_commit_a_job has been running for over 60 seconds
+test braket_generic_run_reports_unknown_usage_and_late_billing_incident ... ok
+test malformed_result_does_not_commit_a_job ... ok
+test cancellation_is_requested_but_never_treated_as_no_bill ... ok
+test ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced ... ok
+test braket_cancellation_uses_the_real_task_boundary_and_retains_funds ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 124.74s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests\provider_lifecycle.rs (target\debug\deps\provider_lifecycle-2f898679910bddd3.exe)

@@ -35,7 +35,19 @@
         "decision_reason": {"type": "string"},
         "alternatives": {"type": "array"},
         "expires_unix": {"type": "integer"},
-        "runtime_version": {"type": "string"}
+        "runtime_version": {"type": "string"},
+        "router_version": {"type": "string"},
+        "policy_schema_version": {"type": "integer"},
+        "policy_hash": {"type": "string"},
+        "objective": {"type": "string"},
+        "allocation": {"type": "string"},
+        "scope": {"type": "string"},
+        "manual_selection": {"type": "boolean"},
+        "normalized_weights": {"type": ["object", "null"]},
+        "baseline_backend": {"type": ["string", "null"]},
+        "baseline_reason": {"type": ["string", "null"]},
+        "frontier": {"type": "array"},
+        "decision_trace": {"type": "array"}
       }
     },
     "plan_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},

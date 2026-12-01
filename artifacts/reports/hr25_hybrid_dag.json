@@ -1,0 +1,9 @@
+{
+  "evidence": "actual_local_exact_workflow_dag",
+  "qaoa_best": -1.0000000000000004,
+  "qaoa_evaluations": 25,
+  "schema": "qrt-research/hr25-hybrid-dag/1",
+  "sequential_boundaries": "Each optimizer evaluation is a sequential dependency boundary and is excluded from split eligibility.",
+  "vqe_best": 0.5,
+  "vqe_evaluations": 3
+}

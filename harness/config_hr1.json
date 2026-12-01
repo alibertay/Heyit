@@ -1,0 +1,128 @@
+{
+  "schema_version": 3,
+  "ledger": "harness/tasks_hr1.json",
+  "command_timeout_seconds": 3600,
+  "seed_sets": [42, 1234, 20261128],
+  "profiles": {
+    "review-quick": {
+      "timeout_seconds": 1800,
+      "groups": {
+        "harness": [
+          ["python", "-m", "unittest", "discover", "-s", "harness/tests_hr1", "-v"],
+          ["python", "-m", "unittest", "discover", "-s", "harness/tests_v2", "-v"],
+          ["python", "harness/run.py", "validate-ledger"],
+          ["python", "harness/run.py", "validate-ledger", "--ledger", "hr1"]
+        ],
+        "foundation": [
+          ["cargo", "fmt", "--all", "--", "--check"],
+          ["python", "tests/tooling/hr1_audit.py", "--check"]
+        ]
+      }
+    },
+    "review-provider": {
+      "timeout_seconds": 3600,
+      "groups": {
+        "provider": [
+          ["@PYTOOLS@", "tests/providers/provider_offline_tests.py"],
+          ["@PYTOOLS@", "tests/providers/provider_egress_trap.py"],
+          ["@PYTOOLS@", "tests/providers/provider_capability_matrix.py"],
+          ["@PYTOOLS@", "tests/providers/provider_runtime_tests.py"],
+          ["@PYTOOLS@", "tests/providers/provider_runtime_egress_trap.py"],
+          ["cargo", "test", "-p", "qrt-engine", "providers::tests"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "provider_lifecycle"]
+        ]
+      }
+    },
+    "review-gpu": {
+      "timeout_seconds": 3600,
+      "groups": {
+        "gpu": [
+          ["@PYTOOLS@", "tests/gpu/gpu_probe.py"],
+          ["@PYTOOLS@", "tests/gpu/gpu_parity.py"],
+          ["@PYTOOLS@", "tests/gpu/gpu_benchmark.py"]
+        ]
+      }
+    },
+    "review-router": {
+      "timeout_seconds": 3600,
+      "groups": {
+        "router": [
+          ["cargo", "test", "-p", "qrt-engine", "adaptive_planner::tests"],
+          ["cargo", "test", "-p", "qrt-engine", "planner::tests"],
+          ["python", "tests/e2e/test_api_parity.py"],
+          ["@PYTOOLS@", "tests/adaptive/adaptive_v2.py"]
+        ]
+      }
+    },
+    "review-perf": {
+      "timeout_seconds": 3600,
+      "groups": {
+        "performance": [
+          ["python", "tests/bench/hr1_baseline.py", "--profile", "quick"],
+          ["cargo", "test", "-p", "qrt-sim", "--release", "statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets"]
+        ]
+      }
+    },
+    "review-science": {
+      "timeout_seconds": 5400,
+      "groups": {
+        "science": [
+          ["@PYTOOLS@", "tests/oracle/oracle_v2.py", "--count", "2000", "--clifford-count", "1000", "--dynamic-count", "200", "--seed", "20261128", "--cli", "target/debug/qrt"],
+          ["@PYTOOLS@", "tests/adaptive/adaptive_v2.py"],
+          ["@PYTOOLS@", "tests/advanced/advanced_sim_tests.py"]
+        ]
+      }
+    },
+    "router-release": {
+      "timeout_seconds": 7200,
+      "groups": {
+        "router": [
+          ["cargo", "test", "-p", "qrt-engine", "planner::tests"],
+          ["cargo", "test", "-p", "qrt-engine", "adaptive_planner::tests"],
+          ["@PYTOOLS@", "tests/providers/provider_runtime_tests.py", "RouterProviderSelectionTests"],
+          ["python", "tests/tooling/hr16_18_evidence.py"],
+          ["python", "tests/e2e/test_api_parity.py"],
+          ["python", "tests/split/hr19_22_evidence.py", "--task", "HR22"],
+          ["python", "tests/adaptive/hr23_25_evidence.py", "--task", "HR25"]
+        ]
+      }
+    },
+    "review-release": {
+      "timeout_seconds": 10800,
+      "mandatory_ledger_hr1": true,
+      "allow_blocked": false,
+      "include_profiles": [
+        "review-quick",
+        "review-provider",
+        "review-gpu",
+        "review-router",
+        "review-perf",
+        "review-science"
+      ],
+      "groups": {
+        "release": [
+          ["cargo", "test", "--workspace"],
+          ["cargo", "clippy", "--workspace", "--exclude", "qrt-python", "--all-targets", "--", "-D", "warnings"],
+          ["cargo", "check", "-p", "qrt-python"],
+          ["cargo", "build", "--release", "-p", "qrt-cli"],
+          ["python", "tests/security/security_suite.py"],
+          ["python", "tests/security/test_http_multiuser.py"],
+          ["python", "tests/security/hr28_boundaries.py"],
+          ["python", "tests/security/hr28_public_scan.py"],
+          ["python", "tests/security/hr28_audit.py"],
+          ["python", "tests/security/fuzz_v2.py"],
+          ["python", "tests/distributed/tls_topology.py"],
+          ["python", "tests/sdk/test_sdk.py"],
+          ["python", "tests/e2e/test_cli.py"],
+          ["python", "tests/e2e/test_http.py"],
+          ["python", "tests/product/hr26_product.py"],
+          ["python", "tests/bench/hr27_final.py"],
+          ["python", "tests/advanced/cudaq_wsl_tests.py"],
+          ["python", "tests/docs/check_docs.py"],
+          ["python", "scripts/package_release.py"],
+          ["python", "harness/run.py", "report", "--ledger", "hr1"]
+        ]
+      }
+    }
+  }
+}

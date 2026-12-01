@@ -1,0 +1,763 @@
+{
+  "schema": "qrt-hr06-gpu-admission/1",
+  "generated_utc": "2026-11-30T11:44:48Z",
+  "status": "PASS",
+  "checks": {
+    "actual_device_identity": true,
+    "f64_statevector_parity_larger": true,
+    "counts_parity_20q_22q": true,
+    "largest_gpu_only_24q": true,
+    "auto_kept_cpu_in_measured_range": true,
+    "forced_selected_gpu": true,
+    "insufficient_memory_typed": true,
+    "unavailable_gpu_typed_no_fallback": true,
+    "warm_repeated_all_ok": true,
+    "warm_startup_reduction_ge_5x": true,
+    "crossover_recorded": true,
+    "model_fitted": true,
+    "no_gpu_label_on_cpu_auto": true
+  },
+  "device": {
+    "compute_capability": "8.9",
+    "context_id": "20284:NVIDIA GeForce RTX 4060 Laptop GPU:1796039069190411100",
+    "context_init_count": 1,
+    "context_init_seconds": 0.03118629998061806,
+    "cupy_version": "14.2.0",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "device_index": 0,
+    "driver_version": 13030,
+    "free_memory_bytes": 7446986752,
+    "pid": 20284,
+    "probe_unix": 1796039069,
+    "runtime_version": 13020,
+    "total_memory_bytes": 8585216000
+  },
+  "admission_rows": [
+    {
+      "admission": {
+        "admitted": true,
+        "available": true,
+        "facts_age_seconds": 0,
+        "free_memory_bytes": 7446986752,
+        "max_workspace_bytes": null,
+        "qubits": 8,
+        "reason": "eligible",
+        "shots": 64,
+        "state_bytes": 4096,
+        "supported": true,
+        "workspace_bytes": 67129344
+      },
+      "qubits": 8,
+      "warm_prediction_seconds": 0.030263578240000002,
+      "workspace_bytes": 67129344
+    },
+    {
+      "admission": {
+        "admitted": true,
+        "available": true,
+        "facts_age_seconds": 0,
+        "free_memory_bytes": 7446986752,
+        "max_workspace_bytes": null,
+        "qubits": 16,
+        "reason": "eligible",
+        "shots": 64,
+        "state_bytes": 1048576,
+        "supported": true,
+        "workspace_bytes": 72351744
+      },
+      "qubits": 16,
+      "warm_prediction_seconds": 0.055622439040000006,
+      "workspace_bytes": 72351744
+    },
+    {
+      "admission": {
+        "admitted": true,
+        "available": true,
+        "facts_age_seconds": 0,
+        "free_memory_bytes": 7446986752,
+        "max_workspace_bytes": null,
+        "qubits": 20,
+        "reason": "eligible",
+        "shots": 64,
+        "state_bytes": 16777216,
+        "supported": true,
+        "workspace_bytes": 150994944
+      },
+      "qubits": 20,
+      "warm_prediction_seconds": 0.14924830144,
+      "workspace_bytes": 150994944
+    },
+    {
+      "admission": {
+        "admitted": true,
+        "available": true,
+        "facts_age_seconds": 0,
+        "free_memory_bytes": 7446986752,
+        "max_workspace_bytes": null,
+        "qubits": 22,
+        "reason": "eligible",
+        "shots": 64,
+        "state_bytes": 67108864,
+        "supported": true,
+        "workspace_bytes": 402653184
+      },
+      "qubits": 22,
+      "warm_prediction_seconds": 0.45220999936,
+      "workspace_bytes": 402653184
+    },
+    {
+      "admission": {
+        "admitted": true,
+        "available": true,
+        "facts_age_seconds": 0,
+        "free_memory_bytes": 7446986752,
+        "max_workspace_bytes": null,
+        "qubits": 24,
+        "reason": "eligible",
+        "shots": 64,
+        "state_bytes": 268435456,
+        "supported": true,
+        "workspace_bytes": 1409286144
+      },
+      "qubits": 24,
+      "warm_prediction_seconds": 1.7540032518400002,
+      "workspace_bytes": 1409286144
+    }
+  ],
+  "latency_model_in_code": {
+    "d2h_seconds_per_byte": 4e-11,
+    "fixed_seconds": 0.01,
+    "h2d_seconds_per_byte": 2e-11,
+    "per_gate_amplitude_seconds": 4e-10,
+    "per_gate_seconds": 0.00025,
+    "sample_seconds_per_shot": 8e-08,
+    "statevector_d2h_seconds_per_byte": 4e-11
+  },
+  "latency_fit": {
+    "available": true,
+    "features": [
+      "intercept",
+      "gates",
+      "gate_amplitudes",
+      "amplitudes"
+    ],
+    "coefficients": {
+      "fixed_seconds": -0.038628084969016284,
+      "per_gate_seconds": 0.0006553018550612547,
+      "per_gate_amplitude_seconds": -5.578244072526396e-10,
+      "per_amplitude_seconds": 2.0966926513253718e-07
+    },
+    "rows": [
+      {
+        "qubits": 8,
+        "gates": 184,
+        "amplitudes": 256,
+        "observed_seconds": 0.09147649997612461,
+        "source": "hr04_warm_p50"
+      },
+      {
+        "qubits": 12,
+        "gates": 280,
+        "amplitudes": 4096,
+        "observed_seconds": 0.14389089995529503,
+        "source": "hr04_warm_p50"
+      },
+      {
+        "qubits": 16,
+        "gates": 188,
+        "amplitudes": 65536,
+        "observed_seconds": 0.10008970001945272,
+        "source": "hr04_warm_p50"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.2015874999924563,
+        "source": "hr04_warm_p50"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1954527,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1941676,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.2066871,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1914089,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.2008813,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.2023271,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1871289,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1986248,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1986535,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.200434,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 20,
+        "gates": 236,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1869628,
+        "source": "hr06_warm_repeated"
+      },
+      {
+        "qubits": 8,
+        "gates": 92,
+        "amplitudes": 256,
+        "observed_seconds": 0.0495198,
+        "source": "hr06_crossover_gpu_p50"
+      },
+      {
+        "qubits": 12,
+        "gates": 140,
+        "amplitudes": 4096,
+        "observed_seconds": 0.0685245,
+        "source": "hr06_crossover_gpu_p50"
+      },
+      {
+        "qubits": 16,
+        "gates": 141,
+        "amplitudes": 65536,
+        "observed_seconds": 0.0722735,
+        "source": "hr06_crossover_gpu_p50"
+      },
+      {
+        "qubits": 20,
+        "gates": 118,
+        "amplitudes": 1048576,
+        "observed_seconds": 0.1068815,
+        "source": "hr06_crossover_gpu_p50"
+      },
+      {
+        "qubits": 22,
+        "gates": 130,
+        "amplitudes": 4194304,
+        "observed_seconds": 0.6446039,
+        "source": "hr06_crossover_gpu_p50"
+      }
+    ],
+    "observations": 20,
+    "train_rmse_seconds": 0.021252434699269514,
+    "train_p95_abs_residual_seconds": 0.030561072088150478,
+    "loo_rmse_seconds": 0.08841810543380181,
+    "loo_p95_abs_residual_seconds": 0.11711242543683224,
+    "note": "Small-sample fit; a small negative per-amplitude term is a collinearity artifact, not a physical speedup. Routing keeps an explicit safety factor.",
+    "out_of_distribution_policy": "No extrapolation beyond the measured <=22q warm trace; automatic routing keeps the conservative safety factor and admission refuses sizes outside the GPU cap."
+  },
+  "parity": {
+    "counts": [
+      {
+        "cpu_supported": true,
+        "cpu_valid": true,
+        "gpu_keys": [
+          "00000000000000000000",
+          "11111111111111111111"
+        ],
+        "gpu_total": 512,
+        "gpu_valid": true,
+        "pass": true,
+        "qubits": 20
+      },
+      {
+        "cpu_supported": true,
+        "cpu_valid": true,
+        "gpu_keys": [
+          "0000000000000000000000",
+          "1111111111111111111111"
+        ],
+        "gpu_total": 512,
+        "gpu_valid": true,
+        "pass": true,
+        "qubits": 22
+      }
+    ],
+    "largest_gpu_only": {
+      "keys": [
+        "000000000000000000000000",
+        "111111111111111111111111"
+      ],
+      "ok": true,
+      "qubits": 24,
+      "total": 32,
+      "workspace_bytes": 1409286144
+    },
+    "pass": true,
+    "scenario": "parity",
+    "statevector": [
+      {
+        "amplitudes": 4096,
+        "pass": true,
+        "phase_l2": 7.743441161589892e-15,
+        "qubits": 12
+      },
+      {
+        "amplitudes": 65536,
+        "pass": true,
+        "phase_l2": 1.0217185629428893e-14,
+        "qubits": 16
+      },
+      {
+        "amplitudes": 1048576,
+        "pass": true,
+        "phase_l2": 6.294580174281973e-15,
+        "qubits": 20
+      }
+    ]
+  },
+  "selection": {
+    "auto_flag": "1",
+    "auto_kept_cpu": true,
+    "facts": {
+      "compute_capability": "8.9",
+      "context_id": "29116:NVIDIA GeForce RTX 4060 Laptop GPU:1796039074937403300",
+      "context_init_count": 1,
+      "context_init_seconds": 0.03571580001153052,
+      "cupy_version": "14.2.0",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "device_index": 0,
+      "driver_version": 13030,
+      "free_memory_bytes": 7446986752,
+      "pid": 29116,
+      "probe_unix": 1796039074,
+      "runtime_version": 13020,
+      "total_memory_bytes": 8585216000
+    },
+    "forced": {
+      "estimated_seconds": 0.26773748224000005,
+      "method": "cuda-statevector",
+      "reserved_memory_bytes": 150994944,
+      "selected": "local-gpu-statevector"
+    },
+    "forced_selected_gpu": true,
+    "pass": true,
+    "rows": [
+      {
+        "alternatives": [
+          {
+            "backend": "local-aer-mps",
+            "eligible": false,
+            "estimated_seconds": null,
+            "reason": "advanced simulator requires explicit backend selection"
+          },
+          {
+            "backend": "local-aer-noise",
+            "eligible": false,
+            "estimated_seconds": null,
+            "reason": "advanced simulator requires explicit backend selection"
+          },
+          {
+            "backend": "local-gpu-statevector",
+            "eligible": true,
+            "estimated_seconds": 2.3760321920000003,
+            "reason": null
+          },
+          {
+            "backend": "local-stabilizer",
+            "eligible": false,
+            "estimated_seconds": null,
+            "reason": "gate rz is not supported by backend local-stabilizer"
+          },
+          {
+            "backend": "local-statevector",
+            "eligible": true,
+            "estimated_seconds": 0.001159744,
+            "reason": null
+          }
+        ],
+        "estimated_seconds": 0.001159744,
+        "method": "optimized-statevector",
+        "qubits": 8,
+        "reserved_memory_bytes": 73728,
+        "selected": "local-statevector"
+      },
+      {
+        "alternatives": [
+          {
+            "backend": "local-aer-mps",
+            "eligible": false,
+            "estimated_seconds": null,
+            "reason": "advanced simulator requires explicit backend selection"
+          },
+          {
+            "backend": "local-aer-noise",
+            "eligible": false,
+            "estimated_seconds": null,
+            "reason": "advanced simulator requires explicit backend selection"
+          },
+          {
+            "backend": "local-gpu-statevector",
+            "eligible": true,
+            "estimated_seconds": 13.386874112000003,
+            "reason": null
+          },
+          {
+            "backend": "local-stabilizer",
+            "eligible": false,
+            "estimated_seconds": null,
+            "reason": "gate rz is not supported by backend local-stabilizer"
+          },
+          {
+            "backend": "local-statevector",
+            "eligible": true,
+            "estimated_seconds": 1.6116280959999998,
+            "reason": null
+          }
+        ],
+        "estimated_seconds": 1.6116280959999998,
+        "method": "optimized-statevector",
+        "qubits": 20,
+        "reserved_memory_bytes": 33619968,
+        "selected": "local-statevector"
+      }
+    ],
+    "scenario": "selection"
+  },
+  "insufficient_memory": {
+    "admission": {
+      "admitted": false,
+      "available": true,
+      "facts_age_seconds": null,
+      "free_memory_bytes": null,
+      "max_workspace_bytes": 33554432,
+      "qubits": 20,
+      "reason": "estimated GPU workspace 150994944 bytes exceeds configured cap 33554432",
+      "shots": 16,
+      "state_bytes": 16777216,
+      "supported": true,
+      "workspace_bytes": 150994944
+    },
+    "error": {
+      "kind": "Budget",
+      "message": "estimated GPU workspace 150994944 bytes exceeds configured cap 33554432"
+    },
+    "pass": true,
+    "scenario": "insufficient",
+    "workspace_exceeds_cap": true
+  },
+  "unavailable": {
+    "availability": {
+      "available": true,
+      "reason": "available"
+    },
+    "error": {
+      "kind": "BackendUnavailable",
+      "message": "failed to start GPU worker: Sistem belirtilen dosyay\u0131 bulam\u0131yor. (os error 2)"
+    },
+    "pass": true,
+    "scenario": "unavailable"
+  },
+  "warm_repeated": {
+    "first_seconds": 1.0826807999999999,
+    "first_to_warm_speedup": 5.4508842803114215,
+    "pass": true,
+    "samples": [
+      {
+        "error": null,
+        "index": 0,
+        "ok": true,
+        "seconds": 1.0826807999999999
+      },
+      {
+        "error": null,
+        "index": 1,
+        "ok": true,
+        "seconds": 0.1954527
+      },
+      {
+        "error": null,
+        "index": 2,
+        "ok": true,
+        "seconds": 0.1941676
+      },
+      {
+        "error": null,
+        "index": 3,
+        "ok": true,
+        "seconds": 0.2066871
+      },
+      {
+        "error": null,
+        "index": 4,
+        "ok": true,
+        "seconds": 0.1914089
+      },
+      {
+        "error": null,
+        "index": 5,
+        "ok": true,
+        "seconds": 0.2008813
+      },
+      {
+        "error": null,
+        "index": 6,
+        "ok": true,
+        "seconds": 0.2023271
+      },
+      {
+        "error": null,
+        "index": 7,
+        "ok": true,
+        "seconds": 0.1871289
+      },
+      {
+        "error": null,
+        "index": 8,
+        "ok": true,
+        "seconds": 0.1986248
+      },
+      {
+        "error": null,
+        "index": 9,
+        "ok": true,
+        "seconds": 0.1986535
+      },
+      {
+        "error": null,
+        "index": 10,
+        "ok": true,
+        "seconds": 0.200434
+      },
+      {
+        "error": null,
+        "index": 11,
+        "ok": true,
+        "seconds": 0.1869628
+      }
+    ],
+    "scenario": "warm_repeated",
+    "warm_median_seconds": 0.1986248,
+    "warm_p95_seconds": 0.2066871,
+    "warm_samples": [
+      0.1954527,
+      0.1941676,
+      0.2066871,
+      0.1914089,
+      0.2008813,
+      0.2023271,
+      0.1871289,
+      0.1986248,
+      0.1986535,
+      0.200434,
+      0.1869628
+    ]
+  },
+  "hr04_cold_warm": {
+    "cold_wall_p50_median_seconds": 1.1120438000070862,
+    "warm_round_trip_p50_median_seconds": 0.12199029998737387,
+    "median_speedup": 9.115837899588607
+  },
+  "crossover": {
+    "measured_crossover_qubits": null,
+    "note": "Warm persistent GPU vs warm in-process native CPU, same compiled circuit and shots. No crossover is invented when none is measured.",
+    "pass": true,
+    "rows": [
+      {
+        "cpu_p50_seconds": 0.000114,
+        "cpu_samples": [
+          0.000116,
+          0.0001334,
+          9.95e-05,
+          7.24e-05,
+          0.000114
+        ],
+        "depth": 4,
+        "gpu_over_cpu": 434.38421052631577,
+        "gpu_p50_seconds": 0.0495198,
+        "gpu_samples": [
+          0.0512242,
+          0.0679617,
+          0.0495198,
+          0.0442703,
+          0.0479866
+        ],
+        "gpu_wins": false,
+        "qubits": 8
+      },
+      {
+        "cpu_p50_seconds": 0.0004959,
+        "cpu_samples": [
+          0.0008394,
+          0.0004749,
+          0.0004959,
+          0.0005304,
+          0.0004859
+        ],
+        "depth": 4,
+        "gpu_over_cpu": 138.18209316394436,
+        "gpu_p50_seconds": 0.0685245,
+        "gpu_samples": [
+          0.0679604,
+          0.0675229,
+          0.0685245,
+          0.072711,
+          0.0746653
+        ],
+        "gpu_wins": false,
+        "qubits": 12
+      },
+      {
+        "cpu_p50_seconds": 0.0065712,
+        "cpu_samples": [
+          0.0067508,
+          0.0064238,
+          0.0067086,
+          0.0065712,
+          0.0063619
+        ],
+        "depth": 3,
+        "gpu_over_cpu": 10.998523861699537,
+        "gpu_p50_seconds": 0.0722735,
+        "gpu_samples": [
+          0.0701908,
+          0.0781794,
+          0.0761616,
+          0.0722735,
+          0.0698042
+        ],
+        "gpu_wins": false,
+        "qubits": 16
+      },
+      {
+        "cpu_p50_seconds": 0.1003523,
+        "cpu_samples": [
+          0.0952436,
+          0.1007196,
+          0.0988455,
+          0.1003523,
+          0.105023
+        ],
+        "depth": 2,
+        "gpu_over_cpu": 1.065062783812628,
+        "gpu_p50_seconds": 0.1068815,
+        "gpu_samples": [
+          0.1046562,
+          0.1105734,
+          0.1001889,
+          0.1068815,
+          0.1152499
+        ],
+        "gpu_wins": false,
+        "qubits": 20
+      },
+      {
+        "cpu_p50_seconds": 0.4072894,
+        "cpu_samples": [
+          0.4174789,
+          0.4072894,
+          0.4065036,
+          0.3995577,
+          0.4137803
+        ],
+        "depth": 2,
+        "gpu_over_cpu": 1.5826679997073334,
+        "gpu_p50_seconds": 0.6446039,
+        "gpu_samples": [
+          0.6446039,
+          0.6419625,
+          0.6468208,
+          0.6434099,
+          0.6477567
+        ],
+        "gpu_wins": false,
+        "qubits": 22
+      }
+    ],
+    "scenario": "crossover"
+  },
+  "runs": {
+    "probe": {
+      "exit_code": 0,
+      "duration_seconds": 0.7689267999958247,
+      "stderr_tail": ""
+    },
+    "parity": {
+      "exit_code": 0,
+      "duration_seconds": 4.9778267000219785,
+      "stderr_tail": ""
+    },
+    "selection": {
+      "exit_code": 0,
+      "duration_seconds": 0.7698763000080362,
+      "stderr_tail": ""
+    },
+    "insufficient": {
+      "exit_code": 0,
+      "duration_seconds": 0.009622699988540262,
+      "stderr_tail": ""
+    },
+    "unavailable": {
+      "exit_code": 0,
+      "duration_seconds": 0.010083600005600601,
+      "stderr_tail": ""
+    },
+    "warm_repeated": {
+      "exit_code": 0,
+      "duration_seconds": 3.3594050999963656,
+      "stderr_tail": ""
+    },
+    "crossover": {
+      "exit_code": 0,
+      "duration_seconds": 9.864653899974655,
+      "stderr_tail": ""
+    }
+  },
+  "limitations": [
+    "Crossover is measured only for the named layered workloads and local laptop state; no universal crossover is claimed.",
+    "Automatic routing deliberately keeps the CPU in the measured <=22q range because no warm GPU win was observed; forced GPU remains available.",
+    "GPU workspace is a conservative analytical bound plus live free-memory/configured-cap checks; injected cap rejection replaces uncontrolled VRAM exhaustion.",
+    "No provider fee, cloud or QPU is involved."
+  ]
+}

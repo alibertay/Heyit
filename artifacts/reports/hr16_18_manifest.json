@@ -1,0 +1,22 @@
+{
+  "schema": "qrt-hr16-18-manifest/1",
+  "source_binary_sha256": "0887470a6ea291372056de166f03acef10f275876f0d3ed9c31a735e641c0574",
+  "artifacts": {
+    "hr16_18_router_engines.json": {
+      "sha256": "920aef2a64755bb60a20cfd4b7c6d1760feebfbfa3a5906f1469d7dffc94684b",
+      "bytes": 35289
+    },
+    "hr16_policy.json": {
+      "sha256": "a3530f82f06f4ed85e4891f3cb4c5cfbed9e655611ac2b9110df7a7fb61b7ff5",
+      "bytes": 27471
+    },
+    "hr17_router.json": {
+      "sha256": "8b20dd7401363291a84d14bcaacd41f4bf211fd0014292c2c986fc9feb3124de",
+      "bytes": 2615
+    },
+    "hr18_engines.json": {
+      "sha256": "9985a623799a5fe16bfbaedd26c4b7fcfba7daf4dc944842ce0c885bc0c19cf8",
+      "bytes": 4784
+    }
+  }
+}

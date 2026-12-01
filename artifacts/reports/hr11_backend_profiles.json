@@ -1,0 +1,754 @@
+{
+ "candidate_features": [
+  {
+   "backend": "local-aer-mps",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "qiskit_aer_local_bridge",
+   "exact": false,
+   "expected_abs_error": null,
+   "gates": 8,
+   "measurements": 8,
+   "method": "aer_mps",
+   "notes": [
+    "approximate MPS path; truncation error depends on explicit options",
+    "requires allow_approximation opt-in"
+   ],
+   "quality_confidence": null,
+   "qubits": 8,
+   "requires_approximation": true,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": null
+  },
+  {
+   "backend": "local-aer-noise",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "qiskit_aer_local_bridge",
+   "exact": false,
+   "expected_abs_error": null,
+   "gates": 8,
+   "measurements": 8,
+   "method": "aer_noise",
+   "notes": [
+    "explicit simulated noise model; not calibrated hardware"
+   ],
+   "quality_confidence": null,
+   "qubits": 8,
+   "requires_approximation": true,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": null
+  },
+  {
+   "backend": "local-gpu-statevector",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "local_gpu_worker_snapshot",
+   "exact": true,
+   "expected_abs_error": 1e-13,
+   "gates": 8,
+   "measurements": 8,
+   "method": "cuda_state_vector",
+   "notes": [
+    "measured local GPU f64 parity; finite-precision bound only",
+    "not a hardware fidelity claim"
+   ],
+   "quality_confidence": 0.95,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 1e-12
+  },
+  {
+   "backend": "local-stabilizer",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "local_runtime_build",
+   "exact": true,
+   "expected_abs_error": 0.0,
+   "gates": 8,
+   "measurements": 8,
+   "method": "stabilizer",
+   "notes": [
+    "exact Clifford stabilizer sampling for eligible circuits"
+   ],
+   "quality_confidence": 0.999999,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": false,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 0.0
+  },
+  {
+   "backend": "local-statevector",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_source": "local_runtime_build",
+   "exact": true,
+   "expected_abs_error": 0.0,
+   "gates": 8,
+   "measurements": 8,
+   "method": "optimized_state_vector",
+   "notes": [
+    "exact local state-vector arithmetic; f64 reference"
+   ],
+   "quality_confidence": 0.999999,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": false,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 0.0
+  }
+ ],
+ "generated_utc": "2026-11-30T14:16:13Z",
+ "note": "Registry profiles are planning observations, not authorization or live device status.",
+ "observed_evidence_classes": [
+  "measured_local"
+ ],
+ "price_fixtures": {
+  "fixture": {
+   "calibration": {
+    "epoch": null,
+    "source": null,
+    "ttl_seconds": null,
+    "updated_unix": null
+   },
+   "concurrency": {
+    "max_concurrent_jobs": null,
+    "max_queue_depth": null
+   },
+   "connectivity": "full",
+   "cost": {
+    "fixed_microusd": 1000,
+    "minimum_microusd": 2000,
+    "per_shot_microusd": 3,
+    "quoted_unix": 100,
+    "shot_granularity": 100,
+    "source": "mock_price_not_a_real_charge"
+   },
+   "device_id": "mock-fixture",
+   "evidence_class": "synthetic_replay",
+   "gates": [
+    "id",
+    "x",
+    "y",
+    "z",
+    "h",
+    "s",
+    "sdg",
+    "t",
+    "tdg",
+    "rx",
+    "ry",
+    "rz",
+    "cx",
+    "cz",
+    "swap",
+    "cp"
+   ],
+   "id": "fixture-price",
+   "kind": "mock",
+   "live": false,
+   "max_memory_bytes": null,
+   "max_qubits": 8,
+   "max_shots": 10000,
+   "methods": [
+    "mock_state_vector"
+   ],
+   "precision": "f64",
+   "queue": {
+    "estimate_seconds": 0.5,
+    "known": true,
+    "source": "mock_virtual_clock"
+   },
+   "region": null,
+   "results": [
+    "counts"
+   ],
+   "schema_version": 1,
+   "snapshot_source": "mock_fixture",
+   "snapshot_ttl_seconds": 3600,
+   "snapshot_unix": 100,
+   "supports_conditionals": true,
+   "supports_mid_circuit": true,
+   "supports_reset": true,
+   "vendor": "qrt-test"
+  },
+  "quotes": [
+   {
+    "fresh": false,
+    "quote": {
+     "activation_microusd": 1000,
+     "billable_shots": 200,
+     "minimum_microusd": 2000,
+     "quoted_unix": 100,
+     "shot_granularity": 100,
+     "source": "mock_price_not_a_real_charge",
+     "total_microusd": 2000,
+     "variable_microusd": 600
+    },
+    "shots": 101
+   },
+   {
+    "fresh": false,
+    "quote": {
+     "activation_microusd": 1000,
+     "billable_shots": 1000,
+     "minimum_microusd": 2000,
+     "quoted_unix": 100,
+     "shot_granularity": 100,
+     "source": "mock_price_not_a_real_charge",
+     "total_microusd": 4000,
+     "variable_microusd": 3000
+    },
+    "shots": 1000
+   },
+   {
+    "fresh": false,
+    "quote": {
+     "activation_microusd": 1000,
+     "billable_shots": 0,
+     "minimum_microusd": 2000,
+     "quoted_unix": 100,
+     "shot_granularity": 100,
+     "source": "mock_price_not_a_real_charge",
+     "total_microusd": 2000,
+     "variable_microusd": 0
+    },
+    "shots": 0
+   }
+  ],
+  "unknown": {
+   "note": "unknown per-shot component must stay unknown, never zero",
+   "quote": null
+  }
+ },
+ "profiles": [
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qiskit-aer-local-bridge",
+    "source": "local pinned Qiskit Aer bridge",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qiskit-aer-local-bridge",
+     "source": "local pinned Qiskit Aer bridge",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 1,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "python:qiskit-aer-local-aer-mps",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-aer-mps",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 24,
+    "max_shots": 10000000,
+    "methods": [
+     "aer_mps"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_python_bridge"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "qiskit_aer_local_bridge",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "qiskit-aer"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 1,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "qiskit_aer_local_bridge",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qiskit-aer-local-bridge",
+    "source": "local pinned Qiskit Aer bridge",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qiskit-aer-local-bridge",
+     "source": "local pinned Qiskit Aer bridge",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 1,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "python:qiskit-aer-local-aer-noise",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-aer-noise",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 20,
+    "max_shots": 10000000,
+    "methods": [
+     "aer_noise"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_python_bridge"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "qiskit_aer_local_bridge",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "qiskit-aer"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 1,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "qiskit_aer_local_bridge",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": "1f2ba116116eead93f64103277f3ba32b3bcb328fdc5ef756478fbc60e474a19",
+   "calibration": {
+    "epoch": "hr04-gpu-warm-trace",
+    "source": "measured local RTX persistent-worker trace",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "hr04-gpu-warm-trace",
+     "source": "measured local RTX persistent-worker trace",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 8,
+     "max_queue_depth": 8
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "cuda:default",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-gpu-statevector",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": 1409286144,
+    "max_qubits": 24,
+    "max_shots": 10000000,
+    "methods": [
+     "cuda_state_vector"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "persistent_local_gpu_worker"
+    },
+    "region": null,
+    "results": [
+     "counts",
+     "state_vector"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "local_gpu_worker_snapshot",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "nvidia-cupy"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 8,
+    "max_queue_depth": 8
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": 1409286144,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "local_gpu_worker_snapshot",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qrt-compiler-0.1.0",
+    "source": "local deterministic engine build",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qrt-compiler-0.1.0",
+     "source": "local deterministic engine build",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": null,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "local-stabilizer",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "cx",
+     "cz",
+     "swap"
+    ],
+    "id": "local-stabilizer",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 256,
+    "max_shots": 10000000,
+    "methods": [
+     "stabilizer"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_in_process"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "local_runtime_build",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": true,
+    "supports_mid_circuit": true,
+    "supports_reset": true,
+    "vendor": "qrt"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": null,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "local_runtime_build",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qrt-compiler-0.1.0",
+    "source": "local deterministic engine build",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796048080
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qrt-compiler-0.1.0",
+     "source": "local deterministic engine build",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796048080
+    },
+    "concurrency": {
+     "max_concurrent_jobs": null,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796048080,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "local-cpu",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-statevector",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": 536870912,
+    "max_qubits": 23,
+    "max_shots": 10000000,
+    "methods": [
+     "optimized_state_vector"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_in_process"
+    },
+    "region": null,
+    "results": [
+     "counts",
+     "expectation",
+     "state_vector"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "local_runtime_build",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796048080,
+    "supports_conditionals": true,
+    "supports_mid_circuit": true,
+    "supports_reset": true,
+    "vendor": "qrt"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": null,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": 536870912,
+   "observed_unix": 1796048080,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796048080,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796134480,
+   "snapshot_source": "local_runtime_build",
+   "stale": false
+  }
+ ],
+ "schema": "qrt-hr11-profiles/1"
+}

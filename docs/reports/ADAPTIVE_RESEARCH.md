@@ -282,3 +282,29 @@ A11–A19/provider test available in this checkout passed.
 
 Measured environment: Windows, rustc 1.85.0, Python 3.13.1, Qiskit 2.6.2,
 Qiskit Aer 0.18.4. GPU trace is actual local CuPy/CUDA bridge execution.
+
+## HR23-HR25 continuation (2026-11-30)
+
+- HR23 production controller: `adaptive_controller.rs` adds pilot separation,
+  future-only variance replanning, hard reservation, per-batch overhead, drift
+  suspension and explicit attainment/bias status. 2,000-repetition preregistered
+  families cover fixed/predeclared/anytime/variance-replanned at equal
+  epsilon/confidence; coverage stays >= 0.92, with the controller at 0.9605-1.0.
+  The controller was also run over actual local Aer depolarizing-noise counts
+  (proxy simulation, not a QPU). The anytime conservative-cost negative result
+  remains. Decision: BASELINE_RETAINED for the default; explicit opt-in only.
+- HR24 QEA: `qea.rs` provides auditable per-job/child execution analysis through
+  CLI, SDK and HTTP, with bounded tenant-isolated opt-in observation retention and
+  deterministic replay. Actual local CPU/GPU traces and intercepted-provider
+  labels are distinct; counterfactual alternatives are explicitly labelled.
+- HR25 contextual research: `adaptive_research.rs` provides a safety-masked,
+  bounded, deterministic, shadow/kill-switch learner. Frozen labelled replay
+  (including an unseen-family drift holdout) and 30 actual local jobs showed zero
+  invariant violations. On the drift holdout static best scored 0.20/0.60 regret,
+  adaptive 0.30/0.50, and the post-hoc time heuristic 0.80/0.0; the latter was not
+  used to tune or promote a strategy. Decision: adaptive strategy INCONCLUSIVE,
+  BASELINE_RETAINED, production default deterministic BALANCED/SINGLE.
+- Evidence: `artifacts/reports/hr23_controller.json`,
+  `artifacts/reports/hr23_aer_noise_controller.json`,
+  `artifacts/reports/hr24_qea.json`, `artifacts/reports/hr25_research.json`;
+  details in `docs/reports/HR1_ROUTER.md`.

@@ -1,0 +1,28 @@
+{
+  "analytic_reference": 0.81,
+  "attainment": "precision_attained",
+  "backend": "local-aer-noise",
+  "backend_kind": "simulator",
+  "claims_confidence": true,
+  "interval": {
+    "confidence": 0.95,
+    "lower": 0.718930340084028,
+    "upper": 0.9028144515826386
+  },
+  "noise_model": "depolarizing p=0.1 on Ry(pi/2) and X-basis rotation",
+  "note": "Actual local Qiskit Aer noisy execution in proxy mode. This is not a QPU measurement and does not bound hardware bias.",
+  "payload_batches": 3,
+  "pilot_shots": 512,
+  "schema": "qrt-research/hr23-aer-noise-controller/1",
+  "status": "measured_local_proxy_not_hardware",
+  "systematic_bias": {
+    "declared_bound": null,
+    "note": "Sampling uncertainty is quantified but hardware/systematic bias is unknown; no total-error guarantee is made.",
+    "status": "unknown",
+    "weight_bound": 1.0,
+    "worst_case_bias": null
+  },
+  "target_met": true,
+  "total_shots": 6656,
+  "value": 0.8108723958333334
+}

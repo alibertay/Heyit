@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "report": "artifacts\\reports\\hr10_plan_cache.json",
+  "planner_reduction": 0.7931961424557673,
+  "bell_reduction": 0.5176342919153555,
+  "adaptive_reduction": 0.5697978596908442
+}

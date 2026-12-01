@@ -1,11 +1,11 @@
 {
   "last_doctor": {
     "arch": "AMD64",
-    "available_memory_bytes": 12121772032,
+    "available_memory_bytes": 11140120576,
     "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
     "cpu_count": 16,
     "git": "git version 2.45.1.windows.1",
-    "git_commit": "fcee57319328da4b5d53ce200a2400762b9fa2d2",
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
     "git_dirty": true,
     "gpu": {
       "available": false,
@@ -19,7 +19,7 @@
     "python": "3.13.1",
     "repo_root": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime",
     "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
-    "timestamp_utc": "2026-11-30T08:55:02Z",
+    "timestamp_utc": "2026-11-30T18:43:04Z",
     "tool_python": "3.13.1\n{'qiskit': True, 'qiskit_aer': True, 'qiskit_ibm_runtime': True, 'braket': True, 'pyqir': True, 'stim': True, 'numpy': True, 'scipy': True, 'cupy': True}",
     "tool_venv": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
     "total_memory_bytes": 33620348928,
@@ -61,28 +61,31 @@
   },
   "last_report": {
     "blocked_chains": {},
-    "done": 23,
+    "done": 59,
     "errors": [],
     "live_exempt": 2,
     "mandatory_blocked": 0,
-    "mandatory_done": 23,
+    "mandatory_done": 59,
     "mandatory_failed": 0,
     "mandatory_total": 59,
     "ok": true,
-    "research_decisions": {},
-    "source_commit": "31fc762d126ac11896fa7e410d0dbab42ebae011",
+    "research_decisions": {
+      "A13": "BASELINE_RETAINED",
+      "A19": "INCONCLUSIVE"
+    },
+    "source_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
     "warnings": []
   },
   "last_task": {
-    "id": "A19",
+    "id": "E04",
     "overall": "PASS",
-    "run_id": "20261130T080701Z-task-A19-686d01db"
+    "run_id": "20261130T101731Z-task-E04-a494d0c1"
   },
   "last_verify": {
     "ok": true,
     "overall": "PASS",
-    "profile": "fault-injection",
-    "run_id": "20261130T065710Z-verify-fault-injection-1c6de529"
+    "profile": "quick",
+    "run_id": "20261130T142645Z-verify-quick-a7b9b016"
   },
-  "updated_utc": "2026-11-30T08:55:03Z"
+  "updated_utc": "2026-12-01T05:50:18Z"
 }

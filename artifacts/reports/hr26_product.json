@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "suite": "hr26-product",
+  "checks": [
+    "feature-discovery",
+    "analyze",
+    "all-policy-objectives",
+    "custom-weight-validation",
+    "manual-override",
+    "scope-and-no-fallback",
+    "explicit-split",
+    "durable-lifecycle-qea",
+    "provider-offline-common-path-ibm-quantum",
+    "provider-offline-common-path-aws-braket",
+    "http-version-features-parity",
+    "same-semantic-request-plan",
+    "http-lifecycle-qea",
+    "http-explicit-split",
+    "multi-engine-parity",
+    "actual-gpu-execution",
+    "exact-tiny-classical-reference",
+    "qiskit-input",
+    "toy-vqe-qaoa-examples",
+    "feature-matrix-classification"
+  ],
+  "check_count": 20,
+  "metrics": {
+    "plan_balanced_ms": null,
+    "plan_min-cost_ms": null,
+    "plan_max-performance_ms": null,
+    "plan_max-accuracy_ms": null,
+    "plan_custom_ms": null,
+    "plan_min-time_ms": null,
+    "native_aer_statevector_l2": 0.0,
+    "bell_statevector_probabilities": [
+      0.5000000000000001,
+      0.0,
+      0.0,
+      0.5000000000000001
+    ],
+    "qiskit_input": [
+      "qiskit-input backend=local-statevector counts={'00': 240, '11': 272}",
+      "plan_hash=6d8431f5b9d8e13950b593b03d04bcf15cf6816436e7b6bd7618b5dabf424815"
+    ],
+    "toy_examples": {
+      "vqe.py": "VQE example completed with exact-reference agreement.",
+      "qaoa_toy.py": "QAOA toy benchmark completed with exact-reference agreement."
+    }
+  },
+  "feature_matrix": {
+    "path": "docs/FEATURE_MATRIX.md",
+    "rows": 33,
+    "statuses": [
+      "---",
+      "implemented",
+      "live unverified",
+      "offline verified",
+      "status",
+      "unsupported",
+      "verified local"
+    ]
+  },
+  "provider_network_used": false,
+  "live_provider_calls": false,
+  "credentials_read": false,
+  "published": false,
+  "duration_seconds": 12.8,
+  "generated_utc": "2026-11-30T21:51:58Z"
+}

@@ -4,53 +4,53 @@
   "statevector": [
     {
       "qubits": 8,
-      "qrt_median_s": 0.010942300024908036,
-      "aer_median_s": 0.005357599991839379,
-      "qrt_over_aer": 2.042388390618037
+      "qrt_median_s": 0.011044999992009252,
+      "aer_median_s": 0.004873499972745776,
+      "qrt_over_aer": 2.2663383715556673
     },
     {
       "qubits": 12,
-      "qrt_median_s": 0.015838999999687076,
-      "aer_median_s": 0.010395299992524087,
-      "qrt_over_aer": 1.5236693516375568
+      "qrt_median_s": 0.01428260002285242,
+      "aer_median_s": 0.00967639998998493,
+      "qrt_over_aer": 1.4760241450988907
     },
     {
       "qubits": 16,
-      "qrt_median_s": 0.03022319998126477,
-      "aer_median_s": 0.009385900048073381,
-      "qrt_over_aer": 3.2200641202724727
+      "qrt_median_s": 0.027827900019474328,
+      "aer_median_s": 0.014404600020498037,
+      "qrt_over_aer": 1.9318759271256865
     },
     {
       "qubits": 20,
-      "qrt_median_s": 0.19891740003367886,
-      "aer_median_s": 0.06632550002541393,
-      "qrt_over_aer": 2.9991089393590658
+      "qrt_median_s": 0.17006460000993684,
+      "aer_median_s": 0.04778300004545599,
+      "qrt_over_aer": 3.5591026065369338
     }
   ],
   "stabilizer": [
     {
       "qubits": 16,
-      "qrt_median_s": 0.014243800018448383,
-      "stim_median_s": 1.4599994756281376e-05,
-      "qrt_over_stim": 975.6030913860604
+      "qrt_median_s": 0.013114100031089038,
+      "stim_median_s": 2.4300010409206152e-05,
+      "qrt_over_stim": 539.6746672223939
     },
     {
       "qubits": 32,
-      "qrt_median_s": 0.009192400029860437,
-      "stim_median_s": 1.8000020645558834e-05,
-      "qrt_over_stim": 510.688304800833
+      "qrt_median_s": 0.011197599989827722,
+      "stim_median_s": 2.3300002794712782e-05,
+      "qrt_over_stim": 480.5836329070601
     },
     {
       "qubits": 64,
-      "qrt_median_s": 0.009542600018903613,
-      "stim_median_s": 2.2799998987466097e-05,
-      "qrt_over_stim": 418.5351071352894
+      "qrt_median_s": 0.011803700006566942,
+      "stim_median_s": 3.4599972423166037e-05,
+      "qrt_over_stim": 341.1476709346711
     },
     {
       "qubits": 100,
-      "qrt_median_s": 0.010484500031452626,
-      "stim_median_s": 3.9000005926936865e-05,
-      "qrt_over_stim": 268.8332932844787
+      "qrt_median_s": 0.012030799989588559,
+      "stim_median_s": 4.160002572461963e-05,
+      "qrt_over_stim": 289.2017439899928
     }
   ],
   "kernel_modes": [
@@ -58,112 +58,112 @@
       "kernel": "scalar",
       "qubits": 20,
       "gate": "1q",
-      "median_ms": 1.8682,
+      "median_ms": 1.8764,
       "exit_code": 0
     },
     {
       "kernel": "sse2",
       "qubits": 20,
       "gate": "1q",
-      "median_ms": 0.7364,
+      "median_ms": 0.7522,
       "exit_code": 0
     },
     {
       "kernel": "avx2",
       "qubits": 20,
       "gate": "1q",
-      "median_ms": 0.851,
+      "median_ms": 0.7385,
       "exit_code": 0
     },
     {
       "kernel": "asm_sse2",
       "qubits": 20,
       "gate": "1q",
-      "median_ms": 1.1141,
+      "median_ms": 1.1418000000000001,
       "exit_code": 0
     },
     {
       "kernel": "scalar",
       "qubits": 20,
       "gate": "2q",
-      "median_ms": 1.5372000000000001,
+      "median_ms": 1.5248,
       "exit_code": 0
     },
     {
       "kernel": "sse2",
       "qubits": 20,
       "gate": "2q",
-      "median_ms": 1.5289,
+      "median_ms": 1.5177,
       "exit_code": 0
     },
     {
       "kernel": "avx2",
       "qubits": 20,
       "gate": "2q",
-      "median_ms": 1.5144,
+      "median_ms": 1.5109,
       "exit_code": 0
     },
     {
       "kernel": "asm_sse2",
       "qubits": 20,
       "gate": "2q",
-      "median_ms": 1.5376,
+      "median_ms": 1.5249000000000001,
       "exit_code": 0
     },
     {
       "kernel": "scalar",
       "qubits": 24,
       "gate": "1q",
-      "median_ms": 31.083199999999998,
+      "median_ms": 30.0651,
       "exit_code": 0
     },
     {
       "kernel": "sse2",
       "qubits": 24,
       "gate": "1q",
-      "median_ms": 13.2625,
+      "median_ms": 12.7197,
       "exit_code": 0
     },
     {
       "kernel": "avx2",
       "qubits": 24,
       "gate": "1q",
-      "median_ms": 12.6198,
+      "median_ms": 12.7271,
       "exit_code": 0
     },
     {
       "kernel": "asm_sse2",
       "qubits": 24,
       "gate": "1q",
-      "median_ms": 19.7717,
+      "median_ms": 18.398,
       "exit_code": 0
     },
     {
       "kernel": "scalar",
       "qubits": 24,
       "gate": "2q",
-      "median_ms": 26.884600000000002,
+      "median_ms": 30.0828,
       "exit_code": 0
     },
     {
       "kernel": "sse2",
       "qubits": 24,
       "gate": "2q",
-      "median_ms": 27.0703,
+      "median_ms": 24.871399999999998,
       "exit_code": 0
     },
     {
       "kernel": "avx2",
       "qubits": 24,
       "gate": "2q",
-      "median_ms": 28.4889,
+      "median_ms": 24.706599999999998,
       "exit_code": 0
     },
     {
       "kernel": "asm_sse2",
       "qubits": 24,
       "gate": "2q",
-      "median_ms": 27.335,
+      "median_ms": 24.8944,
       "exit_code": 0
     }
   ],

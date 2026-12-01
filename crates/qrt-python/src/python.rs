@@ -14,8 +14,9 @@ use serde_json::Value as JsonValue;
 use qrt_core::{Circuit, ErrorKind, Expectation, Limits, PauliSum, RuntimeError, IR_VERSION};
 use qrt_engine::executor::{JobService, ServiceConfig};
 use qrt_engine::request::{
-    BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy, ExecutionPolicy,
-    ExecutionRequest as EngineRequest, PlanObjective,
+    AllocationPolicy, BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy,
+    ExecutionPolicy, ExecutionRequest as EngineRequest, ExecutionScope, ObjectiveWeights,
+    PlanObjective, POLICY_SCHEMA_VERSION,
 };
 use qrt_engine::QrtRuntime;
 
@@ -179,6 +180,20 @@ impl PyCircuit {
     #[getter]
     fn num_clbits(&self) -> usize {
         self.inner.clbits
+    }
+
+    /// Logical (qubit, clbit) measurement pairs in program order. Used by the
+    /// optional Qiskit input bridge to validate classical-bit mapping before
+    /// execution; no physical layout is implied.
+    fn measurements(&self) -> Vec<(usize, usize)> {
+        self.inner
+            .instructions
+            .iter()
+            .filter_map(|instruction| match &instruction.op {
+                qrt_core::Op::Measure { qubit, clbit } => Some((*qubit, *clbit)),
+                _ => None,
+            })
+            .collect()
     }
 
     #[getter]
@@ -354,7 +369,7 @@ pub struct PyPolicy {
 #[pymethods]
 impl PyPolicy {
     #[new]
-    #[pyo3(signature = (mode="simulation", max_provider_cost_usd="0", max_shots=None, max_memory_bytes=None, max_wall_seconds=None, allow_approximation=false, objective="min-time", backend="auto"))]
+    #[pyo3(signature = (mode="simulation", max_provider_cost_usd="0", max_shots=None, max_memory_bytes=None, max_wall_seconds=None, allow_approximation=false, objective="balanced", backend="auto", allocation="single", scope="any", cost_weight=None, time_weight=None, quality_weight=None, max_abs_error=None, min_quality_confidence=None))]
     fn new(
         mode: &str,
         max_provider_cost_usd: &str,
@@ -364,16 +379,28 @@ impl PyPolicy {
         allow_approximation: bool,
         objective: &str,
         backend: &str,
+        allocation: &str,
+        scope: &str,
+        cost_weight: Option<f64>,
+        time_weight: Option<f64>,
+        quality_weight: Option<f64>,
+        max_abs_error: Option<f64>,
+        min_quality_confidence: Option<f64>,
     ) -> PyResult<Self> {
         let mode = parse_mode(mode)?;
-        let objective = match objective {
-            "min-time" | "time" => PlanObjective::MinTime,
-            "min-cost" | "cost" => PlanObjective::MinCost,
-            other => {
-                return Err(QrtInvalidInput::new_err(format!(
-                    "unknown objective '{other}'"
-                )))
-            }
+        let objective = PlanObjective::parse(objective).map_err(to_py_err)?;
+        let allocation = AllocationPolicy::parse(allocation).map_err(to_py_err)?;
+        let scope = ExecutionScope::parse(scope).map_err(to_py_err)?;
+        let custom_weights = match (cost_weight, time_weight, quality_weight) {
+            (None, None, None) => None,
+            (cost, time, quality) => Some(
+                ObjectiveWeights::new(
+                    cost.unwrap_or(0.0),
+                    time.unwrap_or(0.0),
+                    quality.unwrap_or(0.0),
+                )
+                .map_err(to_py_err)?,
+            ),
         };
         if let Some(0) = max_shots {
             return Err(QrtInvalidInput::new_err("max_shots must be positive"));
@@ -388,17 +415,25 @@ impl PyPolicy {
                 "max_wall_seconds must be positive",
             ));
         }
+        let policy = ExecutionPolicy {
+            schema_version: POLICY_SCHEMA_VERSION,
+            mode,
+            backend_allowlist: Vec::new(),
+            max_wall_seconds,
+            max_memory_bytes,
+            max_shots,
+            max_provider_cost_microusd: Some(parse_micros(max_provider_cost_usd)?),
+            allow_approximation,
+            objective,
+            custom_weights,
+            allocation,
+            scope,
+            max_abs_error,
+            min_quality_confidence,
+        };
+        policy.validate().map_err(to_py_err)?;
         Ok(Self {
-            inner: ExecutionPolicy {
-                mode,
-                backend_allowlist: Vec::new(),
-                max_wall_seconds,
-                max_memory_bytes,
-                max_shots,
-                max_provider_cost_microusd: Some(parse_micros(max_provider_cost_usd)?),
-                allow_approximation,
-                objective,
-            },
+            inner: policy,
             backend: backend.to_string(),
         })
     }
@@ -473,9 +508,41 @@ impl PyPolicy {
     #[getter]
     fn objective(&self) -> &'static str {
         match self.inner.objective {
-            PlanObjective::MinTime => "min-time",
+            PlanObjective::Balanced => "balanced",
+            PlanObjective::MaxPerformance => "max-performance",
             PlanObjective::MinCost => "min-cost",
+            PlanObjective::MaxAccuracy => "max-accuracy",
+            PlanObjective::Custom => "custom",
+            PlanObjective::MinTime => "min-time",
         }
+    }
+
+    #[getter]
+    fn allocation(&self) -> &'static str {
+        self.inner.allocation.as_str()
+    }
+
+    #[getter]
+    fn scope(&self) -> &'static str {
+        self.inner.scope.as_str()
+    }
+
+    #[getter]
+    fn custom_weights(&self) -> Option<(f64, f64, f64)> {
+        self.inner
+            .custom_weights
+            .as_ref()
+            .map(|weights| (weights.cost, weights.time, weights.quality))
+    }
+
+    #[getter]
+    fn max_abs_error(&self) -> Option<f64> {
+        self.inner.max_abs_error
+    }
+
+    #[getter]
+    fn min_quality_confidence(&self) -> Option<f64> {
+        self.inner.min_quality_confidence
     }
 
     #[getter]
@@ -806,6 +873,11 @@ fn feature_report_value(runtime: &QrtRuntime) -> JsonValue {
     for (kind, method, id) in [
         ("noise", "aer-noise", "local-aer-noise"),
         ("mps", "aer-mps", "local-aer-mps"),
+        (
+            "aer_statevector",
+            "aer-statevector",
+            "local-aer-statevector",
+        ),
         ("gpu", "cuda-statevector", "local-gpu-statevector"),
     ] {
         let backend = backends
@@ -842,6 +914,22 @@ fn feature_report_value(runtime: &QrtRuntime) -> JsonValue {
             "credential_present": status.get("credential_present"),
         }));
     }
+    let cudaq = qrt_engine::advanced::cudaq_status();
+    optional_capabilities.push(serde_json::json!({
+        "id": "local-cudaq",
+        "kind": "external_engine",
+        "available": cudaq.get("available").and_then(|value| value.as_bool()).unwrap_or(false),
+        "detail": cudaq.get("reason").cloned().unwrap_or(JsonValue::Null),
+        "method": "cudaq-statevector",
+        "claim": cudaq.get("claim").cloned().unwrap_or(JsonValue::Null),
+    }));
+    optional_capabilities.push(serde_json::json!({
+        "id": "local-stim-clifford",
+        "kind": "external_engine",
+        "available": false,
+        "detail": "no parity-certified Stim execution backend is registered; pinned Stim remains an oracle/benchmark dependency",
+        "method": "stim-clifford",
+    }));
     let qir = qir_importer_available();
     serde_json::json!({
         "schema": "qrt-features/1",
@@ -862,13 +950,16 @@ fn feature_report_value(runtime: &QrtRuntime) -> JsonValue {
                 },
             },
             "json_ir": {"supported": true, "schema": "qrt-ir/1"},
+            "qiskit": {"supported": true, "mode": "optional Python conversion; pip install qiskit", "validation": "logical qubit/clbit index and measurement mapping"},
         },
         "methods": {
             "statevector": true,
             "stabilizer": true,
             "noise": has_method("aer-noise"),
             "mps": has_method("aer-mps"),
+            "aer_statevector": has_method("aer-statevector"),
             "gpu": has_method("cuda-statevector"),
+            "cudaq": has_method("cudaq-statevector"),
         },
         "backends": backends,
         "optional_capabilities": optional_capabilities,
@@ -887,10 +978,15 @@ fn feature_report_value(runtime: &QrtRuntime) -> JsonValue {
             "non_loopback_requires_tls_and_auth": true,
         },
         "policy": {
+            "schema_version": qrt_engine::request::POLICY_SCHEMA_VERSION,
             "default_mode": "simulation",
             "modes": ["simulation", "hardware", "either"],
             "default_max_provider_cost_microusd": 0,
-            "objectives": ["min-time", "min-cost"],
+            "default_objective": "balanced",
+            "default_allocation": "single",
+            "objectives": ["balanced", "max-performance", "min-cost", "max-accuracy", "custom", "min-time"],
+            "allocations": ["single", "split", "noise-aware-split", "redundant-validation", "adaptive", "hybrid", "failover"],
+            "scopes": ["any", "local-only", "qpu-only"],
             "config_file_supported": true,
         },
         "external_execution": {
@@ -925,8 +1021,12 @@ impl PyRuntime {
                     "durable jobs require Runtime.with_store(path)",
                 ));
             }
-            let service =
-                JobService::new(self.inner.clone(), ServiceConfig::default()).map_err(to_py_err)?;
+            let config = ServiceConfig {
+                max_cost_microusd: qrt_engine::providers::configured_provider_budget(None)
+                    .unwrap_or(0),
+                ..ServiceConfig::default()
+            };
+            let service = JobService::new(self.inner.clone(), config).map_err(to_py_err)?;
             *guard = Some(service);
         }
         Ok(guard)
@@ -1138,8 +1238,73 @@ impl PyRuntime {
             "plan_hash": prepared.plan_hash,
             "compiled_hash": prepared.plan.compiled_hash,
             "explanation": prepared.plan.decision_reason,
+            "decision_trace": prepared.plan.decision_trace,
+            "frontier": prepared.plan.frontier,
+            "baseline_backend": prepared.plan.baseline_backend,
+            "baseline_reason": prepared.plan.baseline_reason,
+            "objective": prepared.plan.objective,
+            "allocation": prepared.plan.allocation,
+            "scope": prepared.plan.scope,
+            "manual_selection": prepared.plan.manual_selection,
             "compilation": prepared.compiled.steps,
         });
+        json_to_dict(py, &value)
+    }
+
+    #[pyo3(signature = (circuit, shots, split_shots, seed=None, policy=None, parameters=None, backend_options=None))]
+    fn plan_split<'py>(
+        &self,
+        py: Python<'py>,
+        circuit: &PyCircuit,
+        shots: u64,
+        split_shots: Vec<u64>,
+        seed: Option<u64>,
+        policy: Option<&PyPolicy>,
+        parameters: Option<&Bound<'_, PyDict>>,
+        backend_options: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let parameters = circuit_parameters(parameters)?;
+        let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
+        request.backend_options = parse_backend_options(backend_options)?;
+        let circuit_inner = circuit.inner.clone();
+        let plan = py
+            .allow_threads(|| {
+                self.inner
+                    .plan_split(&circuit_inner, &request, &split_shots)
+            })
+            .map_err(to_py_err)?;
+        let value = serde_json::to_value(&plan)
+            .map_err(|_| QrtInternal::new_err("split plan serialization failed"))?;
+        json_to_dict(py, &value)
+    }
+
+    #[pyo3(signature = (circuit, shots, split_shots, seed=None, policy=None, parameters=None, backend_options=None))]
+    fn run_split<'py>(
+        &self,
+        py: Python<'py>,
+        circuit: &PyCircuit,
+        shots: u64,
+        split_shots: Vec<u64>,
+        seed: Option<u64>,
+        policy: Option<&PyPolicy>,
+        parameters: Option<&Bound<'_, PyDict>>,
+        backend_options: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let parameters = circuit_parameters(parameters)?;
+        let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
+        request.backend_options = parse_backend_options(backend_options)?;
+        let circuit_inner = circuit.inner.clone();
+        let execution = py
+            .allow_threads(|| self.inner.run_split(&circuit_inner, &request, &split_shots))
+            .map_err(to_py_err)?;
+        let qea_children = self
+            .inner
+            .qea_split(&execution, "local")
+            .map_err(to_py_err)?;
+        let mut value = serde_json::to_value(&execution)
+            .map_err(|_| QrtInternal::new_err("split execution serialization failed"))?;
+        value["qea_children"] = serde_json::to_value(&qea_children)
+            .map_err(|_| QrtInternal::new_err("split QEA serialization failed"))?;
         json_to_dict(py, &value)
     }
 
@@ -1193,6 +1358,21 @@ impl PyRuntime {
             .map_err(to_py_err)?;
         let value = serde_json::to_value(&record)
             .map_err(|_| QrtInternal::new_err("job serialization failed"))?;
+        json_to_dict(py, &value)
+    }
+
+    #[pyo3(signature = (job_id, tenant="local"))]
+    fn qea<'py>(
+        &self,
+        py: Python<'py>,
+        job_id: &str,
+        tenant: &str,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let qea = py
+            .allow_threads(|| self.inner.qea_job(job_id, tenant))
+            .map_err(to_py_err)?;
+        let value = serde_json::to_value(&qea)
+            .map_err(|_| QrtInternal::new_err("QEA serialization failed"))?;
         json_to_dict(py, &value)
     }
 
@@ -1351,6 +1531,47 @@ impl PyRuntime {
                 }))
             })
             .map_err(to_py_err)?;
+        json_to_py(py, &value)
+    }
+
+    fn provider_reconcile(&self, py: Python<'_>, job_id: &str) -> PyResult<PyObject> {
+        let value = py
+            .allow_threads(|| self.inner.reconcile_job(job_id))
+            .map_err(to_py_err)?;
+        let value = serde_json::to_value(&value)
+            .map_err(|_| QrtInternal::new_err("serialization failed"))?;
+        json_to_py(py, &value)
+    }
+
+    fn provider_result(&self, py: Python<'_>, job_id: &str) -> PyResult<PyObject> {
+        let value = py
+            .allow_threads(|| {
+                let report = self.inner.reconcile_job(job_id)?;
+                let record = self.inner.get_job(job_id)?;
+                Ok::<serde_json::Value, RuntimeError>(serde_json::json!({
+                    "reconcile": report,
+                    "job": record,
+                }))
+            })
+            .map_err(to_py_err)?;
+        json_to_py(py, &value)
+    }
+
+    fn provider_cancel(&self, py: Python<'_>, job_id: &str) -> PyResult<PyObject> {
+        let value = py
+            .allow_threads(|| self.inner.cancel_provider_job(job_id))
+            .map_err(to_py_err)?;
+        let value = serde_json::to_value(&value)
+            .map_err(|_| QrtInternal::new_err("serialization failed"))?;
+        json_to_py(py, &value)
+    }
+
+    fn provider_attempt(&self, py: Python<'_>, job_id: &str) -> PyResult<PyObject> {
+        let value = py
+            .allow_threads(|| self.inner.provider_attempt(job_id))
+            .map_err(to_py_err)?;
+        let value = serde_json::to_value(&value)
+            .map_err(|_| QrtInternal::new_err("serialization failed"))?;
         json_to_py(py, &value)
     }
 

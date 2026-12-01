@@ -479,7 +479,7 @@ fn hard_rejection(
     None
 }
 
-fn dominates(a: &ParetoPoint, b: &ParetoPoint) -> bool {
+pub(crate) fn dominates(a: &ParetoPoint, b: &ParetoPoint) -> bool {
     let no_worse = a.upper_abs_error <= b.upper_abs_error
         && a.cost_microusd <= b.cost_microusd
         && a.latency_seconds <= b.latency_seconds;
@@ -489,7 +489,7 @@ fn dominates(a: &ParetoPoint, b: &ParetoPoint) -> bool {
     no_worse && strictly_better
 }
 
-fn pareto_frontier(points: &[ParetoPoint]) -> Vec<ParetoPoint> {
+pub(crate) fn pareto_frontier(points: &[ParetoPoint]) -> Vec<ParetoPoint> {
     let mut frontier = Vec::new();
     for point in points {
         if !points.iter().any(|other| dominates(other, point)) {

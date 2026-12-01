@@ -50,6 +50,21 @@ impl CostModel {
         "qrt-heuristic-cost-v1"
     }
 
+    /// Semantic fingerprint of the tunable coefficients. The planner cache
+    /// includes this so mutating `Planner::model` can never reuse estimates
+    /// produced by a different model.
+    pub fn fingerprint(&self) -> String {
+        let payload = serde_json::json!({
+            "version": self.version(),
+            "ns_per_statevector_amplitude_gate": self.ns_per_statevector_amplitude_gate,
+            "ns_per_sampled_bit": self.ns_per_sampled_bit,
+            "ns_per_stabilizer_gate_qubit_sq": self.ns_per_stabilizer_gate_qubit_sq,
+            "ns_per_stabilizer_measurement_qubit_sq": self.ns_per_stabilizer_measurement_qubit_sq,
+            "fixed_overhead_seconds": self.fixed_overhead_seconds,
+        });
+        qrt_core::hash_bytes(payload.to_string().as_bytes())
+    }
+
     pub fn estimate(
         &self,
         circuit: &Circuit,
@@ -106,7 +121,9 @@ impl CostModel {
             | BackendMethod::ProviderStateVector
             | BackendMethod::AerNoise
             | BackendMethod::AerMps
-            | BackendMethod::CudaStateVector => {
+            | BackendMethod::AerStateVector
+            | BackendMethod::CudaStateVector
+            | BackendMethod::CudaqStateVector => {
                 let state = limits.state_vector_bytes(n);
                 let factor = if matches!(method, BackendMethod::ReferenceStateVector) {
                     2.5

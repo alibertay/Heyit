@@ -1,0 +1,181 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "review-quick/foundation": {
+        "commands": 2,
+        "duplicates": 0
+      },
+      "review-quick/harness": {
+        "commands": 4,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 6,
+    "unique_commands": 6
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "command": "cargo fmt --all -- --check",
+      "duration_ms": 707,
+      "exit_code": 0,
+      "group": "foundation",
+      "log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "origin": "review-quick/foundation",
+      "started_utc": "2026-11-30T16:58:12Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/tooling/hr1_audit.py",
+        "--check"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/hr1_audit.py --check",
+      "duration_ms": 140,
+      "exit_code": 0,
+      "group": "foundation",
+      "log_sha256": "2ca5977d88da14c261c3e638fc28bd659ad072a501262d5432dd323d5a6778ca",
+      "origin": "review-quick/foundation",
+      "started_utc": "2026-11-30T16:58:12Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_hr1",
+        "-v"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_hr1 -v",
+      "duration_ms": 251,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "2c1fa83f5f2e26adbf63d687d7024a0daf1a7f15b9c3a961395fa858b17e9dac",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-11-30T16:58:13Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_v2",
+        "-v"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_v2 -v",
+      "duration_ms": 1449,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "09dfedfa44ca89463d899880c8d19795abed9d06879dda75c03754288a1a438e",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-11-30T16:58:13Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "harness/run.py",
+        "validate-ledger"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py validate-ledger",
+      "duration_ms": 136,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "4581750634f998791a4b8604dc3062063b0cd1ef2638128c89322e618ba570f7",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-11-30T16:58:14Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "harness/run.py",
+        "validate-ledger",
+        "--ledger",
+        "hr1"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py validate-ledger --ledger hr1",
+      "duration_ms": 177,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "0612ee45abd5230fb00a68bcbcb38b67482a005f63d475d5f260d11d26999a0e",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-11-30T16:58:14Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 6,
+    "fail": 0,
+    "pass": 6,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261130T165811Z-hr1-verify-review-quick-96d7ef74",
+  "inherited_sr_contract_present": false,
+  "ledger": "hr1",
+  "ledger_problems": [],
+  "live_exempt": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "review-quick",
+  "run_id": "20261130T165811Z-hr1-verify-review-quick-96d7ef74",
+  "schema": "qrt-hr1-profile/1",
+  "source": {
+    "fingerprint": "9fa24ce886287cef006b60620ce22726c34ab900bccef9b33c24d80c6e519d20",
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "4b5ace202b62028a565e2f886aff13e9c5cd4e49b69542de759b418da637ebeb"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 22,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 8
+  },
+  "warnings": [
+    "HR23: no automated checks registered yet",
+    "HR24: no automated checks registered yet",
+    "HR25: no automated checks registered yet",
+    "HR26: no automated checks registered yet",
+    "HR27: no automated checks registered yet",
+    "HR28: no automated checks registered yet",
+    "HR29: no automated checks registered yet",
+    "HR30: no automated checks registered yet",
+    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+  ]
+}

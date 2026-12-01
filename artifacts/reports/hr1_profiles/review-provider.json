@@ -1,0 +1,193 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "review-provider/provider": {
+        "commands": 7,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 7,
+    "unique_commands": 7
+  },
+  "commands": [
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_offline_tests.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_offline_tests.py",
+      "duration_ms": 32696,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "0cd2410ed1e860117fb8ae5199008cd0eff9ef4b521fc386176c55bbb185916b",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:42:26Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_egress_trap.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_egress_trap.py",
+      "duration_ms": 11435,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "ff37fb2d6ccbd158bcd2cbea450ddcf26843394c148c6902e5f19c1da108afb8",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:42:59Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_capability_matrix.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_capability_matrix.py",
+      "duration_ms": 14673,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "2ecef5c3cde21acc678d524453f47e3bc2b9d88c8cb384db4084d13c5df7b35e",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:43:10Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_runtime_tests.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_runtime_tests.py",
+      "duration_ms": 106845,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "65a8860a928734a719f2e8f7e161756b5cfd85246057c718346ed9822943af8c",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:43:25Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_runtime_egress_trap.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_runtime_egress_trap.py",
+      "duration_ms": 24189,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "6bd52b753a8dec7ca46d8b65a0caeec636fcc83d3629b4de019ea0fca2fa513f",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:45:12Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "providers::tests"
+      ],
+      "command": "cargo test -p qrt-engine providers::tests",
+      "duration_ms": 6243,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "2cfa2ac501336ada427847263826387aaedf7c079b8795fa46bbabe5d37b5daa",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:45:36Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle"
+      ],
+      "command": "cargo test -p qrt-engine --test provider_lifecycle",
+      "duration_ms": 125224,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "39f7e64018580dd1297d52a7e1ed87c9632bcde84415bc4e3aa14f0390ecb6fc",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-11-30T12:45:42Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 7,
+    "fail": 0,
+    "pass": 7,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261130T124225Z-hr1-verify-review-provider-b4292f3a",
+  "inherited_sr_contract_present": false,
+  "ledger": "hr1",
+  "ledger_problems": [],
+  "live_exempt": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "review-provider",
+  "run_id": "20261130T124225Z-hr1-verify-review-provider-b4292f3a",
+  "schema": "qrt-hr1-profile/1",
+  "source": {
+    "fingerprint": "3857118a96ed4a7e7c8ed2cbd47e480a37d8564f42a13c3b814b9baa192cff29",
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "416b563d9eff1db42b78dcd9f6d271581a89448fc6dae2f72cfb19876f44f4d5"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 9,
+    "FAILED": 0,
+    "IN_PROGRESS": 3,
+    "TODO": 18
+  },
+  "warnings": [
+    "HR09: no automated checks registered yet",
+    "HR10: no automated checks registered yet",
+    "HR11: no automated checks registered yet",
+    "HR16: no automated checks registered yet",
+    "HR17: no automated checks registered yet",
+    "HR18: no automated checks registered yet",
+    "HR19: no automated checks registered yet",
+    "HR20: no automated checks registered yet",
+    "HR21: no automated checks registered yet",
+    "HR22: no automated checks registered yet",
+    "HR23: no automated checks registered yet",
+    "HR24: no automated checks registered yet",
+    "HR25: no automated checks registered yet",
+    "HR26: no automated checks registered yet",
+    "HR27: no automated checks registered yet",
+    "HR28: no automated checks registered yet",
+    "HR29: no automated checks registered yet",
+    "HR30: no automated checks registered yet",
+    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+  ]
+}

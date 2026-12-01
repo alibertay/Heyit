@@ -1,0 +1,105 @@
+{
+  "schema": "qrt-hr01-baseline/1",
+  "generated_utc": "2026-11-30T10:20:20Z",
+  "status": "PASS",
+  "cargo_test": {
+    "passed": 294,
+    "failed": 0,
+    "result_lines": [
+      "test result: ok. 10 passed; 0 failed",
+      "test result: ok. 53 passed; 0 failed",
+      "test result: ok. 27 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed",
+      "test result: ok. 3 passed; 0 failed",
+      "test result: ok. 2 passed; 0 failed",
+      "test result: ok. 1 passed; 0 failed",
+      "test result: ok. 3 passed; 0 failed",
+      "test result: ok. 5 passed; 0 failed",
+      "test result: ok. 127 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed",
+      "test result: ok. 63 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed",
+      "test result: ok. 0 passed; 0 failed"
+    ]
+  },
+  "quick_harness": {
+    "ok": true,
+    "overall": "PASS",
+    "run_id": "20261130T101952Z-verify-quick-b885330f",
+    "command_statuses": [
+      {
+        "command": "cargo fmt --all -- --check",
+        "exit_code": 0,
+        "status": "pass"
+      },
+      {
+        "command": "cargo test -p qrt-core",
+        "exit_code": 0,
+        "status": "pass"
+      },
+      {
+        "command": "cargo test -p qrt-sim",
+        "exit_code": 0,
+        "status": "pass"
+      },
+      {
+        "command": "cargo test -p qrt-engine",
+        "exit_code": 0,
+        "status": "pass"
+      },
+      {
+        "command": "cargo test -p qrt-cli",
+        "exit_code": 0,
+        "status": "pass"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_v2 -v",
+        "exit_code": 0,
+        "status": "pass"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "cargo_test_workspace",
+      "command": "cargo test --workspace",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 42710,
+      "log": "artifacts/reports/hr01_baseline/cargo_test_workspace.log",
+      "log_sha256": "eda850cf88bca9d5c3d919fc6eb80bd8e90fc4b7ce442e01010b48e5e3591571"
+    },
+    {
+      "name": "validate_v2",
+      "command": "python harness/run.py validate-ledger",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 143,
+      "log": "artifacts/reports/hr01_baseline/validate_v2.log",
+      "log_sha256": "c2bac08bf8e1feaa7a1f4894e1e57213c18a56a3eef00bb1b51d8fbc8a302927"
+    },
+    {
+      "name": "validate_hr1",
+      "command": "python harness/run.py validate-ledger --ledger hr1",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 136,
+      "log": "artifacts/reports/hr01_baseline/validate_hr1.log",
+      "log_sha256": "0ceb60d771759914168a3a9b5b97fa25e6d99f0cafaf60f357f0a62b07025fad"
+    },
+    {
+      "name": "harness_quick_v2",
+      "command": "python harness/run.py verify --profile quick",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 29160,
+      "log": "artifacts/reports/hr01_baseline/harness_quick_v2.log",
+      "log_sha256": "4b83f45019905675549cf714d2589d3847f1d315b66705164bf629fe521d35f0"
+    }
+  ],
+  "known_failures": [],
+  "owner_managed_ci_note": "Remote CI status is owner-managed and was not queried or modified; these are local results only."
+}

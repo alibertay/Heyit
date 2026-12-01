@@ -125,6 +125,19 @@ def main() -> int:
     assert planned["plan_hash"]
     assert planned["explanation"]
     assert planned["plan"]["backend"].startswith("local-")
+    policy_doc = features["policy"]
+    assert policy_doc["schema_version"] == 2
+    for objective in ("balanced", "max-performance", "min-cost", "max-accuracy", "custom"):
+        assert objective in policy_doc["objectives"]
+    for scope in ("local-only", "qpu-only"):
+        assert scope in policy_doc["scopes"]
+    assert "split" in policy_doc["allocations"]
+    assert any(item["id"] == "local-aer-statevector" for item in features["optional_capabilities"])
+    split_plan = rt.plan_split(bell.measure_all(), shots=100, split_shots=[40, 60], seed=11)
+    assert split_plan["requested_shots"] == 100
+    split_result = rt.run_split(bell.measure_all(), shots=100, split_shots=[40, 60], seed=11)
+    assert split_result["pooled"]["observed_shots"] == 100
+    assert len(split_result["qea_children"]) == 2
 
     policy_file = Path(tempfile.mkdtemp(prefix="qrt-sdk-policy-")) / "policy.json"
     policy_file.write_text(
@@ -166,6 +179,12 @@ def main() -> int:
     assert record["result"]["result"]["counts"]["counts"]
     fetched = durable.job(job_id)
     assert fetched["id"] == job_id
+    qea = durable.qea(job_id)
+    assert qea["job_id"] == job_id
+    assert qea["evidence"] == "actual_local"
+    assert qea["provenance"]["contains_circuit_data"] is False
+    assert qea["provenance"]["contains_secrets"] is False
+    assert qea["record_id"] == qea["record_hash"]
     listed = durable.jobs(limit=10)
     assert any(item["id"] == job_id for item in listed)
     cancel_id = durable.submit(bell, shots=10, seed=22, measure_all=True)

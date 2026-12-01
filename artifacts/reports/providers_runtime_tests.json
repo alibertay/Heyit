@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "suite": "providers-runtime-hr12-hr15",
+  "tests_run": 1,
+  "failures": 0,
+  "skipped": [],
+  "skip_count": 0,
+  "duration_seconds": 34.64,
+  "python": "3.13.1",
+  "checks": [
+    "cli-generic-provider-submit-poll-result-cancel",
+    "http-generic-provider-submit-poll-result",
+    "sdk-generic-provider-submit-poll-result",
+    "intercepted-real-sdk-transport",
+    "no-hardware-provenance-for-offline-fixture",
+    "cancel-not-proof-of-no-bill",
+    "router-selects-intercepted-provider-without-manual-backend"
+  ],
+  "network_used": false,
+  "live_calls_made": false
+}

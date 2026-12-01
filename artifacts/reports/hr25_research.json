@@ -1,0 +1,196 @@
+{
+  "schema": "qrt-research/hr25-research-evidence/1",
+  "generated_utc": "2026-11-30T18:36:40Z",
+  "checks": {
+    "focused_tests_pass": true,
+    "zero_invariant_violations": true,
+    "static_baseline_retained": true,
+    "no_promotion_without_supported_holdout": true,
+    "holdout_not_used_for_tuning": true,
+    "actual_local_workloads_present": true,
+    "hybrid_vqe_qaoa_dag_reused": true,
+    "drift_and_unseen_family_in_comparison": true
+  },
+  "all_checks_pass": true,
+  "tests": [
+    {
+      "command": "cargo test -p qrt-engine adaptive_research::tests",
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_tail": "\nrunning 6 tests\ntest adaptive_research::tests::safety_mask_rejects_ineligible_billable_and_duplicate_arms ... ok\ntest adaptive_research::tests::drift_events_are_counted_and_bounded_state_is_enforced ... ok\ntest adaptive_research::tests::updates_restart_shadow_kill_and_rollback_are_deterministic ... ok\ntest adaptive_research::tests::hybrid_vqe_qaoa_dag_boundaries_are_reused_and_never_split ... ok\ntest adaptive_research::tests::frozen_holdout_comparison_records_decisions_without_holdout_tuning ... ok\ntest adaptive_research::tests::actual_local_workloads_supply_the_comparison_measurements ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 207 filtered out; finished in 0.09s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+    }
+  ],
+  "replay_comparison": {
+    "calibration_scenarios": 12,
+    "holdout_scenarios": 12,
+    "notes": [
+      "The learner only ranks the caller-provided eligible arms; it cannot override constraints, authorization, admission or budget.",
+      "The adaptive row is trained on train/calibration scenarios and evaluated once on the holdout; no holdout outcome selects a parameter.",
+      "Labelled expected rewards are replay evidence, not executed provider or QPU observations."
+    ],
+    "protocol_version": "qrt-adaptive-research/1",
+    "schema_version": 1,
+    "strategies": [
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.049999999999999996,
+        "mean_regret": 0.5,
+        "mean_reward": 0.29999999999999993,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "adaptive",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.049999999999999996,
+        "mean_regret": 0.5,
+        "mean_reward": 0.29999999999999993,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "cost_heuristic",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.049999999999999996,
+        "mean_regret": 0.5,
+        "mean_reward": 0.29999999999999993,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "pareto",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 4.333333333333333,
+        "mean_latency_seconds": 0.01833333333333333,
+        "mean_regret": 0.6166666666666667,
+        "mean_reward": 0.18333333333333332,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "split",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 5.0,
+        "mean_latency_seconds": 0.019999999999999997,
+        "mean_regret": 0.6,
+        "mean_reward": 0.19999999999999998,
+        "promotion": "BASELINE_RETAINED",
+        "scenarios": 12,
+        "strategy": "static_best",
+        "target_attainment": 0.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 10.0,
+        "mean_latency_seconds": 0.009999999999999998,
+        "mean_regret": 0.0,
+        "mean_reward": 0.7999999999999999,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 12,
+        "strategy": "time_heuristic",
+        "target_attainment": 1.0
+      }
+    ],
+    "train_scenarios": 36
+  },
+  "local_workload_comparison": {
+    "calibration_scenarios": 6,
+    "holdout_scenarios": 6,
+    "notes": [
+      "The learner only ranks the caller-provided eligible arms; it cannot override constraints, authorization, admission or budget.",
+      "The adaptive row is trained on train/calibration scenarios and evaluated once on the holdout; no holdout outcome selects a parameter.",
+      "Labelled expected rewards are replay evidence, not executed provider or QPU observations."
+    ],
+    "protocol_version": "qrt-adaptive-research/1",
+    "schema_version": 1,
+    "strategies": [
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0029957666666666667,
+        "mean_regret": 0.050000000000000044,
+        "mean_reward": 0.5,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "adaptive",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0029957666666666667,
+        "mean_regret": 0.050000000000000044,
+        "mean_reward": 0.5,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "cost_heuristic",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0029957666666666667,
+        "mean_regret": 0.050000000000000044,
+        "mean_reward": 0.5,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "pareto",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0026961900000000007,
+        "mean_regret": 0.0,
+        "mean_reward": 0.5499999999999999,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "split",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0026961900000000007,
+        "mean_regret": 0.0,
+        "mean_reward": 0.5499999999999999,
+        "promotion": "BASELINE_RETAINED",
+        "scenarios": 6,
+        "strategy": "static_best",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0026961900000000007,
+        "mean_regret": 0.0,
+        "mean_reward": 0.5499999999999999,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "time_heuristic",
+        "target_attainment": 1.0
+      }
+    ],
+    "train_scenarios": 18
+  },
+  "promotion": {
+    "adaptive_online": "INCONCLUSIVE",
+    "production_default": "deterministic BALANCED/SINGLE",
+    "reasons": [
+      "No sufficiently large holdout demonstration exceeded the static baseline by the predeclared margin.",
+      "The learner remains disabled by default with a feature flag, shadow mode, bounded state, kill switch and rollback."
+    ]
+  },
+  "source_hashes": {
+    "crates/qrt-engine/src/adaptive_research.rs": "8929557a057c7e84f4e920d1463b23cb0fe21930b61785ac45a4eb6aafae952a",
+    "crates/qrt-engine/src/adaptive_planner.rs": "c31cd30a156235a5b309c12fce31ebafa8be7717d035ff92abab4a412239b839"
+  }
+}

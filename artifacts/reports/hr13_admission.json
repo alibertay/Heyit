@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "task": "HR13",
+  "suite": "hr12-hr15-provider",
+  "generated_utc": "2026-11-30T12:34:08Z",
+  "source_fingerprint": {
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "8c896dde5de160b47b8cc7eb999eb353afb26276ae01d0ce1f4abb4124108f6e",
+    "fingerprint": "8ca4ef34ef59dc136290b622ebf3f0d25e8f1f30c4528b0bf0569aa4798197f4"
+  },
+  "commands": [
+    {
+      "command": "cargo test -p qrt-engine admission::tests",
+      "exit_code": 0,
+      "duration_seconds": 0.16,
+      "log": "artifacts/reports/hr13_1.log",
+      "log_sha256": "fa7333eb81c0d722da5b7643eb5a70260610aa304cc97e59328591ebf7cdae53",
+      "test_summary": [
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 139 filtered out; finished in 0.01s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "command": "cargo test -p qrt-engine store::tests::provider_budget",
+      "exit_code": 0,
+      "duration_seconds": 0.15,
+      "log": "artifacts/reports/hr13_2.log",
+      "log_sha256": "9413753ec4feac3df91e8d10dfd015992596768577dc71e49aa28d6e720cee0f",
+      "test_summary": [
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 139 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "command": "cargo test -p qrt-engine store::tests::concurrent_provider",
+      "exit_code": 0,
+      "duration_seconds": 0.15,
+      "log": "artifacts/reports/hr13_3.log",
+      "log_sha256": "69b4a9dba1448bd8ce2321f0f5e7ea8c6e0802c2d6021076b6ccf44a1cf8f6cd",
+      "test_summary": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 140 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "command": "cargo test -p qrt-engine --test provider_lifecycle admission_and_budget",
+      "exit_code": 0,
+      "duration_seconds": 31.36,
+      "log": "artifacts/reports/hr13_4.log",
+      "log_sha256": "46a98876f01a19c1061b53b2b92193d8ce4505564147128f3c0fd5bb0e0dce5c",
+      "test_summary": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 31.21s"
+      ]
+    }
+  ],
+  "network_used": false,
+  "live_calls_made": false,
+  "credentials_used": false,
+  "notes": [
+    "All provider SDK transport was intercepted offline; no live QPU path was exercised.",
+    "Curated evidence excludes credential values and personal absolute paths."
+  ]
+}

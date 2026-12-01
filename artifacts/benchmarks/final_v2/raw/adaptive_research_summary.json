@@ -1,6 +1,6 @@
 {
   "schema": "qrt-research/adaptive-summary/1",
-  "generated_utc": "2026-11-30T09:02:23Z",
+  "generated_utc": "2026-11-30T21:33:31Z",
   "protocol": {
     "synthetic_replications": 2000,
     "statevector_replications": 2000,

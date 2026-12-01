@@ -370,6 +370,12 @@ pub fn config_from_options(
                     | "adaptive_allocation"
                     | "adaptive_pilot_shots"
                     | "adaptive_min_term_shots"
+                    | "adaptive_controller"
+                    | "adaptive_batch_overhead_ms"
+                    | "adaptive_replan_variance"
+                    | "adaptive_drift_threshold"
+                    | "adaptive_drift_window"
+                    | "adaptive_bias_bound"
             )
         {
             return Err(RuntimeError::unsupported(format!(
@@ -761,7 +767,7 @@ fn sum_u64(values: &[u64]) -> Result<u64> {
     })
 }
 
-fn look_caps(min: u64, max: u64, max_looks: usize) -> Result<Vec<u64>> {
+pub(crate) fn look_caps(min: u64, max: u64, max_looks: usize) -> Result<Vec<u64>> {
     if min == 0 || max == 0 || min > max {
         return Err(RuntimeError::invalid("adaptive look bounds are invalid"));
     }
@@ -793,7 +799,11 @@ fn look_caps(min: u64, max: u64, max_looks: usize) -> Result<Vec<u64>> {
     Ok(caps)
 }
 
-fn allocate_cumulative(cap: u64, importances: &[f64], min_term_shots: u64) -> Result<Vec<u64>> {
+pub(crate) fn allocate_cumulative(
+    cap: u64,
+    importances: &[f64],
+    min_term_shots: u64,
+) -> Result<Vec<u64>> {
     let terms = importances.len();
     if terms == 0 {
         return Err(RuntimeError::invalid("adaptive allocation has no terms"));
@@ -856,7 +866,7 @@ fn allocate_cumulative(cap: u64, importances: &[f64], min_term_shots: u64) -> Re
     Ok(allocations)
 }
 
-fn compose_interval(
+pub(crate) fn compose_interval(
     weights: &[f64],
     sums: &[f64],
     counts: &[u64],
@@ -906,7 +916,7 @@ fn compose_interval(
 
 type TermIntervalSet = (Vec<f64>, Vec<f64>, Vec<f64>, bool);
 
-fn term_intervals(
+pub(crate) fn term_intervals(
     sums: &[f64],
     counts: &[u64],
     alpha: f64,

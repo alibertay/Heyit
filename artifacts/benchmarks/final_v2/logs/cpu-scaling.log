@@ -1,6 +1,6 @@
 {
   "schema": "qrt-cpu-scaling-evidence/1",
-  "generated_unix": 1796029036,
+  "generated_unix": 1796071740,
   "platform": {
     "machine": "AMD64",
     "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
@@ -15,8 +15,8 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.017452,
-      "peak_rss_bytes": 8171520,
+      "wall_seconds": 0.018884,
+      "peak_rss_bytes": 8216576,
       "payload": {
         "amplitudes": 262144,
         "checksum": 7265232709128832450,
@@ -41,8 +41,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 0.179,
-        "min_ms": 0.1789,
+        "median_ms": 0.1792,
+        "min_ms": 0.17909999999999998,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -56,15 +56,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.1853,
-          0.19019999999999998,
-          0.179,
-          0.179,
-          0.1789,
-          0.179,
-          0.1789,
-          0.1789,
-          0.1789
+          0.1835,
+          0.1795,
+          0.1792,
+          0.17909999999999998,
+          0.1847,
+          0.1792,
+          0.1793,
+          0.1792,
+          0.1792
         ]
       }
     },
@@ -74,8 +74,8 @@
       "requested_threads": 2,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.015067,
-      "peak_rss_bytes": 8179712,
+      "wall_seconds": 0.015233,
+      "peak_rss_bytes": 8216576,
       "payload": {
         "amplitudes": 262144,
         "checksum": 7265232709128832450,
@@ -100,8 +100,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 0.1811,
-        "min_ms": 0.1789,
+        "median_ms": 0.1838,
+        "min_ms": 0.1799,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -115,15 +115,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.1913,
-          0.1794,
-          0.1792,
-          0.1811,
-          0.1792,
-          0.1957,
-          0.1968,
-          0.1789,
-          0.1867
+          0.1941,
+          0.2019,
+          0.1802,
+          0.1861,
+          0.1799,
+          0.1867,
+          0.1838,
+          0.1805,
+          0.1813
         ]
       }
     },
@@ -133,8 +133,8 @@
       "requested_threads": 4,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.01591,
-      "peak_rss_bytes": 8155136,
+      "wall_seconds": 0.015709,
+      "peak_rss_bytes": 8216576,
       "payload": {
         "amplitudes": 262144,
         "checksum": 7265232709128832450,
@@ -159,8 +159,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 0.1795,
-        "min_ms": 0.1793,
+        "median_ms": 0.1793,
+        "min_ms": 0.17909999999999998,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -174,15 +174,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.1915,
-          0.1795,
-          0.1794,
-          0.1839,
-          0.18589999999999998,
-          0.1831,
+          0.184,
+          0.1796,
           0.1793,
+          0.1853,
+          0.1825,
+          0.1792,
+          0.17909999999999998,
           0.1793,
-          0.1793
+          0.1792
         ]
       }
     },
@@ -192,8 +192,8 @@
       "requested_threads": 16,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.015537,
-      "peak_rss_bytes": 8179712,
+      "wall_seconds": 0.015132,
+      "peak_rss_bytes": 8212480,
       "payload": {
         "amplitudes": 262144,
         "checksum": 7265232709128832450,
@@ -218,8 +218,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 0.17909999999999998,
-        "min_ms": 0.1789,
+        "median_ms": 0.1793,
+        "min_ms": 0.17909999999999998,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -233,15 +233,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.1873,
           0.18359999999999999,
-          0.1793,
+          0.1796,
+          0.1792,
+          0.1825,
           0.17909999999999998,
-          0.179,
-          0.179,
-          0.179,
-          0.1789,
-          0.1854
+          0.1792,
+          0.1792,
+          0.1793,
+          0.1793
         ]
       }
     },
@@ -251,8 +251,8 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.022601,
-      "peak_rss_bytes": 8175616,
+      "wall_seconds": 0.020098,
+      "peak_rss_bytes": 8228864,
       "payload": {
         "amplitudes": 262144,
         "checksum": 15084654740960007659,
@@ -277,8 +277,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 0.3771,
-        "min_ms": 0.3697,
+        "median_ms": 0.37110000000000004,
+        "min_ms": 0.3709,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -292,15 +292,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.37629999999999997,
-          0.386,
-          0.37179999999999996,
-          0.3721,
-          0.5670999999999999,
-          0.6503,
-          0.5035000000000001,
-          0.3771,
-          0.3697
+          0.3746,
+          0.3768,
+          0.371,
+          0.3709,
+          0.3709,
+          0.371,
+          0.37429999999999997,
+          0.37110000000000004,
+          0.3726
         ]
       }
     },
@@ -310,8 +310,67 @@
       "requested_threads": 2,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.018361,
-      "peak_rss_bytes": 8179712,
+      "wall_seconds": 0.017441,
+      "peak_rss_bytes": 8208384,
+      "payload": {
+        "amplitudes": 262144,
+        "checksum": 15084654740960007659,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "2q",
+        "kernel": "optimized",
+        "median_ms": 0.3735,
+        "min_ms": 0.3694,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 18,
+        "repeats": 9,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 2,
+          "requested": 2,
+          "status": "applied"
+        },
+        "timings_ms": [
+          0.37320000000000003,
+          0.3694,
+          0.37520000000000003,
+          0.3819,
+          0.37120000000000003,
+          0.38230000000000003,
+          0.3735,
+          0.3741,
+          0.37139999999999995
+        ]
+      }
+    },
+    {
+      "qubits": 18,
+      "gate": "2q",
+      "requested_threads": 4,
+      "parallel_active": false,
+      "exit_code": 0,
+      "wall_seconds": 0.016754,
+      "peak_rss_bytes": 8232960,
       "payload": {
         "amplitudes": 262144,
         "checksum": 15084654740960007659,
@@ -337,66 +396,7 @@
         "gate": "2q",
         "kernel": "optimized",
         "median_ms": 0.375,
-        "min_ms": 0.3706,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 18,
-        "repeats": 9,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 2,
-          "requested": 2,
-          "status": "applied"
-        },
-        "timings_ms": [
-          0.37310000000000004,
-          0.3742,
-          0.4165,
-          0.3706,
-          0.3734,
-          0.375,
-          0.4255,
-          0.3833,
-          0.38020000000000004
-        ]
-      }
-    },
-    {
-      "qubits": 18,
-      "gate": "2q",
-      "requested_threads": 4,
-      "parallel_active": false,
-      "exit_code": 0,
-      "wall_seconds": 0.017043,
-      "peak_rss_bytes": 8179712,
-      "payload": {
-        "amplitudes": 262144,
-        "checksum": 15084654740960007659,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "2q",
-        "kernel": "optimized",
-        "median_ms": 0.3755,
-        "min_ms": 0.37070000000000003,
+        "min_ms": 0.36910000000000004,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -410,15 +410,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.6594,
-          0.5586,
-          0.37070000000000003,
-          0.3792,
-          0.3753,
-          0.3755,
-          0.37179999999999996,
+          0.3793,
+          0.36910000000000004,
           0.3724,
-          0.3773
+          0.3716,
+          0.375,
+          0.378,
+          0.37589999999999996,
+          0.3769,
+          0.3748
         ]
       }
     },
@@ -428,8 +428,8 @@
       "requested_threads": 16,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.016931,
-      "peak_rss_bytes": 8175616,
+      "wall_seconds": 0.016907,
+      "peak_rss_bytes": 8228864,
       "payload": {
         "amplitudes": 262144,
         "checksum": 15084654740960007659,
@@ -454,8 +454,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 0.3721,
-        "min_ms": 0.37179999999999996,
+        "median_ms": 0.37139999999999995,
+        "min_ms": 0.37120000000000003,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 18,
@@ -469,15 +469,15 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.3762,
-          0.3719,
-          0.3768,
-          0.3721,
-          0.3721,
-          0.37179999999999996,
-          0.3719,
-          0.3761,
-          0.372
+          0.3747,
+          0.3851,
+          0.37120000000000003,
+          0.37120000000000003,
+          0.37629999999999997,
+          0.3713,
+          0.37139999999999995,
+          0.37139999999999995,
+          0.42769999999999997
         ]
       }
     },
@@ -487,8 +487,8 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.036827,
-      "peak_rss_bytes": 20754432,
+      "wall_seconds": 0.037412,
+      "peak_rss_bytes": 20815872,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 10724474485005969273,
@@ -513,8 +513,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 0.7381,
-        "min_ms": 0.7297,
+        "median_ms": 0.7555,
+        "min_ms": 0.7446,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -528,13 +528,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.7559,
-          0.7303000000000001,
-          0.7401000000000001,
-          0.7297,
-          0.7966,
-          0.7381,
-          0.7324
+          0.7446,
+          0.7501,
+          0.7555,
+          0.7673,
+          0.7496999999999999,
+          0.7982,
+          0.8097
         ]
       }
     },
@@ -544,8 +544,8 @@
       "requested_threads": 2,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.038091,
-      "peak_rss_bytes": 20762624,
+      "wall_seconds": 0.035487,
+      "peak_rss_bytes": 20807680,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 10724474485005969273,
@@ -570,8 +570,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 1.095,
-        "min_ms": 0.7699999999999999,
+        "median_ms": 0.7290000000000001,
+        "min_ms": 0.7187,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -585,13 +585,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.8767,
-          1.3456,
-          1.838,
-          1.3,
-          1.0173999999999999,
-          1.095,
-          0.7699999999999999
+          0.7265,
+          0.7187,
+          0.7290000000000001,
+          0.7302,
+          0.7388,
+          0.7267,
+          0.8126
         ]
       }
     },
@@ -601,8 +601,8 @@
       "requested_threads": 4,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.034729,
-      "peak_rss_bytes": 20762624,
+      "wall_seconds": 0.035,
+      "peak_rss_bytes": 20819968,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 10724474485005969273,
@@ -627,8 +627,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 0.8951,
-        "min_ms": 0.8016,
+        "median_ms": 0.735,
+        "min_ms": 0.7213,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -642,70 +642,70 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.9948999999999999,
-          1.1670999999999998,
-          0.9429,
-          0.8951,
-          0.8137,
+          0.7437,
+          0.7213,
+          0.7268,
+          0.7262,
+          0.735,
+          0.7361,
+          0.8088000000000001
+        ]
+      }
+    },
+    {
+      "qubits": 20,
+      "gate": "1q",
+      "requested_threads": 16,
+      "parallel_active": false,
+      "exit_code": 0,
+      "wall_seconds": 0.035104,
+      "peak_rss_bytes": 20815872,
+      "payload": {
+        "amplitudes": 1048576,
+        "checksum": 10724474485005969273,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 0.7362,
+        "min_ms": 0.7234999999999999,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 20,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 16,
+          "requested": 16,
+          "status": "applied"
+        },
+        "timings_ms": [
           0.851,
-          0.8016
-        ]
-      }
-    },
-    {
-      "qubits": 20,
-      "gate": "1q",
-      "requested_threads": 16,
-      "parallel_active": false,
-      "exit_code": 0,
-      "wall_seconds": 0.035008,
-      "peak_rss_bytes": 20758528,
-      "payload": {
-        "amplitudes": 1048576,
-        "checksum": 10724474485005969273,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 0.7421,
-        "min_ms": 0.7287,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 20,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 16,
-          "requested": 16,
-          "status": "applied"
-        },
-        "timings_ms": [
-          0.7421,
-          0.7422000000000001,
-          0.7337999999999999,
-          0.7594000000000001,
-          0.7433,
-          0.7287,
-          0.7372000000000001
+          0.7387,
+          0.7234999999999999,
+          0.7424000000000001,
+          0.7362,
+          0.727,
+          0.7331
         ]
       }
     },
@@ -715,8 +715,8 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.04289,
-      "peak_rss_bytes": 20762624,
+      "wall_seconds": 0.041549,
+      "peak_rss_bytes": 20815872,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 2327313669960607757,
@@ -741,8 +741,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 1.5321,
-        "min_ms": 1.518,
+        "median_ms": 1.5201,
+        "min_ms": 1.5037,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -756,13 +756,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          1.5373999999999999,
-          1.519,
-          1.5414,
-          1.518,
-          1.531,
-          1.5382,
-          1.5321
+          1.5715,
+          1.5135999999999998,
+          1.5037,
+          1.5201,
+          1.5148,
+          1.5244,
+          1.5368000000000002
         ]
       }
     },
@@ -772,8 +772,8 @@
       "requested_threads": 2,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.037893,
-      "peak_rss_bytes": 20799488,
+      "wall_seconds": 0.037649,
+      "peak_rss_bytes": 20877312,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 2327313669960607757,
@@ -798,8 +798,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 1.1692,
-        "min_ms": 0.8865000000000001,
+        "median_ms": 1.2466000000000002,
+        "min_ms": 0.8788999999999999,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -813,13 +813,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          0.9304,
-          0.8865000000000001,
-          1.1692,
-          1.2574,
-          1.4485999999999999,
-          1.5074999999999998,
-          0.9792
+          1.674,
+          1.4403000000000001,
+          1.8233,
+          1.2466000000000002,
+          0.8788999999999999,
+          0.9054,
+          0.9271
         ]
       }
     },
@@ -829,8 +829,8 @@
       "requested_threads": 4,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.033028,
-      "peak_rss_bytes": 20860928,
+      "wall_seconds": 0.032122,
+      "peak_rss_bytes": 20914176,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 2327313669960607757,
@@ -855,8 +855,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 0.7115999999999999,
-        "min_ms": 0.5620999999999999,
+        "median_ms": 0.8466,
+        "min_ms": 0.7374,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -870,13 +870,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          1.0253,
-          1.0053,
-          1.5586,
-          0.7115999999999999,
-          0.6508,
-          0.5620999999999999,
-          0.5951
+          0.9596,
+          0.8717,
+          0.7374,
+          0.9041,
+          0.8466,
+          0.7957,
+          0.8006000000000001
         ]
       }
     },
@@ -886,8 +886,8 @@
       "requested_threads": 16,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.03304,
-      "peak_rss_bytes": 21110784,
+      "wall_seconds": 0.032431,
+      "peak_rss_bytes": 21131264,
       "payload": {
         "amplitudes": 1048576,
         "checksum": 2327313669960607757,
@@ -912,8 +912,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 0.6777000000000001,
-        "min_ms": 0.5625,
+        "median_ms": 0.6043,
+        "min_ms": 0.5667,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 20,
@@ -927,13 +927,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          1.3173,
-          0.6777000000000001,
-          0.8306,
-          0.7373,
-          0.5625,
-          0.636,
-          0.6777000000000001
+          0.6332,
+          0.6043,
+          0.5667,
+          0.5955,
+          0.6555000000000001,
+          0.5749000000000001,
+          0.6062
         ]
       }
     },
@@ -943,64 +943,7 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.065098,
-      "peak_rss_bytes": 37535744,
-      "payload": {
-        "amplitudes": 2097152,
-        "checksum": 4939279824917119268,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 1.6873,
-        "min_ms": 1.4918,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 21,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 1,
-          "requested": 1,
-          "status": "applied"
-        },
-        "timings_ms": [
-          1.8664,
-          3.0246,
-          3.0959999999999996,
-          1.6873,
-          1.5056,
-          1.5103,
-          1.4918
-        ]
-      }
-    },
-    {
-      "qubits": 21,
-      "gate": "1q",
-      "requested_threads": 2,
-      "parallel_active": true,
-      "exit_code": 0,
-      "wall_seconds": 0.059156,
+      "wall_seconds": 0.062013,
       "peak_rss_bytes": 37593088,
       "payload": {
         "amplitudes": 2097152,
@@ -1026,8 +969,65 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 1.3875,
-        "min_ms": 1.2973999999999999,
+        "median_ms": 1.5196999999999998,
+        "min_ms": 1.4816,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 21,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 1,
+          "requested": 1,
+          "status": "applied"
+        },
+        "timings_ms": [
+          1.6236,
+          1.5196999999999998,
+          1.4863000000000002,
+          1.4816,
+          1.4990999999999999,
+          1.5632000000000001,
+          1.5275
+        ]
+      }
+    },
+    {
+      "qubits": 21,
+      "gate": "1q",
+      "requested_threads": 2,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.057765,
+      "peak_rss_bytes": 37650432,
+      "payload": {
+        "amplitudes": 2097152,
+        "checksum": 4939279824917119268,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 1.3163,
+        "min_ms": 0.9152,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 21,
@@ -1041,13 +1041,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          1.3434,
-          1.5179,
-          1.7852000000000001,
-          1.3875,
-          1.3780000000000001,
-          1.4107,
-          1.2973999999999999
+          1.467,
+          1.41,
+          1.0977000000000001,
+          1.4515,
+          1.3163,
+          0.9152,
+          0.9158999999999999
         ]
       }
     },
@@ -1057,124 +1057,181 @@
       "requested_threads": 4,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.059892,
+      "wall_seconds": 0.058567,
+      "peak_rss_bytes": 37695488,
+      "payload": {
+        "amplitudes": 2097152,
+        "checksum": 4939279824917119268,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 1.1711,
+        "min_ms": 1.0556,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 21,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 4,
+          "requested": 4,
+          "status": "applied"
+        },
+        "timings_ms": [
+          2.3720999999999997,
+          1.2762,
+          1.1711,
+          1.2307,
+          1.0733,
+          1.1129,
+          1.0556
+        ]
+      }
+    },
+    {
+      "qubits": 21,
+      "gate": "1q",
+      "requested_threads": 16,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.060155,
+      "peak_rss_bytes": 37941248,
+      "payload": {
+        "amplitudes": 2097152,
+        "checksum": 4939279824917119268,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 1.269,
+        "min_ms": 1.1497,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 21,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 16,
+          "requested": 16,
+          "status": "applied"
+        },
+        "timings_ms": [
+          1.3986,
+          1.2801,
+          1.2405000000000002,
+          1.2715999999999998,
+          1.269,
+          1.2277,
+          1.1497
+        ]
+      }
+    },
+    {
+      "qubits": 21,
+      "gate": "2q",
+      "requested_threads": 1,
+      "parallel_active": false,
+      "exit_code": 0,
+      "wall_seconds": 0.073293,
+      "peak_rss_bytes": 37580800,
+      "payload": {
+        "amplitudes": 2097152,
+        "checksum": 13360703445898149392,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "2q",
+        "kernel": "optimized",
+        "median_ms": 3.0951,
+        "min_ms": 3.048,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 21,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 1,
+          "requested": 1,
+          "status": "applied"
+        },
+        "timings_ms": [
+          3.1077000000000004,
+          3.2874,
+          3.0703,
+          3.113,
+          3.048,
+          3.0858,
+          3.0951
+        ]
+      }
+    },
+    {
+      "qubits": 21,
+      "gate": "2q",
+      "requested_threads": 2,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.06712,
       "peak_rss_bytes": 37646336,
       "payload": {
         "amplitudes": 2097152,
-        "checksum": 4939279824917119268,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 1.4020000000000001,
-        "min_ms": 1.2805,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 21,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 4,
-          "requested": 4,
-          "status": "applied"
-        },
-        "timings_ms": [
-          1.3324,
-          1.4051,
-          1.2805,
-          1.3953,
-          1.5074999999999998,
-          1.4114,
-          1.4020000000000001
-        ]
-      }
-    },
-    {
-      "qubits": 21,
-      "gate": "1q",
-      "requested_threads": 16,
-      "parallel_active": true,
-      "exit_code": 0,
-      "wall_seconds": 0.060397,
-      "peak_rss_bytes": 37904384,
-      "payload": {
-        "amplitudes": 2097152,
-        "checksum": 4939279824917119268,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 1.5238999999999998,
-        "min_ms": 1.2329,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 21,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 16,
-          "requested": 16,
-          "status": "applied"
-        },
-        "timings_ms": [
-          1.2329,
-          1.6019,
-          1.2976999999999999,
-          1.5238999999999998,
-          1.3584999999999998,
-          1.7527000000000001,
-          1.6511
-        ]
-      }
-    },
-    {
-      "qubits": 21,
-      "gate": "2q",
-      "requested_threads": 1,
-      "parallel_active": false,
-      "exit_code": 0,
-      "wall_seconds": 0.076672,
-      "peak_rss_bytes": 37539840,
-      "payload": {
-        "amplitudes": 2097152,
         "checksum": 13360703445898149392,
         "dispatch": {
           "architecture": "x86_64",
@@ -1197,65 +1254,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 3.3782,
-        "min_ms": 3.0241000000000002,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 21,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 1,
-          "requested": 1,
-          "status": "applied"
-        },
-        "timings_ms": [
-          3.0241000000000002,
-          3.5259,
-          4.0148,
-          3.3782,
-          3.0544000000000002,
-          3.5309,
-          3.0495
-        ]
-      }
-    },
-    {
-      "qubits": 21,
-      "gate": "2q",
-      "requested_threads": 2,
-      "parallel_active": true,
-      "exit_code": 0,
-      "wall_seconds": 0.063614,
-      "peak_rss_bytes": 37601280,
-      "payload": {
-        "amplitudes": 2097152,
-        "checksum": 13360703445898149392,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "2q",
-        "kernel": "optimized",
-        "median_ms": 2.1929,
-        "min_ms": 2.1584,
+        "median_ms": 2.3891,
+        "min_ms": 1.9976,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 21,
@@ -1269,13 +1269,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          2.1805000000000003,
-          2.1929,
-          2.6741,
-          2.1653000000000002,
-          2.3522,
-          2.3609999999999998,
-          2.1584
+          2.3208,
+          1.9976,
+          2.8197,
+          2.2084,
+          2.3891,
+          2.985,
+          2.8521
         ]
       }
     },
@@ -1285,8 +1285,8 @@
       "requested_threads": 4,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.055981,
-      "peak_rss_bytes": 37642240,
+      "wall_seconds": 0.055396,
+      "peak_rss_bytes": 37687296,
       "payload": {
         "amplitudes": 2097152,
         "checksum": 13360703445898149392,
@@ -1311,8 +1311,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 1.4271,
-        "min_ms": 1.267,
+        "median_ms": 1.3838,
+        "min_ms": 1.2837,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 21,
@@ -1326,13 +1326,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          1.4271,
-          1.267,
-          1.3014999999999999,
-          1.5188000000000001,
-          1.5602,
-          1.3843,
-          1.5528
+          1.7296,
+          1.6102,
+          1.2837,
+          1.3297999999999999,
+          1.5637999999999999,
+          1.3838,
+          1.3814000000000002
         ]
       }
     },
@@ -1342,8 +1342,8 @@
       "requested_threads": 16,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.058078,
-      "peak_rss_bytes": 37867520,
+      "wall_seconds": 0.057708,
+      "peak_rss_bytes": 37920768,
       "payload": {
         "amplitudes": 2097152,
         "checksum": 13360703445898149392,
@@ -1368,8 +1368,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 1.681,
-        "min_ms": 1.5492,
+        "median_ms": 1.3615000000000002,
+        "min_ms": 1.2751,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 21,
@@ -1383,13 +1383,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          1.6582000000000001,
-          2.1387,
-          2.1147,
-          1.867,
-          1.681,
-          1.5492,
-          1.5642
+          1.3461,
+          1.2751,
+          1.3615000000000002,
+          1.3766,
+          1.5126,
+          1.3370000000000002,
+          1.4196
         ]
       }
     },
@@ -1399,64 +1399,7 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.107582,
-      "peak_rss_bytes": 71090176,
-      "payload": {
-        "amplitudes": 4194304,
-        "checksum": 14999310570880946858,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 3.1218,
-        "min_ms": 3.0229,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 22,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 1,
-          "requested": 1,
-          "status": "applied"
-        },
-        "timings_ms": [
-          3.0557000000000003,
-          3.1218,
-          3.0229,
-          4.3388,
-          3.7361999999999997,
-          3.1955,
-          3.0248
-        ]
-      }
-    },
-    {
-      "qubits": 22,
-      "gate": "1q",
-      "requested_threads": 2,
-      "parallel_active": true,
-      "exit_code": 0,
-      "wall_seconds": 0.104168,
+      "wall_seconds": 0.118255,
       "peak_rss_bytes": 71151616,
       "payload": {
         "amplitudes": 4194304,
@@ -1482,179 +1425,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 2.8763,
-        "min_ms": 2.5105,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 22,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 2,
-          "requested": 2,
-          "status": "applied"
-        },
-        "timings_ms": [
-          4.2634,
-          2.8763,
-          3.3598,
-          2.7380999999999998,
-          2.5105,
-          2.8989,
-          2.7098
-        ]
-      }
-    },
-    {
-      "qubits": 22,
-      "gate": "1q",
-      "requested_threads": 4,
-      "parallel_active": true,
-      "exit_code": 0,
-      "wall_seconds": 0.100046,
-      "peak_rss_bytes": 71225344,
-      "payload": {
-        "amplitudes": 4194304,
-        "checksum": 14999310570880946858,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 2.4864,
-        "min_ms": 2.2568,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 22,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 4,
-          "requested": 4,
-          "status": "applied"
-        },
-        "timings_ms": [
-          2.6028000000000002,
-          2.5696999999999997,
-          2.6494999999999997,
-          2.4864,
-          2.3823999999999996,
-          2.3416,
-          2.2568
-        ]
-      }
-    },
-    {
-      "qubits": 22,
-      "gate": "1q",
-      "requested_threads": 16,
-      "parallel_active": true,
-      "exit_code": 0,
-      "wall_seconds": 0.10484,
-      "peak_rss_bytes": 71487488,
-      "payload": {
-        "amplitudes": 4194304,
-        "checksum": 14999310570880946858,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "1q",
-        "kernel": "optimized",
-        "median_ms": 2.709,
-        "min_ms": 2.5848,
-        "parallel_min_amplitudes_1q": 2097152,
-        "parallel_min_amplitudes_2q": 1048576,
-        "qubits": 22,
-        "repeats": 7,
-        "schema": "qrt-cpu-bench/1",
-        "seed": 42,
-        "thread_settings": {
-          "available_parallelism": 16,
-          "effective_limit": 16,
-          "requested": 16,
-          "status": "applied"
-        },
-        "timings_ms": [
-          2.5848,
-          2.6877,
-          2.6578,
-          2.8815999999999997,
-          2.8159,
-          3.104,
-          2.709
-        ]
-      }
-    },
-    {
-      "qubits": 22,
-      "gate": "2q",
-      "requested_threads": 1,
-      "parallel_active": false,
-      "exit_code": 0,
-      "wall_seconds": 0.132573,
-      "peak_rss_bytes": 71094272,
-      "payload": {
-        "amplitudes": 4194304,
-        "checksum": 17391662418563641337,
-        "dispatch": {
-          "architecture": "x86_64",
-          "available_kernels": [
-            "scalar",
-            "sse2",
-            "avx2",
-            "asm_sse2"
-          ],
-          "default_kernel": "avx2",
-          "features": {
-            "asm_kernel_build": true,
-            "avx2": true,
-            "fma": true,
-            "sse2": true
-          },
-          "os": "windows",
-          "portable_fallback": true,
-          "reference_kernel": true
-        },
-        "gate": "2q",
-        "kernel": "optimized",
-        "median_ms": 6.2642,
-        "min_ms": 6.0614,
+        "median_ms": 4.583,
+        "min_ms": 2.9128000000000003,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 22,
@@ -1668,23 +1440,194 @@
           "status": "applied"
         },
         "timings_ms": [
-          6.118,
-          6.2642,
-          6.2553,
-          7.0681,
-          6.3907,
-          6.0614,
-          6.7052
+          3.0092,
+          2.9128000000000003,
+          4.583,
+          6.4009,
+          5.3537,
+          4.591900000000001,
+          2.9933
+        ]
+      }
+    },
+    {
+      "qubits": 22,
+      "gate": "1q",
+      "requested_threads": 2,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.105899,
+      "peak_rss_bytes": 71208960,
+      "payload": {
+        "amplitudes": 4194304,
+        "checksum": 14999310570880946858,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 2.472,
+        "min_ms": 2.3145000000000002,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 22,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 2,
+          "requested": 2,
+          "status": "applied"
+        },
+        "timings_ms": [
+          2.5176,
+          2.3517,
+          2.472,
+          2.4587,
+          2.5117,
+          2.3145000000000002,
+          4.7945
+        ]
+      }
+    },
+    {
+      "qubits": 22,
+      "gate": "1q",
+      "requested_threads": 4,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.104105,
+      "peak_rss_bytes": 71254016,
+      "payload": {
+        "amplitudes": 4194304,
+        "checksum": 14999310570880946858,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 2.4387,
+        "min_ms": 2.2328,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 22,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 4,
+          "requested": 4,
+          "status": "applied"
+        },
+        "timings_ms": [
+          2.7606,
+          2.5892,
+          2.5444,
+          2.2328,
+          2.4305,
+          2.4387,
+          2.2920000000000003
+        ]
+      }
+    },
+    {
+      "qubits": 22,
+      "gate": "1q",
+      "requested_threads": 16,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.106486,
+      "peak_rss_bytes": 71520256,
+      "payload": {
+        "amplitudes": 4194304,
+        "checksum": 14999310570880946858,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "1q",
+        "kernel": "optimized",
+        "median_ms": 2.6632000000000002,
+        "min_ms": 2.5282,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 22,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 16,
+          "requested": 16,
+          "status": "applied"
+        },
+        "timings_ms": [
+          2.6765,
+          2.6205,
+          2.6965,
+          2.6632000000000002,
+          2.6568,
+          2.5282,
+          2.6891
         ]
       }
     },
     {
       "qubits": 22,
       "gate": "2q",
-      "requested_threads": 2,
-      "parallel_active": true,
+      "requested_threads": 1,
+      "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.117841,
+      "wall_seconds": 0.135438,
       "peak_rss_bytes": 71147520,
       "payload": {
         "amplitudes": 4194304,
@@ -1710,8 +1653,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 3.9779999999999998,
-        "min_ms": 3.2638,
+        "median_ms": 6.1318,
+        "min_ms": 6.0518,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 22,
@@ -1720,29 +1663,29 @@
         "seed": 42,
         "thread_settings": {
           "available_parallelism": 16,
-          "effective_limit": 2,
-          "requested": 2,
+          "effective_limit": 1,
+          "requested": 1,
           "status": "applied"
         },
         "timings_ms": [
-          3.999,
-          3.9779999999999998,
-          3.2638,
-          3.8444,
-          4.5551,
-          3.8626,
-          4.9354000000000005
+          6.734,
+          7.7778,
+          7.1768,
+          6.0518,
+          6.0983,
+          6.0877,
+          6.1318
         ]
       }
     },
     {
       "qubits": 22,
       "gate": "2q",
-      "requested_threads": 4,
+      "requested_threads": 2,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.103758,
-      "peak_rss_bytes": 71204864,
+      "wall_seconds": 0.120039,
+      "peak_rss_bytes": 71213056,
       "payload": {
         "amplitudes": 4194304,
         "checksum": 17391662418563641337,
@@ -1767,8 +1710,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 2.6953,
-        "min_ms": 2.5023,
+        "median_ms": 4.7603,
+        "min_ms": 3.5897,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 22,
@@ -1777,29 +1720,29 @@
         "seed": 42,
         "thread_settings": {
           "available_parallelism": 16,
-          "effective_limit": 4,
-          "requested": 4,
+          "effective_limit": 2,
+          "requested": 2,
           "status": "applied"
         },
         "timings_ms": [
-          2.6955999999999998,
-          2.7030000000000003,
-          3.0178000000000003,
-          2.6953,
-          2.6435999999999997,
-          2.5023,
-          2.6873
+          4.7754,
+          4.5638,
+          3.5897,
+          3.7079,
+          5.7539,
+          4.7603,
+          5.3447
         ]
       }
     },
     {
       "qubits": 22,
       "gate": "2q",
-      "requested_threads": 16,
+      "requested_threads": 4,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.1014,
-      "peak_rss_bytes": 71438336,
+      "wall_seconds": 0.105695,
+      "peak_rss_bytes": 71245824,
       "payload": {
         "amplitudes": 4194304,
         "checksum": 17391662418563641337,
@@ -1824,8 +1767,65 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 2.7428,
-        "min_ms": 2.691,
+        "median_ms": 2.7116000000000002,
+        "min_ms": 2.5898000000000003,
+        "parallel_min_amplitudes_1q": 2097152,
+        "parallel_min_amplitudes_2q": 1048576,
+        "qubits": 22,
+        "repeats": 7,
+        "schema": "qrt-cpu-bench/1",
+        "seed": 42,
+        "thread_settings": {
+          "available_parallelism": 16,
+          "effective_limit": 4,
+          "requested": 4,
+          "status": "applied"
+        },
+        "timings_ms": [
+          2.6706999999999996,
+          2.8611,
+          2.6308,
+          2.7116000000000002,
+          2.5898000000000003,
+          3.1762,
+          3.8363
+        ]
+      }
+    },
+    {
+      "qubits": 22,
+      "gate": "2q",
+      "requested_threads": 16,
+      "parallel_active": true,
+      "exit_code": 0,
+      "wall_seconds": 0.107931,
+      "peak_rss_bytes": 71528448,
+      "payload": {
+        "amplitudes": 4194304,
+        "checksum": 17391662418563641337,
+        "dispatch": {
+          "architecture": "x86_64",
+          "available_kernels": [
+            "scalar",
+            "sse2",
+            "avx2",
+            "asm_sse2"
+          ],
+          "default_kernel": "avx2",
+          "features": {
+            "asm_kernel_build": true,
+            "avx2": true,
+            "fma": true,
+            "sse2": true
+          },
+          "os": "windows",
+          "portable_fallback": true,
+          "reference_kernel": true
+        },
+        "gate": "2q",
+        "kernel": "optimized",
+        "median_ms": 2.7658,
+        "min_ms": 2.6807,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 22,
@@ -1839,13 +1839,13 @@
           "status": "applied"
         },
         "timings_ms": [
-          2.8245,
-          2.7428,
-          2.7045,
-          2.7046,
-          2.691,
-          2.8676,
-          3.4415999999999998
+          2.7574,
+          2.9118,
+          2.8354,
+          2.6807,
+          2.9055,
+          2.7658,
+          2.7043000000000004
         ]
       }
     },
@@ -1855,8 +1855,8 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.382242,
-      "peak_rss_bytes": 272416768,
+      "wall_seconds": 0.394065,
+      "peak_rss_bytes": 272470016,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 2138215376273989200,
@@ -1881,8 +1881,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 13.6084,
-        "min_ms": 12.3846,
+        "median_ms": 15.3091,
+        "min_ms": 12.513399999999999,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -1896,11 +1896,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          15.197799999999999,
-          16.1813,
-          12.8247,
-          13.6084,
-          12.3846
+          15.6624,
+          13.147499999999999,
+          15.4085,
+          15.3091,
+          12.513399999999999
         ]
       }
     },
@@ -1910,8 +1910,8 @@
       "requested_threads": 2,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.359759,
-      "peak_rss_bytes": 272474112,
+      "wall_seconds": 0.37477,
+      "peak_rss_bytes": 272531456,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 2138215376273989200,
@@ -1936,8 +1936,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 10.363900000000001,
-        "min_ms": 9.3364,
+        "median_ms": 9.6145,
+        "min_ms": 9.272,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -1951,11 +1951,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          10.5882,
-          10.9274,
-          9.9307,
-          9.3364,
-          10.363900000000001
+          9.481,
+          9.272,
+          9.6145,
+          10.7667,
+          19.4035
         ]
       }
     },
@@ -1965,8 +1965,8 @@
       "requested_threads": 4,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.363075,
-      "peak_rss_bytes": 272515072,
+      "wall_seconds": 0.353221,
+      "peak_rss_bytes": 272572416,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 2138215376273989200,
@@ -1991,8 +1991,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 10.5617,
-        "min_ms": 9.947700000000001,
+        "median_ms": 10.1123,
+        "min_ms": 9.895,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -2006,11 +2006,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          9.947700000000001,
-          10.5982,
-          10.225,
-          11.316400000000002,
-          10.5617
+          10.2925,
+          10.3422,
+          9.895,
+          9.986699999999999,
+          10.1123
         ]
       }
     },
@@ -2020,8 +2020,8 @@
       "requested_threads": 16,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.364361,
-      "peak_rss_bytes": 272789504,
+      "wall_seconds": 0.364768,
+      "peak_rss_bytes": 272842752,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 2138215376273989200,
@@ -2046,8 +2046,8 @@
         },
         "gate": "1q",
         "kernel": "optimized",
-        "median_ms": 10.7091,
-        "min_ms": 10.4668,
+        "median_ms": 10.779499999999999,
+        "min_ms": 10.5539,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -2061,11 +2061,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          11.1016,
-          10.7091,
-          10.6353,
-          11.0359,
-          10.4668
+          10.919699999999999,
+          10.779499999999999,
+          10.808200000000001,
+          10.5539,
+          10.6685
         ]
       }
     },
@@ -2075,8 +2075,8 @@
       "requested_threads": 1,
       "parallel_active": false,
       "exit_code": 0,
-      "wall_seconds": 0.469167,
-      "peak_rss_bytes": 272416768,
+      "wall_seconds": 0.451114,
+      "peak_rss_bytes": 272470016,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 8937432471084771914,
@@ -2101,8 +2101,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 26.7313,
-        "min_ms": 25.002,
+        "median_ms": 25.6938,
+        "min_ms": 25.2137,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -2116,11 +2116,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          26.7313,
-          27.099899999999998,
-          25.4237,
-          27.380000000000003,
-          25.002
+          25.2137,
+          25.6259,
+          26.058899999999998,
+          26.3857,
+          25.6938
         ]
       }
     },
@@ -2130,8 +2130,8 @@
       "requested_threads": 2,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.383851,
-      "peak_rss_bytes": 272474112,
+      "wall_seconds": 0.38852,
+      "peak_rss_bytes": 272535552,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 8937432471084771914,
@@ -2156,8 +2156,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 15.6325,
-        "min_ms": 13.1302,
+        "median_ms": 13.8897,
+        "min_ms": 13.5594,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -2171,11 +2171,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          14.0529,
-          16.5401,
-          15.6325,
-          17.518700000000003,
-          13.1302
+          16.6159,
+          13.8652,
+          13.5594,
+          13.8897,
+          16.6366
         ]
       }
     },
@@ -2185,8 +2185,8 @@
       "requested_threads": 4,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.375034,
-      "peak_rss_bytes": 272539648,
+      "wall_seconds": 0.363548,
+      "peak_rss_bytes": 272572416,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 8937432471084771914,
@@ -2211,8 +2211,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 11.5166,
-        "min_ms": 10.6084,
+        "median_ms": 10.299000000000001,
+        "min_ms": 9.9446,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -2226,11 +2226,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          13.2809,
-          10.9145,
-          10.6084,
-          13.2295,
-          11.5166
+          12.0946,
+          10.5642,
+          9.9446,
+          10.299000000000001,
+          10.1844
         ]
       }
     },
@@ -2240,8 +2240,8 @@
       "requested_threads": 16,
       "parallel_active": true,
       "exit_code": 0,
-      "wall_seconds": 0.367873,
-      "peak_rss_bytes": 272785408,
+      "wall_seconds": 0.380599,
+      "peak_rss_bytes": 272838656,
       "payload": {
         "amplitudes": 16777216,
         "checksum": 8937432471084771914,
@@ -2266,8 +2266,8 @@
         },
         "gate": "2q",
         "kernel": "optimized",
-        "median_ms": 11.4514,
-        "min_ms": 10.7525,
+        "median_ms": 12.0132,
+        "min_ms": 10.9908,
         "parallel_min_amplitudes_1q": 2097152,
         "parallel_min_amplitudes_2q": 1048576,
         "qubits": 24,
@@ -2281,11 +2281,11 @@
           "status": "applied"
         },
         "timings_ms": [
-          11.721,
-          12.2232,
-          11.2778,
-          11.4514,
-          10.7525
+          12.912099999999999,
+          10.9908,
+          12.5012,
+          11.1542,
+          12.0132
         ]
       }
     }
@@ -2364,8 +2364,8 @@
       "cpu_bench"
     ],
     "exit_code": 0,
-    "wall_seconds": 0.110957,
-    "peak_rss_bytes": 12943360,
+    "wall_seconds": 0.110687,
+    "peak_rss_bytes": 12599296,
     "stdout_tail": "",
     "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n"
   },
@@ -2373,8 +2373,8 @@
     {
       "qubits": 18,
       "gate": "1q",
-      "serial_median_ms": 0.179,
-      "serial_peak_rss_bytes": 8171520,
+      "serial_median_ms": 0.1792,
+      "serial_peak_rss_bytes": 8216576,
       "best_parallel_threads": null,
       "best_parallel_median_ms": null,
       "speedup": null,
@@ -2384,8 +2384,8 @@
     {
       "qubits": 18,
       "gate": "2q",
-      "serial_median_ms": 0.3771,
-      "serial_peak_rss_bytes": 8175616,
+      "serial_median_ms": 0.37110000000000004,
+      "serial_peak_rss_bytes": 8228864,
       "best_parallel_threads": null,
       "best_parallel_median_ms": null,
       "speedup": null,
@@ -2395,8 +2395,8 @@
     {
       "qubits": 20,
       "gate": "1q",
-      "serial_median_ms": 0.7381,
-      "serial_peak_rss_bytes": 20754432,
+      "serial_median_ms": 0.7555,
+      "serial_peak_rss_bytes": 20815872,
       "best_parallel_threads": null,
       "best_parallel_median_ms": null,
       "speedup": null,
@@ -2406,86 +2406,86 @@
     {
       "qubits": 20,
       "gate": "2q",
-      "serial_median_ms": 1.5321,
-      "serial_peak_rss_bytes": 20762624,
+      "serial_median_ms": 1.5201,
+      "serial_peak_rss_bytes": 20815872,
       "best_parallel_threads": 16,
-      "best_parallel_median_ms": 0.6777000000000001,
-      "speedup": 2.260734838424081,
+      "best_parallel_median_ms": 0.6043,
+      "speedup": 2.5154724474598713,
       "parallel_beneficial": true,
       "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 21110784
+      "best_parallel_peak_rss_bytes": 21131264
     },
     {
       "qubits": 21,
       "gate": "1q",
-      "serial_median_ms": 1.6873,
-      "serial_peak_rss_bytes": 37535744,
-      "best_parallel_threads": 2,
-      "best_parallel_median_ms": 1.3875,
-      "speedup": 1.2160720720720721,
+      "serial_median_ms": 1.5196999999999998,
+      "serial_peak_rss_bytes": 37593088,
+      "best_parallel_threads": 4,
+      "best_parallel_median_ms": 1.1711,
+      "speedup": 1.2976688583383142,
       "parallel_beneficial": true,
       "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 37593088
+      "best_parallel_peak_rss_bytes": 37695488
     },
     {
       "qubits": 21,
       "gate": "2q",
-      "serial_median_ms": 3.3782,
-      "serial_peak_rss_bytes": 37539840,
-      "best_parallel_threads": 4,
-      "best_parallel_median_ms": 1.4271,
-      "speedup": 2.3671781935393454,
-      "parallel_beneficial": true,
-      "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 37642240
-    },
-    {
-      "qubits": 22,
-      "gate": "1q",
-      "serial_median_ms": 3.1218,
-      "serial_peak_rss_bytes": 71090176,
-      "best_parallel_threads": 4,
-      "best_parallel_median_ms": 2.4864,
-      "speedup": 1.2555501930501929,
-      "parallel_beneficial": true,
-      "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 71225344
-    },
-    {
-      "qubits": 22,
-      "gate": "2q",
-      "serial_median_ms": 6.2642,
-      "serial_peak_rss_bytes": 71094272,
-      "best_parallel_threads": 4,
-      "best_parallel_median_ms": 2.6953,
-      "speedup": 2.3241197640336884,
-      "parallel_beneficial": true,
-      "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 71204864
-    },
-    {
-      "qubits": 24,
-      "gate": "1q",
-      "serial_median_ms": 13.6084,
-      "serial_peak_rss_bytes": 272416768,
-      "best_parallel_threads": 2,
-      "best_parallel_median_ms": 10.363900000000001,
-      "speedup": 1.3130578257219772,
-      "parallel_beneficial": true,
-      "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 272474112
-    },
-    {
-      "qubits": 24,
-      "gate": "2q",
-      "serial_median_ms": 26.7313,
-      "serial_peak_rss_bytes": 272416768,
+      "serial_median_ms": 3.0951,
+      "serial_peak_rss_bytes": 37580800,
       "best_parallel_threads": 16,
-      "best_parallel_median_ms": 11.4514,
-      "speedup": 2.3343259339469413,
+      "best_parallel_median_ms": 1.3615000000000002,
+      "speedup": 2.2733015056922508,
       "parallel_beneficial": true,
       "parallel_path_active": true,
-      "best_parallel_peak_rss_bytes": 272785408
+      "best_parallel_peak_rss_bytes": 37920768
+    },
+    {
+      "qubits": 22,
+      "gate": "1q",
+      "serial_median_ms": 4.583,
+      "serial_peak_rss_bytes": 71151616,
+      "best_parallel_threads": 4,
+      "best_parallel_median_ms": 2.4387,
+      "speedup": 1.8792799442325832,
+      "parallel_beneficial": true,
+      "parallel_path_active": true,
+      "best_parallel_peak_rss_bytes": 71254016
+    },
+    {
+      "qubits": 22,
+      "gate": "2q",
+      "serial_median_ms": 6.1318,
+      "serial_peak_rss_bytes": 71147520,
+      "best_parallel_threads": 4,
+      "best_parallel_median_ms": 2.7116000000000002,
+      "speedup": 2.2613217288685648,
+      "parallel_beneficial": true,
+      "parallel_path_active": true,
+      "best_parallel_peak_rss_bytes": 71245824
+    },
+    {
+      "qubits": 24,
+      "gate": "1q",
+      "serial_median_ms": 15.3091,
+      "serial_peak_rss_bytes": 272470016,
+      "best_parallel_threads": 2,
+      "best_parallel_median_ms": 9.6145,
+      "speedup": 1.5922928909459673,
+      "parallel_beneficial": true,
+      "parallel_path_active": true,
+      "best_parallel_peak_rss_bytes": 272531456
+    },
+    {
+      "qubits": 24,
+      "gate": "2q",
+      "serial_median_ms": 25.6938,
+      "serial_peak_rss_bytes": 272470016,
+      "best_parallel_threads": 4,
+      "best_parallel_median_ms": 10.299000000000001,
+      "speedup": 2.494785901543839,
+      "parallel_beneficial": true,
+      "parallel_path_active": true,
+      "best_parallel_peak_rss_bytes": 272572416
     }
   ],
   "checksum_consistent_across_threads": true,

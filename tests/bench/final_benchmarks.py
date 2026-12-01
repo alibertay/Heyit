@@ -14,6 +14,7 @@ import importlib.metadata as metadata
 import json
 import os
 import platform
+import re
 import shutil
 import statistics
 import subprocess
@@ -79,6 +80,33 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def public_sanitize(value):
+    """Neutralize owner-specific absolute paths in curated output."""
+    replacements = [
+        (str(ROOT), "<repo>"),
+        (str(ROOT).replace("\\", "/"), "<repo>"),
+        (str(Path.home()), "<home>"),
+        (str(Path.home()).replace("\\", "/"), "<home>"),
+    ]
+    if isinstance(value, str):
+        text = value
+        for old, new in replacements:
+            text = text.replace(old, new)
+        text = re.sub(r"[A-Za-z]:\\\\Users\\\\[^\\\\\s\"']+", "<home>", text)
+        text = re.sub(r"[A-Za-z]:\\Users\\[^\\\s\"']+", "<home>", text)
+        text = re.sub(
+            r"(?:qrt|tmp)-(?:clean|parity|sdk|docs|hr\d*|release|security|mixture|qaoa|scenarios|advanced|product|cudaq)[A-Za-z0-9_-]*-[A-Za-z0-9]{6,}",
+            "<tmp>",
+            text,
+        )
+        return text
+    if isinstance(value, list):
+        return [public_sanitize(item) for item in value]
+    if isinstance(value, dict):
+        return {public_sanitize(str(key)): public_sanitize(item) for key, item in value.items()}
+    return value
+
+
 def canonical_tree_hash(include_docs: bool) -> tuple[str, int]:
     digest = hashlib.sha256()
     count = 0
@@ -99,6 +127,39 @@ def canonical_tree_hash(include_docs: bool) -> tuple[str, int]:
                     continue
                 if len(relative.parts) > 1 and relative.parts[0] not in CODE_ROOTS:
                     continue
+            digest.update(relative.as_posix().encode("utf-8", errors="replace"))
+            digest.update(b"\0")
+            digest.update(sha256_file(path).encode("ascii"))
+            digest.update(b"\n")
+            count += 1
+    return digest.hexdigest(), count
+
+
+def runtime_tree_hash() -> tuple[str, int]:
+    """Hash only runtime/product sources; test/tooling-only additions do not
+    invalidate the measured runtime evidence."""
+    roots = {"crates", "python", "examples", "benches"}
+    root_files = {
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        "pyproject.toml",
+    }
+    digest = hashlib.sha256()
+    count = 0
+    for current, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(directory for directory in dirs if directory not in EXCLUDED_DIRS)
+        current_path = Path(current)
+        relative_dir = current_path.relative_to(ROOT)
+        if relative_dir.parts and relative_dir.parts[0] not in roots:
+            continue
+        for filename in sorted(files):
+            if filename.endswith((".pyc", ".pyo")):
+                continue
+            path = current_path / filename
+            relative = path.relative_to(ROOT)
+            if len(relative.parts) == 1 and relative.name not in root_files:
+                continue
             digest.update(relative.as_posix().encode("utf-8", errors="replace"))
             digest.update(b"\0")
             digest.update(sha256_file(path).encode("ascii"))
@@ -138,6 +199,7 @@ def package_version(name: str) -> str | None:
 def environment_snapshot() -> dict:
     code_hash, code_count = canonical_tree_hash(include_docs=False)
     full_hash, full_count = canonical_tree_hash(include_docs=True)
+    runtime_hash, runtime_count = runtime_tree_hash()
     git_head = run_capture(["git", "rev-parse", "HEAD"])
     git_status = run_capture(["git", "status", "--porcelain"])
     cpu_name = run_capture(
@@ -207,6 +269,8 @@ def environment_snapshot() -> dict:
             "code_tree_files_pre": code_count,
             "full_source_tree_hash_pre": full_hash,
             "full_source_tree_files_pre": full_count,
+            "runtime_tree_hash_pre": runtime_hash,
+            "runtime_tree_files_pre": runtime_count,
         },
         "notes": [
             "The working tree is uncommitted; the tree hashes above bind this run to the actual files.",
@@ -399,6 +463,61 @@ def threshold_checks(thresholds: dict) -> tuple[list[dict], dict]:
         "oracle-dynamic-tvd",
         oracle.get("max_dynamic_tvd", 9e9) <= thresholds["oracle"]["max_dynamic_tvd"],
         {"value": oracle.get("max_dynamic_tvd"), "limit": thresholds["oracle"]["max_dynamic_tvd"]},
+    )
+
+    cudaq = load_json(RAW / "hr27_cudaq.json") or {}
+    if cudaq.get("status") == "PASS":
+        targets = cudaq.get("targets") or {}
+        add(
+            "cudaq-local-target",
+            {"qpp-cpu", "nvidia"} <= set(targets)
+            and all(
+                target.get("fp64_target_notes")
+                and target.get("counts_support_matches_native")
+                for target in targets.values()
+            ),
+            {
+                "status": cudaq.get("status"),
+                "targets": sorted(targets),
+                "bridge": cudaq.get("bridge"),
+            },
+        )
+    else:
+        add(
+            "cudaq-local-target",
+            cudaq.get("status") == "SKIPPED_ENV",
+            {
+                "status": cudaq.get("status", "MISSING"),
+                "skipped_env": cudaq.get("status") == "SKIPPED_ENV",
+                "reason": cudaq.get("reason"),
+            },
+        )
+
+    scenarios = load_json(RAW / "hr27_planner_scenarios.json") or {}
+    add(
+        "planner-scenarios",
+        scenarios.get("status") == "PASS"
+        and scenarios.get("scenario_count", 0) >= thresholds["planner_scenarios"]["min_count"]
+        and not scenarios.get("failure_count"),
+        {
+            "status": scenarios.get("status"),
+            "scenario_count": scenarios.get("scenario_count"),
+            "categories": scenarios.get("categories"),
+            "failure_count": scenarios.get("failure_count"),
+            "limit": thresholds["planner_scenarios"]["min_count"],
+        },
+    )
+    cache = load_json(RAW / "hr10_plan_cache.json") or {}
+    add(
+        "planner-cache-addressed-regression",
+        bool(cache)
+        and all(cache.get("checks", {}).values())
+        and cache.get("cache_stats", {}).get("after", {}).get("hits", 0) > 0,
+        {
+            "checks": cache.get("checks"),
+            "hits": cache.get("cache_stats", {}).get("after", {}).get("hits"),
+            "planner_20_plans": cache.get("comparisons", {}).get("planner_20_plans"),
+        },
     )
 
     dispatch = load_json(RAW / "cpu_dispatch.json") or {}
@@ -679,6 +798,8 @@ def generate_report(
     thresholds: dict,
 ) -> str:
     oracle = load_json(RAW / "oracle_v2.json") or {}
+    scenarios = load_json(RAW / "hr27_planner_scenarios.json") or {}
+    cache = load_json(RAW / "hr10_plan_cache.json") or {}
     scaling = load_json(RAW / "cpu_scaling.json") or {}
     stabilizer = load_json(RAW / "stabilizer.json") or {}
     competitive = load_json(RAW / "competitive_cpu.json") or {}
@@ -772,6 +893,22 @@ def generate_report(
         f"| Independent oracle (NumPy/Qiskit/Stim/Aer) | {oracle.get('counts', {}).get('unitary', 0)} unitary, "
         f"{oracle.get('counts', {}).get('clifford', 0)} Clifford, {oracle.get('counts', {}).get('dynamic', 0)} dynamic; "
         f"max NumPy L2 {oracle.get('max_phase_l2_numpy', float('nan')):.3e} | `raw/oracle_v2.json` |"
+    )
+    lines.append(
+        f"| Seeded planner scenarios | {scenarios.get('scenario_count', 0)} cases "
+        f"({scenarios.get('categories')}), failures {scenarios.get('failure_count')} | `raw/hr27_planner_scenarios.json` |"
+    )
+    cudaq = load_json(RAW / "hr27_cudaq.json") or {}
+    lines.append(
+        f"| CUDA-Q local targets | status {cudaq.get('status')}; "
+        f"targets {sorted((cudaq.get('targets') or {}).keys())}; "
+        f"p50 {[(name, (value.get('timing') or {}).get('p50_seconds')) for name, value in (cudaq.get('targets') or {}).items()]} | "
+        f"`raw/hr27_cudaq.json` |"
+    )
+    lines.append(
+        f"| Planner cache regression addressed | p50 reduction "
+        f"{((cache.get('comparisons') or {}).get('planner_20_plans') or {}).get('p50_reduction')} "
+        f"(cache `raw/hr10_plan_cache.json`); cache-off routing overhead is retained as measured |"
     )
     lines.append(
         f"| CPU dispatch scalar/SSE2/AVX2/ASM | differential pass, max error "
@@ -958,7 +1095,7 @@ def main() -> int:
         print(json.dumps({"ok": True, "report": str(REPORT_PATH.relative_to(ROOT)), "mode": "report-only"}, indent=2))
         return 0
     environment = environment_snapshot()
-    (RAW / "environment.json").write_text(json.dumps(environment, indent=2), encoding="utf-8")
+    (RAW / "environment.json").write_text(json.dumps(public_sanitize(environment), indent=2), encoding="utf-8")
     history = snapshot_history(environment)
     print(f"[history] copied={len(history['copied'])} skipped={len(history['skipped'])}", flush=True)
 
@@ -1089,6 +1226,24 @@ def main() -> int:
         timeout=7200,
         artifact_specs=[(REPORTS / "oracle_v2.json", "oracle_v2.json")],
     )
+    runner.run(
+        "planner-scenarios",
+        [python, "tests/bench/hr27_planner_scenarios.py"],
+        timeout=3600,
+        artifact_specs=[(REPORTS / "hr27_planner_scenarios.json", "hr27_planner_scenarios.json")],
+    )
+    runner.run(
+        "cudaq-optional",
+        [python, "tests/bench/hr27_cudaq.py"],
+        timeout=1800,
+        artifact_specs=[(REPORTS / "hr27_cudaq.json", "hr27_cudaq.json")],
+    )
+    runner.run(
+        "planner-cache",
+        [python, "tests/bench/hr10_plan_cache.py"],
+        timeout=1800,
+        artifact_specs=[(REPORTS / "hr10_plan_cache.json", "hr10_plan_cache.json")],
+    )
 
     for name in ("test_cli.py", "test_http.py", "test_workers.py", "test_api_parity.py"):
         runner.run(f"e2e-{Path(name).stem}", [python, f"tests/e2e/{name}"], timeout=2400)
@@ -1123,11 +1278,13 @@ def main() -> int:
 
     environment["source"]["code_tree_hash_post"] = canonical_tree_hash(include_docs=False)[0]
     environment["source"]["full_source_tree_hash_post"] = canonical_tree_hash(include_docs=True)[0]
+    environment["source"]["runtime_tree_hash_post"] = runtime_tree_hash()[0]
     environment["source"]["tree_unchanged"] = (
         environment["source"]["code_tree_hash_pre"] == environment["source"]["code_tree_hash_post"]
         and environment["source"]["full_source_tree_hash_pre"] == environment["source"]["full_source_tree_hash_post"]
+        and environment["source"].get("runtime_tree_hash_pre") == environment["source"]["runtime_tree_hash_post"]
     )
-    (RAW / "environment.json").write_text(json.dumps(environment, indent=2), encoding="utf-8")
+    (RAW / "environment.json").write_text(json.dumps(public_sanitize(environment), indent=2), encoding="utf-8")
 
     checks, check_meta = threshold_checks(thresholds)
     comparison = historical_comparison()
@@ -1145,6 +1302,7 @@ def main() -> int:
             "git_head": environment["source"]["git_head"],
             "code_tree_hash": environment["source"]["code_tree_hash_pre"],
             "full_source_tree_hash": environment["source"]["full_source_tree_hash_pre"],
+            "runtime_tree_hash": environment["source"].get("runtime_tree_hash_pre"),
             "tree_unchanged": environment["source"]["tree_unchanged"],
         },
         "steps": runner.steps,
@@ -1161,7 +1319,7 @@ def main() -> int:
             "GPU f32, multi-GPU, mid-kernel cancellation and VRAM-ceiling OOM are not verified.",
         ],
     }
-    (SUMMARY / "final_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (SUMMARY / "final_summary.json").write_text(json.dumps(public_sanitize(summary), indent=2), encoding="utf-8")
 
     evidence = {
         "task": "E05",
@@ -1171,6 +1329,7 @@ def main() -> int:
         "source_commit": environment["source"]["git_head"],
         "source_tree_hash": environment["source"]["full_source_tree_hash_pre"],
         "code_tree_hash": environment["source"]["code_tree_hash_pre"],
+        "runtime_tree_hash": environment["source"].get("runtime_tree_hash_pre"),
         "tree_unchanged_during_run": environment["source"]["tree_unchanged"],
         "environment_artifact": str((RAW / "environment.json").relative_to(ROOT)),
         "summary_artifact": str((SUMMARY / "final_summary.json").relative_to(ROOT)),
@@ -1188,7 +1347,7 @@ def main() -> int:
         "public_publish": False,
     }
     EVIDENCE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    EVIDENCE_PATH.write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+    EVIDENCE_PATH.write_text(json.dumps(public_sanitize(evidence), indent=2), encoding="utf-8")
     report = generate_report(environment, history, runner.steps, checks, comparison, findings, thresholds)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(report, encoding="utf-8")

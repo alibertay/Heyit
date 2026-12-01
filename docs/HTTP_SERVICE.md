@@ -1,6 +1,6 @@
 # HTTP Service
 
-The HTTP service has two explicit modes:
+Product: **Heyit — Smart Quantum Runtime**. The HTTP service has two explicit modes:
 
 1. **Loopback single-user (default).** `qrt serve --listen 127.0.0.1:8080`.
    Optional `QRT_SERVER_TOKEN` adds a bearer check for local defence in depth.
@@ -22,10 +22,11 @@ Any missing piece fails closed. Plaintext remote binding is never available.
 | GET | `/v1/backends` | Registry and optional capabilities |
 | POST | `/v1/analyze` | `{"qasm": "..."} + optional parameters` |
 | POST | `/v1/plan` | Read-only plan with explanation and hashes |
-| POST | `/v1/jobs` | Durable async submission (`202`) |
+| POST | `/v1/split/run` | Synchronous whole-shot split with `split_shots`, pooled verified counts and per-child QEA |\n| POST | `/v1/jobs` | Durable async submission (`202`) |
 | GET | `/v1/jobs` | Tenant-owned jobs (admin sees all) |
 | GET | `/v1/jobs/{id}` | Tenant-isolated job record |
 | GET | `/v1/jobs/{id}/result` | Result or `202` while unavailable |
+| GET | `/v1/jobs/{id}/qea` | Tenant-isolated Quantum Execution Analysis |
 | POST | `/v1/jobs/{id}/cancel` | Cooperative cancellation |
 | GET | `/v1/providers` | Offline provider status |
 | POST | `/v1/providers/plan` | Credential-free provider dry run |
@@ -122,3 +123,4 @@ never appear in stdout/stderr.
 expired tokens, cross-tenant job/result isolation, worker/user role separation,
 nonce replay, stale timestamps, tenant body/shot/rate limits, token rotation,
 untrusted-CA rejection, TLS downgrade refusal and log redaction.
+

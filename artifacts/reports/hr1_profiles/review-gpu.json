@@ -1,0 +1,122 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "review-gpu/gpu": {
+        "commands": 3,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 3,
+    "unique_commands": 3
+  },
+  "commands": [
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/gpu/gpu_probe.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_probe.py",
+      "duration_ms": 2025,
+      "exit_code": 0,
+      "group": "gpu",
+      "log_sha256": "9e56a409905619461eb173cb64d64b3dea84df98d3503158e57bcc55c91ed84d",
+      "origin": "review-gpu/gpu",
+      "started_utc": "2026-11-30T11:48:41Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/gpu/gpu_parity.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_parity.py",
+      "duration_ms": 22822,
+      "exit_code": 0,
+      "group": "gpu",
+      "log_sha256": "2e7bc121a8969350ef5a1398a8ae6471a548bf65325962db54ab4cdbb38a8d0c",
+      "origin": "review-gpu/gpu",
+      "started_utc": "2026-11-30T11:48:43Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/gpu/gpu_benchmark.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_benchmark.py",
+      "duration_ms": 99576,
+      "exit_code": 0,
+      "group": "gpu",
+      "log_sha256": "f4376fe39bbb16cf8bd7843deb12ef17319a54c70df53a2cc6c2ccc0d1dd4326",
+      "origin": "review-gpu/gpu",
+      "started_utc": "2026-11-30T11:49:05Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 3,
+    "fail": 0,
+    "pass": 3,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261130T114839Z-hr1-verify-review-gpu-8c0c2347",
+  "inherited_sr_contract_present": false,
+  "ledger": "hr1",
+  "ledger_problems": [],
+  "live_exempt": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "review-gpu",
+  "run_id": "20261130T114839Z-hr1-verify-review-gpu-8c0c2347",
+  "schema": "qrt-hr1-profile/1",
+  "source": {
+    "fingerprint": "f64648759b842644b95af79615a5288e5549ef0f3237c1a655d19b20670160aa",
+    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_dirty": true,
+    "ledger_sha256": "d5ecf5f5c307d7cd7a841aaad44f2aa1516bc92081729f5c432ff641cd6638ca"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 8,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 22
+  },
+  "warnings": [
+    "HR09: no automated checks registered yet",
+    "HR10: no automated checks registered yet",
+    "HR11: no automated checks registered yet",
+    "HR12: no automated checks registered yet",
+    "HR13: no automated checks registered yet",
+    "HR14: no automated checks registered yet",
+    "HR15: no automated checks registered yet",
+    "HR16: no automated checks registered yet",
+    "HR17: no automated checks registered yet",
+    "HR18: no automated checks registered yet",
+    "HR19: no automated checks registered yet",
+    "HR20: no automated checks registered yet",
+    "HR21: no automated checks registered yet",
+    "HR22: no automated checks registered yet",
+    "HR23: no automated checks registered yet",
+    "HR24: no automated checks registered yet",
+    "HR25: no automated checks registered yet",
+    "HR26: no automated checks registered yet",
+    "HR27: no automated checks registered yet",
+    "HR28: no automated checks registered yet",
+    "HR29: no automated checks registered yet",
+    "HR30: no automated checks registered yet",
+    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+  ]
+}

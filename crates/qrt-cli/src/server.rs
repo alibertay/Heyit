@@ -26,7 +26,8 @@ use subtle::ConstantTimeEq;
 use qrt_core::{Circuit, ErrorKind, Limits, Result, RuntimeError};
 use qrt_engine::providers::{self as provider_api, ProviderRunOptions};
 use qrt_engine::request::{
-    BackendSelection, DesiredResult, ExecutionModePolicy, ExecutionPolicy, ExecutionRequest,
+    AllocationPolicy, BackendSelection, DesiredResult, ExecutionModePolicy, ExecutionPolicy,
+    ExecutionRequest, ExecutionScope, ObjectiveWeights, PlanObjective, POLICY_SCHEMA_VERSION,
 };
 use qrt_engine::{JobService, QrtRuntime};
 
@@ -104,6 +105,24 @@ struct SubmitBody {
     allow_approximation: bool,
     #[serde(default)]
     measure_all: bool,
+    #[serde(default)]
+    objective: Option<String>,
+    #[serde(default)]
+    allocation: Option<String>,
+    #[serde(default)]
+    scope: Option<String>,
+    #[serde(default)]
+    cost_weight: Option<f64>,
+    #[serde(default)]
+    time_weight: Option<f64>,
+    #[serde(default)]
+    quality_weight: Option<f64>,
+    #[serde(default)]
+    max_abs_error: Option<f64>,
+    #[serde(default)]
+    min_quality_confidence: Option<f64>,
+    #[serde(default)]
+    split_shots: Vec<u64>,
 }
 
 struct Response {
@@ -242,7 +261,7 @@ pub fn serve(service: JobService, options: ServerOptions) -> Result<CommandOutpu
         } else {
             println!("mode: loopback single-user (explicit bounded alternative)");
         }
-        println!("endpoints: /healthz /v1/version /v1/features /v1/backends /v1/analyze /v1/plan /v1/jobs /v1/providers");
+        println!("endpoints: /healthz /v1/version /v1/features /v1/backends /v1/analyze /v1/plan /v1/split/run /v1/jobs /v1/providers");
     }
     let app = Arc::new(App {
         service: Arc::new(service),
@@ -672,6 +691,17 @@ fn route(
             },
             Err(e) => Response::error(400, &e),
         },
+        ("POST", "/v1/split/run") => match parse_body::<SubmitBody>(body) {
+            Ok(request) => match split_run(
+                app.service.runtime(),
+                &request,
+                authenticated.principal.as_ref(),
+            ) {
+                Ok(value) => Response::ok(value),
+                Err(e) => Response::error(error_status(&e), &e),
+            },
+            Err(e) => Response::error(400, &e),
+        },
         ("POST", "/v1/jobs") => match parse_body::<SubmitBody>(body) {
             Ok(request) => {
                 match submit(app, &request, authenticated.principal.as_ref(), now_unix) {
@@ -686,8 +716,53 @@ fn route(
             Err(e) => Response::error(500, &e),
         },
         _ => {
+            if let Some(rest) = path.strip_prefix("/v1/providers/jobs/") {
+                let segments: Vec<&str> = rest.split('/').filter(|s| !s.is_empty()).collect();
+                if segments.len() != 2 {
+                    return Response::message(404, "unknown endpoint");
+                }
+                let id = segments[0];
+                if qrt_core::JobId::parse(id).is_err() {
+                    return Response::message(400, "invalid job id");
+                }
+                match ensure_owner(app, id, authenticated.principal.as_ref()) {
+                    Ok(true) => {}
+                    Ok(false) => return Response::message(404, "job not found"),
+                    Err(e) => return Response::error(error_status(&e), &e),
+                }
+                return match (method, segments[1]) {
+                    ("POST" | "GET", "reconcile") | ("GET", "poll") => {
+                        match app.service.runtime().reconcile_job(id) {
+                            Ok(report) => Response::ok(json!(report)),
+                            Err(e) => Response::error(http_status(e.kind), &e),
+                        }
+                    }
+                    ("GET", "result") => match app.service.runtime().reconcile_job(id) {
+                        Ok(report) => match app.service.get(id) {
+                            Ok(record) => Response::ok(json!({"reconcile": report, "job": record})),
+                            Err(e) => Response::error(404, &e),
+                        },
+                        Err(e) => Response::error(http_status(e.kind), &e),
+                    },
+                    ("POST", "cancel") => match app.service.runtime().cancel_provider_job(id) {
+                        Ok(report) => Response::ok(json!(report)),
+                        Err(e) => Response::error(http_status(e.kind), &e),
+                    },
+                    ("GET" | "POST", _) => Response::message(404, "unknown endpoint"),
+                    _ => Response::message(405, "method not allowed"),
+                };
+            }
             if method == "GET" {
                 if let Some(id) = path.strip_prefix("/v1/providers/") {
+                    if let Some(provider_id) = id.strip_suffix("/discover") {
+                        if provider_id.is_empty() || provider_id.contains('/') {
+                            return Response::message(404, "unknown endpoint");
+                        }
+                        return match provider_api::discover_provider(provider_id, None, None) {
+                            Ok(snapshot) => Response::ok(json!(snapshot)),
+                            Err(e) => Response::error(http_status(e.kind), &e),
+                        };
+                    }
                     if id.contains('/') || id.is_empty() {
                         return Response::message(404, "unknown endpoint");
                     }
@@ -716,6 +791,17 @@ fn route(
                         Ok(record) => Response::ok(json!(record)),
                         Err(e) => Response::error(404, &e),
                     },
+                    ("GET", 2) if segments[1] == "qea" => {
+                        let tenant = authenticated
+                            .principal
+                            .as_ref()
+                            .map(|principal| principal.tenant.as_str())
+                            .unwrap_or("local");
+                        match app.service.runtime().qea_job(id, tenant) {
+                            Ok(qea) => Response::ok(json!(qea)),
+                            Err(e) => Response::error(http_status(e.kind), &e),
+                        }
+                    }
                     ("GET", 2) if segments[1] == "result" => match app.service.get(id) {
                         Ok(record) => match record.result {
                             Some(outcome) => Response::ok(json!(outcome)),
@@ -869,7 +955,28 @@ fn build_request(body: &SubmitBody, quota: Option<&Quota>) -> Result<(Circuit, E
             }
         }
     }
+    let objective = match body.objective.as_deref() {
+        Some(value) => PlanObjective::parse(value)?,
+        None => PlanObjective::Balanced,
+    };
+    let allocation = match body.allocation.as_deref() {
+        Some(value) => AllocationPolicy::parse(value)?,
+        None => AllocationPolicy::Single,
+    };
+    let scope = match body.scope.as_deref() {
+        Some(value) => ExecutionScope::parse(value)?,
+        None => ExecutionScope::Any,
+    };
+    let custom_weights = match (body.cost_weight, body.time_weight, body.quality_weight) {
+        (None, None, None) => None,
+        (cost, time, quality) => Some(ObjectiveWeights::new(
+            cost.unwrap_or(0.0),
+            time.unwrap_or(0.0),
+            quality.unwrap_or(0.0),
+        )?),
+    };
     let policy = ExecutionPolicy {
+        schema_version: POLICY_SCHEMA_VERSION,
         mode,
         backend_allowlist: Vec::new(),
         max_wall_seconds: body.max_wall_seconds,
@@ -877,8 +984,14 @@ fn build_request(body: &SubmitBody, quota: Option<&Quota>) -> Result<(Circuit, E
         max_shots,
         max_provider_cost_microusd: Some(body.max_provider_cost_microusd.unwrap_or(0)),
         allow_approximation: body.allow_approximation,
-        objective: qrt_engine::request::PlanObjective::MinTime,
+        objective,
+        custom_weights,
+        allocation,
+        scope,
+        max_abs_error: body.max_abs_error,
+        min_quality_confidence: body.min_quality_confidence,
     };
+    policy.validate()?;
     let mut req = ExecutionRequest::new(DesiredResult::Counts { shots });
     req.policy = policy;
     req.seed = body.seed;
@@ -891,13 +1004,63 @@ fn build_request(body: &SubmitBody, quota: Option<&Quota>) -> Result<(Circuit, E
 fn plan(runtime: &QrtRuntime, body: &SubmitBody, principal: Option<&Principal>) -> Result<Value> {
     let quota = quota_for(principal);
     let (circuit, request) = build_request(body, quota.as_ref())?;
+    if !matches!(request.policy.allocation, AllocationPolicy::Single) {
+        if body.split_shots.is_empty() {
+            return Err(RuntimeError::invalid(
+                "split planning requires split_shots with the exact requested total",
+            ));
+        }
+        let plan = runtime.plan_split(&circuit, &request, &body.split_shots)?;
+        return Ok(json!({
+            "split_plan": plan,
+            "plan_hash": plan.hash()?,
+            "parent_id": plan.parent_id,
+            "allocation": plan.identity.target.backend_id,
+            "children": plan.children,
+        }));
+    }
     let prepared = runtime.prepare_job(&circuit, &request)?;
     Ok(json!({
         "plan": prepared.plan,
         "plan_hash": prepared.plan_hash,
         "compiled_hash": prepared.plan.compiled_hash,
-        "explanation": prepared.plan.decision_reason
+        "explanation": prepared.plan.decision_reason,
+        "decision_trace": prepared.plan.decision_trace,
+        "frontier": prepared.plan.frontier,
+        "baseline_backend": prepared.plan.baseline_backend,
+        "baseline_reason": prepared.plan.baseline_reason,
+        "objective": prepared.plan.objective,
+        "allocation": prepared.plan.allocation,
+        "scope": prepared.plan.scope,
+        "manual_selection": prepared.plan.manual_selection
     }))
+}
+
+fn split_run(
+    runtime: &QrtRuntime,
+    body: &SubmitBody,
+    principal: Option<&Principal>,
+) -> Result<Value> {
+    let quota = quota_for(principal);
+    let (circuit, request) = build_request(body, quota.as_ref())?;
+    if matches!(request.policy.allocation, AllocationPolicy::Single) {
+        return Err(RuntimeError::invalid(
+            "split execution requires allocation split or noise_aware_split",
+        ));
+    }
+    if body.split_shots.is_empty() {
+        return Err(RuntimeError::invalid(
+            "split execution requires split_shots with the exact requested total",
+        ));
+    }
+    let execution = runtime.run_split(&circuit, &request, &body.split_shots)?;
+    let tenant = principal
+        .map(|principal| principal.tenant.as_str())
+        .unwrap_or("local");
+    let qea_children = runtime.qea_split(&execution, tenant)?;
+    let mut value = serde_json::to_value(&execution).map_err(RuntimeError::from)?;
+    value["qea_children"] = serde_json::to_value(qea_children).map_err(RuntimeError::from)?;
+    Ok(value)
 }
 
 fn submit(
@@ -920,7 +1083,20 @@ fn submit(
                 .with_detail("quota", "max_queued_jobs"));
         }
     }
-    let (circuit, request) = build_request(body, quota.as_ref())?;
+    let (circuit, mut request) = build_request(body, quota.as_ref())?;
+    if let Some(principal) = principal {
+        if let Some(claimed) = request.backend_options.get("provider_tenant") {
+            if claimed != &principal.tenant {
+                return Err(RuntimeError::security(
+                    "request tenant does not match the authenticated principal",
+                )
+                .with_detail("provider_code", "TENANT_MISMATCH"));
+            }
+        }
+        request
+            .backend_options
+            .insert("provider_tenant".to_string(), principal.tenant.clone());
+    }
     let id = app.service.submit(&circuit, &request)?;
     if let (Some(auth), Some(principal), Some(ownership)) = (&app.auth, principal, &app.ownership) {
         if let Err(error) = ownership.record(&id.to_string(), &principal.tenant, now_unix) {
@@ -1007,6 +1183,15 @@ mod tests {
             backend_options: BTreeMap::new(),
             allow_approximation: false,
             measure_all: false,
+            objective: None,
+            allocation: None,
+            scope: None,
+            cost_weight: None,
+            time_weight: None,
+            quality_weight: None,
+            max_abs_error: None,
+            min_quality_confidence: None,
+            split_shots: Vec::new(),
         };
         assert!(build_request(&body, None).is_err());
     }
@@ -1027,6 +1212,15 @@ mod tests {
             backend_options: BTreeMap::new(),
             allow_approximation: false,
             measure_all: false,
+            objective: None,
+            allocation: None,
+            scope: None,
+            cost_weight: None,
+            time_weight: None,
+            quality_weight: None,
+            max_abs_error: None,
+            min_quality_confidence: None,
+            split_shots: Vec::new(),
         };
         let quota = Quota {
             max_memory_bytes: 2,

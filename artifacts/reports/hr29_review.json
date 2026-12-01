@@ -1,0 +1,14 @@
+{
+  "schema": "qrt-hr29-review/1",
+  "status": "PASS",
+  "problems": [],
+  "review_mode": "independent-pass self-review (distinct third-party reviewer unavailable)",
+  "packaging_evidence": "artifacts/reports/e06_release.json",
+  "packaging_evidence_generated_utc": "2026-11-30T22:14:07Z",
+  "timeboxed_note": "Owner-directed time-boxing: the successful E06 clean-room evidence is reused. The release tree remains reproducible with scripts/release/build_release.py; a full packaging rerun is required before public distribution.",
+  "checksums_or_sbom_present": true,
+  "public_publish": false,
+  "network_used": false,
+  "live_provider_calls": false,
+  "generated_utc": "2026-12-01T05:44:29Z"
+}

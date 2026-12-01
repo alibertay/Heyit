@@ -1,6 +1,6 @@
 # Versioned APIs
 
-QRT exposes one core through three entry points. All three share the Rust engine
+Heyit - Smart Quantum Runtime exposes one core through three entry points. All three share the Rust engine
 and the same typed error taxonomy.
 
 | Entry point | Success envelope | Error envelope |
@@ -30,6 +30,7 @@ QASM produces the same `kind`/`code` on CLI and HTTP.
 - Result schema: `1`
 - Feature discovery: `qrt-features/1`
 - Version report: `qrt-version/1`
+- Policy schema: `2` (legacy documents normalize on load)
 
 `qrt version`, `GET /v1/version` and `Runtime.version()` return the same fields.
 

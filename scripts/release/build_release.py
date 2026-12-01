@@ -49,6 +49,35 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def public_sanitize(value):
+    """Replace owner-specific absolute paths before curated output is written."""
+    replacements = [
+        (str(ROOT), "<repo>"),
+        (str(ROOT).replace("\\", "/"), "<repo>"),
+        (str(Path.home()), "<home>"),
+        (str(Path.home()).replace("\\", "/"), "<home>"),
+        (str(Path(tempfile.gettempdir())), "<temp>"),
+        (str(Path(tempfile.gettempdir())).replace("\\", "/"), "<temp>"),
+    ]
+    if isinstance(value, str):
+        text = value
+        for old, new in replacements:
+            text = text.replace(old, new)
+        text = re.sub(r"[A-Za-z]:\\\\Users\\\\[^\\\\\s\"']+", "<home>", text)
+        text = re.sub(r"[A-Za-z]:\\Users\\[^\\\s\"']+", "<home>", text)
+        text = re.sub(
+            r"(?:AppData[\\/]Local[\\/]Temp[\\/]|/tmp/|\\Temp\\)(?:qrt|tmp)-[^\"'\s]+",
+            "<tmp>",
+            text,
+        )
+        return text
+    if isinstance(value, list):
+        return [public_sanitize(item) for item in value]
+    if isinstance(value, dict):
+        return {public_sanitize(str(key)): public_sanitize(item) for key, item in value.items()}
+    return value
+
+
 def run(argv: list[str], cwd: Path = ROOT, env: dict[str, str] | None = None, timeout: int = 1800, input_text: str | None = None) -> dict:
     started = time.perf_counter()
     completed = subprocess.run(
@@ -266,6 +295,8 @@ def pinned_requirements(names: set[str]) -> str:
 def archive_gpu_extra(target: Path) -> dict:
     entries = {
         "qrt_gpu/gpu_worker.py": ROOT / "python" / "qrt_gpu" / "gpu_worker.py",
+        "qrt_gpu/gpu_engine.py": ROOT / "python" / "qrt_gpu" / "gpu_engine.py",
+        "qrt_gpu/gpu_daemon.py": ROOT / "python" / "qrt_gpu" / "gpu_daemon.py",
         "qrt_advanced/advanced_worker.py": ROOT / "python" / "qrt_advanced" / "advanced_worker.py",
         "qrt_qir/qir_import.py": ROOT / "python" / "qrt_qir" / "qir_import.py",
     }
@@ -838,7 +869,10 @@ def main() -> int:
         "provider": provider_clean_smoke(provider_zip),
         "gpu": gpu_clean_smoke(RELEASE / "qrt_gpu_bridge.zip"),
     }
-    (RELEASE / "RELEASE_NOTES.md").write_text(release_notes(clean, wheel, source, gpu_extra, provider_zip), encoding="utf-8")
+    (RELEASE / "RELEASE_NOTES.md").write_text(
+        public_sanitize(release_notes(clean, wheel, source, gpu_extra, provider_zip)),
+        encoding="utf-8",
+    )
 
     artifacts = []
     for path in sorted(RELEASE.rglob("*")):
@@ -907,7 +941,7 @@ def main() -> int:
             "Windows-MSVC sanitizer/libFuzzer/Miri limitations remain as documented in the E04 audit.",
         ],
     }
-    (RELEASE / "RELEASE_MANIFEST.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (RELEASE / "RELEASE_MANIFEST.json").write_text(json.dumps(public_sanitize(manifest), indent=2), encoding="utf-8")
 
     clean_ok = all(entry.get("ok", False) for entry in clean.values())
     evidence = {
@@ -928,7 +962,7 @@ def main() -> int:
         "commands": manifest["commands"],
         "known_limitations": manifest["known_limitations"],
     }
-    (REPORTS / "e06_release.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+    (REPORTS / "e06_release.json").write_text(json.dumps(public_sanitize(evidence), indent=2), encoding="utf-8")
     print(
         json.dumps(
             {

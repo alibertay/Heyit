@@ -8,6 +8,7 @@ pub mod error;
 pub mod job;
 pub mod placement;
 pub mod protocol;
+pub mod split;
 pub mod store;
 pub mod supervisor;
 pub mod tls;
@@ -27,5 +28,9 @@ pub use placement::{
     PlacementPolicy, RouteRequest,
 };
 pub use protocol::{HealthReport, Message, MetricsReport, Role, PROTOCOL_VERSION};
+pub use split::{
+    child_status, dispatch_split_batch, local_identity, ChildDispatchOutcome, SplitBatch,
+    SplitChild, SplitDispatchOutcome, SplitRevision,
+};
 pub use store::{DurableEvent, NodeRecord, QueueCounts, Store, StoreConfig, StoreCounters};
 pub use tls::{ClientTls, ServerTls, TlsPaths, TrustFile, TrustPolicy};

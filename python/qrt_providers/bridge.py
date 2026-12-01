@@ -168,6 +168,19 @@ def _attempt_id(request: dict[str, Any]) -> str:
     return f"att-{uuid.uuid4().hex[:16]}"
 
 
+def _transport() -> str:
+    """Evidence class of the SDK objects used by this bridge invocation.
+
+    A real live call uses the pinned SDK transport. Offline tests install an
+    explicit interception wrapper and set ``QRT_PROVIDER_TRANSPORT`` so the
+    result can never be mistaken for a hardware measurement.
+    """
+
+    value = os.environ.get("QRT_PROVIDER_TRANSPORT", "live_sdk")
+    allowed = {"live_sdk", "intercepted_offline", "fixture_simulation"}
+    return value if value in allowed else "unknown"
+
+
 def _store(request: dict[str, Any]) -> AttemptStore:
     state_dir = request.get("state_dir")
     if not state_dir:
@@ -278,6 +291,16 @@ def _submit(request: dict[str, Any]) -> dict[str, Any]:
             attempt_id=attempt_id,
             client_token=client_token,
         )
+    store.update(
+        attempt_id,
+        device=str(device.get("name") or device.get("arn") or ""),
+        region=config.get("region"),
+        s3_bucket=config.get("s3_bucket"),
+        s3_prefix=config.get("s3_prefix"),
+        shots=shots,
+        seed=seed,
+        usage=result.get("usage"),
+    )
     result["attempt_id"] = attempt_id
     result["authorization"] = {
         "armed": True,
@@ -287,6 +310,7 @@ def _submit(request: dict[str, Any]) -> dict[str, Any]:
     result["cost_reserved_microusd"] = min(
         int(result.get("cost_reserved_microusd", 0)), budget
     )
+    result["transport"] = _transport()
     return result
 
 
@@ -318,9 +342,11 @@ def _reconcile(request: dict[str, Any]) -> dict[str, Any]:
     fixture_data = adapter.load_device(fixture) if provider == "aws-braket" else None
     options = request.get("provider_options") or {}
     config = {
-        "region": device.get("region") or (fixture_data or {}).get("region"),
-        "s3_bucket": device.get("s3_bucket"),
-        "s3_prefix": device.get("s3_prefix"),
+        "region": device.get("region")
+        or record.get("region")
+        or (fixture_data or {}).get("region"),
+        "s3_bucket": device.get("s3_bucket") or record.get("s3_bucket"),
+        "s3_prefix": device.get("s3_prefix") or record.get("s3_prefix"),
         "channel": options.get("channel"),
         "instance": options.get("instance"),
     }
@@ -355,6 +381,146 @@ def _reconcile(request: dict[str, Any]) -> dict[str, Any]:
         payload.update({"attempt_id": attempt_id})
         if payload.get("terminal"):
             store.update(attempt_id, state=payload["status"].lower(), status=payload["status"])
+    payload["transport"] = _transport()
+    return payload
+
+
+def _task_result(request: dict[str, Any]) -> dict[str, Any]:
+    provider = request["provider"]
+    adapter = _adapter(provider)
+    store = _store(request)
+    attempt_id = _attempt_id(request)
+    record = store.get(attempt_id)
+    if record is None:
+        raise ProtocolError("JOB_LOST", "no durable attempt record exists for this attempt id")
+    external_id = record.get("external_id")
+    if not external_id:
+        raise ProtocolError(
+            "SUBMISSION_UNKNOWN",
+            "the attempt has no provider identifier; results cannot be fetched",
+            details={"attempt_id": attempt_id, "state": str(record.get("state"))},
+        )
+    credential_env = _credential_env(request)
+    if not credential_env:
+        raise ProtocolError(
+            AUTHORIZATION_REQUIRED, "live result retrieval requires a credential env reference"
+        )
+    circuit = request["circuit"]
+    shots = int(request.get("shots") or record.get("shots") or 0)
+    if shots <= 0:
+        raise ProtocolError(INVALID_REQUEST, "result retrieval requires the original shots")
+    kind = "ibm-target" if provider == "ibm-quantum" else "braket-device"
+    fixture = _require_fixture(request, kind)
+    device = request.get("device") or {}
+    options = request.get("provider_options") or {}
+    config = {
+        "region": device.get("region") or record.get("region"),
+        "s3_bucket": device.get("s3_bucket") or record.get("s3_bucket"),
+        "s3_prefix": device.get("s3_prefix") or record.get("s3_prefix"),
+        "channel": options.get("channel"),
+        "instance": options.get("instance"),
+    }
+    seed = int(request.get("seed") or record.get("seed") or 0)
+    if provider == "ibm-quantum":
+        boundary = adapter.IbmRuntimeBoundary()
+        service = boundary.create_service(credential_env, None, None, config["region"])
+        payload = adapter.fetch_result(
+            fixture, boundary, service, external_id, circuit, shots, seed
+        )
+    else:
+        if not config["s3_bucket"] or not config["s3_prefix"]:
+            raise ProtocolError(
+                AUTHORIZATION_REQUIRED,
+                "result retrieval requires the approved S3 bucket and prefix",
+            )
+        boundary = adapter.BraketBoundary()
+        session = boundary.create_session(credential_env, config["region"])
+        payload = adapter.result(
+            session,
+            external_id,
+            config["s3_bucket"],
+            config["s3_prefix"],
+            circuit,
+            shots,
+        )
+        payload["usage"] = {"status": "UNKNOWN", "source": "braket_usage_not_available"}
+    payload.update(
+        {
+            "attempt_id": attempt_id,
+            "device": record.get("device"),
+            "region": config.get("region"),
+            "transport": _transport(),
+        }
+    )
+    store.update(
+        attempt_id,
+        state="completed",
+        status=payload.get("status", "COMPLETED"),
+        usage=payload.get("usage"),
+    )
+    return payload
+
+
+def _cancel(request: dict[str, Any]) -> dict[str, Any]:
+    provider = request["provider"]
+    adapter = _adapter(provider)
+    store = _store(request)
+    attempt_id = _attempt_id(request)
+    record = store.get(attempt_id)
+    if record is None:
+        raise ProtocolError("JOB_LOST", "no durable attempt record exists for this attempt id")
+    external_id = record.get("external_id")
+    if not external_id:
+        raise ProtocolError(
+            "SUBMISSION_UNKNOWN",
+            "the attempt has no provider identifier; cancellation is not possible",
+            details={"attempt_id": attempt_id, "state": str(record.get("state"))},
+        )
+    credential_env = _credential_env(request)
+    if not credential_env:
+        raise ProtocolError(
+            AUTHORIZATION_REQUIRED, "live cancellation requires a credential env reference"
+        )
+    kind = "ibm-target" if provider == "ibm-quantum" else "braket-device"
+    _require_fixture(request, kind)
+    device = request.get("device") or {}
+    options = request.get("provider_options") or {}
+    config = {
+        "region": device.get("region") or record.get("region"),
+        "s3_bucket": device.get("s3_bucket") or record.get("s3_bucket"),
+        "s3_prefix": device.get("s3_prefix") or record.get("s3_prefix"),
+        "channel": options.get("channel"),
+        "instance": options.get("instance"),
+    }
+    if provider == "ibm-quantum":
+        boundary = adapter.IbmRuntimeBoundary()
+        service = boundary.create_service(credential_env, None, None, config["region"])
+        payload = adapter.cancel_job(boundary, service, external_id)
+    else:
+        if not config["s3_bucket"] or not config["s3_prefix"]:
+            raise ProtocolError(
+                AUTHORIZATION_REQUIRED,
+                "cancellation requires the approved S3 bucket and prefix",
+            )
+        boundary = adapter.BraketBoundary()
+        session = boundary.create_session(credential_env, config["region"])
+        payload = adapter.cancel(
+            session, external_id, config["s3_bucket"], config["s3_prefix"]
+        )
+    payload.update(
+        {
+            "attempt_id": attempt_id,
+            "device": record.get("device"),
+            "transport": _transport(),
+            "billing_note": "cancellation is not proof that no provider execution or charge occurred",
+        }
+    )
+    store.update(
+        attempt_id,
+        status=str(payload.get("status", "UNKNOWN")),
+        usage=payload.get("usage"),
+        cancel_requested=True,
+    )
     return payload
 
 
@@ -372,6 +538,10 @@ def dispatch(request: dict[str, Any]) -> dict[str, Any]:
         return _submit(request)
     if command == "reconcile":
         return _reconcile(request)
+    if command == "result":
+        return _task_result(request)
+    if command == "cancel":
+        return _cancel(request)
     raise ProtocolError(INVALID_REQUEST, "unsupported bridge command")
 
 

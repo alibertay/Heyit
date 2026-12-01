@@ -1,0 +1,91 @@
+{
+  "schema": "qrt-research/hr24-qea-evidence/1",
+  "generated_utc": "2026-11-30T18:36:37Z",
+  "checks": {
+    "cpu_run": true,
+    "cpu_qea": true,
+    "gpu_qea": true,
+    "intercepted_provider_label_distinct": true,
+    "counterfactual_alternatives_labelled": true,
+    "no_raw_external_id_or_circuit_or_secret": true,
+    "real_intercepted_provider_suite_present": true,
+    "focused_tests_pass": true
+  },
+  "all_checks_pass": true,
+  "tests": [
+    {
+      "command": "cargo test -p qrt-engine qea::tests",
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_tail": "\nrunning 5 tests\ntest qea::tests::model_provenance_refuses_synthetic_stale_and_ood ... ok\ntest qea::tests::unknown_and_partial_are_preserved_not_zeroed ... ok\ntest qea::tests::intercepted_provider_and_counterfactual_labels_are_distinct ... ok\ntest qea::tests::retention_export_replay_and_cross_tenant_are_bounded ... ok\ntest qea::tests::qea_reconciles_with_job_and_budget_ledger ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 208 filtered out; finished in 0.03s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+    }
+  ],
+  "details": {
+    "cpu_run": {
+      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\jobs.sqlite run <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\bell.qasm --shots 64 --seed 7",
+      "exit_code": 0,
+      "status": "pass",
+      "stderr_tail": ""
+    },
+    "cpu_qea_command": {
+      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\jobs.sqlite qea job-3a82b22733c14433 --tenant tenant-a",
+      "exit_code": 0,
+      "status": "pass",
+      "stderr_tail": ""
+    },
+    "cpu_qea": {
+      "job_id": "job-3a82b22733c14433",
+      "evidence": "actual_local",
+      "backend": "local-statevector",
+      "rejected_alternatives": 5,
+      "record_hash": "100c7022ae486200649b1ea98afd9aed9067244d06477291c8d0bb2aaeda6d63",
+      "reconciled": {
+        "actual_matches_ledger": true,
+        "issues": [],
+        "reserved_matches_job": true,
+        "unknown_is_explicit": true
+      },
+      "unknown_usage": false,
+      "contains_circuit_data": false,
+      "contains_secrets": false
+    },
+    "gpu_run": {
+      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\gpu.sqlite run <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\bell.qasm --shots 32 --seed 11 --backend local-gpu-statevector",
+      "exit_code": 0,
+      "status": "pass",
+      "stderr_tail": ""
+    },
+    "gpu_qea": {
+      "job_id": "job-48ba3a151968dd89",
+      "evidence": "actual_local",
+      "backend": "local-gpu-statevector",
+      "record_hash": "edd9b04f230c6d88c5e91a935a84afa69d3f4fdaf070455631c039dab769e8d4"
+    },
+    "provider_runtime_intercepted": {
+      "checks": [
+        "cli-generic-provider-submit-poll-result-cancel",
+        "http-generic-provider-submit-poll-result",
+        "sdk-generic-provider-submit-poll-result",
+        "intercepted-real-sdk-transport",
+        "no-hardware-provenance-for-offline-fixture",
+        "cancel-not-proof-of-no-bill",
+        "router-selects-intercepted-provider-without-manual-backend"
+      ],
+      "network_used": false,
+      "live_calls_made": false
+    }
+  },
+  "qea_contract": {
+    "schema_version": 1,
+    "default_retention": "disabled",
+    "export": "opt_in",
+    "tenant_isolation": "store keyed by tenant; cross-tenant lookups fail",
+    "replay": "content hash + frozen record; no re-execution",
+    "training_gate": "synthetic/replay evidence is refused unless explicitly research-only"
+  },
+  "source_hashes": {
+    "crates/qrt-engine/src/qea.rs": "396ac43b4cf0f0fe5fd3779bcc4af772842b7b5898281f1d9643021f918d4292",
+    "crates/qrt-engine/src/runtime.rs": "6a149f154028b04b33129eda77a0dd56652e7797c660c7516e41545d70d8fbff"
+  }
+}

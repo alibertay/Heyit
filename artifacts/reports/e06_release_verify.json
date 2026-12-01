@@ -1,9 +1,9 @@
 {
   "task": "E06",
   "schema": "qrt-e06-verification/1",
-  "status": "PASS",
-  "generated_utc": "2026-11-30T09:12:10Z",
-  "duration_seconds": 88.656,
+  "status": "FAIL",
+  "generated_utc": "2026-11-30T22:17:03Z",
+  "duration_seconds": 171.679,
   "release_dir": "artifacts\\release",
   "checks": {
     "checksums": {
@@ -13,13 +13,15 @@
       "unlisted_files": []
     },
     "manifest": {
-      "ok": true,
-      "failures": [],
-      "manifest_sha256": "af1ce3a933cc3e5d04110f8fb450499f22c36feed17c64e0d4064f588bd4c8f1",
-      "code_tree_hash": "d45d1d7e22e88fa3a81e14f149b326346f9230a5f1c2ff44e0dbe13ecbcc0a79",
-      "code_tree_files": 201,
-      "full_source_tree_hash": "fe34e2aad636dbcadccac6b351de2b39336015248c18dd3c304ff15030a293a8",
-      "full_source_tree_files": 264,
+      "ok": false,
+      "failures": [
+        "unexpected manifest schema"
+      ],
+      "manifest_sha256": "6399979376dfe0deefa04a37e9753cf94c8b98f9904ffbce626e771b6b3c1108",
+      "code_tree_hash": "d10f637fcf4f92033677489fca93ce7295b5fc4c1ac91ef3a3f380bf3464eb2c",
+      "code_tree_files": 267,
+      "full_source_tree_hash": "bf1f432c71de9188bb34323ff70e44b90883967133a854cbf115f6d2849870e3",
+      "full_source_tree_files": 338,
       "artifact_count": 22,
       "published": false,
       "wheel": "qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl",
@@ -31,8 +33,8 @@
       "pip_check": true,
       "sdk_smoke": true,
       "sdk_document": {
-        "qrt_file": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Temp\\qrt-release-wheel-ybchovyt\\venv\\Lib\\site-packages\\qrt\\__init__.py",
-        "extension_file": "C:\\Users\\Ali Bertay SOLAK\\AppData\\Local\\Temp\\qrt-release-wheel-ybchovyt\\venv\\Lib\\site-packages\\qrt\\_qrt.cp313-win_amd64.pyd",
+        "qrt_file": "<home>\\AppData\\Local\\Temp\\qrt-release-wheel-1iti0_la\\venv\\Lib\\site-packages\\qrt\\__init__.py",
+        "extension_file": "<home>\\AppData\\Local\\Temp\\qrt-release-wheel-1iti0_la\\venv\\Lib\\site-packages\\qrt\\_qrt.cp313-win_amd64.pyd",
         "counts": {
           "00": 60,
           "11": 68
@@ -48,7 +50,7 @@
       "ok": true
     },
     "source_clean_room": {
-      "members": 264,
+      "members": 338,
       "missing_files": [],
       "forbidden_members": [],
       "offline_build": true,
@@ -63,7 +65,7 @@
           "available": true,
           "exit_code": 0,
           "ok": true,
-          "sdk_installed": true,
+          "sdk_installed": false,
           "request_id_match": true,
           "error": null
         },
@@ -82,7 +84,7 @@
       "ok": true
     },
     "gpu_clean_room": {
-      "zip_members": 5,
+      "zip_members": 7,
       "exit_code": 0,
       "ok": true,
       "counts_correlated": true,
@@ -116,11 +118,8 @@
       "gpu_absent_fails_typed": true,
       "gpu_error": {
         "code": "QRT-E-BACKEND-UNAVAILABLE",
-        "details": {
-          "backend": "local-gpu-statevector"
-        },
         "kind": "backend_unavailable",
-        "message": "requested backend 'local-gpu-statevector' is not eligible: backend unavailable: CUDA CuPy environment or GPU worker script is missing"
+        "message": "selected backend 'local-gpu-statevector' has no usable estimate"
       },
       "workspace_path_leaks": [],
       "launchers": [

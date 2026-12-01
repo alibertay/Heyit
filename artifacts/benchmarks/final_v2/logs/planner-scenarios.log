@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "status": "PASS",
+  "scenarios": 1000,
+  "failures": 0,
+  "categories": {
+    "feasible": 700,
+    "exact-oracle": 150,
+    "infeasible": 80,
+    "stale-drift": 40,
+    "fault": 30
+  },
+  "evidence": "artifacts\\reports\\hr27_planner_scenarios.json"
+}

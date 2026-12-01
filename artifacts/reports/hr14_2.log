@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "suite": "providers-runtime-hr12-hr15",
+  "tests_run": 3,
+  "failures": 0,
+  "skipped": [],
+  "skip_count": 0,
+  "duration_seconds": 106.65,
+  "python": "3.13.1",
+  "checks": [
+    "cli-generic-provider-submit-poll-result-cancel",
+    "http-generic-provider-submit-poll-result",
+    "sdk-generic-provider-submit-poll-result",
+    "intercepted-real-sdk-transport",
+    "no-hardware-provenance-for-offline-fixture",
+    "cancel-not-proof-of-no-bill"
+  ],
+  "network_used": false,
+  "live_calls_made": false
+}
+
+test_cli_ibm_submit_poll_result_and_active_cancel (__main__.CliLifecycleTests.test_cli_ibm_submit_poll_result_and_active_cancel) ... C:\Users\Ali Bertay SOLAK\AppData\Local\Programs\Python\Python313\Lib\unittest\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Ali Bertay SOLAK\AppData\Local\Programs\Python\Python313\Lib\unittest\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_http_ibm_submit_poll_result_on_same_runtime (__main__.HttpLifecycleTests.test_http_ibm_submit_poll_result_on_same_runtime) ... ok
+test_sdk_ibm_submit_poll_result_same_runtime (__main__.SdkLifecycleTests.test_sdk_ibm_submit_poll_result_same_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 106.646s
+
+OK

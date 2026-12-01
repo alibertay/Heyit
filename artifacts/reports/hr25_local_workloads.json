@@ -1,0 +1,89 @@
+{
+  "comparison": {
+    "calibration_scenarios": 6,
+    "holdout_scenarios": 6,
+    "notes": [
+      "The learner only ranks the caller-provided eligible arms; it cannot override constraints, authorization, admission or budget.",
+      "The adaptive row is trained on train/calibration scenarios and evaluated once on the holdout; no holdout outcome selects a parameter.",
+      "Labelled expected rewards are replay evidence, not executed provider or QPU observations."
+    ],
+    "protocol_version": "qrt-adaptive-research/1",
+    "schema_version": 1,
+    "strategies": [
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.004728016666666666,
+        "mean_regret": 0.050000000000000044,
+        "mean_reward": 0.5,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "adaptive",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.004728016666666666,
+        "mean_regret": 0.050000000000000044,
+        "mean_reward": 0.5,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "cost_heuristic",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.004728016666666666,
+        "mean_regret": 0.050000000000000044,
+        "mean_reward": 0.5,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "pareto",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0042552150000000006,
+        "mean_regret": 0.0,
+        "mean_reward": 0.5499999999999999,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "split",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0042552150000000006,
+        "mean_regret": 0.0,
+        "mean_reward": 0.5499999999999999,
+        "promotion": "BASELINE_RETAINED",
+        "scenarios": 6,
+        "strategy": "static_best",
+        "target_attainment": 1.0
+      },
+      {
+        "invariant_violations": 0,
+        "mean_cost_microusd": 0.0,
+        "mean_latency_seconds": 0.0042552150000000006,
+        "mean_regret": 0.0,
+        "mean_reward": 0.5499999999999999,
+        "promotion": "INCONCLUSIVE",
+        "scenarios": 6,
+        "strategy": "time_heuristic",
+        "target_attainment": 1.0
+      }
+    ],
+    "train_scenarios": 18
+  },
+  "evidence": "actual_local_measured_jobs",
+  "notes": [
+    "Thirty actual local QRT jobs were executed in-process and their measured wall times were used only as frozen comparison inputs.",
+    "Split rewards in this harness are a declared replay preference, not a measured split advantage.",
+    "Production default remains deterministic BALANCED/SINGLE."
+  ],
+  "schema": "qrt-research/hr25-local-workloads/1"
+}

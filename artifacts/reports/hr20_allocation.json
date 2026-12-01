@@ -1,0 +1,154 @@
+{
+  "checks": {
+    "activation_single": {
+      "allocations": [
+        [
+          "a",
+          1000
+        ]
+      ],
+      "single_backend": true,
+      "total_cost_microusd": 1000
+    },
+    "capacity_granularity": {
+      "all_granular": true,
+      "all_within_capacity": true,
+      "allocations": [
+        [
+          "a",
+          4500
+        ],
+        [
+          "b",
+          4500
+        ]
+      ]
+    },
+    "hundred_thousand": {
+      "allocations": [
+        [
+          "a",
+          71000,
+          73000,
+          0.35500000000000004
+        ],
+        [
+          "b",
+          17000,
+          51000,
+          0.34
+        ],
+        [
+          "c",
+          12000,
+          24500,
+          0.36
+        ]
+      ],
+      "best_single": {
+        "allocations": {
+          "a": 100000
+        },
+        "feasible": true,
+        "label": "best_single",
+        "makespan_seconds": 0.5,
+        "reason": null,
+        "total_cost_microusd": 102000
+      },
+      "makespan_seconds": 0.36,
+      "naive_equal_split": {
+        "allocations": {
+          "a": 33000,
+          "b": 33000,
+          "c": 33000
+        },
+        "feasible": false,
+        "label": "naive_equal_split",
+        "makespan_seconds": null,
+        "reason": "no feasible exact allocation under the declared constraints",
+        "total_cost_microusd": null
+      },
+      "optimality": {
+        "elapsed_micros": 648,
+        "node_limit": 20000,
+        "nodes_explored": 16,
+        "note": "problem space 1030301 exceeds deterministic enumeration limit; bounded greedy/local search used",
+        "status": "heuristic_incumbent"
+      },
+      "total_cost_microusd": 148500
+    },
+    "noise_aware": {
+      "allocations": [
+        [
+          "a",
+          5000
+        ],
+        [
+          "b",
+          5000
+        ]
+      ],
+      "objective_value": 0.00015000000000000001,
+      "sources": [
+        "declared fixture bias/uncertainty; not fidelity"
+      ]
+    },
+    "rounding_infeasible": {
+      "code": "QRT-E-BACKEND-UNAVAILABLE",
+      "details": {
+        "code": "ALL_INFEASIBLE",
+        "reasons": "a: no feasible exact allocation; b: no feasible exact allocation"
+      },
+      "kind": "BackendUnavailable",
+      "message": "no feasible split/single allocation satisfies all hard integer constraints"
+    },
+    "stale_unknown_cost": {
+      "code": "QRT-E-BACKEND-UNAVAILABLE",
+      "details": {
+        "code": "ALL_INFEASIBLE",
+        "reasons": "stale: UNKNOWN_OR_STALE_COST"
+      },
+      "kind": "BackendUnavailable",
+      "message": "no feasible split/single allocation satisfies all hard integer constraints"
+    },
+    "tight_deadline_split": {
+      "allocations": [
+        [
+          "slow-a",
+          5000
+        ],
+        [
+          "slow-b",
+          5000
+        ]
+      ],
+      "best_single_feasible": false,
+      "naive_equal_split_feasible": true,
+      "oracle_makespan": 5.0,
+      "solution_makespan": 5.0
+    }
+  },
+  "generated_utc": "2026-11-30T17:20:16Z",
+  "limitations": [
+    "activation/minimum fees are modeled per provider job; fixture prices are synthetic",
+    "statistical objective uses declared bias/uncertainty only, not hardware fidelity",
+    "100k large case discloses heuristic incumbent, not proven optimality"
+  ],
+  "rust_checks": [
+    {
+      "command": "cargo test -p qrt-engine allocation::tests",
+      "duration_seconds": 0.195,
+      "exit_code": 0,
+      "log_path": "artifacts/runs/hr19_22_evidence/hr20_allocation_tests.log",
+      "log_sha256": "65d0ae697709f242173fb9ebe3b3fb99890e61d25a8a5f664fdfddca52e24e24",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n",
+      "stdout": "\nrunning 8 tests\ntest allocation::tests::all_infeasible_and_single_only_are_typed ... ok\ntest allocation::tests::expensive_activation_makes_a_single_backend_better ... ok\ntest allocation::tests::capacity_granularity_and_deadline_are_hard_constraints ... ok\ntest allocation::tests::unknown_or_stale_cost_is_not_zero ... ok\ntest allocation::tests::tight_deadline_makes_a_split_useful ... ok\ntest allocation::tests::large_feasible_case_has_feasible_incumbent_and_disclosure ... ok\ntest allocation::tests::exhaustive_small_oracle_matches_brute_force ... ok\ntest allocation::tests::statistical_objective_requires_declared_bias_and_weights ... ok\n\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 184 filtered out; finished in 0.02s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n"
+    }
+  ],
+  "schema": "hr19-22-evidence/1",
+  "source": {
+    "repo_relative_root": "."
+  },
+  "status": "PASS",
+  "task": "HR20"
+}

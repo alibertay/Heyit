@@ -1,0 +1,133 @@
+{
+  "last_ledger_validation": {
+    "errors": [],
+    "ok": true,
+    "warnings": [
+      "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+    ]
+  },
+  "last_next": {
+    "acceptance": [
+      "Implement BALANCED/MAX_PERFORMANCE/MIN_COST/MAX_ACCURACY/CUSTOM plus legacy aliases and manual/scope separation in actual request schemas.",
+      "Use deterministic normalization, hard filters before Pareto ranking, stable tie breaks and explicit unknown fallback.",
+      "Test serialization/migration, invalid weights, API equivalence, all policy combinations and a small exhaustive oracle."
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "depends_on": [
+      "HR10",
+      "HR11"
+    ],
+    "evidence": [],
+    "id": "HR16",
+    "implementation_files": [],
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "SR03",
+      "SR04",
+      "SR05",
+      "SR15",
+      "SR16",
+      "SR17",
+      "SR18",
+      "SR19",
+      "SR20"
+    ],
+    "next_action": null,
+    "scope": "router",
+    "source_refs": [
+      "plan/HEYIT_DEVELOPMENT_ROADMAP.md#HR16",
+      "docs/ROADMAP_V2.md"
+    ],
+    "status": "TODO",
+    "title": "Policy schema, migration and deterministic objectives"
+  },
+  "last_report": {
+    "blocked_chains": {},
+    "combined_artifact": "artifacts/reports/hr1_combined_status.json",
+    "combined_distinct_tasks": 91,
+    "counts": {
+      "BLOCKED_ENV": 0,
+      "DONE": 30,
+      "FAILED": 0,
+      "IN_PROGRESS": 0,
+      "TODO": 0
+    },
+    "dag_fingerprint": "6e960b76414a5ad1e08860da3940e86c49881f98eb35c63537444cfda9d55b69",
+    "double_counted": false,
+    "errors": [],
+    "ledger": "hr1",
+    "ok": true,
+    "status_artifact": "artifacts/reports/hr1_status.json",
+    "task_count": 30,
+    "warnings": [
+      "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+    ]
+  },
+  "last_seal_foundation": {
+    "source": {
+      "fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
+      "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+      "git_dirty": true,
+      "ledger_sha256": "04e8120c62170a6170bf0667cad070b036a7e0f31e2566b452ec49032b50736b"
+    },
+    "tasks": [
+      "HR01",
+      "HR02",
+      "HR03"
+    ],
+    "warnings": [
+      "HR04: no automated checks registered yet",
+      "HR05: no automated checks registered yet",
+      "HR06: no automated checks registered yet",
+      "HR07: no automated checks registered yet",
+      "HR08: no automated checks registered yet",
+      "HR09: no automated checks registered yet",
+      "HR10: no automated checks registered yet",
+      "HR11: no automated checks registered yet",
+      "HR12: no automated checks registered yet",
+      "HR13: no automated checks registered yet",
+      "HR14: no automated checks registered yet",
+      "HR15: no automated checks registered yet",
+      "HR16: no automated checks registered yet",
+      "HR17: no automated checks registered yet",
+      "HR18: no automated checks registered yet",
+      "HR19: no automated checks registered yet",
+      "HR20: no automated checks registered yet",
+      "HR21: no automated checks registered yet",
+      "HR22: no automated checks registered yet",
+      "HR23: no automated checks registered yet",
+      "HR24: no automated checks registered yet",
+      "HR25: no automated checks registered yet",
+      "HR26: no automated checks registered yet",
+      "HR27: no automated checks registered yet",
+      "HR28: no automated checks registered yet",
+      "HR29: no automated checks registered yet",
+      "HR30: no automated checks registered yet",
+      "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+    ]
+  },
+  "last_task": {
+    "id": "HR30",
+    "overall": "PASS",
+    "run_id": "20261201T054513Z-hr1-task-HR30-e77b7dcd"
+  },
+  "last_verify": {
+    "counts": {
+      "blocked": 0,
+      "deduplicated": 0,
+      "executed": 6,
+      "fail": 0,
+      "pass": 6,
+      "timeout": 0
+    },
+    "ok": true,
+    "overall": "PASS",
+    "profile": "review-quick",
+    "run_id": "20261130T165811Z-hr1-verify-review-quick-96d7ef74"
+  },
+  "updated_utc": "2026-12-01T05:50:18Z",
+  "warnings": [
+    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "schema": "qrt-hr05-persistent-gpu/1",
+  "generated_utc": "2026-11-30T15:34:30Z",
+  "status": "PASS",
+  "checks": {
+    "protocol_suite": true,
+    "real_sequential_same_pid_context": true,
+    "real_no_state_leakage": true,
+    "real_cpu_parity": true,
+    "real_concurrent_requests": true,
+    "real_cancellation_reclaims_worker": true,
+    "real_child_exit_restart": true,
+    "real_idle_timeout_restart": true,
+    "real_clean_shutdown": true,
+    "duplicate_response_rejected": true,
+    "malformed_response_rejected": true,
+    "wrong_response_id_rejected": true,
+    "child_exit_then_restart": true
+  },
+  "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+  "sequential": {
+    "contexts": [
+      "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
+      "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
+      "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500"
+    ],
+    "cpu_parity_l2": 4.881094822543631e-15,
+    "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+    "different_circuit_l2": 0.7201859945572144,
+    "pass": true,
+    "pids": [
+      28548,
+      28548,
+      28548
+    ],
+    "same_circuit_repeat_l2": 0.0,
+    "scenario": "sequential"
+  },
+  "concurrent": {
+    "contexts": [
+      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
+      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
+      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
+      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500"
+    ],
+    "errors": [],
+    "pass": true,
+    "pids": [
+      24692,
+      24692,
+      24692,
+      24692
+    ],
+    "scenario": "concurrent",
+    "shot_totals": [
+      128,
+      128,
+      128,
+      128
+    ]
+  },
+  "real_runs": {
+    "sequential": {
+      "exit_code": 0,
+      "duration_seconds": 1.1312593999900855,
+      "document": {
+        "duration_seconds": 1.1148516,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": null
+        },
+        "ok": true,
+        "result": {
+          "contexts": [
+            "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
+            "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
+            "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500"
+          ],
+          "cpu_parity_l2": 4.881094822543631e-15,
+          "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+          "different_circuit_l2": 0.7201859945572144,
+          "pass": true,
+          "pids": [
+            28548,
+            28548,
+            28548
+          ],
+          "same_circuit_repeat_l2": 0.0,
+          "scenario": "sequential"
+        },
+        "scenario": "sequential",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "concurrent": {
+      "exit_code": 0,
+      "duration_seconds": 1.2503852000227198,
+      "document": {
+        "duration_seconds": 1.2386776,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": null
+        },
+        "ok": true,
+        "result": {
+          "contexts": [
+            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
+            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
+            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
+            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500"
+          ],
+          "errors": [],
+          "pass": true,
+          "pids": [
+            24692,
+            24692,
+            24692,
+            24692
+          ],
+          "scenario": "concurrent",
+          "shot_totals": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "scenario": "concurrent",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "cancellation": {
+      "exit_code": 0,
+      "duration_seconds": 3.7013070000102744,
+      "document": {
+        "duration_seconds": 3.690165,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": null
+        },
+        "ok": true,
+        "result": {
+          "cancel_error_kind": "Cancelled",
+          "follow_up_error": null,
+          "follow_up_ok": true,
+          "note": "CUDA kernels are not preempted; the parent kills and restarts the worker.",
+          "pass": true,
+          "scenario": "cancellation"
+        },
+        "scenario": "cancellation",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "kill_restart": {
+      "exit_code": 0,
+      "duration_seconds": 2.220346799993422,
+      "document": {
+        "duration_seconds": 2.2055712,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": null
+        },
+        "ok": true,
+        "result": {
+          "killed": true,
+          "pass": true,
+          "pid_after_failure": null,
+          "pid_after_restart": 25876,
+          "pid_before": 32040,
+          "scenario": "kill_restart",
+          "second_error_kind": "BackendUnavailable",
+          "second_ok": false,
+          "third_error": null,
+          "third_ok": true
+        },
+        "scenario": "kill_restart",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "idle_restart": {
+      "exit_code": 0,
+      "duration_seconds": 4.369901900005061,
+      "document": {
+        "duration_seconds": 4.3583859,
+        "environment": {
+          "idle_seconds": "1",
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": null
+        },
+        "ok": true,
+        "result": {
+          "pass": true,
+          "pid_after": 26880,
+          "pid_before": 13604,
+          "scenario": "idle_restart"
+        },
+        "scenario": "idle_restart",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "shutdown": {
+      "exit_code": 0,
+      "duration_seconds": 1.3446820999961346,
+      "document": {
+        "duration_seconds": 1.3326075,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": null
+        },
+        "ok": true,
+        "result": {
+          "pass": true,
+          "pid": 26400,
+          "pid_alive_after_shutdown": false,
+          "scenario": "shutdown",
+          "worker_pid_after_shutdown": null
+        },
+        "scenario": "shutdown",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    }
+  },
+  "fault_injection": {
+    "duplicate_response": {
+      "exit_code": 0,
+      "document": {
+        "duration_seconds": 0.0840314,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": "<repo>\\tests\\gpu\\fake_gpu_daemon.py"
+        },
+        "ok": true,
+        "result": {
+          "first": {
+            "counts_total": 32,
+            "ok": true,
+            "pid": 14724
+          },
+          "pass": true,
+          "scenario": "two_runs",
+          "second": {
+            "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU IPC protocol violation: expected response id \"12808:3\", got Some(\"12808:2\") (duplicate or stale frame)",
+            "kind": "BackendUnavailable",
+            "ok": false
+          }
+        },
+        "scenario": "two_runs",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "malformed_response": {
+      "exit_code": 1,
+      "document": {
+        "duration_seconds": 0.0890514,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": "<repo>\\tests\\gpu\\fake_gpu_daemon.py"
+        },
+        "ok": false,
+        "result": {
+          "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU worker stream closed: malformed JSON frame: key must be a string at line 1 column 2",
+          "error_kind": "BackendUnavailable",
+          "pass": false,
+          "scenario": "single_run"
+        },
+        "scenario": "single_run",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "wrong_response_id": {
+      "exit_code": 1,
+      "document": {
+        "duration_seconds": 0.0843939,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": "<repo>\\tests\\gpu\\fake_gpu_daemon.py"
+        },
+        "ok": false,
+        "result": {
+          "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU IPC protocol violation: expected response id \"8468:2\", got Some(\"bogus-id\") (duplicate or stale frame)",
+          "error_kind": "BackendUnavailable",
+          "pass": false,
+          "scenario": "single_run"
+        },
+        "scenario": "single_run",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    },
+    "child_exit_restart": {
+      "exit_code": 0,
+      "document": {
+        "duration_seconds": 0.1608685,
+        "environment": {
+          "idle_seconds": null,
+          "max_queue": null,
+          "oneshot": null,
+          "request_timeout_ms": null,
+          "worker": "<repo>\\tests\\gpu\\fake_gpu_daemon.py"
+        },
+        "ok": true,
+        "result": {
+          "first": {
+            "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU worker stream closed: worker closed stdout",
+            "kind": "BackendUnavailable",
+            "ok": false
+          },
+          "pass": true,
+          "scenario": "two_runs",
+          "second": {
+            "counts_total": 32,
+            "ok": true,
+            "pid": 23532
+          }
+        },
+        "scenario": "two_runs",
+        "schema": "qrt-hr05-worker-probe/1"
+      }
+    }
+  },
+  "protocol": {
+    "exit_code": 0,
+    "document": {
+      "schema": "qrt-hr05-protocol/1",
+      "ok": true,
+      "checks": [
+        {
+          "id": "readiness-info",
+          "ok": true,
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "pid": 31068,
+          "context_id": "31068:NVIDIA GeForce RTX 4060 Laptop GPU:1796052852174229700",
+          "cupy_version": "14.2.0"
+        },
+        {
+          "id": "sequential-different-circuits",
+          "ok": true,
+          "same_pid": true,
+          "same_context": true,
+          "first_total": 256,
+          "repeat_equal": true,
+          "different_circuit_differs": true
+        },
+        {
+          "id": "duplicate-request-id",
+          "ok": true,
+          "second_error": {
+            "kind": "duplicate_request_id",
+            "message": "request id 'duplicate-id-fixed' was already used"
+          }
+        },
+        {
+          "id": "malformed-frame-recovers",
+          "ok": true,
+          "error": {
+            "kind": "invalid_input",
+            "message": "invalid JSON frame: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+          }
+        },
+        {
+          "id": "deadline-refusal",
+          "ok": true,
+          "error": {
+            "kind": "timeout",
+            "message": "request deadline expired before dispatch"
+          }
+        },
+        {
+          "id": "oversized-frame-rejected",
+          "ok": true,
+          "response": {
+            "protocol": 1,
+            "id": null,
+            "ok": false,
+            "error": {
+              "kind": "invalid_input",
+              "message": "frame length 67108865 exceeds 67108864 bytes"
+            }
+          },
+          "exit_code": 1
+        },
+        {
+          "id": "truncated-frame-exits",
+          "ok": true,
+          "exit_code": 1
+        },
+        {
+          "id": "idle-timeout-exit",
+          "ok": true,
+          "exit_code": 0
+        },
+        {
+          "id": "deterministic-shutdown",
+          "ok": true,
+          "response": true,
+          "exit_code": 0
+        }
+      ],
+      "failures": []
+    }
+  },
+  "notes": [
+    "Fake daemon injection is used only for malformed/duplicate/wrong-id/exit paths; it never supplies GPU parity or performance evidence.",
+    "Cancellation is cooperative at gate boundaries and parent-side worker reclamation; CUDA kernels are not preempted instantaneously.",
+    "Bounded queue admission is covered by Rust unit tests; the real concurrent scenario uses the default bounded queue."
+  ]
+}
