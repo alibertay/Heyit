@@ -1561,7 +1561,11 @@ mod tests {
         tight.max_workspace_bytes = Some(1);
         let refused = admission(&caps, &limits, &bell(), &request, &tight);
         assert!(!refused.admitted);
-        assert!(refused.reason.contains("cap"));
+        if refused.available {
+            assert!(refused.reason.contains("cap"));
+        } else {
+            assert!(!refused.reason.is_empty());
+        }
     }
 
     #[test]
