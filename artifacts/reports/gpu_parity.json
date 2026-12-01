@@ -8,7 +8,7 @@
     "gpu-cap-rejected"
   ],
   "max_phase_l2": 4.967249742063608e-16,
-  "max_component_error": 2.220513810852149e-16,
+  "max_component_error": 2.220446049250313e-16,
   "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
   "tolerance": {
     "f64_phase_l2": 1e-09,

@@ -1,0 +1,1052 @@
+{
+  "generated_utc": "2026-12-01T09:00:00Z",
+  "known_limitations": [
+    "CUDA-Q parity was skipped because the optional WSL2/Linux CUDA-Q bridge is not configured on this host.",
+    "ADAPTIVE graph mode uses the bounded parity controller; full weighted-Pauli public graph estimation remains a follow-up.",
+    "HYBRID graph mode executes typed stages/checkpoints; tiny VQE/QAOA public graph wiring is not re-certified here.",
+    "Provider paths are intercepted/offline only; no live QPU, paid job or credential value was used.",
+    "HR233-HR240 remain TODO; no final HEYIT_FULL_ROUTER_READY_PROVIDER_OFFLINE claim is made."
+  ],
+  "real_paths_executed": [
+    "intercepted pinned IBM/Braket SDK discovery and provider child lifecycles (no sockets, no credentials, no spend)",
+    "real local Qiskit Aer statevector/noise execution under AUTO opt-in",
+    "real local RTX 4060 GPU worker execution and CPU/GPU overlapping graph intervals",
+    "real local TLS worker topology tests under qrt-distributed (separate OS processes)",
+    "local CPU statevector, stabilizer and QASM execution for all seven graph modes",
+    "bounded science oracle: 2000 unitary + 1000 Clifford + 200 reset/dynamic cases + 10 GPU parity cases"
+  ],
+  "schema": "qrt-hr2-completion/1",
+  "source_tree": "working tree on baseline da7d6cdc074d40e74d21b1a3ffc43c563472fdca (uncommitted)",
+  "sr_counts": {
+    "DONE": 40,
+    "TODO": 18
+  },
+  "task_counts": {
+    "DONE": 32,
+    "TODO": 8
+  },
+  "tasks": [
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_discovery"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_discovery",
+          "evidence_file": "artifacts\\runs\\20261201T091845Z-hr2-task-HR205-3a7e3ffb\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "ad7078a3aece9103f3718a49421d3b19f2277f4d8cd0b015fc225cba76f6c113",
+          "run_id": "20261201T091845Z-hr2-task-HR205-3a7e3ffb",
+          "status": "pass"
+        }
+      ],
+      "id": "HR205",
+      "implementation_files": [
+        "crates/qrt-engine/src/device_registry.rs",
+        "crates/qrt-engine/src/backend.rs",
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/tests/hr2_discovery.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR07"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_discovery",
+          "intercepted_sdk_discovery"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_discovery intercepted_sdk_discovery",
+          "evidence_file": "artifacts\\runs\\20261201T091910Z-hr2-task-HR206-4fbd96a0\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "ecb48c21971fc0a5671e9aed46cc81727f89669766a07036247546e21db84ecd",
+          "run_id": "20261201T091910Z-hr2-task-HR206-4fbd96a0",
+          "status": "pass"
+        }
+      ],
+      "id": "HR206",
+      "implementation_files": [
+        "crates/qrt-engine/src/providers.rs",
+        "python/qrt_providers/ibm_adapter.py",
+        "python/qrt_providers/bridge.py",
+        "python/qrt_providers/protocol.py",
+        "tests/providers/intercept_bridge.py",
+        "crates/qrt-engine/tests/hr2_discovery.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR06"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_discovery",
+          "intercepted_sdk_discovery"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_discovery intercepted_sdk_discovery",
+          "evidence_file": "artifacts\\runs\\20261201T091929Z-hr2-task-HR207-4df77623\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "93c3ba62e8429fe9875fc14ff7f8eb888a1155abfd08ee21db92bb08f5b47368",
+          "run_id": "20261201T091929Z-hr2-task-HR207-4df77623",
+          "status": "pass"
+        }
+      ],
+      "id": "HR207",
+      "implementation_files": [
+        "crates/qrt-engine/src/providers.rs",
+        "python/qrt_providers/braket_adapter.py",
+        "python/qrt_providers/bridge.py",
+        "python/qrt_providers/protocol.py",
+        "tests/providers/intercept_bridge.py",
+        "crates/qrt-engine/tests/hr2_discovery.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR06"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_discovery",
+          "intercepted_sdk_discovery"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_discovery intercepted_sdk_discovery",
+          "evidence_file": "artifacts\\runs\\20261201T091950Z-hr2-task-HR208-45b0822e\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "e2e551c0e823ce2a6947ac0b6210364bf4102c796c1ea88b439c313c859a6fbc",
+          "run_id": "20261201T091950Z-hr2-task-HR208-45b0822e",
+          "status": "pass"
+        }
+      ],
+      "id": "HR208",
+      "implementation_files": [
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/src/providers.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_discovery.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR06"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_auto_engines"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_auto_engines",
+          "evidence_file": "artifacts\\runs\\20261201T092014Z-hr2-task-HR209-c1d37641\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "a79dc2fa692f94cac53f35df638cad92742da02cc5d2acf4e7dc267cccbd75bd",
+          "run_id": "20261201T092014Z-hr2-task-HR209-c1d37641",
+          "status": "pass"
+        }
+      ],
+      "id": "HR209",
+      "implementation_files": [
+        "crates/qrt-engine/src/request.rs",
+        "crates/qrt-engine/src/advanced.rs",
+        "crates/qrt-engine/src/gpu.rs",
+        "crates/qrt-cli/src/main.rs",
+        "crates/qrt-cli/src/server.rs",
+        "crates/qrt-python/src/python.rs",
+        "crates/qrt-engine/tests/hr2_auto_engines.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR13",
+        "SR14"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_compile"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_compile",
+          "evidence_file": "artifacts\\runs\\20261201T092018Z-hr2-task-HR210-d79466a1\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "2e230499d75d1686a52545070f86aa968a4e3eb8e76392afca9f9e8e84158d08",
+          "run_id": "20261201T092018Z-hr2-task-HR210-d79466a1",
+          "status": "pass"
+        }
+      ],
+      "id": "HR210",
+      "implementation_files": [
+        "crates/qrt-engine/src/compiler.rs",
+        "crates/qrt-engine/src/planner.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_compile.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR08"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_quality"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_quality",
+          "evidence_file": "artifacts\\runs\\20261201T092021Z-hr2-task-HR211-2cf2b648\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "58ee0bd2f8dde876083f76880a1faf607a36e89e07e83ce7660cc03209166b05",
+          "run_id": "20261201T092021Z-hr2-task-HR211-2cf2b648",
+          "status": "pass"
+        }
+      ],
+      "id": "HR211",
+      "implementation_files": [
+        "crates/qrt-engine/src/quality.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_quality.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR11"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_calibration"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_calibration",
+          "evidence_file": "artifacts\\runs\\20261201T092023Z-hr2-task-HR212-637e7faa\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "e38a7a0654ed160da864cd177457238d7fbb161998387efb7b5161befc84eea0",
+          "run_id": "20261201T092023Z-hr2-task-HR212-637e7faa",
+          "status": "pass"
+        }
+      ],
+      "id": "HR212",
+      "implementation_files": [
+        "crates/qrt-engine/src/adaptive_cost.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_calibration.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR09",
+        "SR10",
+        "SR12"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_planner",
+          "stale_and_ineligible"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_planner stale_and_ineligible",
+          "evidence_file": "artifacts\\runs\\20261201T092026Z-hr2-task-HR213-84f2520d\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "c304ea8473af15e07f1295212d344d52e62fd1f594149e9fcd07c6ebe1bf3e50",
+          "run_id": "20261201T092026Z-hr2-task-HR213-84f2520d",
+          "status": "pass"
+        }
+      ],
+      "id": "HR213",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/request.rs",
+        "crates/qrt-engine/tests/hr2_planner.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR15",
+        "SR16",
+        "SR17",
+        "SR21"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_planner",
+          "hundred_thousand"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_planner hundred_thousand",
+          "evidence_file": "artifacts\\runs\\20261201T092028Z-hr2-task-HR214-ead333bb\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "fca6a568de37cc48a9a9978c1148d3cc9fe1ea250c69d743f92989d45c7b9ac8",
+          "run_id": "20261201T092028Z-hr2-task-HR214-ead333bb",
+          "status": "pass"
+        }
+      ],
+      "id": "HR214",
+      "implementation_files": [
+        "crates/qrt-engine/src/allocation.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_planner.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR23",
+        "SR30"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_planner",
+          "hundred_thousand"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_planner hundred_thousand",
+          "evidence_file": "artifacts\\runs\\20261201T092030Z-hr2-task-HR215-35c74bf3\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "a25148b01a49a288e954c6f1a45dbda4f2ec0b2196d3caf7c0148cb1124b48d2",
+          "run_id": "20261201T092030Z-hr2-task-HR215-35c74bf3",
+          "status": "pass"
+        }
+      ],
+      "id": "HR215",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_planner.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR22"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "noise_aware_split"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability",
+          "evidence_file": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "a2731d04a8874ccfaadc8754a30a1890b8ac0c322aebf083a79705aefb73e327",
+          "run_id": "20261201T092032Z-hr2-task-HR216-12ee52e1",
+          "status": "pass"
+        },
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph noise_aware_split",
+          "evidence_file": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "b8ce6613c3ab27f78096a7f997f3075651476fdbb149caf196dbaae2e8ca797b",
+          "run_id": "20261201T092032Z-hr2-task-HR216-12ee52e1",
+          "status": "pass"
+        }
+      ],
+      "id": "HR216",
+      "implementation_files": [
+        "crates/qrt-engine/src/aggregation.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR24",
+        "SR25"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_planner",
+          "manual_single_target"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "graph_contract_roundtrip"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_planner manual_single_target",
+          "evidence_file": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "f961c003c0d4b3ab0d59a8b48385dd7baedad94f946dcbf31aa9154575281c37",
+          "run_id": "20261201T092054Z-hr2-task-HR217-6f2ce5c9",
+          "status": "pass"
+        },
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph graph_contract_roundtrip",
+          "evidence_file": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "6d4cd186ee83f275324059eb9c82d71684ba717877ec48e58023a9301c234a69",
+          "run_id": "20261201T092054Z-hr2-task-HR217-6f2ce5c9",
+          "status": "pass"
+        }
+      ],
+      "id": "HR217",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/planner.rs",
+        "crates/qrt-engine/tests/hr2_planner.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR05",
+        "SR18",
+        "SR19"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_durable",
+          "submit_persists"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_durable submit_persists",
+          "evidence_file": "artifacts\\runs\\20261201T092100Z-hr2-task-HR218-c9195970\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "fd8b8993c2cb1f0bf56de67bbcbe823d0a6f1686cfa26c580da21632a1189def",
+          "run_id": "20261201T092100Z-hr2-task-HR218-c9195970",
+          "status": "pass"
+        }
+      ],
+      "id": "HR218",
+      "implementation_files": [
+        "crates/qrt-engine/src/store.rs",
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_durable.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR31"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_durable",
+          "atomic_aggregate"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_durable atomic_aggregate",
+          "evidence_file": "artifacts\\runs\\20261201T092101Z-hr2-task-HR219-32d220cc\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "606563ad35783fc88880b8effcd8560b79568c99360a4097067a9427ac754212",
+          "run_id": "20261201T092101Z-hr2-task-HR219-32d220cc",
+          "status": "pass"
+        }
+      ],
+      "id": "HR219",
+      "implementation_files": [
+        "crates/qrt-engine/src/store.rs",
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/tests/hr2_durable.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR32"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_parallel"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_parallel",
+          "evidence_file": "artifacts\\runs\\20261201T092102Z-hr2-task-HR220-9f1d9fd0\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "a1b87401c67696a4065953da94e177e347d9968a7dd62e60fa53d747dcb7e4fc",
+          "run_id": "20261201T092102Z-hr2-task-HR220-9f1d9fd0",
+          "status": "pass"
+        }
+      ],
+      "id": "HR220",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_parallel.rs",
+        "crates/qrt-distributed/tests/topology.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR33"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_provider_children"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_provider_children",
+          "evidence_file": "artifacts\\runs\\20261201T092105Z-hr2-task-HR221-cd6db6df\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "1e567e2de59586c2ee3b2eebada454bd4929958ad9bc6acd9c0c359000f509ed",
+          "run_id": "20261201T092105Z-hr2-task-HR221-cd6db6df",
+          "status": "pass"
+        }
+      ],
+      "id": "HR221",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/src/providers.rs",
+        "crates/qrt-engine/tests/hr2_provider_children.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR35"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "noise_aware_split"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias",
+          "evidence_file": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "6178cca59cebb4c90488b139213e3fdb6cfe7bb6d735f6d8c6cff0d1cf5b7c96",
+          "run_id": "20261201T092247Z-hr2-task-HR222-2c8d5831",
+          "status": "pass"
+        },
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph noise_aware_split",
+          "evidence_file": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "cb53c4b563f3b0651c9dd64e008b1a0e2ee5d7a287a6161e464647e6772df470",
+          "run_id": "20261201T092247Z-hr2-task-HR222-2c8d5831",
+          "status": "pass"
+        }
+      ],
+      "id": "HR222",
+      "implementation_files": [
+        "crates/qrt-engine/src/aggregation.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs",
+        "crates/qrt-engine/tests/hr2_provider_children.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR26"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_durable",
+          "queued_and_partially"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_durable queued_and_partially",
+          "evidence_file": "artifacts\\runs\\20261201T092249Z-hr2-task-HR223-5c0eed17\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "def962bcbd354cd849b55ea876dfe0c7f94762132ec7b8fc436320dfc3a0744a",
+          "run_id": "20261201T092249Z-hr2-task-HR223-5c0eed17",
+          "status": "pass"
+        }
+      ],
+      "id": "HR223",
+      "implementation_files": [
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/src/store.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_durable.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR19",
+        "SR34",
+        "SR36"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_durable",
+          "submit_persists"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_durable submit_persists",
+          "evidence_file": "artifacts\\runs\\20261201T092251Z-hr2-task-HR224-9ce7299d\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "fd8b8993c2cb1f0bf56de67bbcbe823d0a6f1686cfa26c580da21632a1189def",
+          "run_id": "20261201T092251Z-hr2-task-HR224-9ce7299d",
+          "status": "pass"
+        }
+      ],
+      "id": "HR224",
+      "implementation_files": [
+        "crates/qrt-engine/src/qea.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_durable.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR41",
+        "SR42"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "python",
+          "tests/hr2/test_public_surfaces.py",
+          "--surface",
+          "all"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
+          "evidence_file": "artifacts\\runs\\20261201T092252Z-hr2-task-HR225-1e925450\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
+          "run_id": "20261201T092252Z-hr2-task-HR225-1e925450",
+          "status": "pass"
+        }
+      ],
+      "id": "HR225",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-cli/src/main.rs",
+        "tests/hr2/test_public_surfaces.py",
+        "crates/qrt-engine/tests/hr2_graph.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR17",
+        "SR21",
+        "SR28"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          ".venv-tools/Scripts/python.exe",
+          "tests/hr2/hr2_science_oracle.py"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": ".venv-tools/Scripts/python.exe tests/hr2/hr2_science_oracle.py",
+          "evidence_file": "artifacts\\runs\\20261201T092324Z-hr2-task-HR226-57ac5be6\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "ec7674d6bba10320736140bf13fb70a22be25e5630de3d376e16ec8dba2aad4e",
+          "run_id": "20261201T092324Z-hr2-task-HR226-57ac5be6",
+          "status": "pass"
+        }
+      ],
+      "id": "HR226",
+      "implementation_files": [
+        "crates/qrt-engine/src/aggregation.rs",
+        "crates/qrt-engine/src/execution_graph.rs",
+        "tests/hr2/hr2_science_oracle.py",
+        "crates/qrt-engine/tests/hr2_graph.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR28"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_provider_children",
+          "ibm_and_braket"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "redundant_validation"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_provider_children ibm_and_braket",
+          "evidence_file": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "be8deb45e77863100fffe24e67d554a8390bf24abc827e7b07af9b25a3c7cf51",
+          "run_id": "20261201T092337Z-hr2-task-HR227-4d6a92f6",
+          "status": "pass"
+        },
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph redundant_validation",
+          "evidence_file": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "aedc9e758b20a14ab5c1d59aa988b12cabdb1b60b1bb10883317adc0bd3abb7a",
+          "run_id": "20261201T092337Z-hr2-task-HR227-4d6a92f6",
+          "status": "pass"
+        }
+      ],
+      "id": "HR227",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs",
+        "crates/qrt-engine/tests/hr2_provider_children.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR27"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "adaptive_executes"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph adaptive_executes",
+          "evidence_file": "artifacts\\runs\\20261201T092410Z-hr2-task-HR228-4e73fdfd\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "f8f2f3552f0bfa228366f028237fc552481a383d2e47b30e61f48efa44766abd",
+          "run_id": "20261201T092410Z-hr2-task-HR228-4e73fdfd",
+          "status": "pass"
+        }
+      ],
+      "id": "HR228",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/request.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR38",
+        "SR39",
+        "SR40"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "hybrid_checkpoint"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph hybrid_checkpoint",
+          "evidence_file": "artifacts\\runs\\20261201T092411Z-hr2-task-HR229-aad29f0e\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "49d57699679d71612e750faeac47ee564de905350dec46413a34c1a9e89b49df",
+          "run_id": "20261201T092411Z-hr2-task-HR229-aad29f0e",
+          "status": "pass"
+        }
+      ],
+      "id": "HR229",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/request.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR29"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_graph",
+          "failover_uses_real_alternate"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_provider_children",
+          "provider_primary_failure"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "cargo test -p qrt-engine --test hr2_graph failover_uses_real_alternate",
+          "evidence_file": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "bdfcc63898d6da3c1f8f5d1f6ee23a05320eb5aec52c7cee57a45fd7d2e97503",
+          "run_id": "20261201T092413Z-hr2-task-HR230-a13d9f87",
+          "status": "pass"
+        },
+        {
+          "command": "cargo test -p qrt-engine --test hr2_provider_children provider_primary_failure",
+          "evidence_file": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "c774478366cd47bc27d3977736cad087b6d9440695a0876fbc75742cecf05aff",
+          "run_id": "20261201T092413Z-hr2-task-HR230-a13d9f87",
+          "status": "pass"
+        }
+      ],
+      "id": "HR230",
+      "implementation_files": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs",
+        "crates/qrt-engine/tests/hr2_provider_children.rs"
+      ],
+      "mapped_legacy_ids": [
+        "SR34"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          "python",
+          "tests/hr2/test_public_surfaces.py",
+          "--surface",
+          "all"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
+          "evidence_file": "artifacts\\runs\\20261201T092454Z-hr2-task-HR231-b7296a58\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
+          "run_id": "20261201T092454Z-hr2-task-HR231-b7296a58",
+          "status": "pass"
+        }
+      ],
+      "id": "HR231",
+      "implementation_files": [
+        "crates/qrt-cli/src/main.rs",
+        "crates/qrt-cli/src/server.rs",
+        "crates/qrt-python/src/python.rs",
+        "tests/hr2/test_public_surfaces.py"
+      ],
+      "mapped_legacy_ids": [
+        "SR20",
+        "SR53"
+      ],
+      "status": "DONE"
+    },
+    {
+      "checks": [
+        [
+          ".venv-tools/Scripts/python.exe",
+          "tests/hr2/hr2_science_oracle.py"
+        ]
+      ],
+      "evidence": [
+        {
+          "command": ".venv-tools/Scripts/python.exe tests/hr2/hr2_science_oracle.py",
+          "evidence_file": "artifacts\\runs\\20261201T092525Z-hr2-task-HR232-e2c2085f\\evidence.json",
+          "exit_code": 0,
+          "log_sha256": "dc6657ea8c76546ab5b79d6d5da5f9db008d4f13b656ee284a1687b669000592",
+          "run_id": "20261201T092525Z-hr2-task-HR232-e2c2085f",
+          "status": "pass"
+        }
+      ],
+      "id": "HR232",
+      "implementation_files": [
+        "tests/hr2/hr2_science_oracle.py",
+        "crates/qrt-sim/src/stabilizer.rs",
+        "crates/qrt-sim/src/statevector.rs",
+        "artifacts/reports/hr2_science_oracle.json"
+      ],
+      "mapped_legacy_ids": [
+        "SR38",
+        "SR46"
+      ],
+      "status": "DONE"
+    }
+  ]
+}

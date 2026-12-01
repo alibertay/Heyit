@@ -35,6 +35,28 @@ RUNS_DIR = ROOT / "artifacts" / "runs"
 REPORTS_DIR = ROOT / "artifacts" / "reports"
 PYTOOLS = ROOT / ".venv-tools" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
+HR2_TASKS_PATH = HARNESS / "tasks_hr2.json"
+HR2_CHECKS_PATH = HARNESS / "hr2_checks.json"
+HR2_CONFIG_PATH = HARNESS / "config_hr2.json"
+HR2_SR_PATH = HARNESS / "sr_crosswalk_hr2.json"
+HR2_STATE_PATH = ROOT / ".harness" / "state_hr2.json"
+HR2_CHECKPOINT_PATH = ROOT / ".harness" / "checkpoint_hr2.json"
+HR2_STATUS_PATH = REPORTS_DIR / "hr2_status.json"
+HR2_PROFILE_DIR = REPORTS_DIR / "hr2_profiles"
+
+HR2_STATUSES = {"TODO", "IN_PROGRESS", "FAILED", "DONE", "BLOCKED_ENV"}
+HR2_SCOPES = {
+    "contract", "discovery", "planner", "execution", "modes", "science",
+    "faults", "release", "docs", "performance",
+}
+HR2_EXPECTED_IDS = [f"HR{index}" for index in range(201, 241)]
+HR2_REQUIRED_FIELDS = (
+    "id", "title", "depends_on", "scope", "source_refs", "mapped_legacy_ids",
+    "implementation_files", "acceptance", "checks", "status", "evidence",
+    "blockers", "attempts",
+)
+SR_EXPECTED_IDS = [f"SR{index:02d}" for index in range(1, 59)]
+
 HR1_TASKS_PATH = HARNESS / "tasks_hr1.json"
 HR1_CHECKS_PATH = HARNESS / "hr1_checks.json"
 HR1_CONFIG_PATH = HARNESS / "config_hr1.json"
@@ -872,6 +894,8 @@ def cmd_doctor(args) -> int:
 
 
 def cmd_validate(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr2":
+        return cmd_validate_hr2(args)
     if getattr(args, "ledger", "v2") == "hr1":
         return cmd_validate_hr1(args)
     tasks = load_tasks()
@@ -890,6 +914,8 @@ def cmd_validate(args) -> int:
 
 
 def cmd_next(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr2":
+        return cmd_next_hr2(args)
     if getattr(args, "ledger", "v2") == "hr1":
         return cmd_next_hr1(args)
     tasks = load_tasks()
@@ -919,6 +945,8 @@ def task_checks(task: dict, checks_map: dict) -> list[list[str]]:
 
 
 def cmd_task(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr2":
+        return cmd_task_hr2(args)
     if getattr(args, "ledger", "v2") == "hr1":
         return cmd_task_hr1(args)
     tasks = load_tasks()
@@ -1348,7 +1376,638 @@ def cmd_block_hr1(args) -> int:
     return 0
 
 
+
+def load_hr2_tasks(path: Path = HR2_TASKS_PATH) -> list[dict]:
+    tasks = load_json(path)
+    if not isinstance(tasks, list):
+        raise ValueError("HR2 ledger must be a JSON array")
+    return tasks
+
+
+def load_hr2_checks() -> dict:
+    if not HR2_CHECKS_PATH.exists():
+        return {}
+    return load_json(HR2_CHECKS_PATH)
+
+
+def load_hr2_config() -> dict:
+    config = load_json(HR2_CONFIG_PATH)
+    if config.get("schema_version") != 1:
+        raise ValueError("unsupported HR2 harness config schema")
+    return config
+
+
+def hr2_dag_fingerprint(tasks: list[dict]) -> str:
+    normalized = [
+        {
+            "id": task.get("id"),
+            "depends_on": sorted(task.get("depends_on", [])),
+            "scope": task.get("scope"),
+        }
+        for task in sorted(tasks, key=lambda item: str(item.get("id")))
+    ]
+    return sha256_text(json.dumps(normalized, sort_keys=True, separators=(",", ":")))
+
+
+def hr2_counts(tasks: list[dict]) -> dict:
+    return {
+        status: sum(1 for task in tasks if task.get("status") == status)
+        for status in sorted(HR2_STATUSES)
+    }
+
+
+def sr_crosswalk_validate(hr2_tasks: list[dict] | None = None, root: Path = ROOT) -> tuple[list[str], dict]:
+    errors: list[str] = []
+    if not HR2_SR_PATH.exists():
+        return ["SR crosswalk harness/sr_crosswalk_hr2.json is missing"], {}
+    payload = load_json(HR2_SR_PATH)
+    rows = payload.get("rows") if isinstance(payload, dict) else payload
+    if not isinstance(rows, list):
+        return ["SR crosswalk must be an array or contain a rows array"], {}
+    ids = [row.get("id") for row in rows if isinstance(row, dict)]
+    if sorted(ids) != sorted(SR_EXPECTED_IDS):
+        missing = sorted(set(SR_EXPECTED_IDS) - set(ids))
+        extra = sorted(set(ids) - set(SR_EXPECTED_IDS))
+        if missing:
+            errors.append(f"SR crosswalk is missing ids: {missing}")
+        if extra:
+            errors.append(f"SR crosswalk has unexpected ids: {extra}")
+    if len(ids) != len(set(ids)):
+        errors.append("SR crosswalk ids are not unique")
+    known_hr2 = {task.get("id") for task in (hr2_tasks or [])}
+    counts: dict[str, int] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append("SR crosswalk row is not an object")
+            continue
+        status = row.get("status")
+        counts[str(status)] = counts.get(str(status), 0) + 1
+        if status not in {"DONE", "TODO", "IN_PROGRESS", "FAILED", "BLOCKED_ENV", "INHERITED_MAPPED"}:
+            errors.append(f"{row.get('id')}: invalid SR crosswalk status {status!r}")
+        mapped = row.get("hr2_tasks", [])
+        if not isinstance(mapped, list) or not mapped:
+            errors.append(f"{row.get('id')}: hr2_tasks must be a non-empty list")
+            continue
+        for task_id in mapped:
+            if known_hr2 and task_id not in known_hr2:
+                errors.append(f"{row.get('id')}: maps to unknown HR2 task {task_id!r}")
+        if status == "DONE" and not row.get("evidence"):
+            errors.append(f"{row.get('id')}: DONE crosswalk row lacks evidence")
+    return errors, {"row_count": len(rows), "counts": counts}
+
+
+def hr2_validate(
+    tasks: list[dict],
+    root: Path = ROOT,
+    check_evidence: bool = True,
+    check_crosswalk: bool = False,
+) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    ids = [task.get("id") for task in tasks if isinstance(task, dict)]
+    if sorted(ids) != sorted(HR2_EXPECTED_IDS):
+        missing = sorted(set(HR2_EXPECTED_IDS) - set(ids))
+        extra = sorted(set(ids) - set(HR2_EXPECTED_IDS))
+        if missing:
+            errors.append(f"HR2 ledger is missing ids: {missing}")
+        if extra:
+            errors.append(f"HR2 ledger has unexpected ids: {extra}")
+    if len(ids) != len(set(ids)):
+        errors.append("HR2 task ids are not unique")
+    by_id = {task.get("id"): task for task in tasks if isinstance(task, dict) and task.get("id")}
+    for task in tasks:
+        if not isinstance(task, dict):
+            errors.append("HR2 task record is not an object")
+            continue
+        task_id = task.get("id")
+        if not isinstance(task_id, str) or not task_id:
+            errors.append("HR2 task has no id")
+            continue
+        for key in HR2_REQUIRED_FIELDS:
+            if key not in task:
+                errors.append(f"{task_id}: missing field {key}")
+        if task.get("status") not in HR2_STATUSES:
+            errors.append(f"{task_id}: invalid HR2 status {task.get('status')!r}")
+        if task.get("scope") not in HR2_SCOPES:
+            errors.append(f"{task_id}: invalid HR2 scope {task.get('scope')!r}")
+        if not isinstance(task.get("attempts"), int) or task.get("attempts", -1) < 0:
+            errors.append(f"{task_id}: attempts must be a non-negative integer")
+        acceptance = task.get("acceptance")
+        if not isinstance(acceptance, list) or not acceptance:
+            errors.append(f"{task_id}: acceptance must be a non-empty list")
+        deps = task.get("depends_on")
+        if not isinstance(deps, list):
+            errors.append(f"{task_id}: depends_on must be a list")
+            deps = []
+        if len(deps) != len(set(deps)):
+            errors.append(f"{task_id}: duplicate dependencies")
+        for dep in deps:
+            if dep not in by_id:
+                errors.append(f"{task_id}: dependency {dep!r} does not exist")
+            if dep == task_id:
+                errors.append(f"{task_id}: task cannot depend on itself")
+        checks = task.get("checks")
+        if not isinstance(checks, list):
+            errors.append(f"{task_id}: checks must be a list")
+            checks = []
+        evidence = task.get("evidence")
+        if not isinstance(evidence, list):
+            errors.append(f"{task_id}: evidence must be a list")
+            evidence = []
+        if not isinstance(task.get("blockers"), list):
+            errors.append(f"{task_id}: blockers must be a list")
+        mapped = task.get("mapped_legacy_ids")
+        if not isinstance(mapped, list) or not mapped:
+            errors.append(f"{task_id}: mapped_legacy_ids must be a non-empty list")
+        if task.get("status") == "DONE":
+            if not evidence:
+                errors.append(f"{task_id}: DONE without evidence")
+            if not checks:
+                errors.append(f"{task_id}: DONE without registered checks")
+            for relative in task.get("implementation_files", []):
+                if isinstance(relative, str) and not relative.startswith("external:"):
+                    if not (root / relative).exists():
+                        errors.append(f"{task_id}: implementation file is missing: {relative}")
+            if not any(entry.get("evidence_file") or entry.get("artifact") for entry in evidence if isinstance(entry, dict)):
+                errors.append(f"{task_id}: DONE requires at least one curated evidence_file/artifact")
+            if check_evidence:
+                for entry in evidence:
+                    for problem in verify_evidence_entry(entry, root):
+                        errors.append(f"{task_id}: {problem}")
+            if task.get("attempts", 0) < 1:
+                errors.append(f"{task_id}: DONE requires at least one recorded attempt")
+            for dep in deps:
+                if by_id.get(dep, {}).get("status") != "DONE":
+                    errors.append(f"{task_id}: DONE while dependency {dep} is not DONE")
+        elif task.get("status") == "BLOCKED_ENV":
+            if not task.get("blockers"):
+                errors.append(f"{task_id}: BLOCKED_ENV requires a blocker reason")
+        elif task.get("status") == "FAILED":
+            if not task.get("blockers") and not evidence:
+                errors.append(f"{task_id}: FAILED requires evidence or blocker detail")
+        elif not checks:
+            warnings.append(f"{task_id}: no automated checks registered yet")
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(node: str) -> None:
+        if node in visited:
+            return
+        if node in visiting:
+            errors.append(f"HR2 dependency cycle at {node}")
+            return
+        visiting.add(node)
+        for dep in by_id.get(node, {}).get("depends_on", []):
+            if dep in by_id:
+                visit(dep)
+        visiting.remove(node)
+        visited.add(node)
+
+    for task_id in by_id:
+        visit(task_id)
+    if check_crosswalk:
+        crosswalk_errors, _ = sr_crosswalk_validate(tasks, root)
+        errors.extend(crosswalk_errors)
+    return errors, warnings
+
+
+def hr2_eligible(tasks: list[dict]) -> list[dict]:
+    by_id = {task["id"]: task for task in tasks}
+    ready = []
+    for task in tasks:
+        if task.get("status") not in {"TODO", "IN_PROGRESS", "FAILED"}:
+            continue
+        if all(by_id.get(dep, {}).get("status") == "DONE" for dep in task.get("depends_on", [])):
+            ready.append(task)
+    ready.sort(key=lambda task: task["id"])
+    return ready
+
+
+def hr2_blocked_chains(tasks: list[dict]) -> dict[str, list[str]]:
+    by_id = {task["id"]: task for task in tasks}
+    chains: dict[str, list[str]] = {}
+    for task in tasks:
+        if task.get("status") == "DONE":
+            continue
+        reasons = []
+        for dep in task.get("depends_on", []):
+            dep_task = by_id.get(dep, {})
+            if dep_task.get("status") in {"BLOCKED_ENV", "FAILED"}:
+                reasons.append(f"dependency {dep} is {dep_task.get('status')}")
+        if task.get("status") == "BLOCKED_ENV":
+            reasons.extend(task.get("blockers", []))
+        if reasons:
+            chains[task["id"]] = reasons
+    return chains
+
+
+def build_hr2_status(tasks: list[dict], generated_utc: str | None = None) -> dict:
+    counts = hr2_counts(tasks)
+    crosswalk_errors, crosswalk = sr_crosswalk_validate(tasks)
+    pending = [
+        {
+            "id": task.get("id"),
+            "status": task.get("status"),
+            "title": task.get("title"),
+            "blockers": task.get("blockers", []),
+        }
+        for task in sorted(tasks, key=lambda item: str(item.get("id")))
+        if task.get("status") != "DONE"
+    ]
+    return {
+        "schema": "qrt-hr2-status/1",
+        "ledger": "harness/tasks_hr2.json",
+        "generated_utc": generated_utc or utc_now(),
+        "task_count": len(tasks),
+        "counts": counts,
+        "dag_fingerprint": hr2_dag_fingerprint(tasks),
+        "statuses": {task["id"]: task.get("status") for task in sorted(tasks, key=lambda item: item["id"])},
+        "pending": pending,
+        "sr_crosswalk": crosswalk,
+        "sr_crosswalk_errors": crosswalk_errors,
+        "mapped_legacy_ids": sorted({legacy for task in tasks for legacy in task.get("mapped_legacy_ids", [])}),
+    }
+
+
+def render_hr2_status_markdown(status: dict) -> str:
+    counts = status["counts"]
+    sr = status.get("sr_crosswalk", {})
+    lines = [
+        "# HR2 Completion Status",
+        "",
+        f"Generated (UTC): {status['generated_utc']}",
+        "",
+        "Derived from `harness/tasks_hr2.json`; SR rows from",
+        "`harness/sr_crosswalk_hr2.json`. DONE means the registered checks",
+        "passed on the recorded source. The current terminal state and scope are",
+        "in `docs/reports/HR2_CERTIFICATION.md`; live provider/QPU checks remain exempt.",
+        "",
+        "| Metric | Count |",
+        "|---|---:|",
+        f"| Total HR2 tasks | {status['task_count']} |",
+        f"| DONE | {counts.get('DONE', 0)} |",
+        f"| TODO/IN_PROGRESS | {counts.get('TODO', 0) + counts.get('IN_PROGRESS', 0)} |",
+        f"| BLOCKED_ENV | {counts.get('BLOCKED_ENV', 0)} |",
+        f"| FAILED | {counts.get('FAILED', 0)} |",
+        f"| SR crosswalk rows | {sr.get('row_count', 0)} |",
+        f"| DAG fingerprint | `{status['dag_fingerprint']}` |",
+        "",
+        "## Tasks not DONE",
+        "",
+    ]
+    if not status["pending"]:
+        lines.append("None.")
+    else:
+        for task in status["pending"]:
+            detail = f" — {'; '.join(task['blockers'])}" if task["blockers"] else ""
+            lines.append(f"- **{task['id']}** {task['status']} — {task['title']}{detail}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_hr2_state(patch: dict) -> None:
+    state = {}
+    if HR2_STATE_PATH.exists():
+        try:
+            state = load_json(HR2_STATE_PATH)
+        except Exception:
+            state = {"note": "corrupt HR2 state replaced"}
+    state.update(patch)
+    state["updated_utc"] = utc_now()
+    atomic_write_json(HR2_STATE_PATH, state)
+
+
+def write_hr2_checkpoint(tasks: list[dict], extra: dict | None = None) -> dict:
+    status = build_hr2_status(tasks)
+    checkpoint = {
+        "schema": "qrt-hr2-checkpoint/1",
+        "updated_utc": status["generated_utc"],
+        "ledger": "harness/tasks_hr2.json",
+        "ledger_sha256": sha256_file(HR2_TASKS_PATH) if HR2_TASKS_PATH.exists() else None,
+        "dag_fingerprint": status["dag_fingerprint"],
+        "counts": status["counts"],
+        "statuses": status["statuses"],
+        "next": (hr2_eligible(tasks) or [None])[0],
+        "last": extra or {},
+    }
+    atomic_write_json(HR2_CHECKPOINT_PATH, sanitize_value(checkpoint))
+    return checkpoint
+
+
+def hr2_summary_task(task: dict) -> dict:
+    return {key: task.get(key) for key in (
+        "id", "title", "status", "scope", "depends_on", "acceptance", "attempts",
+        "evidence", "blockers", "next_action", "last_tested_tree", "source_refs",
+        "mapped_legacy_ids", "implementation_files",
+    )}
+
+
+def cmd_validate_hr2(args) -> int:
+    tasks = load_hr2_tasks()
+    errors, warnings = hr2_validate(tasks, check_crosswalk=True)
+    result = {
+        "ok": not errors,
+        "ledger": "hr2",
+        "task_count": len(tasks),
+        "counts": hr2_counts(tasks),
+        "dag_fingerprint": hr2_dag_fingerprint(tasks),
+        "errors": errors,
+        "warnings": warnings,
+        "blocked_chains": hr2_blocked_chains(tasks),
+        "sr_crosswalk": build_hr2_status(tasks)["sr_crosswalk"],
+    }
+    print(json.dumps(result, indent=2, sort_keys=True))
+    write_hr2_state({"last_ledger_validation": {"ok": not errors, "errors": errors, "warnings": warnings}})
+    write_hr2_checkpoint(tasks, {"action": "validate-ledger", "ok": not errors})
+    return 0 if not errors else 1
+
+
+def cmd_next_hr2(args) -> int:
+    tasks = load_hr2_tasks()
+    errors, warnings = hr2_validate(tasks)
+    if errors:
+        print(json.dumps({"ok": False, "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    ready = hr2_eligible(tasks)
+    result = {
+        "ok": True,
+        "ledger": "hr2",
+        "next": hr2_summary_task(ready[0]) if ready else None,
+        "eligible": [hr2_summary_task(task) for task in ready[:12]],
+        "blocked_chains": hr2_blocked_chains(tasks),
+        "warnings": warnings,
+        "counts": hr2_counts(tasks),
+        "dag_fingerprint": hr2_dag_fingerprint(tasks),
+    }
+    print(json.dumps(sanitize_value(result), indent=2, sort_keys=True))
+    write_hr2_state({"last_next": result["next"]})
+    write_hr2_checkpoint(tasks, {"action": "next", "next_id": (result["next"] or {}).get("id")})
+    return 0
+
+
+def save_hr2_tasks(tasks: list[dict]) -> tuple[list[str], list[str]]:
+    errors, warnings = hr2_validate(tasks)
+    if errors:
+        return errors, warnings
+    atomic_write_json(HR2_TASKS_PATH, tasks)
+    return errors, warnings
+
+
+def cmd_task_hr2(args) -> int:
+    tasks = load_hr2_tasks()
+    errors, _ = hr2_validate(tasks)
+    if errors:
+        print(json.dumps({"ok": False, "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    task = next((item for item in tasks if item["id"] == args.task), None)
+    if not task:
+        print(json.dumps({"ok": False, "error": f"unknown HR2 task {args.task}"}, indent=2))
+        return 1
+    checks = task_checks(task, load_hr2_checks())
+    if not checks:
+        print(json.dumps({"ok": False, "task": task["id"], "error": "no registered HR2 checks"}, indent=2))
+        return 2
+    config = load_hr2_config()
+    facts = system_facts()
+    source = current_source_fingerprint()
+    run_id, run_dir = make_run_dir(f"hr2-task-{task['id']}")
+    atomic_write_json(run_dir / "environment.json", {
+        "run_id": run_id, "task": task["id"], "ledger": "hr2",
+        "created_utc": utc_now(), "source": source, "environment": facts,
+    })
+    results = []
+    for argv in checks:
+        print(f"[hr2 task {task['id']}] {' '.join(argv)}", file=sys.stderr)
+        results.append(execute(argv, run_dir, config["command_timeout_seconds"], facts))
+        if results[-1]["status"] != "pass":
+            break
+    failed = any(result["status"] == "fail" for result in results)
+    timed_out = any(result["status"] == "timeout" for result in results)
+    blocked = any(result["status"] == "blocked" for result in results)
+    overall = "PASS" if len(results) == len(checks) and not failed and not timed_out and not blocked else (
+        "BLOCKED_ENV" if blocked else "FAIL"
+    )
+    task["attempts"] = int(task.get("attempts", 0)) + 1
+    task["last_tested_tree"] = source["git_commit"]
+    task["last_source_fingerprint"] = source["fingerprint"]
+    evidence = []
+    for result in results:
+        evidence.append({
+            "run_id": run_id,
+            "command": sanitize_text(result["command"]),
+            "exit_code": result["exit_code"],
+            "status": result["status"],
+            "started_utc": result["started_utc"],
+            "duration_ms": result["duration_ms"],
+            "log_sha256": result["log_sha256"],
+            "stdout_path": result["stdout_path"],
+            "stderr_path": result["stderr_path"],
+            "source_fingerprint": source["fingerprint"],
+            "environment": result["environment"],
+        })
+    if overall == "PASS":
+        task["status"] = "DONE"
+        task["evidence"] = evidence
+        task["blockers"] = []
+        task["next_action"] = None
+    elif overall == "BLOCKED_ENV":
+        task["status"] = "BLOCKED_ENV"
+        task["evidence"] = (task.get("evidence") or []) + evidence
+        task["blockers"] = [result["stderr_path"] for result in results if result["status"] == "blocked"]
+        task["next_action"] = "Retry after the documented environment/dependency recovery."
+    else:
+        task["status"] = "FAILED"
+        task["evidence"] = (task.get("evidence") or []) + evidence
+        task["next_action"] = "Inspect logs, repair, rerun the registered HR2 checks."
+    summary = {
+        "ok": overall == "PASS", "ledger": "hr2", "task": task["id"],
+        "status": task["status"], "overall": overall, "run_id": run_id,
+        "source": source, "results": sanitize_value(results),
+        "evidence_path": os.path.relpath(run_dir, ROOT),
+    }
+    atomic_write_json(run_dir / "evidence.json", sanitize_value(summary))
+    evidence_path = os.path.relpath(run_dir / "evidence.json", ROOT)
+    evidence_hash = sha256_file(run_dir / "evidence.json")
+    for entry in evidence:
+        entry["evidence_file"] = evidence_path
+        entry["evidence_sha256"] = evidence_hash
+    errors, warnings = save_hr2_tasks(tasks)
+    if errors:
+        print(json.dumps({"ok": False, "task": task["id"], "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    write_hr2_state({"last_task": {"id": task["id"], "overall": overall, "run_id": run_id}, "warnings": warnings})
+    write_hr2_checkpoint(tasks, {"action": "task", "task": task["id"], "overall": overall, "run_id": run_id})
+    print(json.dumps(sanitize_value(summary), indent=2, sort_keys=True))
+    return 0 if overall == "PASS" else 1
+
+
+def cmd_verify_hr2(profile_name: str) -> int:
+    config = load_hr2_config()
+    tasks = load_hr2_tasks()
+    errors, warnings = hr2_validate(tasks, check_crosswalk=True)
+    if errors:
+        print(json.dumps({"ok": False, "ledger": "hr2", "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    profile = config.get("profiles", {}).get(profile_name)
+    if profile is None:
+        print(json.dumps({"ok": False, "error": f"unknown HR2 profile {profile_name}"}, indent=2))
+        return 1
+    try:
+        entries = collect_hr1_profile_commands(config, profile_name) if "include_profiles" in profile else []
+        if not entries:
+            entries = []
+            for group_name, commands in sorted(profile.get("groups", {}).items()):
+                for argv in commands:
+                    entries.append({"origin": f"{profile_name}/{group_name}", "group": group_name, "argv": [str(part) for part in argv]})
+        aggregation = aggregate_profile_commands(entries)
+    except ValueError as error:
+        print(json.dumps({"ok": False, "error": str(error)}, indent=2))
+        return 1
+    run_id, run_dir = make_run_dir(f"hr2-verify-{profile_name}")
+    facts = system_facts()
+    source = current_source_fingerprint()
+    atomic_write_json(run_dir / "environment.json", {
+        "run_id": run_id, "profile": profile_name, "ledger": "hr2",
+        "created_utc": utc_now(), "source": source, "environment": facts,
+    })
+    ledger_problems = [
+        f"{task['id']} is {task['status']}" for task in tasks
+        if profile.get("mandatory_ledger_hr2") and task.get("status") != "DONE"
+    ]
+    result_entries = []
+    if ledger_problems:
+        ok = False
+        overall = "FAIL"
+    else:
+        for entry in aggregation["unique"]:
+            argv = entry["argv"]
+            print(f"[hr2 verify {profile_name}] {' '.join(argv)}", file=sys.stderr)
+            result = execute(argv, run_dir, int(profile.get("timeout_seconds", config["command_timeout_seconds"])), facts)
+            result_entries.append({
+                "origin": entry["origin"], "group": entry["group"],
+                "command": sanitize_text(result["command"]),
+                "argv": [sanitize_text(part) for part in result["argv"]],
+                "exit_code": result["exit_code"], "status": result["status"],
+                "timed_out": result["timed_out"], "started_utc": result["started_utc"],
+                "duration_ms": result["duration_ms"], "log_sha256": result["log_sha256"],
+                "stdout_path": result["stdout_path"], "stderr_path": result["stderr_path"],
+            })
+        failed = [item for item in result_entries if item["status"] == "fail"]
+        timed_out = [item for item in result_entries if item["status"] == "timeout"]
+        blocked = [item for item in result_entries if item["status"] == "blocked"]
+        allow_blocked = bool(profile.get("allow_blocked"))
+        ok = not failed and not timed_out and (not blocked or allow_blocked)
+        overall = "FAIL" if (failed or timed_out) else ("BLOCKED_ENV" if blocked else "PASS")
+    counts = {
+        "executed": len(result_entries),
+        "pass": sum(1 for item in result_entries if item["status"] == "pass"),
+        "fail": sum(1 for item in result_entries if item["status"] == "fail"),
+        "timeout": sum(1 for item in result_entries if item["status"] == "timeout"),
+        "blocked": sum(1 for item in result_entries if item["status"] == "blocked"),
+        "deduplicated": len(aggregation["duplicate_commands"]),
+    }
+    summary = {
+        "schema": "qrt-hr2-profile/1", "ok": ok, "ledger": "hr2",
+        "profile": profile_name, "overall": overall, "run_id": run_id,
+        "source": source, "counts": counts,
+        "aggregation": {
+            "profile_commands": aggregation["profile_commands"],
+            "unique_commands": aggregation["unique_commands"],
+            "duplicate_commands": aggregation["duplicate_commands"],
+            "groups": aggregation["groups"],
+        },
+        "commands": result_entries, "ledger_problems": ledger_problems,
+        "task_counts": hr2_counts(tasks), "warnings": warnings,
+        "evidence_path": os.path.relpath(run_dir, ROOT),
+    }
+    atomic_write_json(run_dir / "evidence.json", sanitize_value(summary))
+    HR2_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+    curated = sanitize_value(summary)
+    atomic_write_json(HR2_PROFILE_DIR / f"{profile_name}.json", curated)
+    write_hr2_state({"last_verify": {"profile": profile_name, "overall": overall, "ok": ok, "run_id": run_id, "counts": counts}})
+    write_hr2_checkpoint(tasks, {"action": "verify", "profile": profile_name, "overall": overall, "ok": ok, "run_id": run_id})
+    print(json.dumps(curated, indent=2, sort_keys=True))
+    return 0 if ok else 1
+
+
+def cmd_report_hr2(args) -> int:
+    tasks = load_hr2_tasks()
+    errors, warnings = hr2_validate(tasks, check_crosswalk=True)
+    status = build_hr2_status(tasks)
+    atomic_write_json(HR2_STATUS_PATH, sanitize_value(status))
+    atomic_write_text(ROOT / "docs" / "STATUS_HR2.md", render_hr2_status_markdown(status))
+    summary = {
+        "ok": not errors, "ledger": "hr2", "task_count": len(tasks),
+        "counts": hr2_counts(tasks), "dag_fingerprint": status["dag_fingerprint"],
+        "sr_crosswalk": status["sr_crosswalk"], "errors": errors, "warnings": warnings,
+        "blocked_chains": hr2_blocked_chains(tasks),
+        "status_artifact": "artifacts/reports/hr2_status.json",
+    }
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    write_hr2_state({"last_report": summary})
+    write_hr2_checkpoint(tasks, {"action": "report", "ok": not errors})
+    return 0 if not errors else 1
+
+
+def cmd_resume_hr2(args) -> int:
+    tasks = load_hr2_tasks()
+    errors, warnings = hr2_validate(tasks, check_crosswalk=True)
+    ready = hr2_eligible(tasks) if not errors else []
+    state = {}
+    checkpoint = {}
+    for path, target in ((HR2_STATE_PATH, "state"), (HR2_CHECKPOINT_PATH, "checkpoint")):
+        if path.exists():
+            try:
+                loaded = load_json(path)
+            except Exception as error:
+                loaded = {"checkpoint_error": str(error)}
+            if target == "state":
+                state = loaded
+            else:
+                checkpoint = loaded
+    result = {
+        "ok": not errors, "ledger": "hr2", "environment": system_facts(),
+        "source": current_source_fingerprint(), "ledger_errors": errors,
+        "ledger_warnings": warnings, "next": hr2_summary_task(ready[0]) if ready else None,
+        "blocked_chains": hr2_blocked_chains(tasks), "counts": hr2_counts(tasks),
+        "dag_fingerprint": hr2_dag_fingerprint(tasks), "checkpoint": checkpoint,
+        "last_state": state, "sr_crosswalk": build_hr2_status(tasks)["sr_crosswalk"],
+    }
+    print(json.dumps(sanitize_value(result), indent=2, sort_keys=True))
+    write_hr2_state({"last_resume": {"next": result["next"], "at": utc_now()}})
+    write_hr2_checkpoint(tasks, {"action": "resume", "next_id": (result["next"] or {}).get("id")})
+    return 0 if not errors else 1
+
+
+def cmd_block_hr2(args) -> int:
+    tasks = load_hr2_tasks()
+    task = next((item for item in tasks if item["id"] == args.task), None)
+    if not task:
+        print(json.dumps({"ok": False, "error": "unknown HR2 task"}, indent=2))
+        return 1
+    if len(args.reason) < 20:
+        print(json.dumps({"ok": False, "error": "substantive blocker reason required"}, indent=2))
+        return 1
+    task["status"] = "BLOCKED_ENV"
+    task["blockers"] = [args.reason]
+    task["next_action"] = "Provide the documented external environment requirement or retry setup."
+    errors, warnings = save_hr2_tasks(tasks)
+    if errors:
+        print(json.dumps({"ok": False, "errors": errors}, indent=2, sort_keys=True))
+        return 1
+    write_hr2_state({"last_block": {"task": task["id"], "reason": args.reason}})
+    write_hr2_checkpoint(tasks, {"action": "block", "task": task["id"], "warnings": warnings})
+    print(json.dumps({"ok": True, "task": task["id"], "status": task["status"]}, indent=2))
+    return 0
+
+
 def cmd_verify(args) -> int:
+    try:
+        hr2_config = load_hr2_config()
+    except FileNotFoundError:
+        hr2_config = {}
+    if args.profile in (hr2_config.get("profiles") or {}):
+        return cmd_verify_hr2(args.profile)
     try:
         hr_config = load_hr1_config()
     except FileNotFoundError:
@@ -1409,6 +2068,8 @@ def cmd_verify(args) -> int:
 
 
 def cmd_block(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr2":
+        return cmd_block_hr2(args)
     if getattr(args, "ledger", "v2") == "hr1":
         return cmd_block_hr1(args)
     tasks = load_tasks()
@@ -1463,6 +2124,8 @@ def build_status() -> str:
 
 
 def cmd_report(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr2":
+        return cmd_report_hr2(args)
     if getattr(args, "ledger", "v2") == "hr1":
         return cmd_report_hr1(args)
     tasks = load_tasks()
@@ -1490,6 +2153,8 @@ def cmd_report(args) -> int:
 
 
 def cmd_resume(args) -> int:
+    if getattr(args, "ledger", "v2") == "hr2":
+        return cmd_resume_hr2(args)
     if getattr(args, "ledger", "v2") == "hr1":
         return cmd_resume_hr1(args)
     tasks = load_tasks()
@@ -1517,12 +2182,12 @@ def cmd_resume(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="QRT completion harness (v2 + HR1 ledgers)")
+    parser = argparse.ArgumentParser(description="QRT completion harness (v2 + HR1 + HR2 ledgers)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor")
 
     def ledger_option(command_parser):
-        command_parser.add_argument("--ledger", choices=["v2", "hr1"], default="v2")
+        command_parser.add_argument("--ledger", choices=["v2", "hr1", "hr2"], default="v2")
 
     ledger_option(sub.add_parser("validate-ledger"))
     ledger_option(sub.add_parser("next"))

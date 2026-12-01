@@ -43,7 +43,7 @@
     ],
     "total": 30
   },
-  "inherited_sr_contract_present": false,
+  "inherited_sr_contract_present": true,
   "mapped_legacy_counted_as_tasks": false,
   "mapped_legacy_ids": [
     "A11",

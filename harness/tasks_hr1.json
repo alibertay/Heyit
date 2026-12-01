@@ -20,7 +20,7 @@
       {
         "command": "python tests/tooling/hr1_audit.py --run-baseline",
         "evidence_file": "artifacts/reports/hr01_inventory.json",
-        "evidence_sha256": "8808107f0e50b61f5c1e674ad672a07817319aa0fb95619c596d99891395527b",
+        "evidence_sha256": "55b367e7605861c2b7f7b703dbd63fd71274da113e67d594d9c953ad54bb3bc1",
         "exit_code": 0,
         "log_sha256": "9f3460ec3d194301386d3b9653300fd51e6622e016f3d122ec72427fe0a07d83",
         "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
@@ -29,7 +29,7 @@
       {
         "command": "python harness/run.py validate-ledger",
         "evidence_file": "artifacts/reports/hr01_inventory.json",
-        "evidence_sha256": "8808107f0e50b61f5c1e674ad672a07817319aa0fb95619c596d99891395527b",
+        "evidence_sha256": "55b367e7605861c2b7f7b703dbd63fd71274da113e67d594d9c953ad54bb3bc1",
         "exit_code": 0,
         "log_sha256": "9f3460ec3d194301386d3b9653300fd51e6622e016f3d122ec72427fe0a07d83",
         "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
@@ -38,7 +38,7 @@
       {
         "command": "python harness/run.py validate-ledger --ledger hr1",
         "evidence_file": "artifacts/reports/hr01_inventory.json",
-        "evidence_sha256": "8808107f0e50b61f5c1e674ad672a07817319aa0fb95619c596d99891395527b",
+        "evidence_sha256": "55b367e7605861c2b7f7b703dbd63fd71274da113e67d594d9c953ad54bb3bc1",
         "exit_code": 0,
         "log_sha256": "9f3460ec3d194301386d3b9653300fd51e6622e016f3d122ec72427fe0a07d83",
         "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
@@ -190,7 +190,7 @@
       {
         "command": "python tests/bench/hr1_baseline.py --profile quick",
         "evidence_file": "artifacts/reports/hr03_baseline.json",
-        "evidence_sha256": "85a292e8f5887780f491bfa2bc4592de122c87385383be26ade3461721a71354",
+        "evidence_sha256": "775ecc7b3a260ced722f5f289a9c327e10ebffc5d630eb79761f35b3d576db25",
         "exit_code": 0,
         "log_sha256": "298870168014b2a2b39fca6c045a989443abf83cacfb03b7c78094b3d3453da4",
         "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
@@ -2305,11 +2305,12 @@
       {
         "command": "python tests/split/hr19_22_evidence.py --task HR22",
         "evidence_file": "artifacts/reports/hr22_distributed_split.json",
-        "evidence_sha256": "5bcaea7c17acf65abdd8dd9107c2d6a28875d4a40fa878cc5e581d96e0cb8916",
+        "evidence_sha256": "387371e1cfba5a8b4c02fc8f47f5c64e4cf964f3848948980c46fea0c0d75966",
         "exit_code": 0,
         "log_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "run_id": "curated-hr22",
-        "status": "pass"
+        "run_id": "curated-hr22-refresh-20261201",
+        "status": "pass",
+        "started_utc": "2026-12-01T12:22:20Z"
       }
     ],
     "id": "HR22",

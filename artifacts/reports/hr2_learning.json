@@ -1,0 +1,51 @@
+{
+  "applied_graph_hash": "f4cd551ef352693fe4c14ed7c40835844e0258e0fa6f7eb72decc8df7c85295b",
+  "drift_status": "stable",
+  "families": [
+    "bell-family"
+  ],
+  "generated_unix": 1796160206,
+  "holdout_relative_mae": 0.098090885254543,
+  "holdout_rows": 6,
+  "holdout_within_50_percent": 1.0,
+  "model_planner_version": "qrt-local-learning-v1",
+  "model_version": "e5174d32306799bdd3a7c4c191d81dc9c2952f1aa4b57b58253eba0f47b08d8d",
+  "observations_ingested": 24,
+  "observed_shots": 1000,
+  "plan": {
+    "applied": true,
+    "baseline_backend": "local-statevector",
+    "fallback": false,
+    "family": "bell-family",
+    "model_version": "e5174d32306799bdd3a7c4c191d81dc9c2952f1aa4b57b58253eba0f47b08d8d",
+    "predicted_backend": "local-statevector",
+    "predicted_latency_seconds": 0.0020438163265306124,
+    "reason": "learned target 'local-statevector' predicts 0.002043816s with 0.000674257s training RMSE",
+    "schema_version": 1,
+    "shadow": false
+  },
+  "safety": {
+    "kill_switch_tested": true,
+    "ood_and_stale_fallback_tested": true,
+    "paid_exploration": false,
+    "provider_evidence_in_training": false,
+    "shadow_and_rollback_tested": true
+  },
+  "schema": "qrt-hr2-learning/1",
+  "scope": "actual local workloads through the common runtime; no provider, paid resource or QPU",
+  "targets": [
+    "bell-family\u001flocal-stabilizer\u001fstabilizer",
+    "bell-family\u001flocal-statevector\u001foptimized-statevector"
+  ],
+  "train_rows": 12,
+  "training_source": {
+    "actual_local": 24,
+    "intercepted_provider": 0,
+    "note": "All rows are actual local or labelled provider observations.",
+    "production_eligible": true,
+    "synthetic_or_replay": 0
+  },
+  "validation_relative_mae": 0.09237971379400273,
+  "validation_rows": 6,
+  "validation_within_50_percent": 1.0
+}

@@ -1,0 +1,86 @@
+{
+  "eligible_families": 4,
+  "failures": [],
+  "generated_utc": "2026-12-01T21:25:11Z",
+  "limitations": [
+    "Finite Monte-Carlo coverage does not prove exact or universal coverage.",
+    "No hardware-bias, QPU, provider or paid-resource claim is made.",
+    "Promotion of a scientific default still requires the preregistered gate and safe-baseline retention."
+  ],
+  "protocol": {
+    "acceptance": "Wilson lower bound >= 0.92 for every family; this is empirical evidence, not a universal guarantee",
+    "binomial_interval": "Wilson 95% two-sided on the Monte-Carlo coverage",
+    "confidence": 0.95,
+    "replications_per_family": 2000,
+    "synthetic": "The Bernoulli streams are synthetic statistical fixtures; the tested estimators are the engine's production Ho-effding/union implementations."
+  },
+  "rows": [
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "fixed_n_one_term",
+      "mean_half_width": 0.12004034891498537,
+      "mean_shots": 512.0,
+      "method": "hoeffding_fixed_n_weighted_pauli_per_term",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "independent Bernoulli(+/-1) draws, fixed N=512",
+        "Hoeffding interval is conservative, not exact"
+      ],
+      "replications": 2000,
+      "truth": -0.3999999999999999,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "adaptive_anytime_one_term",
+      "mean_half_width": 0.24702258105667116,
+      "mean_shots": 1024.0,
+      "method": "hoeffding_mixture_anytime_confidence_sequence_weighted_pauli_per_term",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "early stop in 0/2000 replications",
+        "valid anytime confidence sequence over declared looks",
+        "no finite-Monte-Carlo proof of exact coverage"
+      ],
+      "replications": 2000,
+      "truth": -0.3999999999999999,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "weighted_pauli_three_terms",
+      "mean_half_width": 0.23680436886951475,
+      "mean_shots": 512.0,
+      "method": "hoeffding_fixed_n_weighted_pauli_per_term",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "three weighted bounded terms with sign-carrying weights",
+        "per-term union alpha and absolute-weight composition"
+      ],
+      "replications": 2000,
+      "truth": -0.45,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "fixed_mixture_three_strata",
+      "mean_half_width": 0.10940168809006008,
+      "mean_shots": 1200.0,
+      "method": "independent-hoeFFding-union-bound/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "fixed predeclared weights 0.4/0.5/0.1",
+        "separate independent strata; sampling statement only",
+        "assumed-zero bias for this statistical fixture, not a hardware claim"
+      ],
+      "replications": 2000,
+      "truth": -0.8400000000000001,
+      "wilson_lower_95": 0.9980829527187468
+    }
+  ],
+  "schema": "qrt-hr2-statistics/1"
+}

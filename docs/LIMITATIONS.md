@@ -1,8 +1,9 @@
 # Product Limitations
 
 This page lists limitations that remain true for the current tree. Release state
-is owned by `docs/STATUS_V2.md` and `docs/HANDOFF_V2.md`; this page does not
-promote the release.
+is owned by `docs/STATUS_HR2.md`, `docs/reports/HR2_CERTIFICATION.md` and
+`docs/HANDOFF_HR2.md`; inherited v2/HR1 status remains historical. This page does
+not promote a live-provider or public-distribution release.
 
 ## Quantum and provider scope
 
@@ -51,12 +52,26 @@ promote the release.
 - SBOM license metadata is unknown for Python tool packages pinned in
   `requirements-tools.lock`; the SBOM records "unknown" rather than guessing.
 
-## Scientific and benchmark scope
+## Scientific, learning and benchmark scope
 
 - Benchmarks are local measurements on the recorded host. They are not a claim of
   quantum advantage, vendor parity or calibrated provider cost.
+- The HR234 benchmark is a bounded curated current-tree suite: 1,000 seeded
+  planner cases, seven-mode E2E, CPU/GPU/Aer, TLS and intercepted provider
+  transport. It is explicitly not a single rerun of the full inherited E05
+  suite; that limitation is recorded in `artifacts/reports/hr2_benchmark.json`.
 - Adaptive/shot-allocation and planner alternatives are research features with
   explicit provenance and negative-result reporting; they are not silently
   promoted to defaults.
+- HR233 local learning is disabled by default and shadow-first. Promotion is
+  family/time-split and drift/OOD gated; a weak or inconclusive model retains the
+  deterministic baseline. No paid exploration, provider training or QPU
+  advantage is claimed.
+- The HR235 coverage families are bounded Monte Carlo (2,000 replications each)
+  with Wilson intervals; they are empirical evidence, not a universal
+  finite-sample guarantee.
 - Local simulation fees are zero accounting; electricity, hardware depreciation
   and operator time are excluded.
+- CUDA-Q execution uses the opt-in WSL2/Linux simulator bridge (`qpp-cpu` and
+  `nvidia`). It is local simulation, not a QPU, provider queue, price or
+  hardware-fidelity claim. Without the bridge the path fails closed.

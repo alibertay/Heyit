@@ -1,0 +1,20 @@
+{
+  "crosswalk_sha256": "ec0eb8e18c2dfb3ee5c31e0b5382ae468c8694b327f082ac26a3cd1b46668a9c",
+  "dag_fingerprint": "43582335695e42dfa91c7465c281ce5707ab7a0856f3a0b72aa966ca0e7e76c2",
+  "errors": [],
+  "ok": true,
+  "schema": "qrt-hr2-crosswalk-validation/1",
+  "sr_counts": {
+    "DONE": 58
+  },
+  "sr_rows": 58,
+  "task_count": 40,
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 40,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 0
+  },
+  "warnings": []
+}

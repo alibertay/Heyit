@@ -79,7 +79,10 @@ allocation=..., scope=..., cost_weight=..., time_weight=..., quality_weight=...,
 max_abs_error=..., min_quality_confidence=...)` exposes the same policy axes.
 Allocation values are `single`, `split`, `noise-aware-split`,
 `redundant-validation`, `adaptive`, `hybrid`, `failover`; scopes are `any`,
-`local-only`, `qpu-only`. Optional Qiskit ingestion is available as
+`local-only`, `qpu-only`. `Runtime.execute(..., graph={...})` and
+`Runtime.plan_graph(..., graph={...})` accept the same automatic split, mixture,
+redundancy, adaptive and failover options as the CLI; no child shot list or
+backend id is required for automatic split. Optional Qiskit ingestion is available as
 `qrt.circuit_from_qiskit(qiskit_circuit)`; the base wheel does not require
 Qiskit.
 

@@ -1,1 +1,4 @@
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+    Checking qrt-engine v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-engine)
+    Checking qrt-distributed v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-distributed)
+    Checking qrt-cli v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.46s

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-30T21:32:46Z",
+  "generated_utc": "2026-12-01T14:48:37Z",
   "provenance": "Wall-clock CLI invocations on the local host; process startup included. No provider, cloud or paid resource was used. Local provider fee is zero; electricity/equipment cost is not included. GPU/Aer rows are present only when the real local bridge executed.",
   "environment": {
     "platform": "Windows-11-10.0.26300-SP0",
@@ -17,11 +17,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.0353745,
+      "measured_seconds": 0.0399262,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-100",
@@ -31,11 +31,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.0315224,
+      "measured_seconds": 0.0354166,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-100",
@@ -45,11 +45,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.030723,
+      "measured_seconds": 0.0338462,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-100",
@@ -59,11 +59,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.027716,
+      "measured_seconds": 0.0331306,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-100",
@@ -73,11 +73,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.0272437,
+      "measured_seconds": 0.0350793,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-1000",
@@ -87,11 +87,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1000,
-      "measured_seconds": 0.0372679,
+      "measured_seconds": 0.0363822,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-1000",
@@ -101,11 +101,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1000,
-      "measured_seconds": 0.0279532,
+      "measured_seconds": 0.0350787,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-1000",
@@ -115,11 +115,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1000,
-      "measured_seconds": 0.0320384,
+      "measured_seconds": 0.0376192,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-1000",
@@ -129,11 +129,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1000,
-      "measured_seconds": 0.0292529,
+      "measured_seconds": 0.0377303,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "bell-counts-2q-1000",
@@ -143,11 +143,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1000,
-      "measured_seconds": 0.0284671,
+      "measured_seconds": 0.0379397,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-8q-500",
@@ -157,11 +157,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0319899,
+      "measured_seconds": 0.0417675,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-8q-500",
@@ -171,11 +171,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0298511,
+      "measured_seconds": 0.0346719,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-8q-500",
@@ -185,11 +185,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.028159,
+      "measured_seconds": 0.0357132,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-8q-500",
@@ -199,11 +199,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0334351,
+      "measured_seconds": 0.0361448,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-8q-500",
@@ -213,11 +213,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0321952,
+      "measured_seconds": 0.0346443,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074346
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-12q-500",
@@ -227,11 +227,11 @@
       "gates": 12,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0444693,
+      "measured_seconds": 0.0481032,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-12q-500",
@@ -241,11 +241,11 @@
       "gates": 12,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.035242,
+      "measured_seconds": 0.0401784,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-12q-500",
@@ -255,11 +255,11 @@
       "gates": 12,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0327708,
+      "measured_seconds": 0.0359543,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-12q-500",
@@ -269,11 +269,11 @@
       "gates": 12,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.0328258,
+      "measured_seconds": 0.0351607,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "ghz-counts-12q-500",
@@ -283,11 +283,11 @@
       "gates": 12,
       "terms": 1,
       "shots": 500,
-      "measured_seconds": 0.03713,
+      "measured_seconds": 0.0320733,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "stabilizer-ghz-16q-10",
@@ -297,11 +297,11 @@
       "gates": 16,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0481031,
+      "measured_seconds": 0.0359791,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "stabilizer-ghz-16q-10",
@@ -311,11 +311,11 @@
       "gates": 16,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0389073,
+      "measured_seconds": 0.031929,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "stabilizer-ghz-16q-10",
@@ -325,11 +325,11 @@
       "gates": 16,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.035063,
+      "measured_seconds": 0.0353881,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "stabilizer-ghz-16q-10",
@@ -339,11 +339,11 @@
       "gates": 16,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0357117,
+      "measured_seconds": 0.0363857,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "stabilizer-ghz-16q-10",
@@ -353,11 +353,11 @@
       "gates": 16,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0306832,
+      "measured_seconds": 0.0346365,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136497
     },
     {
       "workload_family": "stabilizer-ghz-32q-10",
@@ -367,11 +367,11 @@
       "gates": 32,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0473527,
+      "measured_seconds": 0.0499081,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "stabilizer-ghz-32q-10",
@@ -381,11 +381,11 @@
       "gates": 32,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0319062,
+      "measured_seconds": 0.0349813,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "stabilizer-ghz-32q-10",
@@ -395,11 +395,11 @@
       "gates": 32,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0333554,
+      "measured_seconds": 0.0371001,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "stabilizer-ghz-32q-10",
@@ -409,11 +409,11 @@
       "gates": 32,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0343572,
+      "measured_seconds": 0.0418313,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "stabilizer-ghz-32q-10",
@@ -423,11 +423,11 @@
       "gates": 32,
       "terms": 1,
       "shots": 10,
-      "measured_seconds": 0.0324796,
+      "measured_seconds": 0.033129,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-exact-bell-zz",
@@ -437,11 +437,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1,
-      "measured_seconds": 0.0218783,
+      "measured_seconds": 0.0337569,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-exact-bell-zz",
@@ -451,11 +451,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1,
-      "measured_seconds": 0.0185375,
+      "measured_seconds": 0.0217284,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-exact-bell-zz",
@@ -465,11 +465,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1,
-      "measured_seconds": 0.0199592,
+      "measured_seconds": 0.0234131,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-exact-bell-zz",
@@ -479,11 +479,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1,
-      "measured_seconds": 0.0185868,
+      "measured_seconds": 0.0219129,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-exact-bell-zz",
@@ -493,11 +493,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 1,
-      "measured_seconds": 0.0200982,
+      "measured_seconds": 0.0199683,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-adaptive-bell-zz-512",
@@ -507,11 +507,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 512,
-      "measured_seconds": 0.0224578,
+      "measured_seconds": 0.0268595,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-adaptive-bell-zz-512",
@@ -521,11 +521,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 512,
-      "measured_seconds": 0.0182503,
+      "measured_seconds": 0.0205641,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-adaptive-bell-zz-512",
@@ -535,11 +535,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 512,
-      "measured_seconds": 0.0184574,
+      "measured_seconds": 0.0211287,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-adaptive-bell-zz-512",
@@ -549,11 +549,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 512,
-      "measured_seconds": 0.0215352,
+      "measured_seconds": 0.0238148,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "estimate-adaptive-bell-zz-512",
@@ -563,11 +563,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 512,
-      "measured_seconds": 0.0190082,
+      "measured_seconds": 0.0215887,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074347
+      "timestamp_unix": 1796136498
     },
     {
       "workload_family": "noise-bell-2q-100",
@@ -577,11 +577,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.4135053,
+      "measured_seconds": 1.3076903,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074354
+      "timestamp_unix": 1796136505
     },
     {
       "workload_family": "noise-bell-2q-100",
@@ -591,11 +591,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.4359289,
+      "measured_seconds": 1.3702392,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074354
+      "timestamp_unix": 1796136505
     },
     {
       "workload_family": "noise-bell-2q-100",
@@ -605,11 +605,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.3344503,
+      "measured_seconds": 1.3317826,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074354
+      "timestamp_unix": 1796136505
     },
     {
       "workload_family": "noise-bell-2q-100",
@@ -619,11 +619,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.3957604,
+      "measured_seconds": 1.313046,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074354
+      "timestamp_unix": 1796136505
     },
     {
       "workload_family": "noise-bell-2q-100",
@@ -633,11 +633,11 @@
       "gates": 2,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.4483728,
+      "measured_seconds": 1.3479201,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074354
+      "timestamp_unix": 1796136505
     },
     {
       "workload_family": "mps-ghz-4q-100",
@@ -647,11 +647,11 @@
       "gates": 4,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.2532775,
+      "measured_seconds": 1.392845,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074360
+      "timestamp_unix": 1796136511
     },
     {
       "workload_family": "mps-ghz-4q-100",
@@ -661,11 +661,11 @@
       "gates": 4,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.3288659,
+      "measured_seconds": 1.3100604,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074360
+      "timestamp_unix": 1796136511
     },
     {
       "workload_family": "mps-ghz-4q-100",
@@ -675,11 +675,11 @@
       "gates": 4,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.2241863,
+      "measured_seconds": 1.2923492,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074360
+      "timestamp_unix": 1796136511
     },
     {
       "workload_family": "mps-ghz-4q-100",
@@ -689,11 +689,11 @@
       "gates": 4,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.253698,
+      "measured_seconds": 1.3975682,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074360
+      "timestamp_unix": 1796136511
     },
     {
       "workload_family": "mps-ghz-4q-100",
@@ -703,11 +703,11 @@
       "gates": 4,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.2257021,
+      "measured_seconds": 1.3264127,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074360
+      "timestamp_unix": 1796136511
     },
     {
       "workload_family": "gpu-counts-8q-100",
@@ -717,11 +717,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.0557363,
+      "measured_seconds": 1.0422392,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074366
+      "timestamp_unix": 1796136517
     },
     {
       "workload_family": "gpu-counts-8q-100",
@@ -731,11 +731,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.0345719,
+      "measured_seconds": 1.0374476,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074366
+      "timestamp_unix": 1796136517
     },
     {
       "workload_family": "gpu-counts-8q-100",
@@ -745,11 +745,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 1.0758913,
+      "measured_seconds": 1.0370452,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "train",
-      "timestamp_unix": 1796074366
+      "timestamp_unix": 1796136517
     },
     {
       "workload_family": "gpu-counts-8q-100",
@@ -759,11 +759,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.9807041,
+      "measured_seconds": 1.0350447,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "validation",
-      "timestamp_unix": 1796074366
+      "timestamp_unix": 1796136517
     },
     {
       "workload_family": "gpu-counts-8q-100",
@@ -773,11 +773,11 @@
       "gates": 8,
       "terms": 1,
       "shots": 100,
-      "measured_seconds": 0.9841416,
+      "measured_seconds": 1.0711223,
       "measured_cost_microusd": 0,
       "source": "actual_local",
       "split": "holdout",
-      "timestamp_unix": 1796074366
+      "timestamp_unix": 1796136517
     }
   ]
 }

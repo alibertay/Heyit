@@ -298,10 +298,13 @@ fn spawn_worker(config: &SupervisorConfig, binary: &Path, slot: &mut Slot) -> Di
         command.arg("--require-gpu");
     }
     if let Some(hang) = config.test_hang_after_assign_ms {
-        command
-            .arg("--test-hang-after-assign-ms")
-            .arg(hang.to_string());
-        command.env("QRTD_TEST_FAULTS", "1");
+        let first_only = std::env::var("QRTD_TEST_HANG_FIRST_ONLY").as_deref() == Ok("1");
+        if !first_only || index == 0 {
+            command
+                .arg("--test-hang-after-assign-ms")
+                .arg(hang.to_string());
+            command.env("QRTD_TEST_FAULTS", "1");
+        }
     }
     if config.duplicate_result {
         command.arg("--duplicate-result");

@@ -9,7 +9,7 @@
     "provider child rejected by distributed split dispatch",
     "provider late result reconciliation and billing retention"
   ],
-  "generated_utc": "2026-11-30T17:14:52Z",
+  "generated_utc": "2026-12-01T21:01:55Z",
   "limitations": [
     "loopback TLS and two local worker processes only; no WAN certification",
     "provider path is intercepted offline, never live QPU",
@@ -55,21 +55,21 @@
   "rust_checks": [
     {
       "command": "cargo test -p qrt-distributed --test split -- --nocapture",
-      "duration_seconds": 10.02,
+      "duration_seconds": 10.643,
       "exit_code": 0,
       "log_path": "artifacts/runs/hr19_22_evidence/hr22_distributed_split_tests.log",
-      "log_sha256": "1dc95f57fa13297f552df5b030245c2d38616fbfc7fe6096f76c6709f7504e44",
-      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s\n     Running tests\\split.rs (target\\debug\\deps\\split-265a54e045a74caa.exe)\n",
-      "stdout": "\nrunning 5 tests\ntest undispatched_only_replan_and_provider_children_are_rejected ... ok\ntest two_real_tls_workers_execute_whole_children_and_duplicate_results_are_idempotent ... ok\ntest deadline_target_unmet_is_visible_and_not_pooled ... ok\ntest coordinator_restart_mid_batch_reconstructs_durable_children ... ok\ntest worker_failure_requeues_split_child_and_batch_completes ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.81s\n\n"
+      "log_sha256": "2a97e4fa862acec2eb019bdff868628b6ceef492ce37126e6826fbbe799e61eb",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s\n     Running tests\\split.rs (target\\debug\\deps\\split-7857b813c51dc373.exe)\n",
+      "stdout": "\nrunning 5 tests\ntest undispatched_only_replan_and_provider_children_are_rejected ... ok\ntest two_real_tls_workers_execute_whole_children_and_duplicate_results_are_idempotent ... ok\ntest deadline_target_unmet_is_visible_and_not_pooled ... ok\ntest coordinator_restart_mid_batch_reconstructs_durable_children ... ok\ntest worker_failure_requeues_split_child_and_batch_completes ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.43s\n\n"
     },
     {
       "command": "cargo test -p qrt-engine --test provider_lifecycle split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts -- --nocapture",
-      "duration_seconds": 31.359,
+      "duration_seconds": 33.076,
       "exit_code": 0,
       "log_path": "artifacts/runs/hr19_22_evidence/hr22_provider_split_test.log",
-      "log_sha256": "4bee0b4042aa308b756272ead72c360f952ba8647aea263125871d87bbaa8524",
-      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n",
-      "stdout": "\nrunning 1 test\ntest split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 31.21s\n\n"
+      "log_sha256": "078dc59a0c8efaceeb0c7b43a08a4ff3ba2110b364135861c944507807f2a3d2",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-b9a33e1e2d14c9cd.exe)\n",
+      "stdout": "\nrunning 1 test\ntest split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 32.93s\n\n"
     }
   ],
   "schema": "hr19-22-evidence/1",

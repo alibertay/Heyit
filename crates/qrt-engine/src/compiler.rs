@@ -564,6 +564,36 @@ fn emit_cx_directional(
 
 /// Compose layout changes to return a final logical->physical map. Useful for
 /// state-vector result remapping documentation.
+/// Candidate-specific compile: optimize once, then lower to the target's
+/// declared connectivity. `Graph` targets currently use the full-connectivity
+/// logical layout and rely on the provider SDK transpiler for device routing;
+/// the step list records that limitation explicitly.
+pub fn compile_for_target(
+    circuit: &Circuit,
+    connectivity: crate::capabilities::Connectivity,
+    limits: &Limits,
+) -> Result<Lowered> {
+    use crate::capabilities::Connectivity;
+    let optimized = optimize(circuit, limits)?;
+    let target = match connectivity {
+        Connectivity::Full => ConnectivityTarget::Full,
+        Connectivity::Line => ConnectivityTarget::Line,
+        Connectivity::LineDirectional => ConnectivityTarget::LineDirectional,
+        Connectivity::Graph => ConnectivityTarget::Full,
+    };
+    let mut lowered = lower_to(&optimized.circuit, target, limits)?;
+    lowered
+        .steps
+        .insert(0, format!("peephole: {}", optimized.steps.join("; ")));
+    if matches!(connectivity, Connectivity::Graph) {
+        lowered.steps.push(
+            "graph topology: logical layout preserved; provider SDK performs native routing"
+                .to_string(),
+        );
+    }
+    Ok(lowered)
+}
+
 pub fn invert_layout(physical_to_logical: &[usize]) -> BTreeMap<usize, usize> {
     physical_to_logical
         .iter()

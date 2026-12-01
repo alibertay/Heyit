@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """HR27 seeded planner-scenario suite (>= 1,000 cases).
 
 Categories:
@@ -274,7 +274,7 @@ def main() -> int:
             ("shot-cap", lambda i: plan_case(index + 1, work, "infeasible", "bell", 2, "balanced", "auto", ["--max-shots", "10"], i), {"budget"}),
             ("memory-cap", lambda i: plan_case(index + 1, work, "infeasible", "rotation", 20, "balanced", "local-statevector", ["--max-memory-mb", "1"], i), {"budget", "backend_unavailable"}),
             ("split-mismatch", lambda i: plan_case(index + 1, work, "infeasible", "bell", 2, "balanced", "auto", ["--allocation", "split", "--split-shots", "10,20"], i), {"invalid_input", "unsupported"}),
-            ("unconfigured-split-allocation", lambda i: plan_case(index + 1, work, "infeasible", "bell", 2, "balanced", "auto", ["--allocation", "redundant-validation"], i), {"invalid_input", "unsupported"}),
+            ("contradictory-distinct-targets", lambda i: plan_case(index + 1, work, "infeasible", "bell", 2, "balanced", "auto", ["--allocation", "redundant-validation", "--min-distinct-targets", "3", "--max-distinct-targets", "2"], i), {"invalid_input"}),
             ("nonclifford-stabilizer", lambda i: plan_case(index + 1, work, "infeasible", "rotation", 2, "balanced", "local-stabilizer", [], i), {"backend_unavailable", "unsupported"}),
         ]
         for offset in range(CATEGORY_TOTALS["infeasible"]):

@@ -8,11 +8,11 @@
   },
   "dag_fingerprint": "6e960b76414a5ad1e08860da3940e86c49881f98eb35c63537444cfda9d55b69",
   "last": {
-    "action": "report",
+    "action": "validate-ledger",
     "ok": true
   },
   "ledger": "harness/tasks_hr1.json",
-  "ledger_sha256": "7f5b01e379cab3176accede764cf1762ac2576fe48cfc95b293974b35f3f39a7",
+  "ledger_sha256": "613b3ca7a1f180fb032f97f5b8567c56f0a6e9dcaa2ff9b71b4a84f75d5a9e3e",
   "next": null,
   "schema": "<tmp>/1",
   "statuses": {
@@ -47,5 +47,5 @@
     "HR29": "DONE",
     "HR30": "DONE"
   },
-  "updated_utc": "2026-12-01T05:50:52Z"
+  "updated_utc": "2026-12-01T21:20:00Z"
 }

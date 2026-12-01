@@ -1,65 +1,14 @@
-[PASS] lib_store_contracts attempt 1/1 (7255.65 ms)
-[PASS] durability_commit_points attempt 1/1 (2333.19 ms)
-
-running 1 test
-test late_result_after_lease_expiry_is_fenced_and_job_completes_once ... FAILED
-
-failures:
-
----- late_result_after_lease_expiry_is_fenced_and_job_completes_once stdout ----
-
-thread 'late_result_after_lease_expiry_is_fenced_and_job_completes_once' panicked at crates\qrt-distributed\tests\faults.rs:25:5:
-assertion `left == right` failed
-  left: Failed
- right: Succeeded
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-
-failures:
-    late_result_after_lease_expiry_is_fenced_and_job_completes_once
-
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.73s
-
-
-   Compiling qrt-distributed v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-distributed)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.14s
-     Running tests\faults.rs (target\debug\deps\faults-6bfee189700f50d4.exe)
-error: test failed, to rerun pass `-p qrt-distributed --test faults`
-
-[FAIL] late_result_fencing attempt 1/3 (6622.73 ms)
-
-running 1 test
-test late_result_after_lease_expiry_is_fenced_and_job_completes_once ... FAILED
-
-failures:
-
----- late_result_after_lease_expiry_is_fenced_and_job_completes_once stdout ----
-
-thread 'late_result_after_lease_expiry_is_fenced_and_job_completes_once' panicked at crates\qrt-distributed\tests\faults.rs:25:5:
-assertion `left == right` failed
-  left: Failed
- right: Succeeded
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-
-failures:
-    late_result_after_lease_expiry_is_fenced_and_job_completes_once
-
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.69s
-
-
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
-     Running tests\faults.rs (target\debug\deps\faults-6bfee189700f50d4.exe)
-error: test failed, to rerun pass `-p qrt-distributed --test faults`
-
-[FAIL] late_result_fencing attempt 2/3 (2909.13 ms)
-[PASS] late_result_fencing attempt 3/3 (2590.75 ms)
-[PASS] duplicate_result_delivery attempt 1/2 (684.04 ms)
-[PASS] duplicate_result_delivery attempt 2/2 (674.04 ms)
-[PASS] worker_kill_recovery attempt 1/2 (14115.09 ms)
-[PASS] worker_kill_recovery attempt 2/2 (9428.5 ms)
-[PASS] coordinator_restart_resume attempt 1/2 (10211.86 ms)
-[PASS] coordinator_restart_resume attempt 2/2 (10330.17 ms)
-[PASS] cancellation_propagation attempt 1/2 (816.64 ms)
-[PASS] cancellation_propagation attempt 2/2 (785.55 ms)
+[PASS] lib_store_contracts attempt 1/1 (3583.5 ms)
+[PASS] durability_commit_points attempt 1/1 (2171.85 ms)
+[PASS] late_result_fencing attempt 1/3 (3942.29 ms)
+[PASS] late_result_fencing attempt 2/3 (996.36 ms)
+[PASS] late_result_fencing attempt 3/3 (980.24 ms)
+[PASS] duplicate_result_delivery attempt 1/2 (739.99 ms)
+[PASS] duplicate_result_delivery attempt 2/2 (732.83 ms)
+[PASS] worker_kill_recovery attempt 1/2 (10116.78 ms)
+[PASS] worker_kill_recovery attempt 2/2 (7355.45 ms)
+[PASS] coordinator_restart_resume attempt 1/2 (7912.97 ms)
+[PASS] coordinator_restart_resume attempt 2/2 (7914.43 ms)
+[PASS] cancellation_propagation attempt 1/2 (919.53 ms)
+[PASS] cancellation_propagation attempt 2/2 (866.27 ms)
 evidence: C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\artifacts\reports\distributed_fault_injection.json

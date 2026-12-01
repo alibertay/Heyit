@@ -9,7 +9,7 @@
     "rng": "qrt-xoshiro256starstar-splitmix64-v1",
     "runtime_version": "0.1.0"
   },
-  "generated_utc": "2026-11-30T21:29:16Z",
+  "generated_utc": "2026-12-01T14:45:30Z",
   "limitations": [
     "Heuristic planner estimates are not asserted to be accurate by this suite.",
     "No GPU or hardware measurements are included.",
@@ -24,23 +24,23 @@
         "kernel": "optimized",
         "qubits": 4
       },
-      "median_seconds": 6.8e-6,
+      "median_seconds": 0.00001205,
       "metadata": {
         "preflight_state_bytes": 66048
       },
       "name": "statevector_prepare_4q",
-      "p95_seconds": 0.0000111,
+      "p95_seconds": 0.0000183,
       "samples_seconds": [
-        0.0000111,
-        7e-6,
-        6.8e-6,
-        7.2e-6,
-        6.7e-6,
-        6.7e-6,
-        6.6e-6,
-        6.8e-6,
-        6.7e-6,
-        6.9e-6
+        0.0000183,
+        0.0000123,
+        0.0000119,
+        0.0000123,
+        0.000012,
+        0.0000121,
+        0.0000122,
+        0.0000119,
+        0.000012,
+        0.000012
       ]
     },
     {
@@ -49,18 +49,18 @@
         "qubits": 4,
         "shots": 16
       },
-      "median_seconds": 0.0000267,
+      "median_seconds": 0.0000385,
       "metadata": {
         "notes": "terminal-measurement fast path when eligible"
       },
       "name": "statevector_sample_4q",
-      "p95_seconds": 0.0000371,
+      "p95_seconds": 0.0000507,
       "samples_seconds": [
-        0.0000292,
-        0.0000267,
-        0.0000371,
-        0.0000198,
-        0.0000211
+        0.0000417,
+        0.0000385,
+        0.0000507,
+        0.0000324,
+        0.0000346
       ]
     },
     {
@@ -70,23 +70,23 @@
         "kernel": "optimized",
         "qubits": 8
       },
-      "median_seconds": 0.0000417,
+      "median_seconds": 0.0000728,
       "metadata": {
         "preflight_state_bytes": 73728
       },
       "name": "statevector_prepare_8q",
-      "p95_seconds": 0.0000419,
+      "p95_seconds": 0.0000729,
       "samples_seconds": [
-        0.0000418,
-        0.0000417,
-        0.0000417,
-        0.0000418,
-        0.0000416,
-        0.0000419,
-        0.0000416,
-        0.0000416,
-        0.0000418,
-        0.0000417
+        0.0000729,
+        0.0000726,
+        0.0000728,
+        0.0000728,
+        0.0000729,
+        0.0000726,
+        0.0000727,
+        0.0000728,
+        0.0000729,
+        0.0000578
       ]
     },
     {
@@ -95,18 +95,18 @@
         "qubits": 8,
         "shots": 256
       },
-      "median_seconds": 0.0001005,
+      "median_seconds": 0.0000942,
       "metadata": {
         "notes": "terminal-measurement fast path when eligible"
       },
       "name": "statevector_sample_8q",
-      "p95_seconds": 0.0001158,
+      "p95_seconds": 0.0001081,
       "samples_seconds": [
-        0.0001111,
-        0.0000995,
-        0.0001158,
-        0.0000919,
-        0.0001005
+        0.0001081,
+        0.0000942,
+        0.0000906,
+        0.0000908,
+        0.0000956
       ]
     },
     {
@@ -116,23 +116,23 @@
         "kernel": "optimized",
         "qubits": 12
       },
-      "median_seconds": 0.00077395,
+      "median_seconds": 0.00075635,
       "metadata": {
         "preflight_state_bytes": 196608
       },
       "name": "statevector_prepare_12q",
-      "p95_seconds": 0.0022912,
+      "p95_seconds": 0.0007607,
       "samples_seconds": [
-        0.0007687,
-        0.0007655,
-        0.0022912,
-        0.0007702,
-        0.0007763,
-        0.0007742,
-        0.0007737,
-        0.0007838,
-        0.0007735,
-        0.0010733
+        0.0007535,
+        0.0007549,
+        0.0007481,
+        0.0007479,
+        0.0007565,
+        0.0007586,
+        0.0007607,
+        0.0007569,
+        0.0007562,
+        0.0007602
       ]
     },
     {
@@ -141,18 +141,18 @@
         "qubits": 12,
         "shots": 4096
       },
-      "median_seconds": 0.0015938,
+      "median_seconds": 0.0017021,
       "metadata": {
         "notes": "terminal-measurement fast path when eligible"
       },
       "name": "statevector_sample_12q",
-      "p95_seconds": 0.0016159,
+      "p95_seconds": 0.0032319,
       "samples_seconds": [
-        0.0015802,
-        0.0015813,
-        0.0015956,
-        0.0016159,
-        0.0015938
+        0.0017835,
+        0.0017021,
+        0.0032319,
+        0.0016287,
+        0.0016428
       ]
     },
     {
@@ -162,16 +162,16 @@
         "kernel": "optimized",
         "qubits": 16
       },
-      "median_seconds": 0.0080601,
+      "median_seconds": 0.0079726,
       "metadata": {
         "preflight_state_bytes": 2162688
       },
       "name": "statevector_prepare_16q",
-      "p95_seconds": 0.0094135,
+      "p95_seconds": 0.0081806,
       "samples_seconds": [
-        0.0080601,
-        0.0079741,
-        0.0094135
+        0.0079415,
+        0.0079726,
+        0.0081806
       ]
     },
     {
@@ -180,18 +180,18 @@
         "qubits": 16,
         "shots": 10000
       },
-      "median_seconds": 0.0099883,
+      "median_seconds": 0.0102692,
       "metadata": {
         "notes": "terminal-measurement fast path when eligible"
       },
       "name": "statevector_sample_16q",
-      "p95_seconds": 0.0100562,
+      "p95_seconds": 0.0118688,
       "samples_seconds": [
-        0.0099702,
-        0.0099425,
-        0.0100562,
-        0.0099883,
-        0.0099961
+        0.0103441,
+        0.0099266,
+        0.0099639,
+        0.0102692,
+        0.0118688
       ]
     },
     {
@@ -201,16 +201,16 @@
         "kernel": "optimized",
         "qubits": 20
       },
-      "median_seconds": 0.1622147,
+      "median_seconds": 0.1812397,
       "metadata": {
         "preflight_state_bytes": 33619968
       },
       "name": "statevector_prepare_20q",
-      "p95_seconds": 0.162253,
+      "p95_seconds": 0.1869144,
       "samples_seconds": [
-        0.1622147,
-        0.1605045,
-        0.162253
+        0.1771337,
+        0.1869144,
+        0.1812397
       ]
     },
     {
@@ -219,18 +219,18 @@
         "qubits": 20,
         "shots": 10000
       },
-      "median_seconds": 0.1714084,
+      "median_seconds": 0.1852489,
       "metadata": {
         "notes": "terminal-measurement fast path when eligible"
       },
       "name": "statevector_sample_20q",
-      "p95_seconds": 0.1968338,
+      "p95_seconds": 0.1948373,
       "samples_seconds": [
-        0.1714084,
-        0.171534,
-        0.1605592,
-        0.1968338,
-        0.1633766
+        0.1886537,
+        0.1852489,
+        0.1724786,
+        0.177851,
+        0.1948373
       ]
     },
     {
@@ -239,18 +239,18 @@
         "qubits": 16,
         "shots": 10
       },
-      "median_seconds": 0.0000198,
+      "median_seconds": 0.0000308,
       "metadata": {
         "notes": "exact Clifford path"
       },
       "name": "stabilizer_ghz_16q",
-      "p95_seconds": 0.000021,
+      "p95_seconds": 0.0000333,
       "samples_seconds": [
-        0.000021,
-        0.0000199,
-        0.0000198,
-        0.0000196,
-        0.0000196
+        0.0000333,
+        0.0000313,
+        0.0000308,
+        0.0000306,
+        0.0000305
       ]
     },
     {
@@ -259,18 +259,18 @@
         "qubits": 32,
         "shots": 10
       },
-      "median_seconds": 0.0000553,
+      "median_seconds": 0.0000903,
       "metadata": {
         "notes": "exact Clifford path"
       },
       "name": "stabilizer_ghz_32q",
-      "p95_seconds": 0.0000557,
+      "p95_seconds": 0.000095,
       "samples_seconds": [
-        0.0000557,
-        0.0000553,
-        0.0000553,
-        0.0000553,
-        0.0000555
+        0.0000905,
+        0.0000899,
+        0.000095,
+        0.0000903,
+        0.0000899
       ]
     },
     {
@@ -279,18 +279,18 @@
         "qubits": 64,
         "shots": 10
       },
-      "median_seconds": 0.0001826,
+      "median_seconds": 0.0002962,
       "metadata": {
         "notes": "exact Clifford path"
       },
       "name": "stabilizer_ghz_64q",
-      "p95_seconds": 0.000188,
+      "p95_seconds": 0.0003021,
       "samples_seconds": [
-        0.0001834,
-        0.000188,
-        0.0001826,
-        0.000182,
-        0.0001823
+        0.0002962,
+        0.0002953,
+        0.0002951,
+        0.0003002,
+        0.0003021
       ]
     },
     {
@@ -299,18 +299,18 @@
         "qubits": 100,
         "shots": 10
       },
-      "median_seconds": 0.0004911,
+      "median_seconds": 0.0008495,
       "metadata": {
         "notes": "exact Clifford path"
       },
       "name": "stabilizer_ghz_100q",
-      "p95_seconds": 0.001907,
+      "p95_seconds": 0.0008925,
       "samples_seconds": [
-        0.001907,
-        0.0004868,
-        0.0004911,
-        0.0004927,
-        0.0004867
+        0.0008487,
+        0.0008925,
+        0.0008495,
+        0.0008566,
+        0.000848
       ]
     },
     {
@@ -319,18 +319,18 @@
         "qubits": 128,
         "shots": 10
       },
-      "median_seconds": 0.0007841,
+      "median_seconds": 0.0013711,
       "metadata": {
         "notes": "exact Clifford path"
       },
       "name": "stabilizer_ghz_128q",
-      "p95_seconds": 0.0008351,
+      "p95_seconds": 0.0013883,
       "samples_seconds": [
-        0.000782,
-        0.0008351,
-        0.0007866,
-        0.0007808,
-        0.0007841
+        0.0013571,
+        0.0013564,
+        0.0013883,
+        0.0013785,
+        0.0013711
       ]
     },
     {
@@ -339,23 +339,23 @@
         "seed": 42,
         "shots": 1000
       },
-      "median_seconds": 0.000303,
+      "median_seconds": 0.00028325,
       "metadata": {
         "includes": "parse was excluded; run includes plan, execute, serialize-ready result"
       },
       "name": "end_to_end_bell_run",
-      "p95_seconds": 0.0004663,
+      "p95_seconds": 0.0003713,
       "samples_seconds": [
-        0.0004663,
-        0.000374,
-        0.0002585,
-        0.0003615,
-        0.0003047,
-        0.0003382,
-        0.0002754,
-        0.0002727,
-        0.0003013,
-        0.0002089
+        0.000287,
+        0.0002795,
+        0.0003218,
+        0.0002935,
+        0.0003065,
+        0.0003713,
+        0.0002384,
+        0.0002264,
+        0.000212,
+        0.0002129
       ]
     },
     {
@@ -363,18 +363,18 @@
       "config": {
         "plans": 20
       },
-      "median_seconds": 0.000658,
+      "median_seconds": 0.0006818,
       "metadata": {
         "notes": "pure planning; no jobs or dispatches"
       },
       "name": "planner_20_plans",
-      "p95_seconds": 0.000666,
+      "p95_seconds": 0.0006845,
       "samples_seconds": [
-        0.0006586,
-        0.000658,
-        0.0006536,
-        0.000666,
-        0.0006523
+        0.0006782,
+        0.0006831,
+        0.0006845,
+        0.0006752,
+        0.0006818
       ]
     },
     {
@@ -384,23 +384,23 @@
         "epsilon": 0.1,
         "max_shots": 4096
       },
-      "median_seconds": 0.0002279,
+      "median_seconds": 0.0003482,
       "metadata": {
         "notes": "Hoeffding prespecified looks; no variance adaptation"
       },
       "name": "adaptive_expectation_z",
-      "p95_seconds": 0.0003472,
+      "p95_seconds": 0.0004906,
       "samples_seconds": [
-        0.0003472,
-        0.0002386,
-        0.0003242,
-        0.0002386,
-        0.000316,
-        0.0002172,
-        0.0002066,
-        0.0001955,
-        0.000182,
-        0.0001803
+        0.0004499,
+        0.0003879,
+        0.000356,
+        0.0003346,
+        0.000332,
+        0.0002579,
+        0.0003404,
+        0.0002282,
+        0.0004153,
+        0.0004906
       ]
     }
   ],

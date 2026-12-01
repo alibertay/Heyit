@@ -17,9 +17,7 @@ use qrt_sim::{
 };
 
 use crate::admission::{ProviderExecutionData, ReconcileContext};
-use crate::capabilities::{
-    BackendCapabilities, BackendProfile, Connectivity, CAPABILITY_SCHEMA_VERSION,
-};
+use crate::capabilities::{BackendCapabilities, BackendProfile, CAPABILITY_SCHEMA_VERSION};
 use crate::cost::{CostModel, ResourceEstimate};
 use crate::request::{
     BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy, ExecutionRequest,
@@ -135,6 +133,12 @@ pub trait Backend: Send + Sync {
     fn cache_signature(&self) -> Option<String> {
         None
     }
+
+    /// Explicit discovered/offline snapshot path for provider backends. Never
+    /// used by pure planning; graph children forward it to the SDK compile path.
+    fn provider_snapshot_path(&self) -> Option<std::path::PathBuf> {
+        None
+    }
 }
 
 /// Shared capability/policy validation used by every backend adapter.
@@ -191,11 +195,6 @@ pub fn check_support(
     if request.reserved_shots() > request.policy.shot_budget(limits) {
         return Err(RuntimeError::budget(
             "requested shots exceed the policy shot budget",
-        ));
-    }
-    if !matches!(caps.connectivity, Connectivity::Full) {
-        return Err(RuntimeError::unsupported(
-            "this backend requires compiler lowering for constrained connectivity; direct execution is not eligible",
         ));
     }
     if !caps.supports_result(request.desired.kind()) {
@@ -926,11 +925,12 @@ impl Registry {
     pub fn new(backends: Vec<Arc<dyn Backend>>) -> Result<Self> {
         let mut ids = std::collections::BTreeSet::new();
         for backend in &backends {
-            backend.capabilities().validate()?;
-            if !ids.insert(backend.capabilities().id.clone()) {
+            let caps = backend.capabilities();
+            caps.validate()?;
+            if !ids.insert(caps.id.clone()) {
                 return Err(RuntimeError::invalid(format!(
                     "duplicate backend id '{}'",
-                    backend.capabilities().id
+                    caps.id
                 )));
             }
         }
@@ -943,6 +943,68 @@ impl Registry {
             .sort_by(|a, b| a.capabilities().id.cmp(&b.capabilities().id));
         registry.capabilities_fingerprint = registry.compute_capabilities_fingerprint()?;
         Ok(registry)
+    }
+
+    /// Stable device key for a registered backend id. The key deliberately
+    /// excludes method/engine so two methods on one physical device share it.
+    pub fn device_key(&self, backend_id: &str) -> Option<crate::device_registry::DeviceKey> {
+        self.get(backend_id).map(|backend| {
+            crate::device_registry::DeviceKey::from_capabilities(backend.capabilities())
+        })
+    }
+
+    /// Group registered engines by physical device key.
+    pub fn devices(
+        &self,
+    ) -> std::collections::BTreeMap<crate::device_registry::DeviceKey, Vec<String>> {
+        let mut devices = std::collections::BTreeMap::new();
+        for backend in &self.backends {
+            let caps = backend.capabilities();
+            let key = crate::device_registry::DeviceKey::from_capabilities(caps);
+            devices
+                .entry(key)
+                .or_insert_with(Vec::new)
+                .push(caps.id.clone());
+        }
+        for engines in devices.values_mut() {
+            engines.sort();
+        }
+        devices
+    }
+
+    /// Resolve an engine id or a device alias to the unique registered engine.
+    /// Ambiguous aliases across physical devices are refused.
+    pub fn resolve_device(&self, alias: &str) -> Result<Arc<dyn Backend>> {
+        if let Some(backend) = self.get(alias) {
+            return Ok(backend);
+        }
+        let matching = self
+            .backends
+            .iter()
+            .filter(|backend| {
+                let caps = backend.capabilities();
+                caps.device_id.as_deref() == Some(alias)
+                    || caps.id == alias
+                    || format!(
+                        "{}|{}",
+                        caps.vendor.clone().unwrap_or_else(|| "local".to_string()),
+                        caps.device_id.clone().unwrap_or_else(|| caps.id.clone())
+                    ) == alias
+            })
+            .cloned()
+            .collect::<Vec<_>>();
+        match matching.len() {
+            0 => Err(
+                RuntimeError::backend_unavailable(format!("unknown device alias '{alias}'"))
+                    .with_detail("code", "UNKNOWN_DEVICE_ALIAS"),
+            ),
+            1 => Ok(matching.into_iter().next().expect("one match")),
+            _ => Err(RuntimeError::backend_unavailable(format!(
+                "device alias '{alias}' is ambiguous across {} engines",
+                matching.len()
+            ))
+            .with_detail("code", "AMBIGUOUS_DEVICE_ALIAS")),
+        }
     }
 
     fn compute_capabilities_fingerprint(&self) -> Result<String> {

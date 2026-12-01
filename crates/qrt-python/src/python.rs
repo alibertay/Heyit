@@ -15,8 +15,8 @@ use qrt_core::{Circuit, ErrorKind, Expectation, Limits, PauliSum, RuntimeError, 
 use qrt_engine::executor::{JobService, ServiceConfig};
 use qrt_engine::request::{
     AllocationPolicy, BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy,
-    ExecutionPolicy, ExecutionRequest as EngineRequest, ExecutionScope, ObjectiveWeights,
-    PlanObjective, POLICY_SCHEMA_VERSION,
+    ExecutionPolicy, ExecutionRequest as EngineRequest, ExecutionScope, GraphOptions,
+    ObjectiveWeights, PlanObjective, POLICY_SCHEMA_VERSION,
 };
 use qrt_engine::QrtRuntime;
 
@@ -369,7 +369,7 @@ pub struct PyPolicy {
 #[pymethods]
 impl PyPolicy {
     #[new]
-    #[pyo3(signature = (mode="simulation", max_provider_cost_usd="0", max_shots=None, max_memory_bytes=None, max_wall_seconds=None, allow_approximation=false, objective="balanced", backend="auto", allocation="single", scope="any", cost_weight=None, time_weight=None, quality_weight=None, max_abs_error=None, min_quality_confidence=None))]
+    #[pyo3(signature = (mode="simulation", max_provider_cost_usd="0", max_shots=None, max_memory_bytes=None, max_wall_seconds=None, allow_approximation=false, allow_external_engines=false, objective="balanced", backend="auto", allocation="single", scope="any", cost_weight=None, time_weight=None, quality_weight=None, max_abs_error=None, min_quality_confidence=None))]
     fn new(
         mode: &str,
         max_provider_cost_usd: &str,
@@ -377,6 +377,7 @@ impl PyPolicy {
         max_memory_bytes: Option<u64>,
         max_wall_seconds: Option<u64>,
         allow_approximation: bool,
+        allow_external_engines: bool,
         objective: &str,
         backend: &str,
         allocation: &str,
@@ -424,6 +425,7 @@ impl PyPolicy {
             max_shots,
             max_provider_cost_microusd: Some(parse_micros(max_provider_cost_usd)?),
             allow_approximation,
+            allow_external_engines,
             objective,
             custom_weights,
             allocation,
@@ -503,6 +505,11 @@ impl PyPolicy {
     #[getter]
     fn allow_approximation(&self) -> bool {
         self.inner.allow_approximation
+    }
+
+    #[getter]
+    fn allow_external_engines(&self) -> bool {
+        self.inner.allow_external_engines
     }
 
     #[getter]
@@ -771,6 +778,20 @@ fn circuit_parameters(parameters: Option<&Bound<'_, PyDict>>) -> PyResult<BTreeM
         }
     }
     Ok(values)
+}
+
+fn graph_options(graph: Option<&Bound<'_, PyDict>>) -> PyResult<GraphOptions> {
+    match graph {
+        None => Ok(GraphOptions::default()),
+        Some(value) => {
+            let py = value.py();
+            let json_module = py.import("json")?;
+            let encoded: String = json_module.call_method1("dumps", (value,))?.extract()?;
+            serde_json::from_str(&encoded).map_err(|error| {
+                QrtInvalidInput::new_err(format!("invalid graph options: {error}"))
+            })
+        }
+    }
 }
 
 fn base_request(
@@ -1215,7 +1236,7 @@ impl PyRuntime {
         json_to_dict(py, &value)
     }
 
-    #[pyo3(signature = (circuit, shots=1000, seed=None, policy=None, parameters=None, backend_options=None))]
+    #[pyo3(signature = (circuit, shots=1000, seed=None, policy=None, parameters=None, backend_options=None, graph=None))]
     fn plan<'py>(
         &self,
         py: Python<'py>,
@@ -1225,11 +1246,33 @@ impl PyRuntime {
         policy: Option<&PyPolicy>,
         parameters: Option<&Bound<'_, PyDict>>,
         backend_options: Option<&Bound<'_, PyDict>>,
+        graph: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<Bound<'py, PyDict>> {
         let parameters = circuit_parameters(parameters)?;
         let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
         request.backend_options = parse_backend_options(backend_options)?;
+        request.graph = graph_options(graph)?;
         let circuit_inner = circuit.inner.clone();
+        if !matches!(request.policy.allocation, AllocationPolicy::Single) {
+            let graph = py
+                .allow_threads(|| self.inner.plan_graph(&circuit_inner, &request))
+                .map_err(to_py_err)?;
+            let graph_hash = graph.hash().map_err(to_py_err)?;
+            let mode = graph.mode;
+            let nodes = graph.nodes.clone();
+            let decision_trace = graph.decision_trace.clone();
+            let distinct_targets = graph.distinct_resource_keys();
+            let value = serde_json::json!({
+                "graph": graph,
+                "graph_hash": graph_hash,
+                "plan_hash": graph_hash,
+                "allocation": mode,
+                "nodes": nodes,
+                "decision_trace": decision_trace,
+                "distinct_targets": distinct_targets,
+            });
+            return json_to_dict(py, &value);
+        }
         let prepared = py
             .allow_threads(|| self.inner.prepare_job(&circuit_inner, &request))
             .map_err(to_py_err)?;
@@ -1251,6 +1294,72 @@ impl PyRuntime {
         json_to_dict(py, &value)
     }
 
+    #[pyo3(signature = (circuit, shots=1000, seed=None, policy=None, parameters=None, backend_options=None, graph=None))]
+    fn plan_graph<'py>(
+        &self,
+        py: Python<'py>,
+        circuit: &PyCircuit,
+        shots: u64,
+        seed: Option<u64>,
+        policy: Option<&PyPolicy>,
+        parameters: Option<&Bound<'_, PyDict>>,
+        backend_options: Option<&Bound<'_, PyDict>>,
+        graph: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let parameters = circuit_parameters(parameters)?;
+        let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
+        request.backend_options = parse_backend_options(backend_options)?;
+        request.graph = graph_options(graph)?;
+        let circuit_inner = circuit.inner.clone();
+        let graph = py
+            .allow_threads(|| self.inner.plan_graph(&circuit_inner, &request))
+            .map_err(to_py_err)?;
+        let graph_hash = graph.hash().map_err(to_py_err)?;
+        let mode = graph.mode;
+        let value = serde_json::json!({
+            "graph": graph,
+            "graph_hash": graph_hash,
+            "allocation": mode,
+        });
+        json_to_dict(py, &value)
+    }
+
+    #[pyo3(signature = (circuit, shots=1000, seed=None, policy=None, parameters=None, backend_options=None, graph=None))]
+    fn execute<'py>(
+        &self,
+        py: Python<'py>,
+        circuit: &PyCircuit,
+        shots: u64,
+        seed: Option<u64>,
+        policy: Option<&PyPolicy>,
+        parameters: Option<&Bound<'_, PyDict>>,
+        backend_options: Option<&Bound<'_, PyDict>>,
+        graph: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let parameters = circuit_parameters(parameters)?;
+        let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
+        request.backend_options = parse_backend_options(backend_options)?;
+        request.graph = graph_options(graph)?;
+        let circuit_inner = circuit.inner.clone();
+        let execution = py
+            .allow_threads(|| self.inner.run_graph(&circuit_inner, &request))
+            .map_err(to_py_err)?;
+        let value = serde_json::to_value(&execution)
+            .map_err(|_| QrtInternal::new_err("graph execution serialization failed"))?;
+        json_to_dict(py, &value)
+    }
+
+    #[pyo3(signature = (job_id))]
+    fn graph_result<'py>(&self, py: Python<'py>, job_id: &str) -> PyResult<Bound<'py, PyDict>> {
+        let execution = py
+            .allow_threads(|| self.inner.graph_execution(job_id))
+            .map_err(to_py_err)?
+            .ok_or_else(|| QrtStorage::new_err("graph result is not available for this job"))?;
+        let value = serde_json::to_value(&execution)
+            .map_err(|_| QrtInternal::new_err("graph execution serialization failed"))?;
+        json_to_dict(py, &value)
+    }
+
     #[pyo3(signature = (circuit, shots, split_shots, seed=None, policy=None, parameters=None, backend_options=None))]
     fn plan_split<'py>(
         &self,
@@ -1266,6 +1375,9 @@ impl PyRuntime {
         let parameters = circuit_parameters(parameters)?;
         let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
         request.backend_options = parse_backend_options(backend_options)?;
+        if request.policy.allocation.is_single() {
+            request.policy.allocation = AllocationPolicy::Split;
+        }
         let circuit_inner = circuit.inner.clone();
         let plan = py
             .allow_threads(|| {
@@ -1293,6 +1405,9 @@ impl PyRuntime {
         let parameters = circuit_parameters(parameters)?;
         let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
         request.backend_options = parse_backend_options(backend_options)?;
+        if request.policy.allocation.is_single() {
+            request.policy.allocation = AllocationPolicy::Split;
+        }
         let circuit_inner = circuit.inner.clone();
         let execution = py
             .allow_threads(|| self.inner.run_split(&circuit_inner, &request, &split_shots))
@@ -1327,6 +1442,12 @@ impl PyRuntime {
         }
         let mut request = base_request(policy, seed, &parameters, DesiredResult::Counts { shots })?;
         request.backend_options = parse_backend_options(backend_options)?;
+        if !matches!(request.policy.allocation, AllocationPolicy::Single) {
+            let (id, _execution) = py
+                .allow_threads(|| self.inner.submit_graph(&circuit_inner, &request))
+                .map_err(to_py_err)?;
+            return Ok(id.to_string());
+        }
         py.allow_threads(|| self.with_service(|service| service.submit(&circuit_inner, &request)))
             .map(|id| id.to_string())
     }

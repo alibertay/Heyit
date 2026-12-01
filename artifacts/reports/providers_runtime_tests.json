@@ -1,11 +1,11 @@
 {
   "ok": true,
   "suite": "providers-runtime-hr12-hr15",
-  "tests_run": 1,
+  "tests_run": 4,
   "failures": 0,
   "skipped": [],
   "skip_count": 0,
-  "duration_seconds": 34.64,
+  "duration_seconds": 142.64,
   "python": "3.13.1",
   "checks": [
     "cli-generic-provider-submit-poll-result-cancel",

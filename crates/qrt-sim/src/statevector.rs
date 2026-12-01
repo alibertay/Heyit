@@ -966,7 +966,7 @@ impl StateVector {
 
     /// Deterministic reset to |0>. This is the exact quantum-channel effect of
     /// measuring and conditionally flipping; it does not need an RNG draw.
-    pub fn reset(&mut self, qubit: usize) -> Result<()> {
+    pub fn reset(&mut self, qubit: usize, rng: &mut Rng) -> Result<()> {
         if qubit >= self.num_qubits {
             return Err(RuntimeError::invalid("reset qubit out of range"));
         }
@@ -980,7 +980,18 @@ impl StateVector {
                 p1 += amp.norm_sqr();
             }
         }
-        if p0 > 1e-15 {
+        let total = p0 + p1;
+        if !total.is_finite() || total <= 1e-15 {
+            return Err(RuntimeError::internal("reset on zero-norm state"));
+        }
+        let outcome_one = if p1 <= 1e-15 {
+            false
+        } else if p0 <= 1e-15 {
+            true
+        } else {
+            rng.next_f64() * total < p1
+        };
+        if !outcome_one {
             let scale = 1.0 / p0.sqrt();
             for (index, amp) in self.data.iter_mut().enumerate() {
                 if index & mask == 0 {
@@ -989,8 +1000,9 @@ impl StateVector {
                     *amp = C64::ZERO;
                 }
             }
-        } else if p1 > 0.0 {
-            // All amplitude is on |1>; mirror index k to k with the bit cleared.
+        } else {
+            // The measured branch has the qubit in |1>; move that amplitude to
+            // the corresponding index with the qubit cleared (the reset result).
             let scale = 1.0 / p1.sqrt();
             let mut mirrored = vec![C64::ZERO; self.data.len()];
             for (index, amp) in self.data.iter().enumerate() {
@@ -999,8 +1011,6 @@ impl StateVector {
                 }
             }
             self.data = mirrored;
-        } else {
-            return Err(RuntimeError::internal("reset on zero-norm state"));
         }
         Ok(())
     }
@@ -1264,7 +1274,7 @@ pub fn apply_op(
                 .ok_or_else(|| RuntimeError::invalid("measurement clbit out of range"))? = outcome;
             Ok(())
         }
-        Op::Reset { qubit } => state.reset(*qubit),
+        Op::Reset { qubit } => state.reset(*qubit, rng),
         Op::Barrier { .. } => Ok(()),
         Op::If { clbit, value, then } => {
             let condition = *clbits
@@ -1553,12 +1563,23 @@ mod tests {
             c.add_gate(Gate::H, &[0]).unwrap();
             c.add_gate(Gate::Cx, &[0, 1]).unwrap();
         });
-        let mut s = state_of(&c, KernelMode::Reference);
-        s.reset(0).unwrap();
-        // Only |00> remains because qubit 1 was fully entangled with qubit 0.
-        assert!((s.data[0].re - 1.0).abs() < 1e-12);
-        assert!(s.data[3].norm_sqr() < 1e-24);
-        s.ensure_normalized(1e-12).unwrap();
+        let mut saw_zero = false;
+        let mut saw_one = false;
+        for seed in 0..1024u64 {
+            let mut rng = Rng::from_seed(seed);
+            let mut s = state_of(&c, KernelMode::Reference);
+            s.reset(0, &mut rng).unwrap();
+            s.ensure_normalized(1e-12).unwrap();
+            assert!(s.data[3].norm_sqr() < 1e-24, "|11> must be impossible");
+            assert!(s.data[1].norm_sqr() < 1e-24, "reset qubit must be zero");
+            if s.data[0].norm_sqr() > 1.0 - 1e-12 {
+                saw_zero = true;
+            }
+            if s.data[2].norm_sqr() > 1.0 - 1e-12 {
+                saw_one = true;
+            }
+        }
+        assert!(saw_zero && saw_one, "reset must sample both branches");
     }
 
     #[test]
@@ -1567,8 +1588,9 @@ mod tests {
             c.add_gate(Gate::H, &[1]).unwrap();
             c.add_gate(Gate::X, &[0]).unwrap();
         });
+        let mut rng = Rng::from_seed(7);
         let mut s = state_of(&c, KernelMode::Reference);
-        s.reset(0).unwrap();
+        s.reset(0, &mut rng).unwrap();
         // Qubit 1 remains in |+>, qubit 0 is |0>.
         let a = std::f64::consts::FRAC_1_SQRT_2;
         assert!((s.data[0].re - a).abs() < 1e-12);

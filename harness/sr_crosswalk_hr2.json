@@ -1,0 +1,1255 @@
+{
+  "row_count": 58,
+  "rows": [
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR201"
+      ],
+      "hr2_tasks": [
+        "HR201"
+      ],
+      "id": "SR01",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR201. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR01"
+      ],
+      "status": "DONE",
+      "title": "Audit and inventory"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR202"
+      ],
+      "hr2_tasks": [
+        "HR202"
+      ],
+      "id": "SR02",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR202. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR02"
+      ],
+      "status": "DONE",
+      "title": "Harness ledger and DAG"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR203"
+      ],
+      "hr2_tasks": [
+        "HR203"
+      ],
+      "id": "SR03",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR203. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR03"
+      ],
+      "status": "DONE",
+      "title": "Science contract and identity"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR203"
+      ],
+      "hr2_tasks": [
+        "HR203"
+      ],
+      "id": "SR04",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR203. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR04"
+      ],
+      "status": "DONE",
+      "title": "Orthogonal policy schema"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR203",
+        "harness/tasks_hr2.json#HR217"
+      ],
+      "hr2_tasks": [
+        "HR203",
+        "HR217"
+      ],
+      "id": "SR05",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR203, HR217. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR05"
+      ],
+      "status": "DONE",
+      "title": "Typed plan and canonical hash"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR204",
+        "harness/tasks_hr2.json#HR206",
+        "harness/tasks_hr2.json#HR207",
+        "harness/tasks_hr2.json#HR208"
+      ],
+      "hr2_tasks": [
+        "HR204",
+        "HR206",
+        "HR207",
+        "HR208"
+      ],
+      "id": "SR06",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR204, HR206, HR207, HR208. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR06"
+      ],
+      "status": "DONE",
+      "title": "Compatibility inventory"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR205"
+      ],
+      "hr2_tasks": [
+        "HR205"
+      ],
+      "id": "SR07",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR205. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR07"
+      ],
+      "status": "DONE",
+      "title": "Backend registry snapshots"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR210"
+      ],
+      "hr2_tasks": [
+        "HR210"
+      ],
+      "id": "SR08",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR210. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR08"
+      ],
+      "status": "DONE",
+      "title": "Circuit-aware compilation"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR212"
+      ],
+      "hr2_tasks": [
+        "HR212"
+      ],
+      "id": "SR09",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR212. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR09"
+      ],
+      "status": "DONE",
+      "title": "Cost model"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR212"
+      ],
+      "hr2_tasks": [
+        "HR212"
+      ],
+      "id": "SR10",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR212. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR10"
+      ],
+      "status": "DONE",
+      "title": "Latency model"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR211"
+      ],
+      "hr2_tasks": [
+        "HR211"
+      ],
+      "id": "SR11",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR211. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR11"
+      ],
+      "status": "DONE",
+      "title": "Quality model"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_learning.json",
+        "crates/qrt-engine/tests/hr2_learning.rs",
+        "harness/tasks_hr2.json#HR212",
+        "harness/tasks_hr2.json#HR233"
+      ],
+      "hr2_tasks": [
+        "HR212",
+        "HR233"
+      ],
+      "id": "SR12",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR212, HR233. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR12"
+      ],
+      "status": "DONE",
+      "title": "Feature extraction, history, OOD"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR209"
+      ],
+      "hr2_tasks": [
+        "HR209"
+      ],
+      "id": "SR13",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR209. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR13"
+      ],
+      "status": "DONE",
+      "title": "Aer adapter"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR209"
+      ],
+      "hr2_tasks": [
+        "HR209"
+      ],
+      "id": "SR14",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR209. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR14"
+      ],
+      "status": "DONE",
+      "title": "CUDA-Q adapter"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR213"
+      ],
+      "hr2_tasks": [
+        "HR213"
+      ],
+      "id": "SR15",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR213. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR15"
+      ],
+      "status": "DONE",
+      "title": "Hard feasibility filter"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR213"
+      ],
+      "hr2_tasks": [
+        "HR213"
+      ],
+      "id": "SR16",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR213. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR16"
+      ],
+      "status": "DONE",
+      "title": "Pareto ranking and objectives"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR213",
+        "harness/tasks_hr2.json#HR225"
+      ],
+      "hr2_tasks": [
+        "HR213",
+        "HR225"
+      ],
+      "id": "SR17",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR213, HR225. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR17"
+      ],
+      "status": "DONE",
+      "title": "SINGLE runtime integration"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR217"
+      ],
+      "hr2_tasks": [
+        "HR217"
+      ],
+      "id": "SR18",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR217. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR18"
+      ],
+      "status": "DONE",
+      "title": "Explainability"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR217",
+        "harness/tasks_hr2.json#HR223"
+      ],
+      "hr2_tasks": [
+        "HR217",
+        "HR223"
+      ],
+      "id": "SR19",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR217, HR223. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR19"
+      ],
+      "status": "DONE",
+      "title": "Plan admission and revalidation"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR204",
+        "harness/tasks_hr2.json#HR231"
+      ],
+      "hr2_tasks": [
+        "HR204",
+        "HR231"
+      ],
+      "id": "SR20",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR204, HR231. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR20"
+      ],
+      "status": "DONE",
+      "title": "Policy UX across surfaces"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR213",
+        "harness/tasks_hr2.json#HR225"
+      ],
+      "hr2_tasks": [
+        "HR213",
+        "HR225"
+      ],
+      "id": "SR21",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR213, HR225. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR21"
+      ],
+      "status": "DONE",
+      "title": "Routing fixtures"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR215"
+      ],
+      "hr2_tasks": [
+        "HR215"
+      ],
+      "id": "SR22",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR215. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR22"
+      ],
+      "status": "DONE",
+      "title": "Child partitioner and compatibility"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR214"
+      ],
+      "hr2_tasks": [
+        "HR214"
+      ],
+      "id": "SR23",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR214. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR23"
+      ],
+      "status": "DONE",
+      "title": "Equivalent-split integer optimization"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR216"
+      ],
+      "hr2_tasks": [
+        "HR216"
+      ],
+      "id": "SR24",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR216. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR24"
+      ],
+      "status": "DONE",
+      "title": "Noise-aware mixture"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR216"
+      ],
+      "hr2_tasks": [
+        "HR216"
+      ],
+      "id": "SR25",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR216. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR25"
+      ],
+      "status": "DONE",
+      "title": "Shared observable bias bounds"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR222"
+      ],
+      "hr2_tasks": [
+        "HR222"
+      ],
+      "id": "SR26",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR222. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR26"
+      ],
+      "status": "DONE",
+      "title": "Aggregation library"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR227"
+      ],
+      "hr2_tasks": [
+        "HR227"
+      ],
+      "id": "SR27",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR227. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR27"
+      ],
+      "status": "DONE",
+      "title": "Redundant validation"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR225",
+        "harness/tasks_hr2.json#HR226"
+      ],
+      "hr2_tasks": [
+        "HR225",
+        "HR226"
+      ],
+      "id": "SR28",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR225, HR226. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR28"
+      ],
+      "status": "DONE",
+      "title": "Split runtime integration"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR229"
+      ],
+      "hr2_tasks": [
+        "HR229"
+      ],
+      "id": "SR29",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR229. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR29"
+      ],
+      "status": "DONE",
+      "title": "Sweeps and bounded hybrid workflow"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR214"
+      ],
+      "hr2_tasks": [
+        "HR214"
+      ],
+      "id": "SR30",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR214. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR30"
+      ],
+      "status": "DONE",
+      "title": "Large-instance solver"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR218"
+      ],
+      "hr2_tasks": [
+        "HR218"
+      ],
+      "id": "SR31",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR218. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR31"
+      ],
+      "status": "DONE",
+      "title": "Durable parent/child schema"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR219"
+      ],
+      "hr2_tasks": [
+        "HR219"
+      ],
+      "id": "SR32",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR219. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR32"
+      ],
+      "status": "DONE",
+      "title": "Atomic parent and child budgets"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR220"
+      ],
+      "hr2_tasks": [
+        "HR220"
+      ],
+      "id": "SR33",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR220. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR33"
+      ],
+      "status": "DONE",
+      "title": "Coordinator dispatch"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR223",
+        "harness/tasks_hr2.json#HR230"
+      ],
+      "hr2_tasks": [
+        "HR223",
+        "HR230"
+      ],
+      "id": "SR34",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR223, HR230. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR34"
+      ],
+      "status": "DONE",
+      "title": "Safe adaptive replan/failover"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR221"
+      ],
+      "hr2_tasks": [
+        "HR221"
+      ],
+      "id": "SR35",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR221. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR35"
+      ],
+      "status": "DONE",
+      "title": "Provider submit/poll/cancel/reconcile"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR223"
+      ],
+      "hr2_tasks": [
+        "HR223"
+      ],
+      "id": "SR36",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR223. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR36"
+      ],
+      "status": "DONE",
+      "title": "Parent cancellation and recovery"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_security.json",
+        "harness/tasks_hr2.json#HR236",
+        "tests/hr2/hr2_security.py"
+      ],
+      "hr2_tasks": [
+        "HR236"
+      ],
+      "id": "SR37",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR236. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR37"
+      ],
+      "status": "DONE",
+      "title": "Adversarial security suite"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR228",
+        "harness/tasks_hr2.json#HR232"
+      ],
+      "hr2_tasks": [
+        "HR228",
+        "HR232"
+      ],
+      "id": "SR38",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR228, HR232. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR38"
+      ],
+      "status": "DONE",
+      "title": "Fixed and anytime-valid estimators"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR228"
+      ],
+      "hr2_tasks": [
+        "HR228"
+      ],
+      "id": "SR39",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR228. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR39"
+      ],
+      "status": "DONE",
+      "title": "Adaptive controller"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR228"
+      ],
+      "hr2_tasks": [
+        "HR228"
+      ],
+      "id": "SR40",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR228. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR40"
+      ],
+      "status": "DONE",
+      "title": "Adaptive multi-stratum"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR224"
+      ],
+      "hr2_tasks": [
+        "HR224"
+      ],
+      "id": "SR41",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR224. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR41"
+      ],
+      "status": "DONE",
+      "title": "Quantum Execution Analysis"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_learning.json",
+        "crates/qrt-engine/tests/hr2_learning.rs",
+        "harness/tasks_hr2.json#HR224",
+        "harness/tasks_hr2.json#HR233"
+      ],
+      "hr2_tasks": [
+        "HR224",
+        "HR233"
+      ],
+      "id": "SR42",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR224, HR233. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR42"
+      ],
+      "status": "DONE",
+      "title": "Observation pipeline and replay datasets"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_learning.json",
+        "crates/qrt-engine/tests/hr2_learning.rs",
+        "harness/tasks_hr2.json#HR233"
+      ],
+      "hr2_tasks": [
+        "HR233"
+      ],
+      "id": "SR43",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR233. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR43"
+      ],
+      "status": "DONE",
+      "title": "Learned proxy prediction"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_learning.json",
+        "crates/qrt-engine/tests/hr2_learning.rs",
+        "harness/tasks_hr2.json#HR233"
+      ],
+      "hr2_tasks": [
+        "HR233"
+      ],
+      "id": "SR44",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR233. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR44"
+      ],
+      "status": "DONE",
+      "title": "Bounded online planner update"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_learning.json",
+        "crates/qrt-engine/tests/hr2_learning.rs",
+        "harness/tasks_hr2.json#HR233"
+      ],
+      "hr2_tasks": [
+        "HR233"
+      ],
+      "id": "SR45",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR233. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR45"
+      ],
+      "status": "DONE",
+      "title": "Gated promotion and rollback"
+    },
+    {
+      "evidence": [
+        "harness/tasks_hr2.json#HR232"
+      ],
+      "hr2_tasks": [
+        "HR232"
+      ],
+      "id": "SR46",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR232. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR46"
+      ],
+      "status": "DONE",
+      "title": "Independent science suite"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_benchmark.json",
+        "harness/tasks_hr2.json#HR234",
+        "tests/bench/hr27_planner_scenarios.py",
+        "tests/hr2/hr2_benchmark.py"
+      ],
+      "hr2_tasks": [
+        "HR234"
+      ],
+      "id": "SR47",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR234. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR47"
+      ],
+      "status": "DONE",
+      "title": "Preregistered benchmark protocol"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_benchmark.json",
+        "harness/tasks_hr2.json#HR234",
+        "tests/bench/hr27_planner_scenarios.py",
+        "tests/hr2/hr2_benchmark.py"
+      ],
+      "hr2_tasks": [
+        "HR234"
+      ],
+      "id": "SR48",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR234. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR48"
+      ],
+      "status": "DONE",
+      "title": "Planner scenario benchmark"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_benchmark.json",
+        "harness/tasks_hr2.json#HR234",
+        "tests/bench/hr27_planner_scenarios.py",
+        "tests/hr2/hr2_benchmark.py"
+      ],
+      "hr2_tasks": [
+        "HR234"
+      ],
+      "id": "SR49",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR234. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR49"
+      ],
+      "status": "DONE",
+      "title": "Fair CPU/GPU/external comparison"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_statistics.json",
+        "crates/qrt-engine/tests/hr2_statistics.rs",
+        "harness/tasks_hr2.json#HR235"
+      ],
+      "hr2_tasks": [
+        "HR235"
+      ],
+      "id": "SR50",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR235. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR50"
+      ],
+      "status": "DONE",
+      "title": "Adaptive/noise-aware experiments"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_benchmark.json",
+        "artifacts/reports/hr2_statistics.json",
+        "crates/qrt-engine/tests/hr2_statistics.rs",
+        "docs/reports/HR2_COMPETITIVE_RESEARCH.md",
+        "harness/tasks_hr2.json#HR234",
+        "harness/tasks_hr2.json#HR235",
+        "tests/bench/hr27_planner_scenarios.py",
+        "tests/hr2/hr2_benchmark.py"
+      ],
+      "hr2_tasks": [
+        "HR234",
+        "HR235"
+      ],
+      "id": "SR51",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR234, HR235. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR51"
+      ],
+      "status": "DONE",
+      "title": "Competitive research report"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_statistics.json",
+        "crates/qrt-engine/tests/hr2_statistics.rs",
+        "docs/reports/HR2_COMPETITIVE_RESEARCH.md",
+        "harness/tasks_hr2.json#HR235"
+      ],
+      "hr2_tasks": [
+        "HR235"
+      ],
+      "id": "SR52",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR235. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR52"
+      ],
+      "status": "DONE",
+      "title": "Release-default promotion decision"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_docs_truth.json",
+        "artifacts/reports/hr2_public_surfaces.json",
+        "artifacts/reports/hr2_sr53_surfaces.json",
+        "docs/COMMANDS.md",
+        "docs/FEATURE_MATRIX.md",
+        "harness/tasks_hr2.json#HR231",
+        "harness/tasks_hr2.json#HR238"
+      ],
+      "hr2_tasks": [
+        "HR231",
+        "HR238"
+      ],
+      "id": "SR53",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR231, HR238. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR53"
+      ],
+      "status": "DONE",
+      "title": "Public UX for plan/jobs/QEA/model/replay"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_clean_room.json",
+        "artifacts/reports/hr2_docs_truth.json",
+        "artifacts/reports/hr2_sr53_surfaces.json",
+        "docs/COMMANDS.md",
+        "docs/FEATURE_MATRIX.md",
+        "examples/heterogeneous_mixture.py",
+        "examples/qaoa_toy.py",
+        "examples/vqe.py",
+        "harness/tasks_hr2.json#HR238"
+      ],
+      "hr2_tasks": [
+        "HR238"
+      ],
+      "id": "SR54",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR238. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR54"
+      ],
+      "status": "DONE",
+      "title": "Tested public examples"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_docs_truth.json",
+        "artifacts/reports/hr2_sr53_surfaces.json",
+        "docs/COMMANDS.md",
+        "docs/FEATURE_MATRIX.md",
+        "docs/LIMITATIONS.md",
+        "harness/tasks_hr2.json#HR238"
+      ],
+      "hr2_tasks": [
+        "HR238"
+      ],
+      "id": "SR55",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR238. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR55"
+      ],
+      "status": "DONE",
+      "title": "Documentation and product truth"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_clean_room.json",
+        "artifacts/reports/hr2_security.json",
+        "harness/tasks_hr2.json#HR237",
+        "tests/hr2/hr2_clean_room.py"
+      ],
+      "hr2_tasks": [
+        "HR237"
+      ],
+      "id": "SR56",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Certified by actual current-tree HR2 evidence: HR237. Inherited v2/HR1 reports are context only, not substituted for the current evidence.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR56"
+      ],
+      "status": "DONE",
+      "title": "Security and release engineering"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_review.json",
+        "docs/reports/HR2_REVIEW.md",
+        "harness/tasks_hr2.json#HR239"
+      ],
+      "hr2_tasks": [
+        "HR239"
+      ],
+      "id": "SR57",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Independent-pass self-review (no separate reviewer available); actual files, tests, logs and evidence were audited and findings repaired before this row was recorded.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR57"
+      ],
+      "status": "DONE",
+      "title": "Fresh review and crosswalk"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr2_final.json",
+        "docs/reports/HR2_CERTIFICATION.md",
+        "harness/tasks_hr2.json#HR240"
+      ],
+      "hr2_tasks": [
+        "HR240"
+      ],
+      "id": "SR58",
+      "inherited_evidence": [
+        "docs/HANDOFF_HR1.md",
+        "docs/STATUS_HR1.md",
+        "docs/reports/HR1_CERTIFICATION.md"
+      ],
+      "notes": "Final aggregate certification on the frozen source fingerprint; only Q19/Q20 live provider/QPU checks remain exempt.",
+      "source_refs": [
+        "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md#SR58"
+      ],
+      "status": "DONE",
+      "title": "Final integrated certification"
+    }
+  ],
+  "schema": "qrt-hr2-sr-crosswalk/1",
+  "source": "plan/QRT_SMART_ROUTING_AGENT_ROADMAP.md",
+  "source_sha256": "2b353d44ef818d7b5ce690b6484115abff2d145c1362f18d308e3f396e4de678"
+}

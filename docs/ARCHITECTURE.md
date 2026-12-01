@@ -29,7 +29,7 @@ flowchart TD
 |---|---|
 | `qrt-core` | Domain errors, limits, typed IR, expressions, QASM subset, observable/result contracts, canonical hash |
 | `qrt-sim` | Complex arithmetic, deterministic RNG, reference state vector, assembly 1q kernel, stabilizer, sampling, estimator |
-| `qrt-engine` | Analysis, compiler/lowering, capabilities, backend trait/registry, planner, lifecycle, SQLite store, runtime, workers, workflow |
+| `qrt-engine` | Analysis, compiler/lowering, capabilities, backend trait/registry, planner, execution graph, lifecycle, SQLite store, runtime, workers, workflow, QEA, bounded local learning |
 | `qrt-cli` | `qrt` binary, JSON envelopes, local HTTP service, benchmarks |
 | `qrt-python` | Optional PyO3 bindings; shares the Rust SDK semantics |
 
@@ -82,6 +82,25 @@ and typed result JSON. Results are stored only after validation. Provenance
 includes backend, mode, mock flag, input/compiled/plan hashes, seed, completed
 shots, timestamps, capability snapshot age and cost source. An ideal simulator
 cannot be labelled hardware; a mock cannot appear without explicit allowlisting.
+
+## Execution graph, QEA and local learning
+
+All seven allocation modes share one immutable `ExecutionGraph`/durable parent
+path. Children carry target identity, compiled layout, exact shots, seeds and
+fenced attempt ids; aggregation rejects incompatible semantics and never pools
+ideal and noisy/hardware strata as one ideal truth. QEA records timelines,
+actual selected targets, predicted vs observed cost and separate confidence/bias
+components without circuit contents or secrets by default.
+
+The HR233 local learning pipeline consumes actual local QEA observations only,
+fits small versioned per-target models with time-ordered validation/holdout,
+checks OOD/drift/staleness, and is disabled with a deterministic baseline until
+an explicit promotion. Shadow decisions never alter a plan; rollback/kill restore
+the baseline. Inference can narrow an automatic SINGLE plan to one already
+eligible local target, but cannot add an arm, override a hard constraint, spend
+money or perform paid exploration. Synthetic, intercepted-provider and
+counterfactual evidence is classified separately and refused as production
+training data.
 
 ## Non-goals in v1
 

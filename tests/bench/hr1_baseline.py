@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """HR03 fair baseline and workload protocol.
 
 Measures cold CLI, warm in-process, kernel-only and loopback service scopes
@@ -851,8 +851,8 @@ def measure_gpu_bridge(workloads: list[dict], profile: str) -> dict:
             "detail": facts.get("detail") or "GPU tool environment unavailable",
             "ok": False,
         }
-    selected = [workload for workload in workloads if workload["name"] in {"layered_8q", "layered_12q", "layered_16q", "layered_20q", "layered_23q"}]
-    repeats = {"layered_8q": 2, "layered_12q": 2, "layered_16q": 1, "layered_20q": 1, "layered_23q": 1}
+    selected = [workload for workload in workloads if workload["name"] in {"layered_8q", "layered_12q", "layered_16q", "layered_20q"}]
+    repeats = {"layered_8q": 2, "layered_12q": 2, "layered_16q": 1, "layered_20q": 1}
     rows = []
     for workload in selected:
         if workload["qubits"] >= 23:

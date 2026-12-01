@@ -27,7 +27,8 @@ use qrt_core::{Circuit, ErrorKind, Limits, Result, RuntimeError};
 use qrt_engine::providers::{self as provider_api, ProviderRunOptions};
 use qrt_engine::request::{
     AllocationPolicy, BackendSelection, DesiredResult, ExecutionModePolicy, ExecutionPolicy,
-    ExecutionRequest, ExecutionScope, ObjectiveWeights, PlanObjective, POLICY_SCHEMA_VERSION,
+    ExecutionRequest, ExecutionScope, GraphOptions, ObjectiveWeights, PlanObjective,
+    POLICY_SCHEMA_VERSION,
 };
 use qrt_engine::{JobService, QrtRuntime};
 
@@ -104,6 +105,8 @@ struct SubmitBody {
     #[serde(default)]
     allow_approximation: bool,
     #[serde(default)]
+    allow_external_engines: bool,
+    #[serde(default)]
     measure_all: bool,
     #[serde(default)]
     objective: Option<String>,
@@ -123,6 +126,8 @@ struct SubmitBody {
     min_quality_confidence: Option<f64>,
     #[serde(default)]
     split_shots: Vec<u64>,
+    #[serde(default)]
+    graph: Option<GraphOptions>,
 }
 
 struct Response {
@@ -799,17 +804,24 @@ fn route(
                             .unwrap_or("local");
                         match app.service.runtime().qea_job(id, tenant) {
                             Ok(qea) => Response::ok(json!(qea)),
-                            Err(e) => Response::error(http_status(e.kind), &e),
+                            Err(_) => match app.service.runtime().qea_graph(id) {
+                                Ok(qea) => Response::ok(json!(qea)),
+                                Err(e) => Response::error(http_status(e.kind), &e),
+                            },
                         }
                     }
                     ("GET", 2) if segments[1] == "result" => match app.service.get(id) {
                         Ok(record) => match record.result {
                             Some(outcome) => Response::ok(json!(outcome)),
-                            None => Response::accepted(json!({
-                                "job_id": id,
-                                "state": record.state,
-                                "message": "result not available"
-                            })),
+                            None => match app.service.runtime().graph_execution(id) {
+                                Ok(Some(execution)) => Response::ok(json!(execution)),
+                                Ok(None) => Response::accepted(json!({
+                                    "job_id": id,
+                                    "state": record.state,
+                                    "message": "result not available"
+                                })),
+                                Err(e) => Response::error(http_status(e.kind), &e),
+                            },
                         },
                         Err(e) => Response::error(404, &e),
                     },
@@ -984,6 +996,7 @@ fn build_request(body: &SubmitBody, quota: Option<&Quota>) -> Result<(Circuit, E
         max_shots,
         max_provider_cost_microusd: Some(body.max_provider_cost_microusd.unwrap_or(0)),
         allow_approximation: body.allow_approximation,
+        allow_external_engines: body.allow_external_engines,
         objective,
         custom_weights,
         allocation,
@@ -998,6 +1011,10 @@ fn build_request(body: &SubmitBody, quota: Option<&Quota>) -> Result<(Circuit, E
     req.backend = backend;
     req.bindings = body.parameters.clone();
     req.backend_options = body.backend_options.clone();
+    if let Some(graph) = &body.graph {
+        graph.validate()?;
+        req.graph = graph.clone();
+    }
     Ok((circuit, req))
 }
 
@@ -1005,18 +1022,27 @@ fn plan(runtime: &QrtRuntime, body: &SubmitBody, principal: Option<&Principal>) 
     let quota = quota_for(principal);
     let (circuit, request) = build_request(body, quota.as_ref())?;
     if !matches!(request.policy.allocation, AllocationPolicy::Single) {
-        if body.split_shots.is_empty() {
-            return Err(RuntimeError::invalid(
-                "split planning requires split_shots with the exact requested total",
-            ));
+        if !body.split_shots.is_empty() {
+            let plan = runtime.plan_split(&circuit, &request, &body.split_shots)?;
+            return Ok(json!({
+                "split_plan": plan,
+                "plan_hash": plan.hash()?,
+                "parent_id": plan.parent_id,
+                "allocation": plan.identity.target.backend_id,
+                "children": plan.children,
+            }));
         }
-        let plan = runtime.plan_split(&circuit, &request, &body.split_shots)?;
+        let graph = runtime.plan_graph(&circuit, &request)?;
+        let graph_hash = graph.hash()?;
         return Ok(json!({
-            "split_plan": plan,
-            "plan_hash": plan.hash()?,
-            "parent_id": plan.parent_id,
-            "allocation": plan.identity.target.backend_id,
-            "children": plan.children,
+            "graph": graph,
+            "graph_hash": graph_hash,
+            "plan_hash": graph_hash,
+            "allocation": graph.mode,
+            "mode": graph.mode,
+            "nodes": graph.nodes,
+            "decision_trace": graph.decision_trace,
+            "distinct_targets": graph.distinct_resource_keys(),
         }));
     }
     let prepared = runtime.prepare_job(&circuit, &request)?;
@@ -1097,7 +1123,12 @@ fn submit(
             .backend_options
             .insert("provider_tenant".to_string(), principal.tenant.clone());
     }
-    let id = app.service.submit(&circuit, &request)?;
+    let id = if matches!(request.policy.allocation, AllocationPolicy::Single) {
+        app.service.submit(&circuit, &request)?
+    } else {
+        let (id, _execution) = app.service.runtime().submit_graph(&circuit, &request)?;
+        id
+    };
     if let (Some(auth), Some(principal), Some(ownership)) = (&app.auth, principal, &app.ownership) {
         if let Err(error) = ownership.record(&id.to_string(), &principal.tenant, now_unix) {
             let _ = app.service.cancel(&id.to_string());
@@ -1182,6 +1213,7 @@ mod tests {
             parameters: BTreeMap::new(),
             backend_options: BTreeMap::new(),
             allow_approximation: false,
+            allow_external_engines: false,
             measure_all: false,
             objective: None,
             allocation: None,
@@ -1192,6 +1224,7 @@ mod tests {
             max_abs_error: None,
             min_quality_confidence: None,
             split_shots: Vec::new(),
+            graph: None,
         };
         assert!(build_request(&body, None).is_err());
     }
@@ -1211,6 +1244,7 @@ mod tests {
             parameters: BTreeMap::new(),
             backend_options: BTreeMap::new(),
             allow_approximation: false,
+            allow_external_engines: false,
             measure_all: false,
             objective: None,
             allocation: None,
@@ -1221,6 +1255,7 @@ mod tests {
             max_abs_error: None,
             min_quality_confidence: None,
             split_shots: Vec::new(),
+            graph: None,
         };
         let quota = Quota {
             max_memory_bytes: 2,

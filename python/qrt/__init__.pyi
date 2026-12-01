@@ -61,6 +61,7 @@ class Policy:
         max_memory_bytes: Optional[int] = ...,
         max_wall_seconds: Optional[int] = ...,
         allow_approximation: bool = ...,
+        allow_external_engines: bool = ...,
         objective: str = ...,
         backend: str = ...,
         allocation: str = ...,
@@ -85,6 +86,8 @@ class Policy:
     def max_wall_seconds(self) -> Optional[int]: ...
     @property
     def allow_approximation(self) -> bool: ...
+    @property
+    def allow_external_engines(self) -> bool: ...
     @property
     def objective(self) -> str: ...
     @property
@@ -187,7 +190,29 @@ class Runtime:
         policy: Optional[Policy] = ...,
         parameters: Optional[Dict[str, float]] = ...,
         backend_options: Optional[Dict[str, str]] = ...,
+        graph: Optional[Dict[str, Any]] = ...,
     ) -> Dict[str, Any]: ...
+    def plan_graph(
+        self,
+        circuit: Circuit,
+        shots: int = ...,
+        seed: Optional[int] = ...,
+        policy: Optional[Policy] = ...,
+        parameters: Optional[Dict[str, float]] = ...,
+        backend_options: Optional[Dict[str, str]] = ...,
+        graph: Optional[Dict[str, Any]] = ...,
+    ) -> Dict[str, Any]: ...
+    def execute(
+        self,
+        circuit: Circuit,
+        shots: int = ...,
+        seed: Optional[int] = ...,
+        policy: Optional[Policy] = ...,
+        parameters: Optional[Dict[str, float]] = ...,
+        backend_options: Optional[Dict[str, str]] = ...,
+        graph: Optional[Dict[str, Any]] = ...,
+    ) -> Dict[str, Any]: ...
+    def graph_result(self, job_id: str) -> Dict[str, Any]: ...
     def plan_split(
         self,
         circuit: Circuit,

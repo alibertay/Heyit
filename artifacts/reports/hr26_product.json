@@ -40,7 +40,7 @@
     ],
     "qiskit_input": [
       "qiskit-input backend=local-statevector counts={'00': 240, '11': 272}",
-      "plan_hash=6d8431f5b9d8e13950b593b03d04bcf15cf6816436e7b6bd7618b5dabf424815"
+      "plan_hash=bcc95900ade36fcae6dea785718f956dc59dd64e6878fccd4fb77d82e144b352"
     ],
     "toy_examples": {
       "vqe.py": "VQE example completed with exact-reference agreement.",
@@ -49,21 +49,24 @@
   },
   "feature_matrix": {
     "path": "docs/FEATURE_MATRIX.md",
-    "rows": 33,
+    "rows": 48,
     "statuses": [
       "---",
+      "common planner/scheduler",
       "implemented",
+      "implemented, disabled by default",
       "live unverified",
       "offline verified",
       "status",
       "unsupported",
-      "verified local"
+      "verified local",
+      "yes"
     ]
   },
   "provider_network_used": false,
   "live_provider_calls": false,
   "credentials_read": false,
   "published": false,
-  "duration_seconds": 12.8,
-  "generated_utc": "2026-11-30T21:51:58Z"
+  "duration_seconds": 16.46,
+  "generated_utc": "2026-12-01T21:18:41Z"
 }

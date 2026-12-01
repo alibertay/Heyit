@@ -1,0 +1,170 @@
+{
+  "bounded_public_path": {
+    "automatic_split_distinct_targets": 2,
+    "automatic_split_nodes": 2,
+    "automatic_split_plan_exit": 0,
+    "automatic_split_plan_stdout_sha256": "6f007766a44497e540dcab8acf0e44cb958be0991acb30da4e1dde0c584de3e9",
+    "automatic_split_reserved_shots": 100,
+    "modes": {
+      "adaptive": {
+        "distinct_targets": 1,
+        "exit_code": 0,
+        "nodes": 3,
+        "outcome_kind": "adaptive",
+        "partial": false
+      },
+      "failover": {
+        "distinct_targets": 1,
+        "exit_code": 0,
+        "nodes": 1,
+        "outcome_kind": "failover",
+        "partial": false
+      },
+      "hybrid": {
+        "distinct_targets": 1,
+        "exit_code": 0,
+        "nodes": 2,
+        "outcome_kind": "hybrid",
+        "partial": false
+      },
+      "noise_aware_split": {
+        "distinct_targets": 2,
+        "exit_code": 0,
+        "nodes": 2,
+        "outcome_kind": "explicit_mixture",
+        "partial": false
+      },
+      "redundant_validation": {
+        "distinct_targets": 2,
+        "exit_code": 0,
+        "nodes": 2,
+        "outcome_kind": "redundant_validation",
+        "partial": false
+      },
+      "single": {
+        "distinct_targets": 0,
+        "exit_code": 0,
+        "nodes": 0,
+        "outcome_kind": null,
+        "partial": null
+      },
+      "split": {
+        "distinct_targets": 2,
+        "exit_code": 0,
+        "nodes": 2,
+        "outcome_kind": "equivalent_counts",
+        "partial": false
+      }
+    }
+  },
+  "contract": {
+    "hr2_plan_present": true,
+    "hr2_plan_sha256": "e3e3fe4fe19309716a692ee47b8dd7e53fbe46525cfa404d02d03ebe4d19e22a",
+    "sr_contract_present": true,
+    "sr_contract_sha256": "2b353d44ef818d7b5ce690b6484115abff2d145c1362f18d308e3f396e4de678",
+    "sr_row_count": 58,
+    "sr_rows_in_hr2_plan": 115
+  },
+  "gaps": {
+    "G1_automatic_split_without_child_list": {
+      "evidence": "public `qrt plan --allocation split` produced nodes without --split-shots",
+      "status": "CLOSED_BOUNDED"
+    },
+    "G2_solver_to_executable_plan": {
+      "evidence": "plan output records solver status and executor uses node targets/shots",
+      "status": "CLOSED_BOUNDED"
+    },
+    "G3_parallel_heterogeneous_local_dispatch": {
+      "evidence": "two local engines execute overlapping graph nodes; provider children remain TODO",
+      "status": "CLOSED_LOCAL_ONLY"
+    },
+    "G4_non_single_modes_executable": {
+      "evidence": "all seven modes have a public graph path; scientific/fault completeness is tracked by HR2 rows",
+      "status": "CLOSED_BOUNDED"
+    },
+    "G5_real_provider_discovery": {
+      "evidence": "no authenticated live discovery; offline fixture path remains",
+      "status": "OPEN"
+    },
+    "G6_external_engine_automatic_selection": {
+      "evidence": "graph candidates can include enabled Aer/CUDA-Q targets; single auto policy unchanged",
+      "status": "PARTIAL"
+    },
+    "G7_result_specific_quality": {
+      "evidence": "no fresh result-specific total-error evidence in this phase",
+      "status": "OPEN"
+    },
+    "G8_full_SR_crosswalk": {
+      "evidence": "58-row crosswalk created; most rows remain TODO/unverified",
+      "status": "PARTIAL"
+    },
+    "G9_fresh_final_and_CI_lanes": {
+      "evidence": "final aggregate, clean-room, provider SDK intercept and expanded CI remain later phases",
+      "status": "OPEN"
+    }
+  },
+  "generated_utc": "2026-12-01T08:09:26Z",
+  "ledgers": {
+    "hr1": {
+      "count": 30,
+      "counts": {
+        "DONE": 30
+      },
+      "present": true
+    },
+    "hr2": {
+      "count": 40,
+      "counts": {
+        "DONE": 4,
+        "TODO": 36
+      },
+      "present": true
+    },
+    "v2": {
+      "count": 61,
+      "counts": {
+        "DONE": 59,
+        "LIVE_EXEMPT": 2
+      },
+      "present": true
+    }
+  },
+  "schema": "qrt-hr2-audit/1",
+  "source": {
+    "git_head": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "git_status": [
+      " M crates/qrt-cli/src/main.rs",
+      " M crates/qrt-cli/src/server.rs",
+      " M crates/qrt-distributed/src/bin/qrtd.rs",
+      " M crates/qrt-engine/src/lib.rs",
+      " M crates/qrt-engine/src/request.rs",
+      " M crates/qrt-engine/src/runtime.rs",
+      " M crates/qrt-engine/src/store.rs",
+      " M crates/qrt-python/src/python.rs",
+      " M harness/run.py",
+      " M python/qrt/__init__.pyi",
+      "?? .harness/checkpoint_hr2.json",
+      "?? .harness/state_hr2.json",
+      "?? artifacts/reports/hr2_audit.json",
+      "?? artifacts/reports/hr2_crosswalk.json",
+      "?? artifacts/reports/hr2_final.json",
+      "?? artifacts/reports/hr2_mode_matrix.json",
+      "?? artifacts/reports/hr2_profiles/",
+      "?? artifacts/reports/hr2_public_surfaces.json",
+      "?? artifacts/reports/hr2_science.json",
+      "?? artifacts/reports/hr2_status.json",
+      "?? crates/qrt-engine/src/execution_graph.rs",
+      "?? crates/qrt-engine/tests/hr2_graph.rs",
+      "?? docs/HANDOFF_HR2.md",
+      "?? docs/STATUS_HR2.md",
+      "?? docs/reports/HR2_CERTIFICATION.md",
+      "?? harness/config_hr2.json",
+      "?? harness/hr2_checks.json",
+      "?? harness/sr_crosswalk_hr2.json",
+      "?? harness/tasks_hr2.json",
+      "?? harness/tests_hr2/",
+      "?? tests/hr2/"
+    ],
+    "rustc": "3.13.1"
+  }
+}

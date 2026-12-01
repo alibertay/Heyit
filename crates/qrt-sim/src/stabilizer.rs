@@ -94,14 +94,41 @@ impl StabilizerState {
         self.z[row * self.words + qubit / WORD_BITS] ^= 1u64 << (qubit % WORD_BITS);
     }
 
+    /// Exact Pauli phase of a row in `i^p X^x Z^z` form (p in 0..4).
+    fn row_phase(&self, row: usize) -> u8 {
+        let mut overlap = 0u32;
+        for word in 0..self.words {
+            overlap +=
+                (self.x[row * self.words + word] & self.z[row * self.words + word]).count_ones();
+        }
+        ((overlap % 4) as u8 + if self.r[row] { 2 } else { 0 }) % 4
+    }
+
+    fn set_row_phase(&mut self, row: usize, phase: u8) {
+        let mut overlap = 0u32;
+        for word in 0..self.words {
+            overlap +=
+                (self.x[row * self.words + word] & self.z[row * self.words + word]).count_ones();
+        }
+        let delta = (phase + 4 - ((overlap % 4) as u8)) % 4;
+        self.r[row] = delta == 2;
+    }
+
     fn xor_row(&mut self, target: usize, source: usize) {
         if target == source || self.words == 0 {
             return;
         }
+        let target_phase = self.row_phase(target);
+        let source_phase = self.row_phase(source);
+        let mut cross = 0u32;
+        for word in 0..self.words {
+            cross += (self.z[target * self.words + word] & self.x[source * self.words + word])
+                .count_ones();
+        }
+        let new_phase = (target_phase + source_phase + 2 * ((cross % 2) as u8)) % 4;
         xor_matrix_rows(&mut self.x, target, source, self.words);
         xor_matrix_rows(&mut self.z, target, source, self.words);
-        let sign = self.r[source];
-        self.r[target] ^= sign;
+        self.set_row_phase(target, new_phase);
     }
 
     fn copy_row(&mut self, target: usize, source: usize) {
@@ -268,31 +295,31 @@ impl StabilizerState {
         }
         let mut accumulator_x = vec![0u64; self.words];
         let mut accumulator_z = vec![0u64; self.words];
-        accumulator_z[a / WORD_BITS] = 1u64 << (a % WORD_BITS);
-        let mut accumulator_sign = false;
+        let mut accumulator_phase = 0u8;
         for row in 0..self.n {
             if !self.x_bit(row, a) {
                 continue;
             }
             let stabilizer = self.n + row;
-            let mut phase = self.r[stabilizer];
+            let source_phase = self.row_phase(stabilizer);
+            let mut cross = 0u32;
             for (word, acc_z) in accumulator_z.iter().enumerate() {
-                phase ^= (*acc_z & self.x[stabilizer * self.words + word]).count_ones() & 1 == 1;
+                cross += (*acc_z & self.x[stabilizer * self.words + word]).count_ones();
             }
-            accumulator_sign ^= phase;
+            accumulator_phase = (accumulator_phase + source_phase + 2 * ((cross % 2) as u8)) % 4;
             for word in 0..self.words {
                 accumulator_x[word] ^= self.x[stabilizer * self.words + word];
                 accumulator_z[word] ^= self.z[stabilizer * self.words + word];
             }
         }
-        if accumulator_x.iter().any(|word| *word != 0)
-            || accumulator_z.iter().any(|word| *word != 0)
-        {
+        let mut expected_z = vec![0u64; self.words];
+        expected_z[a / WORD_BITS] = 1u64 << (a % WORD_BITS);
+        if accumulator_x.iter().any(|word| *word != 0) || accumulator_z != expected_z {
             return Err(RuntimeError::internal(
-                "deterministic measurement resolver did not produce a scalar",
+                "deterministic measurement resolver did not produce Z_a",
             ));
         }
-        Ok(accumulator_sign)
+        Ok(accumulator_phase == 2)
     }
 
     pub fn reset(&mut self, a: usize, rng: &mut Rng) -> Result<()> {
@@ -778,5 +805,53 @@ mod tests {
         token.cancel();
         let err = sample_stabilizer(&bell(), 10, 1, &limits(), &token).unwrap_err();
         assert_eq!(err.kind, ErrorKind::Cancelled);
+    }
+}
+
+#[cfg(test)]
+mod hr232_regressions {
+    use super::*;
+
+    #[test]
+    fn descending_cx_then_h_s_keeps_measurement_mapping() {
+        let mut c = Circuit::new(2, 2);
+        c.add_gate(Gate::Cx, &[1, 0]).unwrap();
+        c.add_gate(Gate::H, &[1]).unwrap();
+        c.add_gate(Gate::S, &[1]).unwrap();
+        c.measure(0, 0).unwrap();
+        c.measure(1, 1).unwrap();
+        let limits = Limits::default();
+        let counts = sample_stabilizer(&c, 2000, 9, &limits, &CancelToken::new()).unwrap();
+        assert!(
+            counts
+                .counts
+                .keys()
+                .all(|bits| bits == "00" || bits == "10"),
+            "unexpected counts: {:?}",
+            counts.counts
+        );
+    }
+
+    #[test]
+    fn deterministic_second_measurement_matches_bell_parity() {
+        let mut c = Circuit::new(2, 2);
+        c.add_gate(Gate::Z, &[1]).unwrap();
+        c.add_gate(Gate::Swap, &[1, 0]).unwrap();
+        c.add_gate(Gate::Cx, &[1, 0]).unwrap();
+        c.add_gate(Gate::X, &[1]).unwrap();
+        c.add_gate(Gate::H, &[1]).unwrap();
+        c.add_gate(Gate::Cx, &[1, 0]).unwrap();
+        c.measure(0, 0).unwrap();
+        c.measure(1, 1).unwrap();
+        let limits = Limits::default();
+        let counts = sample_stabilizer(&c, 2000, 9, &limits, &CancelToken::new()).unwrap();
+        assert!(
+            counts
+                .counts
+                .keys()
+                .all(|bits| bits == "00" || bits == "11"),
+            "unexpected counts: {:?}",
+            counts.counts
+        );
     }
 }

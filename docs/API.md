@@ -71,6 +71,21 @@ The `qrt-features/1` document reports:
 
 It contains no credentials, environment dumps or hardware results.
 
+## Execution graph and local learning
+
+`qrt plan/run` and the Python graph methods accept all seven allocations and
+return a versioned `ExecutionGraph` with per-child targets, compiled hashes,
+shot conservation, aggregation contract, decision trace and QEA. HTTP exposes
+the same graph request through `POST /v1/plan` and `POST /v1/jobs`.
+
+The HR233 learning pipeline is a Rust engine API (`LearningPipeline`,
+`LearnedModel`, `QrtRuntime::plan_graph_with_learning`) plus its serialized
+`LearningState`. It is disabled by default and only consumes actual local QEA
+observations. Promotion requires time-ordered validation/holdout evidence and a
+stable drift/OOD gate; shadow, rollback and kill are explicit. It never performs
+paid exploration and cannot override hard eligibility, scope, authorization or
+budget.
+
 ## Plan explanations
 
 Plan responses contain the full plan object, a stable SHA-256 `plan_hash`, the

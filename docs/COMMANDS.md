@@ -22,8 +22,11 @@ explicit flags override file values. The policy schema version is `2`; legacy
 | `qrt plan SOURCE` | Read-only plan with candidate explanations and hashes |
 | `qrt run SOURCE` | Execute and return counts or `--statevector` |
 | `qrt estimate SOURCE --observable PAULI` | Exact/fixed/adaptive expectation |
-| `qrt jobs list/get/cancel` | Inspect or cancel durable jobs |
+| `qrt jobs list/get/explain/cancel` | Inspect, explain or cancel durable jobs |
 | `qrt qea JOB --tenant ID` | Quantum Execution Analysis for a durable job |
+| `qrt router replay FILE` | Replay a frozen QEA JSON record without re-execution |
+| `qrt model status [--state PATH]` | Serialized local-learning status or explicit baseline |
+| `qrt model replay --state PATH` | Validate/reconstruct a serialized local-learning state |
 | `qrt benchmark` | Local benchmark runner (not a scientific claim) |
 
 <!-- qrt-check: run -->
@@ -68,13 +71,19 @@ simulator. `--max-shots`, `--max-memory-mb`, `--max-wall-seconds` and
 `--objective` accepts `balanced` (default), `max-performance`, `min-cost`,
 `max-accuracy` and `custom` (with `--cost-weight`, `--time-weight`,
 `--quality-weight`); legacy `min-time`/`min-cost` remain accepted. `--allocation`
-accepts `single` (default) and `split`/`noise-aware-split` for whole-circuit
-shot children. Split runs require `--split-shots 40000,50000,10000` and must sum
-exactly to `--shots`; `qrt plan` emits the versioned parent/child plan and
-`qrt run` pools only verified compatible child counts. `--scope` accepts `any`,
-`local-only` or `qpu-only`, and `--max-abs-error`/`--min-quality-confidence` add
-a hard accuracy requirement. `qpu-only` in simulation mode is a typed refusal;
-QPU_ONLY never substitutes a simulator.
+accepts `single` (default), `split`, `noise_aware_split`,
+`redundant_validation`, `adaptive`, `hybrid` and `failover`. Automatic `split`
+does not require a child list: the planner chooses eligible targets and exact
+integer slices, conserves total shots and includes the best single alternative.
+`--min-distinct-targets`/`--max-distinct-targets`, `--mixture-weights`,
+`--redundancy-tolerance` and the `--adaptive-*` options bound the graph contract.
+Legacy explicit `--split-shots 40000,50000,10000` remains supported and must sum
+exactly to `--shots`. `qrt plan` emits the versioned parent/child graph and graph
+modes execute through the same durable admission, scheduler, aggregation and QEA
+path. `--scope` accepts `any`, `local-only` or `qpu-only`, and
+`--max-abs-error`/`--min-quality-confidence` add a hard accuracy requirement.
+`qpu-only` in simulation mode is a typed refusal; QPU_ONLY never substitutes a
+simulator.
 
 A policy file example (see also `docs/spec/POLICY.md`):
 
@@ -113,6 +122,27 @@ qrt --no-store --json run examples/bell.qasm --shots 100 --seed 5 \
 qrt --no-store --json run examples/bell.qasm --shots 100 --seed 5 \
   --backend local-stabilizer
 ```
+
+## Seven allocation modes
+
+The same request schema and graph semantics are available through the CLI,
+Python `Runtime.execute`/`plan_graph` and HTTP `POST /v1/plan` plus
+`POST /v1/jobs`. The CLI commands below are executed by the HR238 docs check.
+
+<!-- qrt-check: run -->
+```bash
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation single
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation split --min-distinct-targets 2 --max-distinct-targets 2
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation noise_aware_split --min-distinct-targets 2 --max-distinct-targets 2 --mixture-weights local-aer-noise=0.5,local-statevector=0.5 --allow-approximation --backend-option noise_model=depolarizing
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation redundant_validation --min-distinct-targets 2 --max-distinct-targets 2 --redundancy-tolerance 0.25
+qrt --json --no-store run examples/bell.qasm --shots 200 --seed 5 --allocation adaptive --adaptive-epsilon 0.5 --adaptive-confidence 0.9 --adaptive-max-shots 200 --adaptive-max-batches 4
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation hybrid
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation failover --min-distinct-targets 2 --max-distinct-targets 2
+```
+
+`single` and each graph mode return different typed outcome kinds; they are not
+aliases. Provider/hardware modes remain credential-gated and are not run by this
+local block.
 
 ## QIR input
 

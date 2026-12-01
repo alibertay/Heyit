@@ -1,14 +1,14 @@
 # HR1 Review — current-tree audit and work preservation
 
-Generated (UTC): 2026-11-30T10:31:54Z
+Generated (UTC): 2026-12-01T12:46:12Z
 
 ## Provenance
 
-- Current HEAD: `beff63b222a86521f817cdf2436e73f6b8b01ae8` on branch `main`
+- Current HEAD: `da7d6cdc074d40e74d21b1a3ffc43c563472fdca` on branch `main`
 - Reviewed baseline: `ec05f2446e24fc42cb30ddcbeac3966f14ace12e`
-- Dirty files: 41 (none discarded, stashed, reset or rebased)
-- Committed diff from reviewed baseline: 3 file(s)
-- Source: https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8
+- Dirty files: 137 (none discarded, stashed, reset or rebased)
+- Committed diff from reviewed baseline: 313 file(s)
+- Source: https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca
 
 ## Baseline gates
 
@@ -26,10 +26,10 @@ Generated (UTC): 2026-11-30T10:31:54Z
 
 ## Inventory
 
-- Rust files indexed: 71 across 6 crates.
-- Python provider/GPU modules indexed: 11.
+- Rust files indexed: 99 across 6 crates.
+- Python provider/GPU modules indexed: 13.
 - Public schema snapshots: 7.
-- Owner ASM: `crates/qrt-sim/src/asm_kernel.rs` (6561 bytes, `cc9bdef9e7500a07d53865e143396c6853f7a35750a902b258ccc8b5c484824f`), preserved.
+- Owner ASM: `crates/qrt-sim/src/asm_kernel.rs` (7793 bytes, `e8bedcb4f7f37bdb3fe636cd9ab64e4149984a550753639b7a058179b4ea5ef0`), preserved.
 
 ## Real dispatch paths
 
@@ -46,9 +46,9 @@ Generated (UTC): 2026-11-30T10:31:54Z
 
 | ID | Finding | Status | Current evidence |
 |---|---|---|---|
-| F1 | Generic live-provider execution is disconnected | **confirmed** | crates/qrt-engine/src/providers.rs:1253 ProviderBackend::execute refuses generic execution<br>crates/qrt-engine/src/providers.rs:1266 returns Ok(None)<br>crates/qrt-engine/src/providers.rs:1285 registry only adds fixture-backed providers |
-| F2 | Main policy is baseline single-backend routing | **confirmed** | crates/qrt-engine/src/request.rs:21 exposes MinTime/MinCost only<br>crates/qrt-engine/src/request.rs:60 default MinTime<br>crates/qrt-engine/src/planner.rs selects one eligible backend; adaptive_planner Balanced/Pareto remains experimental |
-| F3 | GPU bridge overhead / process-per-job | **confirmed** | crates/qrt-engine/src/gpu.rs:100 spawns a worker process inside GpuBackend::run_worker<br>historical E05 end-to-end CLI GPU rows are about 2.4-2.6 seconds for 8-20q<br>HR03 remeasures the current bridge scope separately; no persistent worker exists yet |
+| F1 | Generic live-provider execution is disconnected | **confirmed** | crates/qrt-engine/src/providers.rs:1811 ProviderBackend::execute refuses generic execution<br>crates/qrt-engine/src/providers.rs:2244 returns Ok(None)<br>crates/qrt-engine/src/providers.rs:2720 registry only adds fixture-backed providers |
+| F2 | Main policy is baseline single-backend routing | **confirmed** | crates/qrt-engine/src/request.rs:26 exposes MinTime/MinCost only<br>crates/qrt-engine/src/request.rs:None default MinTime<br>crates/qrt-engine/src/planner.rs selects one eligible backend; adaptive_planner Balanced/Pareto remains experimental |
+| F3 | GPU bridge overhead / process-per-job | **confirmed** | crates/qrt-engine/src/gpu.rs:633 spawns a worker process inside GpuBackend::run_worker<br>historical E05 end-to-end CLI GPU rows are about 2.4-2.6 seconds for 8-20q<br>HR03 remeasures the current bridge scope separately; no persistent worker exists yet |
 | F4 | Planner and small-workload regressions | **changed** | docs/reports/FINAL_BENCHMARKS.md records planner 20 plans 2.573 ms, Bell E2E 373.1 us and adaptive 444.2 us<br>HR03 records a fresh current-tree baseline with distinct cold/warm/kernel/service scopes<br>No optimization is claimed in HR01-HR03; attribution belongs to HR09/HR10 |
 | F5 | Native engine competition/assembly | **confirmed** | Owner-written x86-64 assembly exists for the single-qubit strided kernel only<br>Scalar/SSE2/AVX2/ASM modes are runtime-dispatched with scalar fallback<br>Historical QRT-vs-Aer/Stim comparisons mix CLI and in-process timing scopes |
 | F6 | Adaptive performance not established | **confirmed** | docs/reports/ADAPTIVE_RESEARCH.md records 0.818 holdout coverage versus nominal 0.95<br>The anytime confidence sequence is conservative and the bandit has synthetic replay evidence only<br>Experimental components remain non-default |
@@ -58,10 +58,10 @@ Generated (UTC): 2026-11-30T10:31:54Z
 ## Ledger and inherited-contract traceability
 
 - v1: 64 tasks, preserved (`harness/tasks_v1.json`); counts {'BLOCKED_EXTERNAL': 7, 'DEFERRED_EXPERIMENTAL': 4, 'DONE': 53}.
-- v2: 61 tasks; counts {'DONE': 55, 'LIVE_EXEMPT': 2, 'TODO': 4}; missing v1 crosswalk IDs: none.
-- v2 status report timestamp: 2026-11-30T10:18:11Z; handoff status: INCOMPLETE_HOST_LIMIT.
-- HR1: 30 tasks in `harness/tasks_hr1.json`; counts {'DONE': 3, 'TODO': 27}.
-- SR: MISSING_INHERITED_CONTRACT — QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; SR status is unverified and not fabricated.
+- v2: 61 tasks; counts {'DONE': 59, 'LIVE_EXEMPT': 2}; missing v1 crosswalk IDs: none.
+- v2 status report timestamp: 2026-12-01T12:20:19Z; handoff status: INCOMPLETE_HOST_LIMIT.
+- HR1: 30 tasks in `harness/tasks_hr1.json`; counts {'DONE': 30}.
+- SR: PRESENT — QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; SR status is unverified and not fabricated.
 
 ### v2 E rows
 
@@ -71,10 +71,10 @@ Generated (UTC): 2026-11-30T10:31:54Z
 | E02 | DONE | 2 | 1 | see hr02_status_reconciliation.json |
 | E03 | DONE | 1 | 1 | see hr02_status_reconciliation.json |
 | E04 | DONE | 1 | 4 | see hr02_status_reconciliation.json |
-| E05 | TODO | 0 | 0 | see hr02_status_reconciliation.json |
-| E06 | TODO | 0 | 0 | see hr02_status_reconciliation.json |
-| E07 | TODO | 0 | 0 | see hr02_status_reconciliation.json |
-| E08 | TODO | 0 | 0 | see hr02_status_reconciliation.json |
+| E05 | DONE | 1 | 1 | see hr02_status_reconciliation.json |
+| E06 | DONE | 1 | 1 | see hr02_status_reconciliation.json |
+| E07 | DONE | 1 | 1 | see hr02_status_reconciliation.json |
+| E08 | DONE | 1 | 1 | see hr02_status_reconciliation.json |
 
 ## Stale or duplicate paths
 
@@ -93,7 +93,7 @@ Generated (UTC): 2026-11-30T10:31:54Z
 
 - No owner change was discarded; no reset, stash, rebase or force operation was run.
 - Historical reports and raw evidence remain byte-preserved.
-- New HR curated output is sanitized. Historical reports with personal path strings: none detected.
+- New HR curated output is sanitized. Historical reports with personal path strings: [{'path': 'docs/reports/HR2_CERTIFICATION.md', 'personal_path_occurrences': 1}].
 
 ## Evidence
 

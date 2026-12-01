@@ -1,0 +1,71 @@
+{
+  "advisories": {
+    "high_critical": [],
+    "moderate_or_unknown_count": 4
+  },
+  "g_checks": {
+    "G1_automatic_multi_target_split": "crates/qrt-engine/tests/hr2_graph.rs",
+    "G2_solver_wired_to_runtime": "crates/qrt-engine/src/execution_graph.rs",
+    "G3_parallel_heterogeneous_parent": "crates/qrt-engine/tests/hr2_parallel.rs",
+    "G4_no_blanket_mode_refusal": "crates/qrt-engine/tests/hr2_graph.rs",
+    "G5_intercepted_real_sdk_discovery": "crates/qrt-engine/tests/hr2_discovery.rs",
+    "G6_external_engine_auto_opt_in": "crates/qrt-engine/tests/hr2_auto_engines.rs",
+    "G7_result_specific_quality": "crates/qrt-engine/tests/hr2_quality.rs",
+    "G8_fresh_final_source_gates": "artifacts/reports/hr2_benchmark.json",
+    "G9_local_gpu_tls_sdk_lanes": "artifacts/reports/hr2_clean_room.json"
+  },
+  "generated_utc": "2026-12-01T20:51:33Z",
+  "hr2_done": 40,
+  "limitations": [
+    "This is a self-review, not an independent external audit.",
+    "CUDA-Q is local WSL2 simulation (qpp-cpu/nvidia), not a QPU or provider result.",
+    "The full inherited E05 suite was not rerun as one aggregate; the bounded current-tree benchmark limitation is explicit.",
+    "Provider work is intercepted offline only; Q19/Q20 remain live-exempt."
+  ],
+  "problems": [],
+  "reports": {
+    "hr2_benchmark.json": {
+      "schema": "qrt-hr2-benchmark/1",
+      "status": "PASS"
+    },
+    "hr2_clean_room.json": {
+      "schema": "qrt-hr2-clean-room/1",
+      "status": "PASS"
+    },
+    "hr2_docs_truth.json": {
+      "schema": "qrt-hr2-docs-truth/1",
+      "status": "PASS"
+    },
+    "hr2_learning.json": {
+      "schema": "qrt-hr2-learning/1",
+      "status": "PASS"
+    },
+    "hr2_public_surfaces.json": {
+      "schema": "qrt-hr2-public-surfaces/1",
+      "status": "PASS"
+    },
+    "hr2_science_oracle.json": {
+      "schema": "qrt-hr2-science-oracle/1",
+      "status": "PASS"
+    },
+    "hr2_security.json": {
+      "schema": "qrt-hr2-security/1",
+      "status": "PASS"
+    },
+    "hr2_sr53_surfaces.json": {
+      "schema": "qrt-hr2-sr53-surfaces/1",
+      "status": "PASS"
+    },
+    "hr2_statistics.json": {
+      "schema": "qrt-hr2-statistics/1",
+      "status": "PASS"
+    }
+  },
+  "review_identity": "independent-pass self-review by the implementing agent; no separate human reviewer was available",
+  "schema": "qrt-hr2-review/1",
+  "scope": "actual current files, registered tests, curated reports, ledgers and crosswalk; historical HR1/v2 evidence is context only",
+  "sr_done": 58,
+  "sr_pending": [],
+  "status": "PASS",
+  "unsafe_occurrences": 9
+}

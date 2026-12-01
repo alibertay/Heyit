@@ -741,10 +741,8 @@ impl Planner {
         }
 
         let stage = profiling.then(Instant::now);
-        let compiled = optimize(circuit, &self.limits)?;
+        let base_compiled = optimize(circuit, &self.limits)?;
         count!(compilations, 1);
-        let compiled_hash = hash_circuit(&compiled.circuit);
-        count!(circuit_hashes, 1);
         if profiling {
             mark_stage!(compile_nanos, stage);
         }
@@ -752,7 +750,7 @@ impl Planner {
         let stage = profiling.then(Instant::now);
         let (selected, selection) = self.evaluate_and_select(
             registry,
-            &compiled.circuit,
+            &base_compiled.circuit,
             request,
             now_unix,
             &availability,
@@ -767,6 +765,21 @@ impl Planner {
             .ok_or_else(|| {
                 RuntimeError::internal("selected backend disappeared from the registry")
             })?;
+        let stage = profiling.then(Instant::now);
+        let target_lowered = crate::compiler::compile_for_target(
+            &base_compiled.circuit,
+            selected_backend_caps.connectivity,
+            &self.limits,
+        )?;
+        let compiled = Compiled {
+            circuit: target_lowered.circuit,
+            steps: target_lowered.steps,
+        };
+        let compiled_hash = hash_circuit(&compiled.circuit);
+        count!(circuit_hashes, 1);
+        if profiling {
+            mark_stage!(compile_nanos, stage);
+        }
         let expiry = if cache_enabled {
             self.plan_cache_expiry(registry, now_unix)
         } else {
@@ -858,8 +871,24 @@ impl Planner {
             }
             let mut estimate = None;
             if rejection.is_none() {
-                match backend.supports(circuit, request, &self.limits) {
-                    Ok(()) => match backend.estimate(circuit, request, &self.limits, &self.model) {
+                let candidate_circuit = match crate::compiler::compile_for_target(
+                    circuit,
+                    caps.connectivity,
+                    &self.limits,
+                ) {
+                    Ok(lowered) => lowered.circuit,
+                    Err(error) => {
+                        rejection = Some(error);
+                        circuit.clone()
+                    }
+                };
+                match backend.supports(&candidate_circuit, request, &self.limits) {
+                    Ok(()) => match backend.estimate(
+                        &candidate_circuit,
+                        request,
+                        &self.limits,
+                        &self.model,
+                    ) {
                         Ok(est) => {
                             if let Err(reason) = self.check_estimate(caps, &est, request) {
                                 rejection = Some(reason);
@@ -1000,9 +1029,29 @@ impl Planner {
             .iter()
             .find(|(id, _, _, _)| id == &selected_id)
             .ok_or_else(|| {
-                RuntimeError::backend_unavailable(format!(
-                    "selected backend '{selected_id}' has no usable estimate"
-                ))
+                let rejection = alternatives
+                    .iter()
+                    .find(|candidate| candidate.backend == selected_id && !candidate.eligible)
+                    .and_then(|candidate| candidate.rejection_reason.as_deref());
+                match rejection {
+                    Some(reason) => {
+                        let message =
+                            format!("selected backend '{selected_id}' is not eligible: {reason}");
+                        if reason.to_ascii_lowercase().contains("clifford")
+                            || reason.to_ascii_lowercase().contains("unsupported")
+                            || reason.to_ascii_lowercase().contains("not supported")
+                        {
+                            RuntimeError::unsupported(message)
+                                .with_detail("code", "MANUAL_BACKEND_INELIGIBLE")
+                        } else {
+                            RuntimeError::backend_unavailable(message)
+                                .with_detail("code", "MANUAL_BACKEND_INELIGIBLE")
+                        }
+                    }
+                    None => RuntimeError::backend_unavailable(format!(
+                        "selected backend '{selected_id}' has no usable estimate"
+                    )),
+                }
             })?;
         let mut baseline_backend = None;
         let mut baseline_reason = None;
@@ -1497,10 +1546,11 @@ impl Planner {
             }
             return Ok(());
         }
-        let compiled = optimize(circuit, &self.limits)?;
+        let compiled =
+            crate::compiler::compile_for_target(circuit, caps.connectivity, &self.limits)?;
         if hash_circuit(&compiled.circuit) != plan.compiled_hash {
             return Err(RuntimeError::invalid(
-                "plan compiled hash does not match deterministic compilation",
+                "plan compiled hash does not match deterministic candidate-specific compilation",
             ));
         }
         backend.supports(&compiled.circuit, request, &self.limits)?;

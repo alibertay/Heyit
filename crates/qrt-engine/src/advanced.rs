@@ -438,9 +438,15 @@ impl Backend for AdvancedBackend {
         check_support(&self.caps, circuit, request, limits)?;
         let explicit =
             matches!(&request.backend, BackendSelection::Id { id } if id == &self.caps.id);
-        if !explicit {
+        let policy_opt_in = request.policy.allow_external_engines
+            || request
+                .policy
+                .backend_allowlist
+                .iter()
+                .any(|allowed| allowed == &self.caps.id);
+        if !explicit && !policy_opt_in {
             return Err(RuntimeError::unsupported(
-                "advanced simulator requires explicit backend selection",
+                "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
             ));
         }
         match self.kind {

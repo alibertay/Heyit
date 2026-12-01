@@ -1,0 +1,1428 @@
+{
+  "commands": [
+    "python harness/run.py doctor",
+    "python harness/run.py validate-ledger --ledger hr2",
+    "python harness/run.py verify --profile hr2-release",
+    "python harness/run.py verify --profile release-v1",
+    "python harness/run.py verify --profile router-release",
+    "python harness/run.py verify --profile review-release",
+    "python harness/run.py report --ledger hr2"
+  ],
+  "counts": {
+    "hr1_done": 30,
+    "hr2_done": 40,
+    "hr2_total": 40,
+    "live_exempt": [
+      "Q19",
+      "Q20"
+    ],
+    "sr_done": 58,
+    "sr_total": 58,
+    "v2_mandatory_done": 59,
+    "v2_mandatory_total": 59
+  },
+  "dag_fingerprint": "43582335695e42dfa91c7465c281ce5707ab7a0856f3a0b72aa966ca0e7e76c2",
+  "gates": {
+    "benchmark": "PASS",
+    "clean_room": "PASS",
+    "docs_truth": "PASS",
+    "e05_final": "PASS",
+    "hr27_final": "PASS",
+    "learning": "PASS",
+    "public_surfaces": "PASS",
+    "review": "PASS",
+    "science_oracle": "PASS",
+    "security": "PASS",
+    "sr53_surfaces": "PASS",
+    "statistics": "PASS"
+  },
+  "generated_utc": "2026-12-01T21:21:09Z",
+  "high_critical_advisories": [],
+  "limitations": [
+    "Provider paths are intercepted pinned-SDK offline paths; no live IBM/Braket call, credential, paid job or QPU result is claimed.",
+    "Q19/Q20 are LIVE_EXEMPT / NOT_RUN_NO_AUTHORIZATION.",
+    "CUDA-Q is local WSL2 simulation (qpp-cpu/nvidia), not a QPU or provider claim.",
+    "HR234 is a bounded curated current-tree benchmark; the full inherited E05 suite was ALSO rerun separately and passed, but the HR234 report retains its bounded scope statement.",
+    "Finite Monte-Carlo coverage is empirical evidence, not a universal guarantee.",
+    "Learning remains disabled/shadow-first; no model was promoted to the default release policy.",
+    "The SQLite local-vector advisory fix requires Rust >= 1.88; the host is pinned to 1.85 and the product path opens only its own state directory. No high/critical advisory remains."
+  ],
+  "problems": [],
+  "profiles": {
+    "release-v1": {
+      "ok": true,
+      "path": "artifacts/runs/20261201T205135Z-verify-release-v1-09e38ef3/evidence.json"
+    },
+    "review-release": {
+      "ok": true,
+      "path": "artifacts/reports/hr1_profiles/review-release.json"
+    },
+    "router-release": {
+      "ok": true,
+      "path": "artifacts/reports/hr1_profiles/router-release.json"
+    }
+  },
+  "ready_claimed": true,
+  "schema": "qrt-hr2-final/1",
+  "scope": "local, credential-free engineering certification; live IBM/Braket Q19/Q20 remain LIVE_EXEMPT; no public distribution or live QPU validation",
+  "source": {
+    "entries": [
+      {
+        "path": "Cargo.lock",
+        "sha256": "3f0c7f3c4c83115546a275e38c9ddaa015e0b83f189461507b394e93ceb52ccb"
+      },
+      {
+        "path": "Cargo.toml",
+        "sha256": "bbd79982cff9cfb3388e4979eea82a40a7fa8e7dd7c4bdaad7d265cc49c3eabf"
+      },
+      {
+        "path": "README.md",
+        "sha256": "8cb37aa0877237ed3867a524087652a8f97ffc80eb40ca71050aa0ec048e990e"
+      },
+      {
+        "path": "crates/qrt-cli/Cargo.toml",
+        "sha256": "e9b100bda7cfd7757032347bccabb019a713c66d1d79143b292cc84055cffa59"
+      },
+      {
+        "path": "crates/qrt-cli/src/auth.rs",
+        "sha256": "b95d88d53781906bf64dbe11dba252c0ece2b99c537964d9f349a8f89538e444"
+      },
+      {
+        "path": "crates/qrt-cli/src/bench.rs",
+        "sha256": "5ca559f1bdcc27c12ffba202160475f4e6f32fbda1c7f8732c75d7c8b224be7c"
+      },
+      {
+        "path": "crates/qrt-cli/src/features.rs",
+        "sha256": "75ba331e04e0561f3152e60e9ec9d132fc41470361d6ee6b0d9a47ae62bb44ab"
+      },
+      {
+        "path": "crates/qrt-cli/src/main.rs",
+        "sha256": "81a1c60dde87bbf65d877992493c88b3d896e4280460ad2ff3bad1c7ed88a3c3"
+      },
+      {
+        "path": "crates/qrt-cli/src/qir.rs",
+        "sha256": "376b0add59b544d9b6db5c8b8bda739cc70ec221d80d38958c948cbb644ef60e"
+      },
+      {
+        "path": "crates/qrt-cli/src/server.rs",
+        "sha256": "4c06e166e9a59b774a4a6b256b03462e4aa5b418549e81d54dd5cd6a67f12191"
+      },
+      {
+        "path": "crates/qrt-core/Cargo.toml",
+        "sha256": "93b8664e6a95c30b06c1c322c7ade936a9e2dce9eab921246535f1e838908965"
+      },
+      {
+        "path": "crates/qrt-core/src/algorithms.rs",
+        "sha256": "a09afb842e13b744cc2b98b0dbf11a1e464ed5f39bd903b6186ab130833c7645"
+      },
+      {
+        "path": "crates/qrt-core/src/cancel.rs",
+        "sha256": "f5d8ee543acf90b3736030d8f508963eb47836e71c352ee8fcbed840b34b89a7"
+      },
+      {
+        "path": "crates/qrt-core/src/circuit.rs",
+        "sha256": "aed369c7341d33369fecd54e18ed153cd46a60fb32acfc4b841acda07ca8da68"
+      },
+      {
+        "path": "crates/qrt-core/src/error.rs",
+        "sha256": "bac851e6d4fbe8783229df46b81ffc874687988718b34e314a46020cecd9ece5"
+      },
+      {
+        "path": "crates/qrt-core/src/expr.rs",
+        "sha256": "8470ef790a88f58fb82a08aad537abab2e8b34f27233daec2ed06b9bf7b39d0e"
+      },
+      {
+        "path": "crates/qrt-core/src/hash.rs",
+        "sha256": "2d889aaebd383d9210be2e497bbc63802caa571df88f9cc0e0ad4181701b3dc3"
+      },
+      {
+        "path": "crates/qrt-core/src/lib.rs",
+        "sha256": "bc37a5f62cac9ccfe3c4f317d16be7401cf2105bc24a47b91ef8b8b3ab7db5a1"
+      },
+      {
+        "path": "crates/qrt-core/src/limits.rs",
+        "sha256": "dc079425b9ae990e3d7705bada24e767884cc4069bb25d540e4e903b02ba56e6"
+      },
+      {
+        "path": "crates/qrt-core/src/observable.rs",
+        "sha256": "2706333bc75370958b0fab60fba0edbd8a5c96bada2694ed7e1174e06f158fd3"
+      },
+      {
+        "path": "crates/qrt-core/src/qasm.rs",
+        "sha256": "506c1f06d08cf2b3525813f1b3b72323a7227515c0e60f0f673cdb8777a2e07d"
+      },
+      {
+        "path": "crates/qrt-core/src/result.rs",
+        "sha256": "ddc4f6cbd9fce5648355cc16129ff193195031818323b17c445497a13e8a30cf"
+      },
+      {
+        "path": "crates/qrt-core/src/types.rs",
+        "sha256": "5e4a9920e952750660d0a9e82834c66c586e86a564f3960766d82b91d30160c1"
+      },
+      {
+        "path": "crates/qrt-core/src/util.rs",
+        "sha256": "5ff587149131bc9d2845855ddfc90ebded0aa64174a8d04b2b592c1f21d80872"
+      },
+      {
+        "path": "crates/qrt-distributed/Cargo.toml",
+        "sha256": "0ac6a828016719efbf1e914572fafefbc10b3b7d164e6a9cfd3a160fa9649bf3"
+      },
+      {
+        "path": "crates/qrt-distributed/src/bin/qrtd.rs",
+        "sha256": "30d50a7b38af87bebfa2f145f411c01bc5996760b17864733d16b3df523f9e73"
+      },
+      {
+        "path": "crates/qrt-distributed/src/certs.rs",
+        "sha256": "c13119223352f6b61f3809c8866d09d237959b488ef0206b45b47f6bff2fe4d5"
+      },
+      {
+        "path": "crates/qrt-distributed/src/client.rs",
+        "sha256": "86d475be5a5cac95e2b5c6f53b99b35faefd6721a707de6976157a83277341c8"
+      },
+      {
+        "path": "crates/qrt-distributed/src/coordinator.rs",
+        "sha256": "ba1df116fd5043e177203b98eb22a31184c231b882f079802359852cc4bff7ac"
+      },
+      {
+        "path": "crates/qrt-distributed/src/error.rs",
+        "sha256": "66cf51a340f24e5666d4ce451d4f950c834eb96bbe187877da9cfa7ba30b5a6a"
+      },
+      {
+        "path": "crates/qrt-distributed/src/job.rs",
+        "sha256": "e484c90185bb9860efd646bc769aa038e280399e9c40cdc86b4defb71509bda1"
+      },
+      {
+        "path": "crates/qrt-distributed/src/lib.rs",
+        "sha256": "53fa6630de5e23010ebb786e935114f64d5f448057e4d2672b0fe2a08b2441fd"
+      },
+      {
+        "path": "crates/qrt-distributed/src/placement.rs",
+        "sha256": "7d15dd59f56595c42f252f23b664e135c9c06da3c9d983dcc1ef40355c76a5fc"
+      },
+      {
+        "path": "crates/qrt-distributed/src/protocol.rs",
+        "sha256": "b1cc6e63b4dd0ba644a1726ef3437bf4b54cc023464a1c300de7d92012e5d044"
+      },
+      {
+        "path": "crates/qrt-distributed/src/split.rs",
+        "sha256": "8faf1b8f94e4e5018cf7b89b0f631e9e03dc5fb8748e8b698738b79b11051351"
+      },
+      {
+        "path": "crates/qrt-distributed/src/store.rs",
+        "sha256": "908b6656a3881505c15ae2833ffbd283f35e104553e1a7b0487715573c699996"
+      },
+      {
+        "path": "crates/qrt-distributed/src/supervisor.rs",
+        "sha256": "ea5350d2c63fc172be78c46d347593df6d6fbf8093881025e0f91c1bcb11229f"
+      },
+      {
+        "path": "crates/qrt-distributed/src/tls.rs",
+        "sha256": "a1faad6c66b6927386f0f13298956461cc7730edb763f00ab89c389089b88baa"
+      },
+      {
+        "path": "crates/qrt-distributed/src/worker.rs",
+        "sha256": "13ec5edc650630a593ad042ca802d230f0fdab6328092d29e8ead12b288917b2"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/common/mod.rs",
+        "sha256": "94942b4463db5b22f7a376f3042b112cb7d565e78d3611a887f95fa6a613007f"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/durability.rs",
+        "sha256": "a4c23cf32999f7a669b58790f1b8d4bceda93d7d5454caf7ca176b41f6546292"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/faults.rs",
+        "sha256": "504d09c700e368211f52ca0bbab146c5fe1353f57e7774e7195f8ce40fd24a59"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/gpu_routing.rs",
+        "sha256": "17d8ad75431fcaf404a95ba9abd842bbaa45bbe51b71bcab333dbdb5013d1126"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/security.rs",
+        "sha256": "62fd195f913a894c4a31ecad122cb7855eeb5fcb1d175287d0136ef3eb7483d6"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/split.rs",
+        "sha256": "d09b4f8da1532389f4dbbc3ead35a04285a602a4d264b018cad9bf88b0a68d88"
+      },
+      {
+        "path": "crates/qrt-distributed/tests/topology.rs",
+        "sha256": "d5d177a9d38bdc989569cda67bba45555ecc9755ae173a3740e1f0b6feed104b"
+      },
+      {
+        "path": "crates/qrt-engine/Cargo.toml",
+        "sha256": "708aeff86f93e82bf6433308c5941404a4464b0c041e41d3ae0dab903810a327"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr05_worker_probe.rs",
+        "sha256": "1220d94a791fe7944d0f0e563813db1980a36eae039b916d6c1d94c43186349d"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr06_admission.rs",
+        "sha256": "adf35999be2af8cc67d97f5e1d157e2cb91d5d631d076cf37fe1857bf62d791b"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr07_native_profile.rs",
+        "sha256": "f837fb84864b89cda4095c6693380c8dd71dc8bcf1e489c3810307f43a81cf31"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr08_runner.rs",
+        "sha256": "115270241f5bc572d4c2880d13f38a1faeadc113608f8c4c8331f718ab3a3f26"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr09_planner_profile.rs",
+        "sha256": "a8998494c4903dec19dd6b030de654f0f2e166b0f324a450dd68b7540cef90b8"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr11_cost_traces.rs",
+        "sha256": "dbcf9ef6a127c51d969e78356ccaea925764f887a45a2bcd0f6d0d4810537a26"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr11_fit_cost_model.rs",
+        "sha256": "227c0e1120b962c4c536bdc5c273d5b64b91a50b27e08f52acd2de8ffe20d747"
+      },
+      {
+        "path": "crates/qrt-engine/examples/hr20_allocation_evidence.rs",
+        "sha256": "0de4ac000998ffa70b05f53dff4b5cc6bca110b474e4293b9d7f5bb65c65dfbb"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive.rs",
+        "sha256": "7b77437200406578f1e7a72a095777375f3c084de6788ad866b768104f8d823d"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive_controller.rs",
+        "sha256": "f932b163b370f11ecd0007fd4d1a9167234f228512ce42bb78a03e86c577bbe1"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive_cost.rs",
+        "sha256": "306380fcecfbd60bc54b2b29a87b3e5c68373cf9b97cdf6fe4ea10e145705107"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive_eval.rs",
+        "sha256": "dbe470d969d93860ee9872e6f7c54a9e666291fddb49b16733b179979f62610e"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive_planner.rs",
+        "sha256": "c31cd30a156235a5b309c12fce31ebafa8be7717d035ff92abab4a412239b839"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive_research.rs",
+        "sha256": "8929557a057c7e84f4e920d1463b23cb0fe21930b61785ac45a4eb6aafae952a"
+      },
+      {
+        "path": "crates/qrt-engine/src/adaptive_workflow.rs",
+        "sha256": "09a99e987f29a6045a569e837105d621522fc997ebd551cfd9ad5fe05d0d5e23"
+      },
+      {
+        "path": "crates/qrt-engine/src/admission.rs",
+        "sha256": "9d4c2099f85e564cdef4abad9bd095bbc5b147268010a919e51968819d07c880"
+      },
+      {
+        "path": "crates/qrt-engine/src/advanced.rs",
+        "sha256": "db5303879de25e064320b81b7d4d9a9cae1c84c06e2c546c81847a8a7e178be3"
+      },
+      {
+        "path": "crates/qrt-engine/src/aggregation.rs",
+        "sha256": "3aea3e22d76f192a7f3e714817f51e652da27d5acb5cc94b4c3fa65bdd3dad0b"
+      },
+      {
+        "path": "crates/qrt-engine/src/allocation.rs",
+        "sha256": "c6abc26f868c0200c207f0324443106ab69b205e5594c1f486b0b4676b9004c0"
+      },
+      {
+        "path": "crates/qrt-engine/src/analyze.rs",
+        "sha256": "1fcc066b645e3cddd02a95b125a56eaaece763432e88755c83dc5034affd6c95"
+      },
+      {
+        "path": "crates/qrt-engine/src/backend.rs",
+        "sha256": "f56383ee957317fbc69dfe1af7a7d1551160cf24c4be9f1cf4fc09f04fb3b5f3"
+      },
+      {
+        "path": "crates/qrt-engine/src/capabilities.rs",
+        "sha256": "5653de9a844777ec5bd9168ba1d4535d69aa7171fc821d1004fd0f8dd199ea9e"
+      },
+      {
+        "path": "crates/qrt-engine/src/compiler.rs",
+        "sha256": "379a1c8e479332aaad1acc59b1a484d7168ac1eb9fea5b591eff8ed05a2f72d1"
+      },
+      {
+        "path": "crates/qrt-engine/src/cost.rs",
+        "sha256": "8807f758af82db46b5605ced7db58483dda55a86453f44f3108713e09d56f2ab"
+      },
+      {
+        "path": "crates/qrt-engine/src/device_registry.rs",
+        "sha256": "8f07a004bddcd66b5ae6fe448b67658c16c0f32fed222466fcd28abffaef0c01"
+      },
+      {
+        "path": "crates/qrt-engine/src/execution_graph.rs",
+        "sha256": "4d536411ff8fffff37b6913035ff692a7f1692f572e3e47e30280c0c22405068"
+      },
+      {
+        "path": "crates/qrt-engine/src/executor.rs",
+        "sha256": "69c44df67b0a74b08dbaee5035533cfea022fb80aeae0e66deec1c1d2b0b2db3"
+      },
+      {
+        "path": "crates/qrt-engine/src/gpu.rs",
+        "sha256": "c3d80d2dd134c61b195daf6bc042e61b2cf6e7f149abc6f98345e83a62df7fb6"
+      },
+      {
+        "path": "crates/qrt-engine/src/learning.rs",
+        "sha256": "8c1dfe4cf6fe4fae765cff82016f1c5386186b66a5556b9aad9075a6ec386862"
+      },
+      {
+        "path": "crates/qrt-engine/src/lib.rs",
+        "sha256": "17ec9ff8271b338a6667d090e77467080681f9ba6ec03237b16295e48c6347df"
+      },
+      {
+        "path": "crates/qrt-engine/src/lifecycle.rs",
+        "sha256": "4149f7424db2ba9aa6d950c9a94adcc585d32246b06894e2d19ed009590fc10b"
+      },
+      {
+        "path": "crates/qrt-engine/src/noise_proxy.rs",
+        "sha256": "5fb1404f1ef7debe1d988f83d221181f44b7553c7ac3738b8928ed5a33e4a4a9"
+      },
+      {
+        "path": "crates/qrt-engine/src/planner.rs",
+        "sha256": "f64a666bc3cbde2d6b7182288cc8757694aa9f53bd6470bf86b20f285c2d113f"
+      },
+      {
+        "path": "crates/qrt-engine/src/providers.rs",
+        "sha256": "8dd63e77b00061ad93b795a76860bba6db54f9780905ab5261667cbe9ceb626d"
+      },
+      {
+        "path": "crates/qrt-engine/src/qea.rs",
+        "sha256": "334c86e02ba450fc0c6dde108cd8000957b7830ddd9c0495ff95aeb97b625882"
+      },
+      {
+        "path": "crates/qrt-engine/src/quality.rs",
+        "sha256": "f90046b59ca650f642b7ea9bbc6cd4e818e23c89e33d0500b5bdb89feab3e435"
+      },
+      {
+        "path": "crates/qrt-engine/src/request.rs",
+        "sha256": "965e390c8b403e6e9c925aa30f346a048f7af0cf47e698390e597a1028136b63"
+      },
+      {
+        "path": "crates/qrt-engine/src/runtime.rs",
+        "sha256": "807ebfdf38ed206bac871d4b892bf9ddf683c4d59b149e36dd3e00069a498d21"
+      },
+      {
+        "path": "crates/qrt-engine/src/split.rs",
+        "sha256": "f181de8bbe429dca723846582f0d942be924cd9c34209561c1b9788e4ba3c301"
+      },
+      {
+        "path": "crates/qrt-engine/src/store.rs",
+        "sha256": "c0893c9d4bfbf807b98a6e893d554c3bd1d3face86b6357782e44492ea394f06"
+      },
+      {
+        "path": "crates/qrt-engine/src/time.rs",
+        "sha256": "60b634a57bf61ec8b44a52aee8d2b9aecca2fe1da7d1be3e83dc5b93011e2c73"
+      },
+      {
+        "path": "crates/qrt-engine/src/workflow.rs",
+        "sha256": "f3840c50446e81724b260fd63a0e2d49b443f0fae0a7ec97d43edf564781a7d9"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_auto_engines.rs",
+        "sha256": "7ed38f2275df2c7767142e7abb791ea0d41e83edb476d6a359fd5bf0f6ba0268"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_calibration.rs",
+        "sha256": "4cfc2e5e3a16dea3b924054abc2c267eabeeae253dbeb11df7f66787b5a98b17"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_compile.rs",
+        "sha256": "b1fa341935efcc77a3026d4c5cd3545d8be8917cae5469c7f0eb24fbed228183"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_discovery.rs",
+        "sha256": "55963c16fcd7dfd2efbd3c5f681208bf572c50818383942f43ef36bb9f141df6"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_durable.rs",
+        "sha256": "59bef918cea6e530d78f71d0429d91f5ceaed3dd929f4a5a06cf6f9ffae12e04"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_graph.rs",
+        "sha256": "5e0fd2116522e1206a0c3d409f62dd0798483db9d5848d92bc496cfccca0ad3a"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_learning.rs",
+        "sha256": "52998c012793c108c55ecf272e9ded601cf16b3e268bbd3e51264f59e734b802"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_parallel.rs",
+        "sha256": "f8252e1eed096ec8c137cc22b9ee0dcd4b066b3859aaa27d9cf0b2fa4c0f8d16"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_planner.rs",
+        "sha256": "84915ee3a6458ee8cc5e47e3ea73d2a6c946381fc22524b83fe7e248bc45e52c"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_provider_children.rs",
+        "sha256": "6bf886dcf17dfa3bc9e280a99b9f7d532feb2443929be5ae45756be7d6cf0e3a"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_quality.rs",
+        "sha256": "f802506001a74837bd0cc9f60d138104e3ffdb5b715de090d23cce7b0b796efa"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr2_statistics.rs",
+        "sha256": "2172e73bbe96369623647ea3f1633009a6ceafc423dd671efce9ce5baa80244e"
+      },
+      {
+        "path": "crates/qrt-engine/tests/provider_lifecycle.rs",
+        "sha256": "676c41164ed8d3ff2162092209513385f64a24eeea187de4322e6e10bd7a9a46"
+      },
+      {
+        "path": "crates/qrt-engine/tests/split_runtime.rs",
+        "sha256": "b6956931e72ea69790cb26361b934e5161873f86d4be236586c9055e399ca6cb"
+      },
+      {
+        "path": "crates/qrt-python/Cargo.toml",
+        "sha256": "0f63da3bf2421ff2a3bce2f1289fb96efd69f03ea2c091504879c3db5b897881"
+      },
+      {
+        "path": "crates/qrt-python/src/lib.rs",
+        "sha256": "35ff1cad1914a9167e9c7118730309e102a5478ab810a0676129a6362a2e1dae"
+      },
+      {
+        "path": "crates/qrt-python/src/python.rs",
+        "sha256": "96b720d1e8e788ad1477e8e86b825446eb89185851c0735ed9ab34ed190160cf"
+      },
+      {
+        "path": "crates/qrt-sim/Cargo.toml",
+        "sha256": "2a4104cb47cf53832b72e1c736bb3d3fbd12307f64c569603aa16c1a512d87a2"
+      },
+      {
+        "path": "crates/qrt-sim/examples/cpu_bench.rs",
+        "sha256": "ae65a2416e4b239c1db5eb67874370a0b8cb6da88737b0dda15b6dbc65cc9663"
+      },
+      {
+        "path": "crates/qrt-sim/examples/stabilizer_bench.rs",
+        "sha256": "00baf55764ffa8544d1602fdda9c0e2ebea8223bfd1ab9a8a7d765d8eb4f3898"
+      },
+      {
+        "path": "crates/qrt-sim/src/asm_kernel.rs",
+        "sha256": "e8bedcb4f7f37bdb3fe636cd9ab64e4149984a550753639b7a058179b4ea5ef0"
+      },
+      {
+        "path": "crates/qrt-sim/src/complex.rs",
+        "sha256": "3bdf4f1e8cb27d74b1a196efc81fc0d3169e2113785424365c3a2c56e42333d2"
+      },
+      {
+        "path": "crates/qrt-sim/src/estimator.rs",
+        "sha256": "4a9d96c9db601f9ef7f43c3f6b184523076bb4d8ed5e05f20a49a085a47b43bd"
+      },
+      {
+        "path": "crates/qrt-sim/src/lib.rs",
+        "sha256": "f274ac9dd40c8aa6153fe6469521002cdc916d12f7f592f2d98a861f2ad5eb79"
+      },
+      {
+        "path": "crates/qrt-sim/src/rng.rs",
+        "sha256": "7bd18a5a8efd56b93782f4223a019e818929b466dc0a2f4119b7e5d84ae1834c"
+      },
+      {
+        "path": "crates/qrt-sim/src/sampling.rs",
+        "sha256": "b32d160539913d49cbb9296d2b913dcef04042a543117aaae4263386e11f684a"
+      },
+      {
+        "path": "crates/qrt-sim/src/stabilizer.rs",
+        "sha256": "380ac2ba7379f9ceeb045b327d74294051849a04f1805edbd53a0291e163df54"
+      },
+      {
+        "path": "crates/qrt-sim/src/statevector.rs",
+        "sha256": "3126b4a64658f870133999e0fbdf5d941651cc5d0cc5bb41cd0c0599cc8b14e2"
+      },
+      {
+        "path": "crates/qrt-sim/tests/hr07_kernels.rs",
+        "sha256": "cdc329546da9b7fbe044afc69bd8a58be6cfe2762b327ad0629ca2ee7ebb8d17"
+      },
+      {
+        "path": "docs/API.md",
+        "sha256": "a9173ea3576c8ea52addf35f9de2a59aa238b64c038a74c8e2fbfb53268644f7"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "3d21e6480f372974d8812db369f4fe71260796b76ae22d8a288e5ffd0e0456ed"
+      },
+      {
+        "path": "docs/BUILD.md",
+        "sha256": "b6435cc493aae4d28e599511f263e640e02db25fe6f90c5c697be71f2257547f"
+      },
+      {
+        "path": "docs/COMMANDS.md",
+        "sha256": "216b0639cda35aa799b07126579b96715c479b067e434637122ba0333fb40e84"
+      },
+      {
+        "path": "docs/COMPATIBILITY.md",
+        "sha256": "8ea2c4401cbd495ccb44a23a2e0ca915037cfe02349b675280d6d54b24fb7452"
+      },
+      {
+        "path": "docs/DEPENDENCIES.md",
+        "sha256": "42464b70093eb896ea4d37b61744ac4fcfb401eb4abae179bbae00dc6b6116b0"
+      },
+      {
+        "path": "docs/DEPLOYMENT.md",
+        "sha256": "18ff3ec6c7c1cda616ce8befdc56f5acc00dced13b2843a6d9ef0e91057b2032"
+      },
+      {
+        "path": "docs/EXAMPLES.md",
+        "sha256": "62434ee652017239dd7fc5a70cc3a5aefdecd63409b0e25ac4538e84cf623d64"
+      },
+      {
+        "path": "docs/FEATURE_MATRIX.md",
+        "sha256": "3c600a533635359935bdeb3449c7c74e315eba3752838989175e49d50de77a3d"
+      },
+      {
+        "path": "docs/HANDOFF.md",
+        "sha256": "4d903a6e1a345aa8d2cf2f5a30ec3aee163408645df7dba099a580284b106fbb"
+      },
+      {
+        "path": "docs/HANDOFF_HR1.md",
+        "sha256": "811642ef8ca1fda0e18cae49233bb0d700fb0f2ad09154deb7eda26e90896754"
+      },
+      {
+        "path": "docs/HANDOFF_V2.md",
+        "sha256": "e9fb443cf56960f61bf5bc0925fb8c80ff3a39da75168d67014106ff7e6693f5"
+      },
+      {
+        "path": "docs/HTTP_SERVICE.md",
+        "sha256": "8435c36abc6ac2ee6a0d8ed8bf0a4696895199f719c71245c607d2ca869cf95d"
+      },
+      {
+        "path": "docs/LIMITATIONS.md",
+        "sha256": "d361cb699a81d57daf65c6648888884e900e6ce7dde9a7a1cce2d40f079951fe"
+      },
+      {
+        "path": "docs/MIGRATION_V0_1.md",
+        "sha256": "2699fe1724c57097677a4e10f58b1c4afb65aff8899d199ebb97aeb68ab8fd7c"
+      },
+      {
+        "path": "docs/PROVIDERS_ONBOARDING.md",
+        "sha256": "38157109ca50db56916a873d56b2b3e6040f13448c24fba5bf8fb119564854bc"
+      },
+      {
+        "path": "docs/QUICKSTART.md",
+        "sha256": "d2dfbc03a12537888264d99cc89541bed3e0d670395098b82bf335e33e7dc8b5"
+      },
+      {
+        "path": "docs/RELEASE.md",
+        "sha256": "9a9ec3358a2c0cfb9be991d636d4fc0fa5c72883ff75c1dcbf2aa9e63467801a"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "sha256": "1a9820fe3f008a68c69c442d55ea35da861353b0a75c63120564b114a6260c4e"
+      },
+      {
+        "path": "docs/ROADMAP_V2.md",
+        "sha256": "b68396c9c65cdf57b172dee1ca6cf4538fef373fa63b09fa335c2ba499b3a78b"
+      },
+      {
+        "path": "docs/SDK.md",
+        "sha256": "e356474588f7b919fb2d919ec11445f3940d8d6e41abc956c56756034a11325b"
+      },
+      {
+        "path": "docs/SECURITY_MODEL.md",
+        "sha256": "62c24a924f9e57333b72f85cac94fcf43ecc15062dd999b20f40245f7c323dea"
+      },
+      {
+        "path": "docs/STATUS.md",
+        "sha256": "45b246c2aa8ab20a8b8193ff0f9e536b4a0b1f4a78ae6989bd78917e943430a0"
+      },
+      {
+        "path": "docs/STATUS_HR1.md",
+        "sha256": "74df024c48997eb6297e201ccc19831ab8c0d2555bca612d56fc588ebebc6b27"
+      },
+      {
+        "path": "docs/STATUS_V2.md",
+        "sha256": "573a783586eace5de7de117afdd74fbcc054e6b695ea0a5bc108b5242160261b"
+      },
+      {
+        "path": "docs/TUTORIALS.md",
+        "sha256": "8282e3dc860b0aa485d9feda964164e42767ad75b3f8d6a02dc410a7f2bf6d2b"
+      },
+      {
+        "path": "docs/adr/0001-crate-layout.md",
+        "sha256": "a9ed165a3ae31353231dc203f49f724ff78f28df25fd07d36f9f27c78b5c1965"
+      },
+      {
+        "path": "docs/adr/0002-sync-threads.md",
+        "sha256": "abcedce1209461a3c1d9682d53420774bbee3ed0c0e8a7c46bde4be3d311564d"
+      },
+      {
+        "path": "docs/adr/0003-assembly-kernel.md",
+        "sha256": "37ebf842d1be58e0b778068c4640fce30d1bcdb9b1d8b553a5356639343fed76"
+      },
+      {
+        "path": "docs/adr/0004-gpu-bridge.md",
+        "sha256": "70b22f272a5931657ab48d2c4d056a7c7aaff9a20ce18665d2c21c2dfa7783c4"
+      },
+      {
+        "path": "docs/adr/0005-qasm-subset.md",
+        "sha256": "c1c02135ed77d7bc5abc04df51dd2747b02411d25bc0bcd40ab477284c4f5866"
+      },
+      {
+        "path": "docs/adr/README.md",
+        "sha256": "04c34a9ef4409a3cb6e474fe45c57cdb995a880e3eaf87bfffc034b206856f5e"
+      },
+      {
+        "path": "docs/spec/BACKEND_CONTRACT.md",
+        "sha256": "edc7ed754d80c9411ce8c9b67ff9825ce6c8a00aef84d14cd5812edfb61e3c6a"
+      },
+      {
+        "path": "docs/spec/POLICY.md",
+        "sha256": "ca736446a12021d5930b6976414fd13941e0c7b3d6a8ad57fd6c42a32ec60b69"
+      },
+      {
+        "path": "docs/spec/PROVIDERS.md",
+        "sha256": "8db36b16cedfdbcff6e32c8620ebb515633c3308f62356b32cef383d84dfd9c1"
+      },
+      {
+        "path": "docs/spec/PROVIDER_BRIDGE.md",
+        "sha256": "3dfa62624380b69066090800294719d77bcc4263fd03ce3207328baddf5c20a9"
+      },
+      {
+        "path": "docs/spec/QIR.md",
+        "sha256": "35ded663f97b1d6285c8adca21877c16ad44e8b696a599ac30fcbf08706b11a1"
+      },
+      {
+        "path": "docs/spec/RESULTS.md",
+        "sha256": "de54a764a6eda7feec9762c9765e54381b6f3d1e72f27d773b374e60b7ac68d6"
+      },
+      {
+        "path": "docs/spec/SEMANTICS.md",
+        "sha256": "0c86478b2af787b78ec8d18e51c8e87dfc55b1c62fc7aafe7476894e4cb12001"
+      },
+      {
+        "path": "docs/spec/schemas/README.md",
+        "sha256": "9ca2fd7b47b22f0fa44d66bed663eb73619c4868c9396f1f3e7d15b20b2347b1"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-auth-config.schema.json",
+        "sha256": "8e6c35846faeee41942eba3d4555b6eab89f95c3b0eb4780e1960bb42847803b"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-cli-envelope.schema.json",
+        "sha256": "6354cb1230ab35faa5b3862b9d3244fde4eb50b2aced612d58233f7d23c240e0"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-error.schema.json",
+        "sha256": "b82e739a5f883f5315c2c41d77aac8d46eff4a57ecd3f51435b3bda54e2a5e21"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-features.schema.json",
+        "sha256": "875857674806ed39f1da7552c5893692e7171177937958e61cb8ae23ac3143b2"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-plan.schema.json",
+        "sha256": "b02bcbe515a98ffbb00d54a4cd3656f52b6df57f149b4406ca3a3da3b9de4af5"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-server-envelope.schema.json",
+        "sha256": "4f39797c8295d9f2ed4459449f7b1f066a7f5ffe70d8287be368a38c615bbec7"
+      },
+      {
+        "path": "docs/spec/schemas/qrt-version.schema.json",
+        "sha256": "c26aad2b972b2c700ab2a2df49f4e73154c11d09e272f4bc5f02d74e6f9cb7b5"
+      },
+      {
+        "path": "examples/bell.qasm",
+        "sha256": "184dd326ce8be48a625a92bf6d0d37f9847801cdf6f1530f69b3ff7db76908cb"
+      },
+      {
+        "path": "examples/bell_preparation.qasm",
+        "sha256": "ce49d4e871f80cc36e550cadd5559c84fb63af50a0cf3bf29a297d769ce723fa"
+      },
+      {
+        "path": "examples/ghz.qasm",
+        "sha256": "e0bc4b9ca0924e563279132e027aff3ceb4424d8c86f8fc3b94ab362fc9789fb"
+      },
+      {
+        "path": "examples/heterogeneous_mixture.py",
+        "sha256": "7832b73c008dda0149d58dc9a3e6422f2ca84a57ba993127e2c1858fb840d0d8"
+      },
+      {
+        "path": "examples/policy.offline.json",
+        "sha256": "fd8125a262698af922f69704fbbeb6448adf329d9bdbb15d10be82c88e0fa8fa"
+      },
+      {
+        "path": "examples/providers.example.json",
+        "sha256": "7da4b596b7e914b415970bb01664186510f1b399ba5638313dbce16cce2d6bc7"
+      },
+      {
+        "path": "examples/providers.offline.json",
+        "sha256": "a50bbd92af86db0bdeaa3ceb8786c95b2c0c49d5a9a5db497e0c51c8f471e6bc"
+      },
+      {
+        "path": "examples/qaoa_toy.py",
+        "sha256": "97cf4e6bba71c44c195eb13261ed932cd9fafb59c144c67df596853ee7d89bac"
+      },
+      {
+        "path": "examples/qiskit_input.py",
+        "sha256": "e1054ce53a50984edb9c12055abf9cd342b0c00841775fe5eb689cd2028e37c7"
+      },
+      {
+        "path": "examples/rotation.qasm",
+        "sha256": "a447b5a1b4678727785a768c940716395ce1985665c0d469786fcad47ada00e0"
+      },
+      {
+        "path": "examples/teleport.qasm",
+        "sha256": "9ad5526a5ed82c980ce77b498050302d5ea0316bfe5e53af17868aea303ee27b"
+      },
+      {
+        "path": "examples/vqe.py",
+        "sha256": "36909e54195c3ec04109d8c60b5778f8705ae8ad259e478eb1b68b7f29cfda9d"
+      },
+      {
+        "path": "harness/check_files.py",
+        "sha256": "b6c8326f6ee63b6fe164a90a5c113c4e8c8a436f8af7b04dd6afa27a047ce305"
+      },
+      {
+        "path": "harness/config.json",
+        "sha256": "0efc5fa3ef96e6d3c5b8c2cb1d70bfa7c2fd247a5a8df466f622efb3b200a02f"
+      },
+      {
+        "path": "harness/config_hr1.json",
+        "sha256": "bed932110c6b33dad873267661c538cb440dcbe6ce9cc37cafccaea61f4904cf"
+      },
+      {
+        "path": "harness/config_hr2.json",
+        "sha256": "0808d59383b68e97e00d22bd657b84fbc1ece8e1884d8f6aca313f53f2ad6b9e"
+      },
+      {
+        "path": "harness/config_v1.json",
+        "sha256": "0efc5fa3ef96e6d3c5b8c2cb1d70bfa7c2fd247a5a8df466f622efb3b200a02f"
+      },
+      {
+        "path": "harness/config_v2.json",
+        "sha256": "b3f96fb14f2055cf01bc20600c012567f16de20cdfe56d1bf3fe85aa21ec8a98"
+      },
+      {
+        "path": "harness/generate_hr1_tasks.py",
+        "sha256": "ff09143775800b14abfce6d30ab52ae335f61ba386d59ac1de83c9036e184fd8"
+      },
+      {
+        "path": "harness/generate_tasks.py",
+        "sha256": "13734bebd9836e7eadd5f5a8731c05cb4f75f56edb56593dd0b6edbd31da1f46"
+      },
+      {
+        "path": "harness/generate_v1_tasks.py",
+        "sha256": "13734bebd9836e7eadd5f5a8731c05cb4f75f56edb56593dd0b6edbd31da1f46"
+      },
+      {
+        "path": "harness/generate_v2_tasks.py",
+        "sha256": "5e40d2a3e7d3ed576aa9b2aa8e8c5036024af5aa1dd511a4a1ca3d4e631b06f9"
+      },
+      {
+        "path": "harness/hr1_checks.json",
+        "sha256": "a1f21cdb7fb234dac9537674112b368c33acf7fb52f66d3c2941a4a2a64095f7"
+      },
+      {
+        "path": "harness/hr2_checks.json",
+        "sha256": "93ec3859819f02b4bb957ab56b1932100311fdc32ce01aca3d0c190a7c263d88"
+      },
+      {
+        "path": "harness/run.py",
+        "sha256": "32e1e895ee85758ba15391188f3e5db0e8c53687af5f5aa313852a67d2d9e921"
+      },
+      {
+        "path": "harness/run_v1.py",
+        "sha256": "1ab7a0f56f6196ae4e345c47b799b1bbb5a1f8bc6414d3e7cd8fc45c75ffd0eb"
+      },
+      {
+        "path": "harness/schemas/evidence.schema.json",
+        "sha256": "c4105246e3d3206a87a13b97df97db4bf0f3014cb0f5a3c82b68bb24eba9d1d2"
+      },
+      {
+        "path": "harness/schemas/report.schema.json",
+        "sha256": "9a2b74ba0559b843bb5d59c216b0451e1b0b38e3fe8c1e768c34697386a8c71f"
+      },
+      {
+        "path": "harness/schemas/task.schema.json",
+        "sha256": "46671b2eceea22efec522083a594e4ff37d228697de7e3f1ca730fa17ebe7091"
+      },
+      {
+        "path": "harness/tasks.json",
+        "sha256": "5533f33120ee30979100248ea058149b60a1888b32af823223c95eed974dd83d"
+      },
+      {
+        "path": "harness/tasks_v1.json",
+        "sha256": "5533f33120ee30979100248ea058149b60a1888b32af823223c95eed974dd83d"
+      },
+      {
+        "path": "harness/tests/test_harness.py",
+        "sha256": "5389b074138157065f7264a80d740fc14cebdae82ea97174b19fddf2324c5fe0"
+      },
+      {
+        "path": "harness/tests_hr1/test_harness_hr1.py",
+        "sha256": "999dc777c81eb9f41752ba5fcf7ddb0da5d5ddabaa0d66282cf8b2bbc9433fbc"
+      },
+      {
+        "path": "harness/tests_hr2/test_harness_hr2.py",
+        "sha256": "7fcb495cbbd88b31dad69822385d5459f3b0f4a8d2c5f6fe24eca805ae3e4fcd"
+      },
+      {
+        "path": "harness/tests_v2/test_harness.py",
+        "sha256": "6d04c57e214c98e3c59f5c8c7e5d0b7c1aa47962795ea4e4a0ea181076b8cc8a"
+      },
+      {
+        "path": "harness/v2_checks.json",
+        "sha256": "4562bd861d5401691375600e5ca3acadcbf42f48150a37bcf62c5a2c185df9a5"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "052094a7031360b8c121897f680ea59be90a3c5ed14e46d092484aeda5ca74f6"
+      },
+      {
+        "path": "python/qrt/__init__.py",
+        "sha256": "f6172e02fc85df64eeaecd0bbe69d5656641f5bbae3c4a76b886b2987fec97fd"
+      },
+      {
+        "path": "python/qrt/__init__.pyi",
+        "sha256": "c843cbfbdae4b3525cbeb8b9ba41f24d69da5e2a3ac921ad726f589bf09acd82"
+      },
+      {
+        "path": "python/qrt/py.typed",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "python/qrt/qiskit.py",
+        "sha256": "73d760c8576d41ff4135097742b5cd0fee3310c44992e154b18a6ea39589166a"
+      },
+      {
+        "path": "python/qrt_advanced/advanced_worker.py",
+        "sha256": "3d2f0b7d52b37c2eae9ef7e6aaad0efb9a4127e8a0c66ee835737bd733910dca"
+      },
+      {
+        "path": "python/qrt_advanced/cudaq_linux.py",
+        "sha256": "d3a8905c8ee3bea0c17b284f862e758453d803e76a5e112af30d7c62c1a5d180"
+      },
+      {
+        "path": "python/qrt_advanced/cudaq_worker.py",
+        "sha256": "21f4b4c360a20167136f1b882419372740c1f7e70e9c9d3ab4de01845038afb4"
+      },
+      {
+        "path": "python/qrt_gpu/gpu_daemon.py",
+        "sha256": "23a5b01e7acf5532b8af653cdd93a34dcebbe1bc3b71d76618beafba247c565c"
+      },
+      {
+        "path": "python/qrt_gpu/gpu_engine.py",
+        "sha256": "0ecab4e7f18d0a63002559139009238f63f6f5e93a37296b571bec972c1c7968"
+      },
+      {
+        "path": "python/qrt_gpu/gpu_worker.py",
+        "sha256": "170df5cca22e67b40fbcb690fcfadd6857b493b5570d07295595e73e34bddf6d"
+      },
+      {
+        "path": "python/qrt_providers/__init__.py",
+        "sha256": "6f44004398c47226e123fa62cf9b58f99e462340d914d11a6e2660b7d277fee1"
+      },
+      {
+        "path": "python/qrt_providers/braket_adapter.py",
+        "sha256": "ac2ffa96869c5c9bb658b32640d8815d59af031285bd2830d86cee74ba308147"
+      },
+      {
+        "path": "python/qrt_providers/bridge.py",
+        "sha256": "0b83295fddbc99e78881aafcb5c8d0b3f6ddf205cb6330f0db4bba7c47069e5e"
+      },
+      {
+        "path": "python/qrt_providers/common.py",
+        "sha256": "e499a83f12740cd0ca91b03ca562c8a898cc0d70eafeec59f1cd0b6f3083a263"
+      },
+      {
+        "path": "python/qrt_providers/conformance.py",
+        "sha256": "5d99e8fe9bdc9c03d265eece0789b3f313f452a33ffc2a9c64c1cf22b2f85265"
+      },
+      {
+        "path": "python/qrt_providers/cost.py",
+        "sha256": "81635a5a6aec81a0597e198c298162723c5e57340cd02efaa9601e5a4ffed7d4"
+      },
+      {
+        "path": "python/qrt_providers/ibm_adapter.py",
+        "sha256": "a74a1d34837ce89bf1f8566b1ca9e80dd830336f1f4df3a7a70c6706d3f6b580"
+      },
+      {
+        "path": "python/qrt_providers/live_certification.py",
+        "sha256": "9f4181a45c85591ed85a66044cebd485f0445b33b821b5f8a9993c980626132c"
+      },
+      {
+        "path": "python/qrt_providers/protocol.py",
+        "sha256": "c45c8f281db5beef89fc2e37ed572f576e1d634b9f9b9663fd9df90951d02603"
+      },
+      {
+        "path": "python/qrt_providers/state.py",
+        "sha256": "b4ee2041e03fabb08041f5e9062a17bd844808eef389bdc5bef58c932def8967"
+      },
+      {
+        "path": "python/qrt_qir/qir_import.py",
+        "sha256": "69ffc81792fe5a4fe45820f7cc6503853d47ace85a54611081d5211b21654bd4"
+      },
+      {
+        "path": "rust-toolchain.toml",
+        "sha256": "412c989a0aa5ae11aef8c0163752828b3b8464062ce6ee58c4fcebbe51a795b4"
+      },
+      {
+        "path": "scripts/distributed_backup_restore.py",
+        "sha256": "5601e8919c36a23ce3697c6774c8e6c0ca9d9aaf91a5f83fe7a1bec0e80c9ccc"
+      },
+      {
+        "path": "scripts/distributed_gen_certs.py",
+        "sha256": "6087bdd1edc7f52dbde4447bebf75a866a8574ce7f6065035bea1e937aab1b39"
+      },
+      {
+        "path": "scripts/distributed_smoke.py",
+        "sha256": "4bf247c0b87d2fcaea7b23ed88113a5fb2b6f02687a266aff0ad39b707a3b54e"
+      },
+      {
+        "path": "scripts/package_providers.py",
+        "sha256": "6c8aedb5e0f6b7e1449d4cd800b9441f51280a3afb0d894a37a4de3bfe4403d2"
+      },
+      {
+        "path": "scripts/package_release.py",
+        "sha256": "95b4edf6e15f8905401054a00767bf6303dd48ee7065f188779e9f2bc0ac00cb"
+      },
+      {
+        "path": "scripts/record_e0_evidence.py",
+        "sha256": "80eb7855bf52a422c993ec2c3fe4633490f5828b6489a1f4e8cfd36e67f4445f"
+      },
+      {
+        "path": "scripts/release/build_release.py",
+        "sha256": "1b7ce4280f15c38857acd94129bcb8dd1d1e4b7bfe810754057083520d1e50b2"
+      },
+      {
+        "path": "scripts/run_e0_gates.py",
+        "sha256": "387d8cfcb48415430d7f2c9d52cc992170f58a6650895f60c7a57c9a53e9225a"
+      },
+      {
+        "path": "scripts/security/generate_sbom.py",
+        "sha256": "72db0b035d2c38a227c3807e537d9a494f3086777e166c69cb7424771bdfd71e"
+      },
+      {
+        "path": "scripts/security/make_auth_token.py",
+        "sha256": "efbc264765fb43bbf0e54e00635e6565b9ba51ff2dced960992eb0f39b9426af"
+      },
+      {
+        "path": "scripts/security/osv_check.py",
+        "sha256": "9f27098d4cd82bce0421e951a9f1c1756b5ece9ffba78d5350e34f660ea4aa79"
+      },
+      {
+        "path": "tests/adaptive/adaptive_v2.py",
+        "sha256": "1df83ad7dcc59fd1e838b78932c67ad8a9a1fabe72def075e8a15d6d526c461d"
+      },
+      {
+        "path": "tests/adaptive/hr23_25_evidence.py",
+        "sha256": "cfe08cf550d0eb70290d508b26cd9f874b4defd1d0269f36f2ecc6dea12250f7"
+      },
+      {
+        "path": "tests/adaptive/measure_costs.py",
+        "sha256": "8149cf69e3852c401ef5aaf6199784cc11d79540a693b164e7f87516512c68f1"
+      },
+      {
+        "path": "tests/advanced/advanced_e2e.py",
+        "sha256": "17dd61aecbec7125f765693b369126307e4b7024fe99c1ef665fe31a784738e1"
+      },
+      {
+        "path": "tests/advanced/advanced_sim_tests.py",
+        "sha256": "16cc85b06ca5d3027942eaccd3c17545120c490cff2e22006f53944b84b8927e"
+      },
+      {
+        "path": "tests/advanced/cudaq_wsl_tests.py",
+        "sha256": "03054a9b44e5979275dfca2c6090bd0a573a2ad1d60aee2d05c1c00455f568f4"
+      },
+      {
+        "path": "tests/bench/cpu_competitive.py",
+        "sha256": "8620652a86f16f5412d9229a340063e1267feb8adbeee0f8d4fee53882bc759c"
+      },
+      {
+        "path": "tests/bench/cpu_dispatch_check.py",
+        "sha256": "7d0b2ed8f165564a2954a55cea2ebd1418908b930b0919a1a6ce85dbc07ccbc6"
+      },
+      {
+        "path": "tests/bench/cpu_scaling.py",
+        "sha256": "0dab296433f7b1f314539e16c70078677145f362e218630acad8a479e464741d"
+      },
+      {
+        "path": "tests/bench/final_benchmarks.py",
+        "sha256": "b65bce7a3ea8ef23ef67dba4574916a8266b673c3a51af4b841bdb35c271dd1a"
+      },
+      {
+        "path": "tests/bench/final_competitive.py",
+        "sha256": "381d533dfb4c30cd4819efb8ed282156b12f6afe89a9d2ce003bf2955bd9f075"
+      },
+      {
+        "path": "tests/bench/final_gpu.py",
+        "sha256": "b6e361e2af06673c92c18dc9399b34fac45eab740b84c37600e2179f1701de0c"
+      },
+      {
+        "path": "tests/bench/hr07_native_profile.py",
+        "sha256": "e2ff7bacf13b43696131d3ad862e9533d7bfaabd99dc8e770a893d4f0f605a29"
+      },
+      {
+        "path": "tests/bench/hr08_external_runner.py",
+        "sha256": "df7d7f26f3f19e9e62561f7f8c969647ff7a42f2d66636ab76dd74b913e7ea83"
+      },
+      {
+        "path": "tests/bench/hr08_fair_compare.py",
+        "sha256": "afcb6b7cd7af9b6d40c607c31c2be0f45c478e509b3dd3d56a238ff09ec0a2da"
+      },
+      {
+        "path": "tests/bench/hr09_planner_attribution.py",
+        "sha256": "e8c3f30e05dde7283e3d0c9b1ea4d2f3fe96335e2fd4844c9f40ec7b2a09bf58"
+      },
+      {
+        "path": "tests/bench/hr10_plan_cache.py",
+        "sha256": "42b988f11bde083afca863b9f77677dd0aaa238688dfcf88709b4761536c21ec"
+      },
+      {
+        "path": "tests/bench/hr11_calibration.py",
+        "sha256": "9d1c47ba321409e3f2f30436ecccd7d2f14c149e04d992efca58e6382e8bed6b"
+      },
+      {
+        "path": "tests/bench/hr1_baseline.py",
+        "sha256": "202197f581833fe881bb07831570c40aeffe2a0eb6f9a5bad2287ff9fbc1b2b2"
+      },
+      {
+        "path": "tests/bench/hr27_cudaq.py",
+        "sha256": "cff66574bc9ec79e6e84ab3caf7e0a50928d881198ad64032677776bf39fe3ec"
+      },
+      {
+        "path": "tests/bench/hr27_final.py",
+        "sha256": "aee1bebd16b6e20ac479f0a8bac1b2a57ce43c7e45de63743dad110745ddc81d"
+      },
+      {
+        "path": "tests/bench/hr27_planner_scenarios.py",
+        "sha256": "0e5b744056a39974f617b83fcb224c833f8eb8bbab14d69b88d2ff00f8fadc9c"
+      },
+      {
+        "path": "tests/bench/stabilizer_perf.py",
+        "sha256": "9b94ab0a5f1e994eed49a4542349a695c47ce646c73065fff76e8c0d9526f30d"
+      },
+      {
+        "path": "tests/bench/thresholds_v2.json",
+        "sha256": "9e2454fbe3afc4623e24492770d74157d4a0902048a9d07407fcecfee9cbd2f5"
+      },
+      {
+        "path": "tests/distributed/acceptance.py",
+        "sha256": "44e28354841610a3cc89bfa5664f39121bb4cc3535f4818e4de35743df6c6d64"
+      },
+      {
+        "path": "tests/distributed/fault_injection.py",
+        "sha256": "5967f487b463d7776a8f44808583843a8f45f010680150cde404784cba6939fe"
+      },
+      {
+        "path": "tests/distributed/gpu_routing.py",
+        "sha256": "a12b582ba1066727b8a520d8703311f13bda62d6dfab39228674cc5f712b1b64"
+      },
+      {
+        "path": "tests/distributed/tls_topology.py",
+        "sha256": "4ed674cbee7748424d08a6209967d53cf5697e89cff386cf9c07b312c8f8e096"
+      },
+      {
+        "path": "tests/docs/check_docs.py",
+        "sha256": "ba4b5a04fe9399b3fb3cab355ac046c0dd041f133d4f74e0f458258c63341788"
+      },
+      {
+        "path": "tests/e2e/test_api_parity.py",
+        "sha256": "982cb100e6ce6c88d5a3366104c51c8158f7d48fa7db1eba84f3539e29f90c4e"
+      },
+      {
+        "path": "tests/e2e/test_cli.py",
+        "sha256": "56a1a69a47c63acfa0108fe6ece564f93652220c61795fb571f4be727a7b5050"
+      },
+      {
+        "path": "tests/e2e/test_http.py",
+        "sha256": "9f84e54a577f45d096281644231626d781927d323af952df845e58281468c1f3"
+      },
+      {
+        "path": "tests/e2e/test_workers.py",
+        "sha256": "c9d6c43b2edf1cb241166bd80cc82013a849160dd457b760af8516eca53c16bf"
+      },
+      {
+        "path": "tests/fixtures/provider_contract.json",
+        "sha256": "4e65f160bedebe7d3bb5be0349239b8d5c4cadf47a5ef7253902dffdfde5eab2"
+      },
+      {
+        "path": "tests/gpu/fake_gpu_daemon.py",
+        "sha256": "ef0d9b076c2882f5771ee467c75304dfcfdb6aa7bab4ed0db75382f1920a625b"
+      },
+      {
+        "path": "tests/gpu/gpu_benchmark.py",
+        "sha256": "06ea3758a2afe4928aeae8bded87597422dadaf1e8c35b3cc1d87539fc614b15"
+      },
+      {
+        "path": "tests/gpu/gpu_docs_check.py",
+        "sha256": "e11dfd135e6f5b2e0ce28ec0bb81103ce3b39a428f78ade78267244ea001275e"
+      },
+      {
+        "path": "tests/gpu/gpu_ipc.py",
+        "sha256": "34c623597877a19879ee4428d1a5492c6bda7ac4f7fa9637686586093337f7c4"
+      },
+      {
+        "path": "tests/gpu/gpu_parity.py",
+        "sha256": "f6e7a6b2fc257c987d05ce7eef56cf8dbafbf41baafff70043e76e85d4b37b59"
+      },
+      {
+        "path": "tests/gpu/gpu_probe.py",
+        "sha256": "e25e6736169b352ad869771d1f22942d31b32ecb1c80a729e6d04355a975f738"
+      },
+      {
+        "path": "tests/gpu/hr04_profile.py",
+        "sha256": "a19c6bbd3e57293f0a1d5b08f5fa6d86a1233a70330662b550f428c1a7eb32b1"
+      },
+      {
+        "path": "tests/gpu/hr05_persistent.py",
+        "sha256": "d4a7e3bf233c973c723faadce2f76daa07ef86da92fb3977608c89289051eb80"
+      },
+      {
+        "path": "tests/gpu/hr05_protocol.py",
+        "sha256": "389dc5148733443d7d50f13faf592c1afabf49626cca5e6b6e8a62c72b92bea0"
+      },
+      {
+        "path": "tests/gpu/hr06_admission.py",
+        "sha256": "53ac178bfd1cdabed599014035df4bba6884a78e74c6d4e9fdeeeb3ca2af53c9"
+      },
+      {
+        "path": "tests/hr2/hr2_audit.py",
+        "sha256": "5961d581d9744df084ae0f36525adb792a84521b5c87560ab93e958daae4ef6b"
+      },
+      {
+        "path": "tests/hr2/hr2_benchmark.py",
+        "sha256": "2b716ef6dc27570264e7a5f4ee6241d1aec99744f0a0cc85d1cb2e678e1218c7"
+      },
+      {
+        "path": "tests/hr2/hr2_clean_room.py",
+        "sha256": "ec5993cbe6452d5d005db197f82ee90c9d2d4dc4b18d83ad8880079a6cd50e54"
+      },
+      {
+        "path": "tests/hr2/hr2_docs_truth.py",
+        "sha256": "02bc2963510526cdb634ef53af9840cfac1f7e0bf8f16816d8ba2551e2683ca9"
+      },
+      {
+        "path": "tests/hr2/hr2_final.py",
+        "sha256": "4ba9ecd133cd3911023f08faaa804e406a339debc177559f69bbdcad0b32811a"
+      },
+      {
+        "path": "tests/hr2/hr2_review.py",
+        "sha256": "c508f80cfbd86ad0243a6a3ea0afceb57a0a4649a3713b26070ea6d63ec4c187"
+      },
+      {
+        "path": "tests/hr2/hr2_science_oracle.py",
+        "sha256": "07f5dd011b9afc1273901e0329c22a594a4057c20f57a8a7d80942d28e8fa690"
+      },
+      {
+        "path": "tests/hr2/hr2_security.py",
+        "sha256": "d39a77966de444ac2d774c963dd2bf8952d05abe7a66ce5fafcf2bf9e57faa25"
+      },
+      {
+        "path": "tests/hr2/hr2_sr53_surfaces.py",
+        "sha256": "073ba51bf0b06fd24f63dd1c4f62f990c329f7b577fd666720de8193329bef48"
+      },
+      {
+        "path": "tests/hr2/reconcile_evidence_hashes.py",
+        "sha256": "d90df614708b72a00cd948caa6905146c1dfbe43565b6d8ad61e807693c78fb9"
+      },
+      {
+        "path": "tests/hr2/test_public_surfaces.py",
+        "sha256": "a1b5dd38a535a49715d7151ec3d45dc42984dfa99dd72681cb4c4778cf972e49"
+      },
+      {
+        "path": "tests/hr2/test_science_oracle.py",
+        "sha256": "031f3c3b93642173da1b155604d1258357f74995de7bd41a30f282f17e714738"
+      },
+      {
+        "path": "tests/hr2/validate_crosswalk.py",
+        "sha256": "4a82630bc05b6c6924e23c4bbb7b3e61b56c43df81e6673d8211118894eceb00"
+      },
+      {
+        "path": "tests/oracle/README.md",
+        "sha256": "25d1eb920ecdfe93bc1614293843d5615c92623e63b9ab65bc26c699ff1ec147"
+      },
+      {
+        "path": "tests/oracle/oracle.py",
+        "sha256": "e51a90ffaf6f339c9f97e371614385f5620695cd172580228ebe141f41acc2f5"
+      },
+      {
+        "path": "tests/oracle/oracle_v2.py",
+        "sha256": "3a30baeff32d8774a4fb6d748a9f1c49c798b08db10541076e2c34c5c05d6c49"
+      },
+      {
+        "path": "tests/product/hr26_product.py",
+        "sha256": "c085902834eb9b8fd2404a6dc834bff14c3d918aee6d6d5a0338615eab22f23e"
+      },
+      {
+        "path": "tests/provider_contract/contract_test.py",
+        "sha256": "099b986aa2cd958ca16682f64335deb94c7d78bf88750cd97312ae88c02a0f43"
+      },
+      {
+        "path": "tests/providers/fixtures/braket_qpu_device.json",
+        "sha256": "b7412f8e8da056219877170a8cbf8083f3723e881016cdb2ee80457e6f7ade1f"
+      },
+      {
+        "path": "tests/providers/fixtures/braket_simulator_device.json",
+        "sha256": "d785e9adb4d7868ede6f6e19fdcae02a891a6cbf7868b3c557f6c5e8da85a713"
+      },
+      {
+        "path": "tests/providers/fixtures/ibm_target_5q.json",
+        "sha256": "abc87e546e6e6b1572669e931f0c3e16bface3af15658cbead536d5486d8f66e"
+      },
+      {
+        "path": "tests/providers/intercept_bridge.py",
+        "sha256": "7e2fbd000258a72fe6222560655762e8b28e954f67380feb7a2efb6089a66e36"
+      },
+      {
+        "path": "tests/providers/provider_capability_matrix.py",
+        "sha256": "4a5714890171ad82285001b26912b719f0466b5acd2dc607e650e9aab93dde20"
+      },
+      {
+        "path": "tests/providers/provider_egress_trap.py",
+        "sha256": "5e02dd57ad2ca073b8bb1465ed997c63bb2f797400ff4c84de1e06646b5577ff"
+      },
+      {
+        "path": "tests/providers/provider_offline_tests.py",
+        "sha256": "24bff8518de3c135c182e21875b059abbee8a4cb87a38e8cc60a0ac39dc021f8"
+      },
+      {
+        "path": "tests/providers/provider_runtime_egress_trap.py",
+        "sha256": "14921b46c42b5e56e682044de4351f849f1dd221656d3e8eddf07f4c1b5be42f"
+      },
+      {
+        "path": "tests/providers/provider_runtime_tests.py",
+        "sha256": "5c63309515fffe91619f1e24a414502161e2e4c12f1f7f09d121e5961011883e"
+      },
+      {
+        "path": "tests/qir/qir_tests.py",
+        "sha256": "27943fe578c01dbadfcb76a7ad9a0fc9be75899ae31fdceda97d01c58f091147"
+      },
+      {
+        "path": "tests/release/hr29_review.py",
+        "sha256": "00e35d3153493aa1e2730cf904e99422aecc4a0655ae07300c9563e461e4f432"
+      },
+      {
+        "path": "tests/release/hr30_certify.py",
+        "sha256": "95062792146d717c88b54dd74e426f9eaa1ff451da8be1fefc34e13f5ff4c347"
+      },
+      {
+        "path": "tests/release/verify_release.py",
+        "sha256": "3fe14251afe2d8087818ec4d7b959a0a67a2db0fd71ff046f9dbad7743d5de37"
+      },
+      {
+        "path": "tests/research/adaptive_experiment.py",
+        "sha256": "33f0eaa52e602efa23a8f5bfa15ba36e32aafc3b7e8bc8fddcfc7681a9d68252"
+      },
+      {
+        "path": "tests/research/planner_experiment.py",
+        "sha256": "8de2d0f2bc7b7cab10b9d98c0e19f6963f96b2e226adca6d0e4c54096e7ef404"
+      },
+      {
+        "path": "tests/sdk/sdk_checks.py",
+        "sha256": "c3856c48ad4fb5f6676deeaef8ebb295917d042144674daf518b8b0d6b21c352"
+      },
+      {
+        "path": "tests/sdk/test_sdk.py",
+        "sha256": "f172895b97ca88a869a5b02be4a174dcb1cdb33d0646070a13dda7d8acda5d76"
+      },
+      {
+        "path": "tests/security/audit_v2.py",
+        "sha256": "b7810f1c362020cc30d12d6c34396f6201269b9481971fe8c559e1f548ace762"
+      },
+      {
+        "path": "tests/security/corpus/json/ir_seed.json",
+        "sha256": "758c27f13b1090c74dae9a3a141cb6ebe2e418037025b2e0fa9589aca1f7964e"
+      },
+      {
+        "path": "tests/security/corpus/qasm/bad_include.qasm",
+        "sha256": "2edac34c2eb0787db35f37e31a8305c286271f4db1e943100475809d631a428e"
+      },
+      {
+        "path": "tests/security/corpus/qasm/bell.qasm",
+        "sha256": "184dd326ce8be48a625a92bf6d0d37f9847801cdf6f1530f69b3ff7db76908cb"
+      },
+      {
+        "path": "tests/security/corpus/qasm/bounded_loop.qasm",
+        "sha256": "6d7526611d330322874568e752d7e6944f5a55adb37a30d929f045c1682f6d4a"
+      },
+      {
+        "path": "tests/security/corpus/qasm/deep_expr.qasm",
+        "sha256": "51bd820948b7e0957fa3c2a983656b7e1171ef938ec179d95b94a5cea92454df"
+      },
+      {
+        "path": "tests/security/corpus/qir/invalid.ll",
+        "sha256": "c611a16c4fe3f29c1b421efed0d3b35b2a6c86add32caa6b24762f9f404aceaf"
+      },
+      {
+        "path": "tests/security/fuzz_v2.py",
+        "sha256": "257ef007a434e2756e0078e010c19cf5f5de9be8f9e11fdcf474b319e379c4c1"
+      },
+      {
+        "path": "tests/security/hr28_audit.py",
+        "sha256": "23890f9e083778ec5e38b818d24293ee6d5e04bee42a8b202aeea5a90cb0653c"
+      },
+      {
+        "path": "tests/security/hr28_boundaries.py",
+        "sha256": "c09b4c879b69ba794ffdab91082e1b45ed4aced4d3d3309bb72d653f4a34f860"
+      },
+      {
+        "path": "tests/security/hr28_public_scan.py",
+        "sha256": "2b827bf9d10b2b06a708f7e9abc48068fab3314c2ae6b8680f4a1acb9d316aa5"
+      },
+      {
+        "path": "tests/security/security_suite.py",
+        "sha256": "9a5940e26788e4ab4cf4416e6a579e92a2cdc56ed90d9ffa856950f6236977dd"
+      },
+      {
+        "path": "tests/security/test_http_multiuser.py",
+        "sha256": "54c151f4e95e164950a2e1f7893a9f1d66e45492ca44e06776cf9a836e1804c2"
+      },
+      {
+        "path": "tests/split/hr19_22_evidence.py",
+        "sha256": "2f4df28c82f09eec86df2fc01bd34fab6303b3adcebb94db2e947b0a34abc23b"
+      },
+      {
+        "path": "tests/tooling/audit_check.py",
+        "sha256": "681bf6d93e5fedec291a4320ae828b8cff82ffe97f24e184e06eb2d1cbdd63b8"
+      },
+      {
+        "path": "tests/tooling/check_toolchain.py",
+        "sha256": "cfc7f470e3f5e2e6dbfd40526fe16fa368b25271ad6b54b83d8aa398ba6b83d6"
+      },
+      {
+        "path": "tests/tooling/f01_qft.py",
+        "sha256": "cfaf02f02e384443b450d327860d2d9ceae9a0c07e37f4dbc7e45d652c14daac"
+      },
+      {
+        "path": "tests/tooling/f05_compat.py",
+        "sha256": "bc01e26aebbdf2d0f60c9b032d8ceaa925eead67f7c75b445eeea0f41b2eadb0"
+      },
+      {
+        "path": "tests/tooling/hr12_15_provider_evidence.py",
+        "sha256": "5e2573b73ed43678bd9e74939a0d695a46eb36f24f44ebac066fc7e57ca7ae03"
+      },
+      {
+        "path": "tests/tooling/hr16_18_evidence.py",
+        "sha256": "241c6a220e82459ae950d0cf15a85dcf51b8ba1fd185b6826bb7fc70df93ce46"
+      },
+      {
+        "path": "tests/tooling/hr1_audit.py",
+        "sha256": "f0ffbf2fda3d2b6cd5c1c4d117ea2f5c2b495238071dbc4afc3ba3e0cbc50a5e"
+      },
+      {
+        "path": "tests/tooling/hr1_reconcile_snapshot.py",
+        "sha256": "c156d298debc051e403d8b6fd09f2caaa0f8e22974edd560bcc76b97256b3ae5"
+      },
+      {
+        "path": "tests/tooling/hr1_sanitize_ledger.py",
+        "sha256": "f3bb3502362a15a8f07f15f6a578db54c015eb161a54ffeb462b21be014ccf9b"
+      },
+      {
+        "path": "tests/tooling/hr1_seal_foundation.py",
+        "sha256": "c785b3a22fa49bf65751d0de20f26142efbd431ea79129a85591d253aaf9eb9d"
+      }
+    ],
+    "files": 338,
+    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "sha256": "899f108a4e0650e1d7f9da1cf0b2fe015794703abdd7aeb9a073f575e21368ff"
+  },
+  "terminal_status": "HEYIT_FULL_ROUTER_READY_PROVIDER_OFFLINE"
+}

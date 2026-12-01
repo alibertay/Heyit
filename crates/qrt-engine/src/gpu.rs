@@ -1238,9 +1238,15 @@ impl Backend for GpuBackend {
         check_support(&self.caps, circuit, request, limits)?;
         let explicit =
             matches!(&request.backend, BackendSelection::Id { id } if id == &self.caps.id);
-        if !explicit && !self.settings.auto {
+        let policy_opt_in = request.policy.allow_external_engines
+            || request
+                .policy
+                .backend_allowlist
+                .iter()
+                .any(|allowed| allowed == &self.caps.id);
+        if !explicit && !self.settings.auto && !policy_opt_in {
             return Err(RuntimeError::unsupported(
-                "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+                "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
             ));
         }
         let admission = self.admission(circuit, request, limits);

@@ -8,7 +8,7 @@
     "test_sdk_methods_if_extension_is_installed (__main__.Q17IntegrationTests.test_sdk_methods_if_extension_is_installed)"
   ],
   "skip_count": 1,
-  "duration_seconds": 35.08,
+  "duration_seconds": 31.28,
   "python": "3.13.1",
   "checks": [
     "protocol-strictness",

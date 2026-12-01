@@ -142,6 +142,31 @@ def _doctor(request: dict[str, Any]) -> dict[str, Any]:
     return data
 
 
+def _discover(request: dict[str, Any]) -> dict[str, Any]:
+    """Opt-in read-only SDK discovery. No job/reservation/spend is created."""
+
+    provider = request["provider"]
+    adapter = _adapter(provider)
+    credential_env = _credential_env(request)
+    if not credential_env:
+        raise ProtocolError(
+            "AUTH_REQUIRED",
+            "live discovery requires an explicit credential environment reference",
+        )
+    device = request.get("device") or {}
+    options = request.get("provider_options") or {}
+    config = {
+        "region": device.get("region"),
+        "channel": options.get("channel"),
+        "instance": options.get("instance"),
+    }
+    payload = adapter.discover(credential_env, config)
+    payload["schema_version"] = 1
+    payload["credential_reference"] = f"env:{credential_env}"
+    payload["transport"] = _transport()
+    return payload
+
+
 def _capabilities(request: dict[str, Any]) -> dict[str, Any]:
     provider = request["provider"]
     adapter = _adapter(provider)
@@ -528,6 +553,8 @@ def dispatch(request: dict[str, Any]) -> dict[str, Any]:
     command = request["command"]
     if command == "doctor":
         return _doctor(request)
+    if command == "discover":
+        return _discover(request)
     if command == "capabilities":
         return _capabilities(request)
     if command == "plan":

@@ -1,0 +1,587 @@
+{
+  "HR201": {
+    "commands": [
+      [
+        "python",
+        "tests/hr2/hr2_audit.py"
+      ]
+    ]
+  },
+  "HR202": {
+    "commands": [
+      [
+        "python",
+        "harness/tests_hr2/test_harness_hr2.py"
+      ],
+      [
+        "python",
+        "tests/hr2/validate_crosswalk.py"
+      ]
+    ]
+  },
+  "HR203": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph"
+      ]
+    ]
+  },
+  "HR204": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "single_counts_graph_is_equivalent_and_keeps_legacy_selection"
+      ]
+    ]
+  },
+  "HR205": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_discovery"
+      ]
+    ]
+  },
+  "HR206": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_discovery",
+        "intercepted_sdk_discovery"
+      ]
+    ]
+  },
+  "HR207": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_discovery",
+        "intercepted_sdk_discovery"
+      ]
+    ]
+  },
+  "HR208": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_discovery",
+        "intercepted_sdk_discovery"
+      ]
+    ]
+  },
+  "HR209": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_auto_engines"
+      ]
+    ]
+  },
+  "HR210": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_compile"
+      ]
+    ]
+  },
+  "HR211": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_quality"
+      ]
+    ]
+  },
+  "HR212": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_calibration"
+      ]
+    ]
+  },
+  "HR213": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_planner",
+        "stale_and_ineligible"
+      ]
+    ]
+  },
+  "HR214": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_planner",
+        "hundred_thousand"
+      ]
+    ]
+  },
+  "HR215": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_planner",
+        "hundred_thousand"
+      ]
+    ]
+  },
+  "HR216": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "noise_aware_split"
+      ]
+    ]
+  },
+  "HR217": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_planner",
+        "manual_single_target"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "graph_contract_roundtrip"
+      ]
+    ]
+  },
+  "HR218": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "submit_persists"
+      ]
+    ]
+  },
+  "HR219": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "atomic_aggregate"
+      ]
+    ]
+  },
+  "HR220": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_parallel"
+      ]
+    ]
+  },
+  "HR221": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_provider_children"
+      ]
+    ]
+  },
+  "HR222": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "noise_aware_split"
+      ]
+    ]
+  },
+  "HR223": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "queued_and_partially"
+      ]
+    ]
+  },
+  "HR224": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "submit_persists"
+      ]
+    ]
+  },
+  "HR225": {
+    "commands": [
+      [
+        "python",
+        "tests/hr2/test_public_surfaces.py",
+        "--surface",
+        "all"
+      ]
+    ]
+  },
+  "HR226": {
+    "commands": [
+      [
+        ".venv-tools/Scripts/python.exe",
+        "tests/hr2/hr2_science_oracle.py"
+      ]
+    ]
+  },
+  "HR227": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_provider_children",
+        "ibm_and_braket"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "redundant_validation"
+      ]
+    ]
+  },
+  "HR228": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "adaptive_executes"
+      ]
+    ]
+  },
+  "HR229": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "hybrid_checkpoint"
+      ]
+    ]
+  },
+  "HR230": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "failover_uses_real_alternate"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_provider_children",
+        "provider_primary_failure"
+      ]
+    ]
+  },
+  "HR231": {
+    "commands": [
+      [
+        "python",
+        "tests/hr2/test_public_surfaces.py",
+        "--surface",
+        "all"
+      ]
+    ]
+  },
+  "HR232": {
+    "commands": [
+      [
+        ".venv-tools/Scripts/python.exe",
+        "tests/hr2/hr2_science_oracle.py"
+      ]
+    ]
+  },
+  "HR233": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_learning"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--lib",
+        "learning::tests"
+      ]
+    ]
+  },
+  "HR234": {
+    "commands": [
+      [
+        "cargo",
+        "build",
+        "-p",
+        "qrt-cli"
+      ],
+      [
+        "python",
+        "tests/hr2/hr2_benchmark.py"
+      ]
+    ]
+  },
+  "HR235": {
+    "commands": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_statistics"
+      ]
+    ]
+  },
+  "HR236": {
+    "commands": [
+      [
+        "python",
+        "tests/hr2/hr2_security.py"
+      ]
+    ]
+  },
+  "HR237": {
+    "commands": [
+      [
+        "python",
+        "tests/hr2/hr2_clean_room.py"
+      ]
+    ]
+  },
+  "HR238": {
+    "commands": [
+      [
+        "python",
+        "tests/hr2/hr2_docs_truth.py"
+      ],
+      [
+        "python",
+        "tests/docs/check_docs.py"
+      ],
+      [
+        "python",
+        "tests/hr2/test_public_surfaces.py",
+        "--surface",
+        "all"
+      ]
+    ]
+  },
+  "HR239": {
+    "commands": [
+      [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      [
+        "cargo",
+        "test",
+        "--workspace"
+      ],
+      [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--exclude",
+        "qrt-python",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "cargo",
+        "check",
+        "-p",
+        "qrt-python"
+      ],
+      [
+        "python",
+        "tests/hr2/hr2_review.py"
+      ],
+      [
+        "python",
+        "tests/hr2/validate_crosswalk.py"
+      ],
+      [
+        "python",
+        "harness/run.py",
+        "validate-ledger",
+        "--ledger",
+        "hr2"
+      ]
+    ]
+  },
+  "HR240": {
+    "commands": [
+      [
+        "python",
+        "harness/run.py",
+        "verify",
+        "--profile",
+        "hr2-release"
+      ],
+      [
+        "python",
+        "harness/run.py",
+        "validate-ledger",
+        "--ledger",
+        "hr2"
+      ],
+      [
+        "python",
+        "harness/run.py",
+        "validate-ledger"
+      ],
+      [
+        "python",
+        "harness/run.py",
+        "validate-ledger",
+        "--ledger",
+        "hr1"
+      ]
+    ]
+  }
+}

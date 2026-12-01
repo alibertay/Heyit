@@ -1033,6 +1033,327 @@ pub fn discover_provider(
     })
 }
 
+/// Public typed access used by the runtime's explicit refresh path.
+pub fn not_configured_public() -> RuntimeError {
+    not_configured_error()
+}
+
+/// Local discovery snapshot cache root. Override with `QRT_DISCOVERY_DIR`.
+pub fn default_discovery_root() -> PathBuf {
+    std::env::var_os("QRT_DISCOVERY_DIR")
+        .filter(|value| !value.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(".qrt").join("discovery"))
+}
+
+/// Convert a provider discovery record into the common device-keyed snapshot.
+pub fn device_snapshot_from_discovery(
+    device: &DiscoveredDevice,
+    now_unix: u64,
+) -> Result<crate::device_registry::DeviceSnapshot> {
+    let wire = &device.wire_capabilities;
+    let device_id = wire
+        .get("device_arn")
+        .and_then(Value::as_str)
+        .or_else(|| wire.get("device").and_then(Value::as_str))
+        .unwrap_or(&device.device)
+        .to_string();
+    let region = wire
+        .get("region")
+        .and_then(Value::as_str)
+        .unwrap_or("unknown")
+        .to_string();
+    let max_qubits = wire
+        .get("max_qubits")
+        .and_then(Value::as_u64)
+        .and_then(|value| usize::try_from(value).ok())
+        .ok_or_else(|| {
+            RuntimeError::backend_unavailable("discovery snapshot is missing max_qubits")
+        })?;
+    let max_shots = wire
+        .get("max_shots")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| {
+            RuntimeError::backend_unavailable("discovery snapshot is missing max_shots")
+        })?;
+    let gates = wire
+        .get("gates")
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_string)
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    if gates.is_empty() {
+        return Err(RuntimeError::backend_unavailable(
+            "discovery snapshot has no supported gates",
+        ));
+    }
+    let connectivity = wire
+        .get("connectivity")
+        .and_then(Value::as_str)
+        .unwrap_or("full")
+        .to_string();
+    let queue_seconds = wire
+        .get("queue")
+        .and_then(|queue| queue.get("estimate_seconds"))
+        .and_then(Value::as_f64);
+    let cost = wire.get("cost");
+    let price_known = cost
+        .and_then(|cost| cost.get("fixed_microusd"))
+        .map(|value| !value.is_null())
+        .unwrap_or(false)
+        && cost
+            .and_then(|cost| cost.get("per_shot_microusd"))
+            .map(|value| !value.is_null())
+            .unwrap_or(false);
+    let calibration_epoch = wire
+        .get("target_summary")
+        .and_then(|summary| summary.get("calibration_epoch"))
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    Ok(crate::device_registry::DeviceSnapshot {
+        schema_version: crate::device_registry::DEVICE_CATALOG_SCHEMA_VERSION,
+        key: crate::device_registry::DeviceKey::new(device.provider.clone(), device_id, region),
+        device_kind: device.device_kind.clone(),
+        status: device.status.clone(),
+        disabled: device.disabled,
+        max_qubits,
+        max_shots,
+        gates,
+        connectivity,
+        queue_seconds,
+        price_known,
+        calibration_epoch,
+        sdk_version: device.sdk_version.clone(),
+        source: device.source.clone(),
+        evidence_class: device.evidence_class.clone(),
+        captured_unix: now_unix,
+        expires_unix: now_unix.saturating_add(86_400),
+        wire_capabilities: Some(device.wire_capabilities.clone()),
+        aliases: vec![device.device.clone()],
+    })
+}
+
+/// One device returned by opt-in read-only SDK discovery.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DiscoveredDevice {
+    pub provider: String,
+    pub device: String,
+    #[serde(default)]
+    pub device_name: Option<String>,
+    pub device_kind: String,
+    pub status: String,
+    #[serde(default)]
+    pub disabled: bool,
+    #[serde(default)]
+    pub sdk_version: Option<String>,
+    pub source: String,
+    pub evidence_class: String,
+    /// Explicit fixture-format snapshot (no credentials) usable by the pinned
+    /// SDK compiler path without any hand-authored fixture prerequisite.
+    pub fixture: Value,
+    pub wire_capabilities: Value,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DiscoveryBatch {
+    #[serde(default = "discovery_schema_version")]
+    pub schema_version: u32,
+    pub provider: String,
+    pub devices: Vec<DiscoveredDevice>,
+    #[serde(default)]
+    pub errors: Vec<Value>,
+    pub auth_attempted: bool,
+    pub network_attempted: bool,
+    #[serde(default)]
+    pub transport: Option<String>,
+    #[serde(default)]
+    pub credential_reference: Option<String>,
+    #[serde(default)]
+    pub sdk: Option<Value>,
+    #[serde(default)]
+    pub notes: Vec<String>,
+}
+
+fn discovery_schema_version() -> u32 {
+    1
+}
+
+impl DiscoveryBatch {
+    pub fn validate(&self) -> Result<()> {
+        if self.schema_version != 1 {
+            return Err(RuntimeError::unsupported(
+                "unsupported provider discovery schema version",
+            ));
+        }
+        if !PROVIDER_IDS.contains(&self.provider.as_str()) {
+            return Err(RuntimeError::invalid(
+                "provider discovery batch has an unknown provider",
+            ));
+        }
+        if self.devices.len() > 256 {
+            return Err(RuntimeError::budget(
+                "provider discovery batch exceeds the device bound",
+            ));
+        }
+        for device in &self.devices {
+            if device.provider != self.provider {
+                return Err(RuntimeError::invalid(
+                    "provider discovery device provider mismatch",
+                ));
+            }
+            if device.device.is_empty() || device.device.len() > 256 {
+                return Err(RuntimeError::invalid(
+                    "provider discovery device id is invalid",
+                ));
+            }
+            if device.device_kind != "qpu" && device.device_kind != "simulator" {
+                return Err(RuntimeError::invalid(
+                    "provider discovery device kind is invalid",
+                ));
+            }
+            if device.source.is_empty() || device.source.len() > 512 {
+                return Err(RuntimeError::invalid(
+                    "provider discovery device source is invalid",
+                ));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Opt-in read-only live device discovery through the pinned official SDKs.
+/// This is the only function that asks the bridge to authenticate; planning and
+/// execution never call it implicitly.
+pub fn discover_live_provider(
+    provider_id: &str,
+    explicit_config: Option<&Path>,
+) -> Result<DiscoveryBatch> {
+    if !PROVIDER_IDS.contains(&provider_id) {
+        return Err(RuntimeError::invalid(format!(
+            "unknown provider '{provider_id}'; expected ibm-quantum or aws-braket"
+        )));
+    }
+    let config_path = resolve_config_path(explicit_config)?.ok_or_else(not_configured_error)?;
+    let config = ProvidersConfig::load(&config_path)?;
+    let provider = config.get(provider_id).ok_or_else(|| {
+        not_configured_error()
+            .with_detail("provider", provider_id.to_string())
+            .with_detail("reason", "provider is not configured")
+    })?;
+    if !provider.enabled {
+        return Err(RuntimeError::backend_unavailable(format!(
+            "provider '{provider_id}' is disabled by configuration"
+        )));
+    }
+    let credential_env = provider.credential_env().ok_or_else(|| {
+        RuntimeError::security(
+            "live discovery requires a configured credential environment reference",
+        )
+        .with_detail("provider_code", "AUTH_REQUIRED")
+    })?;
+    let mut device = serde_json::Map::new();
+    if let Some(region) = &provider.region {
+        device.insert("region".to_string(), json!(region));
+    }
+    let request = json!({
+        "protocol_version": BRIDGE_PROTOCOL_VERSION,
+        "request_id": next_request_id(),
+        "command": "discover",
+        "provider": provider_id,
+        "credential": {"env_var": credential_env},
+        "device": Value::Object(device),
+        "provider_options": {
+            "channel": provider.channel.clone(),
+            "instance": provider.instance.clone(),
+        },
+        "timeout_seconds": 180,
+    });
+    let payload = invoke_bridge(request, 180)?;
+    let batch: DiscoveryBatch = serde_json::from_value(payload).map_err(|_| {
+        RuntimeError::backend_unavailable("provider discovery reply is malformed")
+            .with_detail("provider_code", "DISCOVERY_SCHEMA")
+    })?;
+    batch.validate()?;
+    Ok(batch)
+}
+
+/// Sanitize a device identifier for use in a local snapshot file name.
+fn discovery_file_stem(provider: &str, device: &str) -> String {
+    let mut stem = String::new();
+    for character in device.chars().take(96) {
+        if character.is_ascii_alphanumeric() || matches!(character, '-' | '_' | '.') {
+            stem.push(character);
+        } else {
+            stem.push('_');
+        }
+    }
+    format!("{provider}-{stem}")
+}
+
+/// Apply an explicit operator-configured price quote to a discovered device.
+/// Without this, discovered provider prices stay unknown and hardware planning
+/// legitimately refuses external spend.
+pub fn apply_configured_cost(device: &mut DiscoveredDevice, cost: &ProviderCostConfig) {
+    let quote = json!({
+        "fixed_microusd": cost.fixed_microusd,
+        "per_shot_microusd": cost.per_shot_microusd,
+        "minimum_microusd": 0,
+        "shot_granularity": 1,
+        "source": cost.source,
+        "quoted_unix": cost.quoted_unix,
+    });
+    if let Some(object) = device.fixture.as_object_mut() {
+        object.insert("cost".to_string(), quote.clone());
+    }
+    if let Some(object) = device.wire_capabilities.as_object_mut() {
+        object.insert("cost".to_string(), quote);
+    }
+}
+
+/// Persist a discovered fixture atomically under the local discovery cache.
+/// Returns the stable path used by the provider compile/execute path.
+pub fn persist_discovered_fixture(root: &Path, device: &DiscoveredDevice) -> Result<PathBuf> {
+    let provider_dir = root.join(&device.provider);
+    std::fs::create_dir_all(&provider_dir)
+        .map_err(|_| RuntimeError::io("cannot create the provider discovery directory"))?;
+    let path = provider_dir.join(format!(
+        "{}.json",
+        discovery_file_stem(&device.provider, &device.device)
+    ));
+    let temp = provider_dir.join(format!(
+        ".{}.tmp",
+        discovery_file_stem(&device.provider, &device.device)
+    ));
+    let mut fixture = device.fixture.clone();
+    if let Some(object) = fixture.as_object_mut() {
+        object.insert(
+            "qrt_discovery".to_string(),
+            json!({
+                "schema_version": 1,
+                "provider": device.provider,
+                "device": device.device,
+                "source": device.source,
+                "evidence_class": device.evidence_class,
+                "sdk_version": device.sdk_version,
+                "captured_unix": crate::time::now_unix(),
+            }),
+        );
+    }
+    let bytes = serde_json::to_vec_pretty(&fixture)?;
+    std::fs::write(&temp, bytes)
+        .map_err(|_| RuntimeError::io("cannot write the provider discovery snapshot"))?;
+    std::fs::rename(&temp, &path)
+        .map_err(|_| RuntimeError::io("cannot publish the provider discovery snapshot"))?;
+    Ok(path)
+}
+
 pub fn provider_status(id: &str, explicit_config: Option<&Path>) -> Result<ProviderStatus> {
     if !PROVIDER_IDS.contains(&id) {
         return Err(RuntimeError::invalid(format!(
@@ -1252,8 +1573,52 @@ impl ProviderBackend {
         })
     }
 
+    /// Build a provider backend from an explicit discovery snapshot (not a
+    /// hand-authored fixture). The snapshot path is the durable, validated
+    /// source used for candidate-specific compilation.
+    pub fn from_discovered(
+        config: &ProviderConfig,
+        fixture: &Path,
+        snapshot_unix: u64,
+    ) -> Result<Self> {
+        config.validate()?;
+        if !fixture.is_file() {
+            return Err(RuntimeError::backend_unavailable(
+                "discovered provider snapshot does not exist",
+            )
+            .with_detail("provider_code", "NO_SNAPSHOT"));
+        }
+        let value = provider_capabilities(config, Some(fixture), None)?;
+        let wire = parse_wire_capabilities(&value)?;
+        let mut caps = capabilities_to_backend(config, &wire, snapshot_unix)?;
+        if let Some(arn) = &wire.device_arn {
+            caps.device_id = Some(arn.clone());
+        }
+        let mut device_stem = String::new();
+        for character in wire.device.chars().take(64) {
+            if character.is_ascii_alphanumeric() || matches!(character, '-' | '_' | '.') {
+                device_stem.push(character);
+            } else {
+                device_stem.push('_');
+            }
+        }
+        caps.id = format!("provider-{}-{device_stem}", config.id);
+        caps.snapshot_source = "provider_sdk_read_only_discovery".to_string();
+        caps.evidence_class = EvidenceClass::ConfiguredLive;
+        caps.validate()?;
+        Ok(Self {
+            caps,
+            config: config.clone(),
+            fixture: fixture.to_path_buf(),
+        })
+    }
+
     pub fn provider_id(&self) -> &str {
         &self.config.id
+    }
+
+    pub fn snapshot_path(&self) -> &Path {
+        &self.fixture
     }
 }
 
@@ -1408,6 +1773,10 @@ fn provider_support(
 impl Backend for ProviderBackend {
     fn capabilities(&self) -> &BackendCapabilities {
         &self.caps
+    }
+
+    fn provider_snapshot_path(&self) -> Option<std::path::PathBuf> {
+        Some(self.fixture.clone())
     }
 
     fn availability(&self) -> BackendAvailability {
@@ -1819,7 +2188,7 @@ impl Backend for ProviderBackend {
                             .with_detail("external_id", external_id.clone()));
                         }
                     };
-                    let outcome = provider_outcome(
+                    let mut outcome = provider_outcome(
                         circuit,
                         request,
                         context,
@@ -1830,6 +2199,7 @@ impl Backend for ProviderBackend {
                         reservation,
                         &data.state_dir,
                     )?;
+                    outcome.provenance.selected_backend = self.caps.id.clone();
                     settle_provider_usage(&store, &job_id, &outcome, context.started_unix)?;
                     return Ok(outcome);
                 }
@@ -1965,7 +2335,7 @@ impl Backend for ProviderBackend {
         let request = ExecutionRequest::new(DesiredResult::Counts {
             shots: record.shots,
         });
-        let outcome = provider_outcome(
+        let mut outcome = provider_outcome(
             &circuit,
             &request,
             &context_for_outcome,
@@ -1976,6 +2346,7 @@ impl Backend for ProviderBackend {
             0,
             Path::new(&record.state_dir),
         )?;
+        outcome.provenance.selected_backend = self.caps.id.clone();
         Ok(Some(outcome))
     }
 }

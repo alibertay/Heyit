@@ -1,15 +1,27 @@
 {
   "schema": "qrt-hr01-inventory/1",
-  "generated_utc": "2026-11-30T10:31:54Z",
+  "generated_utc": "2026-12-01T12:46:12Z",
   "repository": {
-    "head": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "head": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
     "branch": "main",
     "reviewed_commit": "ec05f2446e24fc42cb30ddcbeac3966f14ace12e",
     "dirty": true,
     "dirty_files": [
       {
         "status": "M",
-        "path": "harness/state_v2.json"
+        "path": "harness/checkpoint_hr1.json"
+      },
+      {
+        "status": "M",
+        "path": ".harness/state_hr1.json"
+      },
+      {
+        "status": "M",
+        "path": ".harness/state_v2.json"
+      },
+      {
+        "status": "M",
+        "path": "Cargo.toml"
       },
       {
         "status": "M",
@@ -17,7 +29,147 @@
       },
       {
         "status": "M",
-        "path": "artifacts/reports/doctor_v2.json"
+        "path": "artifacts/benchmarks/hr1_baseline/raw/hr03_raw.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/benchmarks/hr1_baseline/raw/inprocess_quick.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/benchmarks/summary/gpu_v2.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/adaptive_research_summary.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/distributed_tls_topology.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/e01_sdk.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/e03_docs_check.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/e04_dependency_advisories.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/e04_fuzz.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/e04_sbom.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/gpu_parity.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/gpu_probe.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr03_baseline.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr03_baseline.md"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr16_18_manifest.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr16_18_router_engines.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr16_policy.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr17_router.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr18_engines.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr1_combined_status.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr1_status.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr22_distributed_split.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr25_local_workloads.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr25_research.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr26_product.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr27_final.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr27_planner_scenarios.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr28_audit.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr28_boundaries.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/hr28_public_scan.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/oracle_v2.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/osv_snapshot.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/providers_offline_tests.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/providers_runtime_tests.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/providers_sdk.json"
+      },
+      {
+        "status": "M",
+        "path": "artifacts/reports/sbom.cdx.json"
       },
       {
         "status": "M",
@@ -25,11 +177,115 @@
       },
       {
         "status": "M",
+        "path": "crates/qrt-cli/src/main.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-cli/src/server.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-distributed/src/bin/qrtd.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-distributed/src/supervisor.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-distributed/tests/common/mod.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/advanced.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/backend.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/compiler.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/gpu.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/lib.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/planner.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/providers.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/qea.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/request.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/runtime.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-engine/src/store.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-python/src/python.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-sim/src/stabilizer.rs"
+      },
+      {
+        "status": "M",
+        "path": "crates/qrt-sim/src/statevector.rs"
+      },
+      {
+        "status": "M",
+        "path": "docs/API.md"
+      },
+      {
+        "status": "M",
+        "path": "docs/ARCHITECTURE.md"
+      },
+      {
+        "status": "M",
+        "path": "docs/COMMANDS.md"
+      },
+      {
+        "status": "M",
+        "path": "docs/FEATURE_MATRIX.md"
+      },
+      {
+        "status": "M",
+        "path": "docs/LIMITATIONS.md"
+      },
+      {
+        "status": "M",
+        "path": "docs/SDK.md"
+      },
+      {
+        "status": "M",
+        "path": "docs/STATUS_HR1.md"
+      },
+      {
+        "status": "M",
         "path": "docs/STATUS_V2.md"
       },
       {
         "status": "M",
-        "path": "harness/config_v2.json"
+        "path": "docs/spec/POLICY.md"
       },
       {
         "status": "M",
@@ -37,148 +293,586 @@
       },
       {
         "status": "M",
-        "path": "harness/tasks_v2.json"
-      },
-      {
-        "status": "M",
-        "path": "harness/v2_checks.json"
-      },
-      {
-        "status": "??",
-        "path": ".harness/checkpoint_hr1.json"
-      },
-      {
-        "status": "??",
-        "path": ".harness/state_hr1.json"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/benchmarks/hr1_baseline/"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr01_audit_run.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr01_baseline/"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr01_inventory.json"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_pre_reconcile_manifest.json"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_rerun_E01.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_rerun_E02.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_rerun_E03.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_rerun_E04.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_review_quick.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr02_status_reconciliation.json"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr03_baseline.json"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr03_baseline.md"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr03_run.log"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr1_combined_status.json"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr1_profiles/"
-      },
-      {
-        "status": "??",
-        "path": "artifacts/reports/hr1_status.json"
-      },
-      {
-        "status": "??",
-        "path": "docs/HANDOFF_HR1.md"
-      },
-      {
-        "status": "??",
-        "path": "docs/STATUS_HR1.md"
-      },
-      {
-        "status": "??",
-        "path": "docs/reports/HR1_REVIEW.md"
-      },
-      {
-        "status": "??",
-        "path": "harness/config_hr1.json"
-      },
-      {
-        "status": "??",
-        "path": "harness/generate_hr1_tasks.py"
-      },
-      {
-        "status": "??",
-        "path": "harness/hr1_checks.json"
-      },
-      {
-        "status": "??",
         "path": "harness/tasks_hr1.json"
       },
       {
-        "status": "??",
-        "path": "harness/tests_hr1/"
+        "status": "M",
+        "path": "python/qrt/__init__.pyi"
+      },
+      {
+        "status": "M",
+        "path": "python/qrt_providers/braket_adapter.py"
+      },
+      {
+        "status": "M",
+        "path": "python/qrt_providers/bridge.py"
+      },
+      {
+        "status": "M",
+        "path": "python/qrt_providers/ibm_adapter.py"
+      },
+      {
+        "status": "M",
+        "path": "python/qrt_providers/protocol.py"
+      },
+      {
+        "status": "M",
+        "path": "scripts/security/generate_sbom.py"
+      },
+      {
+        "status": "M",
+        "path": "tests/bench/hr27_planner_scenarios.py"
+      },
+      {
+        "status": "M",
+        "path": "tests/providers/intercept_bridge.py"
+      },
+      {
+        "status": "M",
+        "path": "tests/tooling/hr16_18_evidence.py"
       },
       {
         "status": "??",
-        "path": "tests/bench/hr1_baseline.py"
+        "path": ".harness/checkpoint_hr2.json"
       },
       {
         "status": "??",
-        "path": "tests/tooling/hr1_audit.py"
+        "path": ".harness/state_hr2.json"
       },
       {
         "status": "??",
-        "path": "tests/tooling/hr1_reconcile_snapshot.py"
+        "path": "artifacts/reports/hr1_profiles/review-release.json"
       },
       {
         "status": "??",
-        "path": "tests/tooling/hr1_sanitize_ledger.py"
+        "path": "artifacts/reports/hr1_profiles/router-release.json"
       },
       {
         "status": "??",
-        "path": "tests/tooling/hr1_seal_foundation.py"
+        "path": "artifacts/reports/hr239_clippy.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr239_workspace_test.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr240_release_v1.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr240_review_release.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr240_router_release.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_audit.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_benchmark.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_benchmark_run.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_clean_room.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_clean_room_run.log"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_completion.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_crosswalk.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_docs_truth.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_final.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_learning.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_mode_matrix.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_profiles/"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_public_surfaces.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_review.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_science.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_science_oracle.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_security.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_sr53_surfaces.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_statistics.json"
+      },
+      {
+        "status": "??",
+        "path": "artifacts/reports/hr2_status.json"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/src/device_registry.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/src/execution_graph.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/src/learning.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/src/quality.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_auto_engines.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_calibration.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_compile.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_discovery.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_durable.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_graph.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_learning.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_parallel.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_planner.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_provider_children.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_quality.rs"
+      },
+      {
+        "status": "??",
+        "path": "crates/qrt-engine/tests/hr2_statistics.rs"
+      },
+      {
+        "status": "??",
+        "path": "docs/HANDOFF_HR2.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/STATUS_HR2.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/reports/HR2_CERTIFICATION.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/reports/HR2_COMPETITIVE_RESEARCH.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/reports/HR2_REVIEW.md"
+      },
+      {
+        "status": "??",
+        "path": "harness/config_hr2.json"
+      },
+      {
+        "status": "??",
+        "path": "harness/hr2_checks.json"
+      },
+      {
+        "status": "??",
+        "path": "harness/sr_crosswalk_hr2.json"
+      },
+      {
+        "status": "??",
+        "path": "harness/tasks_hr2.json"
+      },
+      {
+        "status": "??",
+        "path": "harness/tests_hr2/"
+      },
+      {
+        "status": "??",
+        "path": "tests/hr2/"
       }
     ],
     "committed_diff_from_reviewed": [
+      "M\t.github/workflows/ci.yml",
+      "A\t.harness/checkpoint_hr1.json",
+      "A\t.harness/state_hr1.json",
+      "M\t.harness/state_v2.json",
+      "M\tREADME.md",
+      "A\tartifacts/benchmarks/final_v2/historical/e05_fcee573.json",
+      "M\tartifacts/benchmarks/final_v2/historical/manifest.json",
+      "M\tartifacts/benchmarks/final_v2/logs/adaptive-cost-traces.log",
+      "M\tartifacts/benchmarks/final_v2/logs/adaptive-research.log",
+      "M\tartifacts/benchmarks/final_v2/logs/build-debug-cli.log",
+      "M\tartifacts/benchmarks/final_v2/logs/build-debug-examples.log",
+      "M\tartifacts/benchmarks/final_v2/logs/build-debug-qrtd.log",
+      "M\tartifacts/benchmarks/final_v2/logs/build-release-cli.log",
+      "M\tartifacts/benchmarks/final_v2/logs/build-release-examples.log",
+      "M\tartifacts/benchmarks/final_v2/logs/build-release-qrtd.log",
+      "M\tartifacts/benchmarks/final_v2/logs/cli-full-suite.log",
+      "M\tartifacts/benchmarks/final_v2/logs/competitive-cpu.log",
+      "M\tartifacts/benchmarks/final_v2/logs/cpu-dispatch.log",
+      "M\tartifacts/benchmarks/final_v2/logs/cpu-scaling.log",
+      "A\tartifacts/benchmarks/final_v2/logs/cudaq-optional.log",
+      "M\tartifacts/benchmarks/final_v2/logs/distributed-fault-injection.log",
+      "M\tartifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log",
+      "M\tartifacts/benchmarks/final_v2/logs/distributed-tls.log",
+      "M\tartifacts/benchmarks/final_v2/logs/docs-check.log",
+      "M\tartifacts/benchmarks/final_v2/logs/e2e-test_cli.log",
+      "M\tartifacts/benchmarks/final_v2/logs/e2e-test_http.log",
+      "M\tartifacts/benchmarks/final_v2/logs/e2e-test_workers.log",
+      "M\tartifacts/benchmarks/final_v2/logs/gpu.log",
+      "M\tartifacts/benchmarks/final_v2/logs/oracle-full.log",
+      "A\tartifacts/benchmarks/final_v2/logs/planner-cache.log",
+      "A\tartifacts/benchmarks/final_v2/logs/planner-scenarios.log",
+      "M\tartifacts/benchmarks/final_v2/logs/providers-offline.log",
+      "M\tartifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
+      "M\tartifacts/benchmarks/final_v2/logs/stabilizer.log",
+      "M\tartifacts/benchmarks/final_v2/raw/adaptive_cost_traces.json",
+      "M\tartifacts/benchmarks/final_v2/raw/adaptive_research_summary.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cli_backends.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cli_doctor.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cli_features.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cli_identity.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cli_suite_full.json",
+      "M\tartifacts/benchmarks/final_v2/raw/competitive_cpu.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cpu_dispatch.json",
+      "M\tartifacts/benchmarks/final_v2/raw/cpu_scaling.json",
+      "M\tartifacts/benchmarks/final_v2/raw/distributed_fault.json",
+      "M\tartifacts/benchmarks/final_v2/raw/distributed_gpu.json",
+      "M\tartifacts/benchmarks/final_v2/raw/distributed_tls.json",
+      "M\tartifacts/benchmarks/final_v2/raw/docs_check.json",
+      "M\tartifacts/benchmarks/final_v2/raw/environment.json",
+      "M\tartifacts/benchmarks/final_v2/raw/fuzz.json",
+      "M\tartifacts/benchmarks/final_v2/raw/gpu.json",
+      "A\tartifacts/benchmarks/final_v2/raw/hr10_plan_cache.json",
+      "A\tartifacts/benchmarks/final_v2/raw/hr27_cudaq.json",
+      "A\tartifacts/benchmarks/final_v2/raw/hr27_planner_scenarios.json",
+      "M\tartifacts/benchmarks/final_v2/raw/oracle_v2.json",
+      "M\tartifacts/benchmarks/final_v2/raw/providers_offline.json",
+      "M\tartifacts/benchmarks/final_v2/summary/competitive_cpu.json",
+      "A\tartifacts/benchmarks/hr08/hr08_summary.json",
+      "A\tartifacts/benchmarks/hr08/workloads/bell_2q.qasm",
+      "A\tartifacts/benchmarks/hr08/workloads/clifford_12q.qasm",
+      "A\tartifacts/benchmarks/hr08/workloads/clifford_16q.qasm",
+      "A\tartifacts/benchmarks/hr08/workloads/ghz_20q.qasm",
+      "A\tartifacts/benchmarks/hr08/workloads/nonclifford_12q.qasm",
+      "A\tartifacts/benchmarks/hr08/workloads/nonclifford_16q.qasm",
+      "A\tartifacts/benchmarks/hr08/workloads/nonclifford_20q.qasm",
+      "A\tartifacts/benchmarks/hr1_baseline/raw/hr03_raw.json",
+      "A\tartifacts/benchmarks/hr1_baseline/raw/inprocess_quick.json",
+      "M\tartifacts/benchmarks/summary/full.json",
+      "A\tartifacts/reports/adaptive_cost_calibration_v2.json",
+      "M\tartifacts/reports/adaptive_cost_traces.json",
+      "M\tartifacts/reports/adaptive_research_summary.json",
+      "M\tartifacts/reports/cpu_dispatch.json",
+      "M\tartifacts/reports/cpu_scaling.json",
+      "M\tartifacts/reports/distributed_fault_injection.json",
+      "M\tartifacts/reports/distributed_gpu_routing.json",
+      "M\tartifacts/reports/distributed_tls_topology.json",
+      "M\tartifacts/reports/doctor_v2.json",
+      "M\tartifacts/reports/e01_sdk.json",
+      "M\tartifacts/reports/e03_docs_check.json",
+      "M\tartifacts/reports/e04_dependency_advisories.json",
+      "M\tartifacts/reports/e04_fuzz.json",
+      "M\tartifacts/reports/e04_sbom.json",
+      "M\tartifacts/reports/e05_final_benchmarks.json",
+      "M\tartifacts/reports/e06_release.json",
+      "M\tartifacts/reports/e06_release_verify.json",
+      "M\tartifacts/reports/gpu_probe.json",
+      "A\tartifacts/reports/hr01_audit_run.log",
+      "A\tartifacts/reports/hr01_baseline/cargo_test_workspace.log",
+      "A\tartifacts/reports/hr01_baseline/harness_quick_v2.log",
+      "A\tartifacts/reports/hr01_baseline/summary.json",
+      "A\tartifacts/reports/hr01_baseline/validate_hr1.log",
+      "A\tartifacts/reports/hr01_baseline/validate_v2.log",
+      "A\tartifacts/reports/hr01_inventory.json",
+      "A\tartifacts/reports/hr02_pre_reconcile_manifest.json",
+      "A\tartifacts/reports/hr02_rerun_E01.log",
+      "A\tartifacts/reports/hr02_rerun_E02.log",
+      "A\tartifacts/reports/hr02_rerun_E03.log",
+      "A\tartifacts/reports/hr02_rerun_E04.log",
+      "A\tartifacts/reports/hr02_review_quick.log",
+      "A\tartifacts/reports/hr02_status_reconciliation.json",
+      "A\tartifacts/reports/hr03_baseline.json",
+      "A\tartifacts/reports/hr03_baseline.md",
+      "A\tartifacts/reports/hr03_run.log",
+      "A\tartifacts/reports/hr04_gpu_profile.json",
+      "A\tartifacts/reports/hr05_persistent_gpu.json",
+      "A\tartifacts/reports/hr06_gpu_admission.json",
+      "A\tartifacts/reports/hr07_native_kernels.json",
+      "A\tartifacts/reports/hr08_fair_benchmark.json",
+      "A\tartifacts/reports/hr09_planner_attribution.json",
+      "A\tartifacts/reports/hr10_plan_cache.json",
+      "A\tartifacts/reports/hr11_backend_profiles.json",
+      "A\tartifacts/reports/hr11_calibration.json",
+      "A\tartifacts/reports/hr11_cost_traces.json",
+      "A\tartifacts/reports/hr12_1.log",
+      "A\tartifacts/reports/hr12_2.log",
+      "A\tartifacts/reports/hr12_3.log",
+      "A\tartifacts/reports/hr12_4.log",
+      "A\tartifacts/reports/hr12_capability_matrix.json",
+      "A\tartifacts/reports/hr12_provider_audit.json",
+      "A\tartifacts/reports/hr13_1.log",
+      "A\tartifacts/reports/hr13_2.log",
+      "A\tartifacts/reports/hr13_3.log",
+      "A\tartifacts/reports/hr13_4.log",
+      "A\tartifacts/reports/hr13_admission.json",
+      "A\tartifacts/reports/hr14_1.log",
+      "A\tartifacts/reports/hr14_2.log",
+      "A\tartifacts/reports/hr14_3.log",
+      "A\tartifacts/reports/hr14_provider_lifecycle.json",
+      "A\tartifacts/reports/hr15_1.log",
+      "A\tartifacts/reports/hr15_2.log",
+      "A\tartifacts/reports/hr15_3.log",
+      "A\tartifacts/reports/hr15_4.log",
+      "A\tartifacts/reports/hr15_5.log",
+      "A\tartifacts/reports/hr15_reconciliation.json",
+      "A\tartifacts/reports/hr16_18_manifest.json",
+      "A\tartifacts/reports/hr16_18_router_engines.json",
+      "A\tartifacts/reports/hr16_policy.json",
+      "A\tartifacts/reports/hr17_router.json",
+      "A\tartifacts/reports/hr18_cudaq.json",
+      "A\tartifacts/reports/hr18_engines.json",
+      "A\tartifacts/reports/hr19_split.json",
+      "A\tartifacts/reports/hr1_combined_status.json",
+      "A\tartifacts/reports/hr1_profiles/review-gpu.json",
+      "A\tartifacts/reports/hr1_profiles/review-provider.json",
+      "A\tartifacts/reports/hr1_profiles/review-quick.json",
+      "A\tartifacts/reports/hr1_profiles/review-router.json",
+      "A\tartifacts/reports/hr1_status.json",
+      "A\tartifacts/reports/hr20_allocation.json",
+      "A\tartifacts/reports/hr21_aggregation.json",
+      "A\tartifacts/reports/hr22_distributed_split.json",
+      "A\tartifacts/reports/hr23_aer_noise_controller.json",
+      "A\tartifacts/reports/hr23_controller.json",
+      "A\tartifacts/reports/hr23_controller_calibration.json",
+      "A\tartifacts/reports/hr24_qea.json",
+      "A\tartifacts/reports/hr24_qea_labels.json",
+      "A\tartifacts/reports/hr25_hybrid_dag.json",
+      "A\tartifacts/reports/hr25_local_workloads.json",
+      "A\tartifacts/reports/hr25_research.json",
+      "A\tartifacts/reports/hr25_strategy_comparison_replay.json",
+      "A\tartifacts/reports/hr26_product.json",
+      "A\tartifacts/reports/hr27_cudaq.json",
+      "A\tartifacts/reports/hr27_final.json",
+      "A\tartifacts/reports/hr27_final_benchmark_run.log",
+      "A\tartifacts/reports/hr27_planner_scenarios.json",
+      "A\tartifacts/reports/hr28_audit.json",
+      "A\tartifacts/reports/hr28_boundaries.json",
+      "A\tartifacts/reports/hr28_public_scan.json",
+      "A\tartifacts/reports/hr29_review.json",
+      "A\tartifacts/reports/hr30_final.json",
+      "M\tartifacts/reports/oracle_v2.json",
+      "M\tartifacts/reports/osv_snapshot.json",
+      "M\tartifacts/reports/providers_offline_tests.json",
+      "M\tartifacts/reports/providers_packaging.json",
+      "A\tartifacts/reports/providers_runtime_egress_trap.json",
+      "A\tartifacts/reports/providers_runtime_tests.json",
+      "M\tartifacts/reports/providers_sdk.json",
+      "M\tartifacts/reports/sbom.cdx.json",
+      "M\tartifacts/reports/status_v2.json",
+      "M\tcrates/qrt-cli/src/features.rs",
+      "M\tcrates/qrt-cli/src/main.rs",
+      "M\tcrates/qrt-cli/src/server.rs",
+      "M\tcrates/qrt-core/src/result.rs",
+      "M\tcrates/qrt-distributed/src/bin/qrtd.rs",
+      "M\tcrates/qrt-distributed/src/lib.rs",
+      "M\tcrates/qrt-distributed/src/placement.rs",
+      "A\tcrates/qrt-distributed/src/split.rs",
+      "A\tcrates/qrt-distributed/tests/split.rs",
+      "A\tcrates/qrt-engine/examples/hr05_worker_probe.rs",
+      "A\tcrates/qrt-engine/examples/hr06_admission.rs",
+      "A\tcrates/qrt-engine/examples/hr07_native_profile.rs",
+      "A\tcrates/qrt-engine/examples/hr08_runner.rs",
+      "A\tcrates/qrt-engine/examples/hr09_planner_profile.rs",
+      "A\tcrates/qrt-engine/examples/hr11_cost_traces.rs",
+      "A\tcrates/qrt-engine/examples/hr11_fit_cost_model.rs",
+      "A\tcrates/qrt-engine/examples/hr20_allocation_evidence.rs",
+      "M\tcrates/qrt-engine/src/adaptive.rs",
+      "A\tcrates/qrt-engine/src/adaptive_controller.rs",
+      "M\tcrates/qrt-engine/src/adaptive_cost.rs",
+      "M\tcrates/qrt-engine/src/adaptive_planner.rs",
+      "A\tcrates/qrt-engine/src/adaptive_research.rs",
+      "A\tcrates/qrt-engine/src/admission.rs",
+      "M\tcrates/qrt-engine/src/advanced.rs",
+      "A\tcrates/qrt-engine/src/aggregation.rs",
+      "A\tcrates/qrt-engine/src/allocation.rs",
+      "M\tcrates/qrt-engine/src/backend.rs",
+      "M\tcrates/qrt-engine/src/capabilities.rs",
+      "M\tcrates/qrt-engine/src/cost.rs",
+      "M\tcrates/qrt-engine/src/executor.rs",
+      "M\tcrates/qrt-engine/src/gpu.rs",
+      "M\tcrates/qrt-engine/src/lib.rs",
       "M\tcrates/qrt-engine/src/noise_proxy.rs",
+      "M\tcrates/qrt-engine/src/planner.rs",
       "M\tcrates/qrt-engine/src/providers.rs",
-      "M\ttests/security/security_suite.py"
+      "A\tcrates/qrt-engine/src/qea.rs",
+      "M\tcrates/qrt-engine/src/request.rs",
+      "M\tcrates/qrt-engine/src/runtime.rs",
+      "A\tcrates/qrt-engine/src/split.rs",
+      "M\tcrates/qrt-engine/src/store.rs",
+      "A\tcrates/qrt-engine/tests/provider_lifecycle.rs",
+      "A\tcrates/qrt-engine/tests/split_runtime.rs",
+      "M\tcrates/qrt-python/src/python.rs",
+      "M\tcrates/qrt-sim/src/asm_kernel.rs",
+      "M\tcrates/qrt-sim/src/statevector.rs",
+      "A\tcrates/qrt-sim/tests/hr07_kernels.rs",
+      "M\tdocs/API.md",
+      "M\tdocs/COMMANDS.md",
+      "M\tdocs/COMPATIBILITY.md",
+      "M\tdocs/EXAMPLES.md",
+      "A\tdocs/FEATURE_MATRIX.md",
+      "A\tdocs/HANDOFF_HR1.md",
+      "M\tdocs/HTTP_SERVICE.md",
+      "M\tdocs/MIGRATION_V0_1.md",
+      "M\tdocs/QUICKSTART.md",
+      "M\tdocs/SDK.md",
+      "A\tdocs/STATUS_HR1.md",
+      "M\tdocs/STATUS_V2.md",
+      "M\tdocs/reports/ADAPTIVE_RESEARCH.md",
+      "M\tdocs/reports/GPU.md",
+      "A\tdocs/reports/HISTORICAL_FINAL_BENCHMARKS_FCEe573.md",
+      "A\tdocs/reports/HR1_CERTIFICATION.md",
+      "A\tdocs/reports/HR1_PERFORMANCE.md",
+      "A\tdocs/reports/HR1_PROVIDER.md",
+      "A\tdocs/reports/HR1_REVIEW.md",
+      "A\tdocs/reports/HR1_ROUTER.md",
+      "M\tdocs/spec/POLICY.md",
+      "M\tdocs/spec/schemas/qrt-plan.schema.json",
+      "A\texamples/heterogeneous_mixture.py",
+      "A\texamples/qaoa_toy.py",
+      "A\texamples/qiskit_input.py",
+      "A\tharness/config_hr1.json",
+      "M\tharness/config_v2.json",
+      "A\tharness/generate_hr1_tasks.py",
+      "A\tharness/hr1_checks.json",
+      "M\tharness/run.py",
+      "A\tharness/tasks_hr1.json",
+      "M\tharness/tasks_v2.json",
+      "A\tharness/tests_hr1/test_harness_hr1.py",
+      "M\tharness/v2_checks.json",
+      "M\tpyproject.toml",
+      "M\tpython/qrt/__init__.py",
+      "M\tpython/qrt/__init__.pyi",
+      "A\tpython/qrt/qiskit.py",
+      "M\tpython/qrt_advanced/advanced_worker.py",
+      "A\tpython/qrt_advanced/cudaq_linux.py",
+      "A\tpython/qrt_advanced/cudaq_worker.py",
+      "A\tpython/qrt_gpu/gpu_daemon.py",
+      "A\tpython/qrt_gpu/gpu_engine.py",
+      "M\tpython/qrt_gpu/gpu_worker.py",
+      "M\tpython/qrt_providers/bridge.py",
+      "M\tpython/qrt_providers/protocol.py",
+      "M\tscripts/release/build_release.py",
+      "A\ttests/adaptive/hr23_25_evidence.py",
+      "A\ttests/advanced/cudaq_wsl_tests.py",
+      "M\ttests/bench/final_benchmarks.py",
+      "A\ttests/bench/hr07_native_profile.py",
+      "A\ttests/bench/hr08_external_runner.py",
+      "A\ttests/bench/hr08_fair_compare.py",
+      "A\ttests/bench/hr09_planner_attribution.py",
+      "A\ttests/bench/hr10_plan_cache.py",
+      "A\ttests/bench/hr11_calibration.py",
+      "A\ttests/bench/hr1_baseline.py",
+      "A\ttests/bench/hr27_cudaq.py",
+      "A\ttests/bench/hr27_final.py",
+      "A\ttests/bench/hr27_planner_scenarios.py",
+      "M\ttests/bench/thresholds_v2.json",
+      "M\ttests/e2e/test_cli.py",
+      "M\ttests/e2e/test_http.py",
+      "A\ttests/gpu/fake_gpu_daemon.py",
+      "A\ttests/gpu/gpu_ipc.py",
+      "A\ttests/gpu/hr04_profile.py",
+      "A\ttests/gpu/hr05_persistent.py",
+      "A\ttests/gpu/hr05_protocol.py",
+      "A\ttests/gpu/hr06_admission.py",
+      "A\ttests/product/hr26_product.py",
+      "A\ttests/providers/intercept_bridge.py",
+      "A\ttests/providers/provider_capability_matrix.py",
+      "A\ttests/providers/provider_runtime_egress_trap.py",
+      "A\ttests/providers/provider_runtime_tests.py",
+      "A\ttests/release/hr29_review.py",
+      "A\ttests/release/hr30_certify.py",
+      "M\ttests/release/verify_release.py",
+      "M\ttests/sdk/sdk_checks.py",
+      "A\ttests/security/hr28_audit.py",
+      "A\ttests/security/hr28_boundaries.py",
+      "A\ttests/security/hr28_public_scan.py",
+      "M\ttests/security/security_suite.py",
+      "A\ttests/split/hr19_22_evidence.py",
+      "A\ttests/tooling/hr12_15_provider_evidence.py",
+      "A\ttests/tooling/hr16_18_evidence.py",
+      "A\ttests/tooling/hr1_audit.py",
+      "A\ttests/tooling/hr1_reconcile_snapshot.py",
+      "A\ttests/tooling/hr1_sanitize_ledger.py",
+      "A\ttests/tooling/hr1_seal_foundation.py"
     ],
     "source_links": {
-      "base": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8",
+      "base": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
       "reviewed": "https://github.com/alibertay/Heyit/tree/ec05f2446e24fc42cb30ddcbeac3966f14ace12e"
     },
     "work_preservation": {
@@ -319,15 +1013,15 @@
           },
           {
             "path": "crates/qrt-cli/src/features.rs",
-            "bytes": 7117,
-            "lines": 190,
-            "sha256": "4a06458c5013d33c621a7f4402807ebd182de413e04dc7c5d1369af24129ab6e"
+            "bytes": 8886,
+            "lines": 227,
+            "sha256": "75ba331e04e0561f3152e60e9ec9d132fc41470361d6ee6b0d9a47ae62bb44ab"
           },
           {
             "path": "crates/qrt-cli/src/main.rs",
-            "bytes": 53616,
-            "lines": 1543,
-            "sha256": "f9002fdb47daaf8c06a75db3105300d163c380b3fdbd64631f9e580e1d4b7aee"
+            "bytes": 78600,
+            "lines": 2134,
+            "sha256": "81a1c60dde87bbf65d877992493c88b3d896e4280460ad2ff3bad1c7ed88a3c3"
           },
           {
             "path": "crates/qrt-cli/src/qir.rs",
@@ -337,9 +1031,9 @@
           },
           {
             "path": "crates/qrt-cli/src/server.rs",
-            "bytes": 38271,
-            "lines": 1046,
-            "sha256": "35b2a944e2a09aa27f73cde16eb9f2d1c5f672f58560a207283e0cee8ef8f9d6"
+            "bytes": 48135,
+            "lines": 1275,
+            "sha256": "4c06e166e9a59b774a4a6b256b03462e4aa5b418549e81d54dd5cd6a67f12191"
           }
         ],
         "test_files": [],
@@ -410,9 +1104,9 @@
           },
           {
             "path": "crates/qrt-core/src/result.rs",
-            "bytes": 21344,
-            "lines": 638,
-            "sha256": "42c8ae04703cc5e147e71fc7199b186bae77bda7a971ba64aaf8b057711377e0"
+            "bytes": 21467,
+            "lines": 641,
+            "sha256": "ddc4f6cbd9fce5648355cc16129ff193195031818323b17c445497a13e8a30cf"
           },
           {
             "path": "crates/qrt-core/src/types.rs",
@@ -435,9 +1129,9 @@
         "source_files": [
           {
             "path": "crates/qrt-distributed/src/bin/qrtd.rs",
-            "bytes": 19203,
-            "lines": 606,
-            "sha256": "5c7c1d4e833463421086dea09e46f3c21913cb464b0009f8849dcce339c81042"
+            "bytes": 19275,
+            "lines": 608,
+            "sha256": "30d50a7b38af87bebfa2f145f411c01bc5996760b17864733d16b3df523f9e73"
           },
           {
             "path": "crates/qrt-distributed/src/certs.rs",
@@ -471,21 +1165,27 @@
           },
           {
             "path": "crates/qrt-distributed/src/lib.rs",
-            "bytes": 1017,
-            "lines": 31,
-            "sha256": "f706434e6601beeb0c050a125f4df1c974a516cb43676a26b5c7efeda26c5094"
+            "bytes": 1195,
+            "lines": 36,
+            "sha256": "53fa6630de5e23010ebb786e935114f64d5f448057e4d2672b0fe2a08b2441fd"
           },
           {
             "path": "crates/qrt-distributed/src/placement.rs",
-            "bytes": 20625,
-            "lines": 590,
-            "sha256": "83b7c7461b6cdd002e75ba1bfb88bad220a77c7acb88635849f1c92e6afc90bf"
+            "bytes": 21100,
+            "lines": 598,
+            "sha256": "7d15dd59f56595c42f252f23b664e135c9c06da3c9d983dcc1ef40355c76a5fc"
           },
           {
             "path": "crates/qrt-distributed/src/protocol.rs",
             "bytes": 15894,
             "lines": 529,
             "sha256": "b1cc6e63b4dd0ba644a1726ef3437bf4b54cc023464a1c300de7d92012e5d044"
+          },
+          {
+            "path": "crates/qrt-distributed/src/split.rs",
+            "bytes": 23578,
+            "lines": 655,
+            "sha256": "8faf1b8f94e4e5018cf7b89b0f631e9e03dc5fb8748e8b698738b79b11051351"
           },
           {
             "path": "crates/qrt-distributed/src/store.rs",
@@ -495,9 +1195,9 @@
           },
           {
             "path": "crates/qrt-distributed/src/supervisor.rs",
-            "bytes": 14285,
-            "lines": 400,
-            "sha256": "713437ccad7a182d3af6d99c33b9d0be90fff6a1a0d8ee9680b92f277c31e6e3"
+            "bytes": 14441,
+            "lines": 403,
+            "sha256": "ea5350d2c63fc172be78c46d347593df6d6fbf8093881025e0f91c1bcb11229f"
           },
           {
             "path": "crates/qrt-distributed/src/tls.rs",
@@ -515,9 +1215,9 @@
         "test_files": [
           {
             "path": "crates/qrt-distributed/tests/common/mod.rs",
-            "bytes": 18329,
-            "lines": 582,
-            "sha256": "d9c3dabc0625debac6dc03490cc3d0747f04f770427d823a627c8d501cca0838"
+            "bytes": 18589,
+            "lines": 586,
+            "sha256": "94942b4463db5b22f7a376f3042b112cb7d565e78d3611a887f95fa6a613007f"
           },
           {
             "path": "crates/qrt-distributed/tests/durability.rs",
@@ -544,6 +1244,12 @@
             "sha256": "62fd195f913a894c4a31ecad122cb7855eeb5fcb1d175287d0136ef3eb7483d6"
           },
           {
+            "path": "crates/qrt-distributed/tests/split.rs",
+            "bytes": 9775,
+            "lines": 271,
+            "sha256": "d09b4f8da1532389f4dbbc3ead35a04285a602a4d264b018cad9bf88b0a68d88"
+          },
+          {
             "path": "crates/qrt-distributed/tests/topology.rs",
             "bytes": 10585,
             "lines": 283,
@@ -557,15 +1263,21 @@
         "source_files": [
           {
             "path": "crates/qrt-engine/src/adaptive.rs",
-            "bytes": 45478,
-            "lines": 1359,
-            "sha256": "5d5dd91b014bfc5c91bbfa7e9f06dd2bab8571fa0ac0f1dd12c7a3029da04789"
+            "bytes": 45820,
+            "lines": 1369,
+            "sha256": "7b77437200406578f1e7a72a095777375f3c084de6788ad866b768104f8d823d"
+          },
+          {
+            "path": "crates/qrt-engine/src/adaptive_controller.rs",
+            "bytes": 66035,
+            "lines": 1782,
+            "sha256": "f932b163b370f11ecd0007fd4d1a9167234f228512ce42bb78a03e86c577bbe1"
           },
           {
             "path": "crates/qrt-engine/src/adaptive_cost.rs",
-            "bytes": 33596,
-            "lines": 1013,
-            "sha256": "3cd26de151c1d8cd113150240f9d2d0d0687fc3f9b939bf71c4eafd31307bc0f"
+            "bytes": 50385,
+            "lines": 1477,
+            "sha256": "306380fcecfbd60bc54b2b29a87b3e5c68373cf9b97cdf6fe4ea10e145705107"
           },
           {
             "path": "crates/qrt-engine/src/adaptive_eval.rs",
@@ -575,9 +1287,15 @@
           },
           {
             "path": "crates/qrt-engine/src/adaptive_planner.rs",
-            "bytes": 42601,
+            "bytes": 42623,
             "lines": 1247,
-            "sha256": "ea2bee36c5e7652c5872055823594e226781f904d62797eab85a4ccbc7e6749a"
+            "sha256": "c31cd30a156235a5b309c12fce31ebafa8be7717d035ff92abab4a412239b839"
+          },
+          {
+            "path": "crates/qrt-engine/src/adaptive_research.rs",
+            "bytes": 52172,
+            "lines": 1399,
+            "sha256": "8929557a057c7e84f4e920d1463b23cb0fe21930b61785ac45a4eb6aafae952a"
           },
           {
             "path": "crates/qrt-engine/src/adaptive_workflow.rs",
@@ -586,10 +1304,28 @@
             "sha256": "09a99e987f29a6045a569e837105d621522fc997ebd551cfd9ad5fe05d0d5e23"
           },
           {
+            "path": "crates/qrt-engine/src/admission.rs",
+            "bytes": 17015,
+            "lines": 462,
+            "sha256": "9d4c2099f85e564cdef4abad9bd095bbc5b147268010a919e51968819d07c880"
+          },
+          {
             "path": "crates/qrt-engine/src/advanced.rs",
-            "bytes": 12665,
-            "lines": 341,
-            "sha256": "da341a1288de5328e80026447fa0df89e9d36cfeedb151260c8985da2ef08cc2"
+            "bytes": 39508,
+            "lines": 1003,
+            "sha256": "db5303879de25e064320b81b7d4d9a9cae1c84c06e2c546c81847a8a7e178be3"
+          },
+          {
+            "path": "crates/qrt-engine/src/aggregation.rs",
+            "bytes": 49213,
+            "lines": 1319,
+            "sha256": "3aea3e22d76f192a7f3e714817f51e652da27d5acb5cc94b4c3fa65bdd3dad0b"
+          },
+          {
+            "path": "crates/qrt-engine/src/allocation.rs",
+            "bytes": 51291,
+            "lines": 1396,
+            "sha256": "c6abc26f868c0200c207f0324443106ab69b205e5594c1f486b0b4676b9004c0"
           },
           {
             "path": "crates/qrt-engine/src/analyze.rs",
@@ -599,45 +1335,63 @@
           },
           {
             "path": "crates/qrt-engine/src/backend.rs",
-            "bytes": 42091,
-            "lines": 1194,
-            "sha256": "86cb4d8837dee1001c9a98d8ab630be1f1170394480bf8acb8115bb420460270"
+            "bytes": 54533,
+            "lines": 1476,
+            "sha256": "f56383ee957317fbc69dfe1af7a7d1551160cf24c4be9f1cf4fc09f04fb3b5f3"
           },
           {
             "path": "crates/qrt-engine/src/capabilities.rs",
-            "bytes": 14790,
-            "lines": 451,
-            "sha256": "0ca59897948cccc12e3bf777b68d1db956fe7dfa76841614bea004446a6194d7"
+            "bytes": 32891,
+            "lines": 917,
+            "sha256": "5653de9a844777ec5bd9168ba1d4535d69aa7171fc821d1004fd0f8dd199ea9e"
           },
           {
             "path": "crates/qrt-engine/src/compiler.rs",
-            "bytes": 31481,
-            "lines": 879,
-            "sha256": "5b2f7769ce7861e5d5f0cb8fcf120fcc1c60cf120289aafbd32bbf3324a747d1"
+            "bytes": 32706,
+            "lines": 909,
+            "sha256": "379a1c8e479332aaad1acc59b1a484d7168ac1eb9fea5b591eff8ed05a2f72d1"
           },
           {
             "path": "crates/qrt-engine/src/cost.rs",
-            "bytes": 9612,
-            "lines": 259,
-            "sha256": "b64c6a98b87def7ed78c11d7de3ef2d8abe880a4fee8e7f2e186d8b66c8e9291"
+            "bytes": 10496,
+            "lines": 276,
+            "sha256": "8807f758af82db46b5605ced7db58483dda55a86453f44f3108713e09d56f2ab"
+          },
+          {
+            "path": "crates/qrt-engine/src/device_registry.rs",
+            "bytes": 17119,
+            "lines": 485,
+            "sha256": "8f07a004bddcd66b5ae6fe448b67658c16c0f32fed222466fcd28abffaef0c01"
+          },
+          {
+            "path": "crates/qrt-engine/src/execution_graph.rs",
+            "bytes": 112801,
+            "lines": 3329,
+            "sha256": "4d536411ff8fffff37b6913035ff692a7f1692f572e3e47e30280c0c22405068"
           },
           {
             "path": "crates/qrt-engine/src/executor.rs",
-            "bytes": 18047,
+            "bytes": 18049,
             "lines": 546,
-            "sha256": "74c1c133afe803e51b6cd6d19410708f224c3d30fc451ffeab7d569d40301b01"
+            "sha256": "69c44df67b0a74b08dbaee5035533cfea022fb80aeae0e66deec1c1d2b0b2db3"
           },
           {
             "path": "crates/qrt-engine/src/gpu.rs",
-            "bytes": 10771,
-            "lines": 296,
-            "sha256": "19f6d0cb9d81c6747bf65058c188fba3bcee95a74884f2298598145c133913d7"
+            "bytes": 57889,
+            "lines": 1588,
+            "sha256": "c3d80d2dd134c61b195daf6bc042e61b2cf6e7f149abc6f98345e83a62df7fb6"
+          },
+          {
+            "path": "crates/qrt-engine/src/learning.rs",
+            "bytes": 67448,
+            "lines": 1853,
+            "sha256": "8c1dfe4cf6fe4fae765cff82016f1c5386186b66a5556b9aad9075a6ec386862"
           },
           {
             "path": "crates/qrt-engine/src/lib.rs",
-            "bytes": 3033,
-            "lines": 79,
-            "sha256": "101850bb64b6e642d463b925984cf68cb2641bd759509ee8e9ee2a76e3ba1141"
+            "bytes": 6625,
+            "lines": 150,
+            "sha256": "17ec9ff8271b338a6667d090e77467080681f9ba6ec03237b16295e48c6347df"
           },
           {
             "path": "crates/qrt-engine/src/lifecycle.rs",
@@ -653,33 +1407,51 @@
           },
           {
             "path": "crates/qrt-engine/src/planner.rs",
-            "bytes": 32397,
-            "lines": 817,
-            "sha256": "0492d793b0dd489f9872cc9807f7703697112830e48b41f9914d0527495d45f1"
+            "bytes": 110324,
+            "lines": 2917,
+            "sha256": "b26191160753cf2bc760b126048043b625600d1a8fc38a13e97f42d312505ddf"
           },
           {
             "path": "crates/qrt-engine/src/providers.rs",
-            "bytes": 73311,
-            "lines": 2094,
-            "sha256": "56345c932b9e1d52f2040df00ea29ddd335a62a4f7cea898ff5758457823bdf8"
+            "bytes": 137947,
+            "lines": 3718,
+            "sha256": "8dd63e77b00061ad93b795a76860bba6db54f9780905ab5261667cbe9ceb626d"
+          },
+          {
+            "path": "crates/qrt-engine/src/qea.rs",
+            "bytes": 63974,
+            "lines": 1690,
+            "sha256": "334c86e02ba450fc0c6dde108cd8000957b7830ddd9c0495ff95aeb97b625882"
+          },
+          {
+            "path": "crates/qrt-engine/src/quality.rs",
+            "bytes": 8578,
+            "lines": 241,
+            "sha256": "f90046b59ca650f642b7ea9bbc6cd4e818e23c89e33d0500b5bdb89feab3e435"
           },
           {
             "path": "crates/qrt-engine/src/request.rs",
-            "bytes": 12814,
-            "lines": 384,
-            "sha256": "5d75c2129381a9984efd244c8989003fe59e306b37021c5b5a8d1e04801a2481"
+            "bytes": 38532,
+            "lines": 1051,
+            "sha256": "965e390c8b403e6e9c925aa30f346a048f7af0cf47e698390e597a1028136b63"
           },
           {
             "path": "crates/qrt-engine/src/runtime.rs",
-            "bytes": 29861,
-            "lines": 814,
-            "sha256": "0ad93e7679c41758706aab9cdb31cec8396b659727f6a3a94c3eb531ccf21903"
+            "bytes": 75235,
+            "lines": 1940,
+            "sha256": "807ebfdf38ed206bac871d4b892bf9ddf683c4d59b149e36dd3e00069a498d21"
+          },
+          {
+            "path": "crates/qrt-engine/src/split.rs",
+            "bytes": 34282,
+            "lines": 914,
+            "sha256": "f181de8bbe429dca723846582f0d942be924cd9c34209561c1b9788e4ba3c301"
           },
           {
             "path": "crates/qrt-engine/src/store.rs",
-            "bytes": 45452,
-            "lines": 1282,
-            "sha256": "7221a772f4812727eca1b0dee5eaf6b4fd789dcba8c3de3bea4739476ed0cc0b"
+            "bytes": 95424,
+            "lines": 2578,
+            "sha256": "c0893c9d4bfbf807b98a6e893d554c3bd1d3face86b6357782e44492ea394f06"
           },
           {
             "path": "crates/qrt-engine/src/time.rs",
@@ -694,8 +1466,142 @@
             "sha256": "f3840c50446e81724b260fd63a0e2d49b443f0fae0a7ec97d43edf564781a7d9"
           }
         ],
-        "test_files": [],
-        "example_files": []
+        "test_files": [
+          {
+            "path": "crates/qrt-engine/tests/hr2_auto_engines.rs",
+            "bytes": 5726,
+            "lines": 154,
+            "sha256": "7ed38f2275df2c7767142e7abb791ea0d41e83edb476d6a359fd5bf0f6ba0268"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_calibration.rs",
+            "bytes": 4199,
+            "lines": 115,
+            "sha256": "4cfc2e5e3a16dea3b924054abc2c267eabeeae253dbeb11df7f66787b5a98b17"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_compile.rs",
+            "bytes": 5937,
+            "lines": 146,
+            "sha256": "b1fa341935efcc77a3026d4c5cd3545d8be8917cae5469c7f0eb24fbed228183"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_discovery.rs",
+            "bytes": 8245,
+            "lines": 219,
+            "sha256": "55963c16fcd7dfd2efbd3c5f681208bf572c50818383942f43ef36bb9f141df6"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_durable.rs",
+            "bytes": 7624,
+            "lines": 220,
+            "sha256": "59bef918cea6e530d78f71d0429d91f5ceaed3dd929f4a5a06cf6f9ffae12e04"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_graph.rs",
+            "bytes": 10557,
+            "lines": 280,
+            "sha256": "5e0fd2116522e1206a0c3d409f62dd0798483db9d5848d92bc496cfccca0ad3a"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_learning.rs",
+            "bytes": 10314,
+            "lines": 275,
+            "sha256": "52998c012793c108c55ecf272e9ded601cf16b3e268bbd3e51264f59e734b802"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_parallel.rs",
+            "bytes": 3284,
+            "lines": 94,
+            "sha256": "f8252e1eed096ec8c137cc22b9ee0dcd4b066b3859aaa27d9cf0b2fa4c0f8d16"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_planner.rs",
+            "bytes": 6493,
+            "lines": 188,
+            "sha256": "84915ee3a6458ee8cc5e47e3ea73d2a6c946381fc22524b83fe7e248bc45e52c"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_provider_children.rs",
+            "bytes": 13555,
+            "lines": 395,
+            "sha256": "6bf886dcf17dfa3bc9e280a99b9f7d532feb2443929be5ae45756be7d6cf0e3a"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_quality.rs",
+            "bytes": 5382,
+            "lines": 147,
+            "sha256": "f802506001a74837bd0cc9f60d138104e3ffdb5b715de090d23cce7b0b796efa"
+          },
+          {
+            "path": "crates/qrt-engine/tests/hr2_statistics.rs",
+            "bytes": 15947,
+            "lines": 461,
+            "sha256": "2172e73bbe96369623647ea3f1633009a6ceafc423dd671efce9ce5baa80244e"
+          },
+          {
+            "path": "crates/qrt-engine/tests/provider_lifecycle.rs",
+            "bytes": 39611,
+            "lines": 1183,
+            "sha256": "676c41164ed8d3ff2162092209513385f64a24eeea187de4322e6e10bd7a9a46"
+          },
+          {
+            "path": "crates/qrt-engine/tests/split_runtime.rs",
+            "bytes": 5986,
+            "lines": 180,
+            "sha256": "b6956931e72ea69790cb26361b934e5161873f86d4be236586c9055e399ca6cb"
+          }
+        ],
+        "example_files": [
+          {
+            "path": "crates/qrt-engine/examples/hr05_worker_probe.rs",
+            "bytes": 17112,
+            "lines": 480,
+            "sha256": "1220d94a791fe7944d0f0e563813db1980a36eae039b916d6c1d94c43186349d"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr06_admission.rs",
+            "bytes": 20208,
+            "lines": 543,
+            "sha256": "adf35999be2af8cc67d97f5e1d157e2cb91d5d631d076cf37fe1857bf62d791b"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr07_native_profile.rs",
+            "bytes": 18118,
+            "lines": 498,
+            "sha256": "f837fb84864b89cda4095c6693380c8dd71dc8bcf1e489c3810307f43a81cf31"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr08_runner.rs",
+            "bytes": 6631,
+            "lines": 172,
+            "sha256": "115270241f5bc572d4c2880d13f38a1faeadc113608f8c4c8331f718ab3a3f26"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr09_planner_profile.rs",
+            "bytes": 14812,
+            "lines": 371,
+            "sha256": "a8998494c4903dec19dd6b030de654f0f2e166b0f324a450dd68b7540cef90b8"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr11_cost_traces.rs",
+            "bytes": 12137,
+            "lines": 337,
+            "sha256": "dbcf9ef6a127c51d969e78356ccaea925764f887a45a2bcd0f6d0d4810537a26"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr11_fit_cost_model.rs",
+            "bytes": 4991,
+            "lines": 134,
+            "sha256": "227c0e1120b962c4c536bdc5c273d5b64b91a50b27e08f52acd2de8ffe20d747"
+          },
+          {
+            "path": "crates/qrt-engine/examples/hr20_allocation_evidence.rs",
+            "bytes": 4518,
+            "lines": 149,
+            "sha256": "0de4ac000998ffa70b05f53dff4b5cc6bca110b474e4293b9d7f5bb65c65dfbb"
+          }
+        ]
       },
       {
         "name": "qrt-python",
@@ -708,9 +1614,9 @@
           },
           {
             "path": "crates/qrt-python/src/python.rs",
-            "bytes": 47324,
-            "lines": 1389,
-            "sha256": "1c77d149ee8a966b71dee7a28c7896037d7790d870357f79f60e49a8ca77bb8c"
+            "bytes": 63430,
+            "lines": 1731,
+            "sha256": "96b720d1e8e788ad1477e8e86b825446eb89185851c0735ed9ab34ed190160cf"
           }
         ],
         "test_files": [],
@@ -721,9 +1627,9 @@
         "source_files": [
           {
             "path": "crates/qrt-sim/src/asm_kernel.rs",
-            "bytes": 6561,
-            "lines": 246,
-            "sha256": "cc9bdef9e7500a07d53865e143396c6853f7a35750a902b258ccc8b5c484824f"
+            "bytes": 7793,
+            "lines": 283,
+            "sha256": "e8bedcb4f7f37bdb3fe636cd9ab64e4149984a550753639b7a058179b4ea5ef0"
           },
           {
             "path": "crates/qrt-sim/src/complex.rs",
@@ -757,18 +1663,25 @@
           },
           {
             "path": "crates/qrt-sim/src/stabilizer.rs",
-            "bytes": 26671,
-            "lines": 782,
-            "sha256": "82cbbacd49caf9f876cdef889b21f2440d57f97141d5c61cb745fba5ec794cb4"
+            "bytes": 29447,
+            "lines": 857,
+            "sha256": "380ac2ba7379f9ceeb045b327d74294051849a04f1805edbd53a0291e163df54"
           },
           {
             "path": "crates/qrt-sim/src/statevector.rs",
-            "bytes": 65837,
-            "lines": 1908,
-            "sha256": "dfb1d1dba88c1c3a798a04c0b4b746a9ddb367f0e8dbdc46e325f5e98b061021"
+            "bytes": 68485,
+            "lines": 1984,
+            "sha256": "3126b4a64658f870133999e0fbdf5d941651cc5d0cc5bb41cd0c0599cc8b14e2"
           }
         ],
-        "test_files": [],
+        "test_files": [
+          {
+            "path": "crates/qrt-sim/tests/hr07_kernels.rs",
+            "bytes": 8728,
+            "lines": 244,
+            "sha256": "cdc329546da9b7fbe044afc69bd8a58be6cfe2762b327ad0629ca2ee7ebb8d17"
+          }
+        ],
         "example_files": [
           {
             "path": "crates/qrt-sim/examples/cpu_bench.rs",
@@ -794,15 +1707,15 @@
       },
       {
         "path": "python/qrt_providers/braket_adapter.py",
-        "bytes": 30145,
-        "lines": 762,
-        "sha256": "cd08887b4782d1daae8cec449c67e053a783140d008ccd889cc41e9eda8cb4d8"
+        "bytes": 39256,
+        "lines": 974,
+        "sha256": "ac2ffa96869c5c9bb658b32640d8815d59af031285bd2830d86cee74ba308147"
       },
       {
         "path": "python/qrt_providers/bridge.py",
-        "bytes": 15037,
-        "lines": 413,
-        "sha256": "256083b88066986d0429eb6372abe1f646794e0b169d6fc2df354d35d5b7db1c"
+        "bytes": 22649,
+        "lines": 610,
+        "sha256": "0b83295fddbc99e78881aafcb5c8d0b3f6ddf205cb6330f0db4bba7c47069e5e"
       },
       {
         "path": "python/qrt_providers/common.py",
@@ -824,9 +1737,9 @@
       },
       {
         "path": "python/qrt_providers/ibm_adapter.py",
-        "bytes": 34244,
-        "lines": 857,
-        "sha256": "3055c5ce475b176b5d4992f4536124ac29b7e824cd49d1277791ae758db93e9f"
+        "bytes": 44669,
+        "lines": 1114,
+        "sha256": "a74a1d34837ce89bf1f8566b1ca9e80dd830336f1f4df3a7a70c6706d3f6b580"
       },
       {
         "path": "python/qrt_providers/live_certification.py",
@@ -836,9 +1749,9 @@
       },
       {
         "path": "python/qrt_providers/protocol.py",
-        "bytes": 24103,
-        "lines": 642,
-        "sha256": "61a8fb97a196a4c7b3e3b8c24f69220c37c3bfba4da81a5e9dc239073e92bc04"
+        "bytes": 24229,
+        "lines": 646,
+        "sha256": "c45c8f281db5beef89fc2e37ed572f576e1d634b9f9b9663fd9df90951d02603"
       },
       {
         "path": "python/qrt_providers/state.py",
@@ -847,14 +1760,26 @@
         "sha256": "b4ee2041e03fabb08041f5e9062a17bd844808eef389bdc5bef58c932def8967"
       },
       {
+        "path": "python/qrt_gpu/gpu_daemon.py",
+        "bytes": 8743,
+        "lines": 240,
+        "sha256": "23a5b01e7acf5532b8af653cdd93a34dcebbe1bc3b71d76618beafba247c565c"
+      },
+      {
+        "path": "python/qrt_gpu/gpu_engine.py",
+        "bytes": 23806,
+        "lines": 585,
+        "sha256": "0ecab4e7f18d0a63002559139009238f63f6f5e93a37296b571bec972c1c7968"
+      },
+      {
         "path": "python/qrt_gpu/gpu_worker.py",
-        "bytes": 6705,
-        "lines": 170,
-        "sha256": "0b4c49baff60b1bc093c6336b7ede3774faa4109294376b3211c43bda708577e"
+        "bytes": 1915,
+        "lines": 52,
+        "sha256": "170df5cca22e67b40fbcb690fcfadd6857b493b5570d07295595e73e34bddf6d"
       }
     ],
-    "rust_file_count": 71,
-    "python_file_count": 11
+    "rust_file_count": 99,
+    "python_file_count": 13
   },
   "public_schemas": [
     {
@@ -891,9 +1816,9 @@
     },
     {
       "path": "docs/spec/schemas/qrt-plan.schema.json",
-      "bytes": 1447,
-      "lines": 47,
-      "sha256": "74ce2748b09e2ea6fa7aca056938a80fbd914f91dd096fb84798946fba02a3b3",
+      "bytes": 2018,
+      "lines": 59,
+      "sha256": "b02bcbe515a98ffbb00d54a4cd3656f52b6df57f149b4406ca3a3da3b9de4af5",
       "title": "QRT plan response",
       "schema_id": "https://qrt.invalid/schemas/qrt-plan.schema.json"
     },
@@ -956,44 +1881,66 @@
     ],
     "crates/qrt-engine/src/lib.rs": [
       "pub mod adaptive;",
+      "pub mod adaptive_controller;",
       "pub mod adaptive_cost;",
       "pub mod adaptive_eval;",
       "pub mod adaptive_planner;",
+      "pub mod adaptive_research;",
       "pub mod adaptive_workflow;",
+      "pub mod admission;",
       "pub mod advanced;",
+      "pub mod aggregation;",
+      "pub mod allocation;",
       "pub mod analyze;",
       "pub mod backend;",
       "pub mod capabilities;",
       "pub mod compiler;",
       "pub mod cost;",
+      "pub mod device_registry;",
+      "pub mod execution_graph;",
       "pub mod executor;",
       "pub mod gpu;",
+      "pub mod learning;",
       "pub mod lifecycle;",
       "pub mod noise_proxy;",
       "pub mod planner;",
       "pub mod providers;",
+      "pub mod qea;",
+      "pub mod quality;",
       "pub mod request;",
       "pub mod runtime;",
+      "pub mod split;",
       "pub mod store;",
       "pub mod time;",
       "pub mod workflow;",
       "pub use adaptive::{",
+      "pub use adaptive_controller::{",
       "pub use adaptive_cost::{",
       "pub use adaptive_eval::{",
       "pub use adaptive_planner::{",
+      "pub use adaptive_research::{",
       "pub use adaptive_workflow::{",
+      "pub use admission::{",
+      "pub use aggregation::{",
+      "pub use allocation::{",
       "pub use analyze::{analyze, Analysis};",
       "pub use backend::{",
       "pub use capabilities::{",
       "pub use compiler::{lower_to, optimize, Compiled, ConnectivityTarget, Lowered, COMPILER_VERSION};",
       "pub use cost::{CostModel, ResourceEstimate};",
+      "pub use device_registry::{",
+      "pub use execution_graph::{",
       "pub use executor::{JobService, ServiceConfig};",
+      "pub use learning::{",
       "pub use lifecycle::{CommitDisposition, JobEvent, JobRecord, JobState, NewJob};",
       "pub use noise_proxy::{",
-      "pub use planner::{CandidateEvaluation, ExecutionPlan, PlanReservation, Planner};",
+      "pub use planner::{",
       "pub use providers::{",
+      "pub use qea::{",
+      "pub use quality::{evidence_for, QualityEvidence, QUALITY_SCHEMA_VERSION};",
       "pub use request::{",
       "pub use runtime::{BackendInfo, DoctorReport, PreparedJob, QrtRuntime, RunReport};",
+      "pub use split::{",
       "pub use store::{JobSummary, RecoveryReport, Store};",
       "pub use time::{now_unix, unix_to_rfc3339, Clock, SystemClock};",
       "pub use workflow::{"
@@ -1006,6 +1953,7 @@
       "pub mod job;",
       "pub mod placement;",
       "pub mod protocol;",
+      "pub mod split;",
       "pub mod store;",
       "pub mod supervisor;",
       "pub mod tls;",
@@ -1014,6 +1962,7 @@
       "pub use job::{",
       "pub use placement::{",
       "pub use protocol::{HealthReport, Message, MetricsReport, Role, PROTOCOL_VERSION};",
+      "pub use split::{",
       "pub use store::{DurableEvent, NodeRecord, QueueCounts, Store, StoreConfig, StoreCounters};",
       "pub use tls::{ClientTls, ServerTls, TlsPaths, TrustFile, TrustPolicy};"
     ]
@@ -1029,7 +1978,7 @@
         "crates/qrt-engine/src/backend.rs:95 Backend::execute",
         "crates/qrt-sim/src/statevector.rs:20 KernelMode dispatch"
       ],
-      "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/runtime.rs#L522"
+      "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/runtime.rs#L522"
     },
     {
       "entry": "CLI durable/HTTP jobs",
@@ -1040,7 +1989,7 @@
         "crates/qrt-engine/src/executor.rs:289 worker_loop",
         "crates/qrt-engine/src/runtime.rs:272 execute_recorded"
       ],
-      "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/runtime.rs#L522"
+      "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/runtime.rs#L522"
     },
     {
       "entry": "Python SDK",
@@ -1049,7 +1998,7 @@
         "crates/qrt-engine/src/runtime.rs QrtRuntime",
         "crates/qrt-engine/src/executor.rs JobService"
       ],
-      "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/runtime.rs#L522"
+      "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/runtime.rs#L522"
     },
     {
       "entry": "GPU explicit backend",
@@ -1059,7 +2008,7 @@
         "crates/qrt-engine/src/gpu.rs:94 run_worker process-per-job",
         "python/qrt_gpu/gpu_worker.py"
       ],
-      "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/runtime.rs#L522"
+      "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/runtime.rs#L522"
     },
     {
       "entry": "Provider offline fixture",
@@ -1069,7 +2018,7 @@
         "python/qrt_providers/bridge.py",
         "python/qrt_providers/ibm_adapter.py and braket_adapter.py"
       ],
-      "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/runtime.rs#L522"
+      "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/runtime.rs#L522"
     },
     {
       "entry": "Distributed coordinator/worker",
@@ -1079,14 +2028,14 @@
         "crates/qrt-distributed/src/worker.rs",
         "crates/qrt-engine/src/runtime.rs execute_direct/execute_recorded"
       ],
-      "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/runtime.rs#L522"
+      "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/runtime.rs#L522"
     }
   ],
   "owner_asm": {
     "path": "crates/qrt-sim/src/asm_kernel.rs",
-    "bytes": 6561,
-    "lines": 246,
-    "sha256": "cc9bdef9e7500a07d53865e143396c6853f7a35750a902b258ccc8b5c484824f",
+    "bytes": 7793,
+    "lines": 283,
+    "sha256": "e8bedcb4f7f37bdb3fe636cd9ab64e4149984a550753639b7a058179b4ea5ef0",
     "owner_authored": true,
     "scope": "single-qubit strided state-vector kernel; x86-64 SSE2 global_asm with Windows/non-Windows calling-convention entry shims",
     "dispatch_modes": [
@@ -1099,7 +2048,7 @@
     ],
     "default_feature": "asm-kernel (qrt-sim default feature)",
     "preserved": true,
-    "source": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-sim/src/asm_kernel.rs#L28"
+    "source": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-sim/src/asm_kernel.rs#L32"
   },
   "findings": [
     {
@@ -1107,11 +2056,11 @@
       "title": "Generic live-provider execution is disconnected",
       "status": "confirmed",
       "evidence": [
-        "crates/qrt-engine/src/providers.rs:1253 ProviderBackend::execute refuses generic execution",
-        "crates/qrt-engine/src/providers.rs:1266 returns Ok(None)",
-        "crates/qrt-engine/src/providers.rs:1285 registry only adds fixture-backed providers"
+        "crates/qrt-engine/src/providers.rs:1811 ProviderBackend::execute refuses generic execution",
+        "crates/qrt-engine/src/providers.rs:2244 returns Ok(None)",
+        "crates/qrt-engine/src/providers.rs:2720 registry only adds fixture-backed providers"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/providers.rs#L1253",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/providers.rs#L1811",
       "action_owner": "HR12-HR15"
     },
     {
@@ -1119,11 +2068,11 @@
       "title": "Main policy is baseline single-backend routing",
       "status": "confirmed",
       "evidence": [
-        "crates/qrt-engine/src/request.rs:21 exposes MinTime/MinCost only",
-        "crates/qrt-engine/src/request.rs:60 default MinTime",
+        "crates/qrt-engine/src/request.rs:26 exposes MinTime/MinCost only",
+        "crates/qrt-engine/src/request.rs:None default MinTime",
         "crates/qrt-engine/src/planner.rs selects one eligible backend; adaptive_planner Balanced/Pareto remains experimental"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/request.rs#L21",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/request.rs#L26",
       "action_owner": "HR16-HR22"
     },
     {
@@ -1131,11 +2080,11 @@
       "title": "GPU bridge overhead / process-per-job",
       "status": "confirmed",
       "evidence": [
-        "crates/qrt-engine/src/gpu.rs:100 spawns a worker process inside GpuBackend::run_worker",
+        "crates/qrt-engine/src/gpu.rs:633 spawns a worker process inside GpuBackend::run_worker",
         "historical E05 end-to-end CLI GPU rows are about 2.4-2.6 seconds for 8-20q",
         "HR03 remeasures the current bridge scope separately; no persistent worker exists yet"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-engine/src/gpu.rs#L100",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-engine/src/gpu.rs#L633",
       "action_owner": "HR04-HR06"
     },
     {
@@ -1147,7 +2096,7 @@
         "HR03 records a fresh current-tree baseline with distinct cold/warm/kernel/service scopes",
         "No optimization is claimed in HR01-HR03; attribution belongs to HR09/HR10"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/docs/reports/FINAL_BENCHMARKS.md#L91",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/docs/reports/FINAL_BENCHMARKS.md#L91",
       "action_owner": "HR09-HR10"
     },
     {
@@ -1159,7 +2108,7 @@
         "Scalar/SSE2/AVX2/ASM modes are runtime-dispatched with scalar fallback",
         "Historical QRT-vs-Aer/Stim comparisons mix CLI and in-process timing scopes"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/crates/qrt-sim/src/asm_kernel.rs#L28",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/crates/qrt-sim/src/asm_kernel.rs#L32",
       "action_owner": "HR07-HR08"
     },
     {
@@ -1171,7 +2120,7 @@
         "The anytime confidence sequence is conservative and the bandit has synthetic replay evidence only",
         "Experimental components remain non-default"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/docs/reports/ADAPTIVE_RESEARCH.md#L137",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/docs/reports/ADAPTIVE_RESEARCH.md#L137",
       "action_owner": "HR23-HR25"
     },
     {
@@ -1183,7 +2132,7 @@
         "v2 E01-E04 were rerun individually during HR02; E05-E08 remain open with per-row reasons in hr02_status_reconciliation.json",
         "No bulk promotion was performed"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/docs/STATUS_V2.md#L13",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/docs/STATUS_V2.md#L13",
       "action_owner": "HR02, HR29-HR30"
     },
     {
@@ -1195,7 +2144,7 @@
         "Historical reports contain workstation path strings; new HR curated artifacts are sanitized",
         "Historical files are preserved and labeled rather than rewritten"
       ],
-      "link": "https://github.com/alibertay/Heyit/blob/beff63b222a86521f817cdf2436e73f6b8b01ae8/README.md#L1",
+      "link": "https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca/README.md#L1",
       "action_owner": "HR26-HR29"
     }
   ],
@@ -1212,13 +2161,12 @@
     "v2": {
       "total": 61,
       "counts": {
-        "DONE": 55,
-        "LIVE_EXEMPT": 2,
-        "TODO": 4
+        "DONE": 59,
+        "LIVE_EXEMPT": 2
       },
       "crosswalk_missing_v1_ids": [],
       "crosswalk_unknown_ids": [],
-      "status_v2_generated_utc": "2026-11-30T10:18:11Z",
+      "status_v2_generated_utc": "2026-12-01T12:20:19Z",
       "handoff_v2_status": "INCOMPLETE_HOST_LIMIT",
       "e_rows": [
         {
@@ -1255,34 +2203,34 @@
         },
         {
           "id": "E05",
-          "status": "TODO",
+          "status": "DONE",
           "title": "Final benchmarks and scientific certification",
-          "attempts": 0,
-          "evidence_entries": 0,
+          "attempts": 1,
+          "evidence_entries": 1,
           "blockers": []
         },
         {
           "id": "E06",
-          "status": "TODO",
+          "status": "DONE",
           "title": "Release binaries/extras/wheel/source/launcher/checksums/SBOM",
-          "attempts": 0,
-          "evidence_entries": 0,
+          "attempts": 1,
+          "evidence_entries": 1,
           "blockers": []
         },
         {
           "id": "E07",
-          "status": "TODO",
+          "status": "DONE",
           "title": "Fresh reviewer pass and fix findings",
-          "attempts": 0,
-          "evidence_entries": 0,
+          "attempts": 1,
+          "evidence_entries": 1,
           "blockers": []
         },
         {
           "id": "E08",
-          "status": "TODO",
+          "status": "DONE",
           "title": "Final certification and handoff",
-          "attempts": 0,
-          "evidence_entries": 0,
+          "attempts": 1,
+          "evidence_entries": 1,
           "blockers": []
         }
       ],
@@ -1504,8 +2452,7 @@
     "hr1": {
       "total": 30,
       "counts": {
-        "DONE": 3,
-        "TODO": 27
+        "DONE": 30
       },
       "ledger": "harness/tasks_hr1.json",
       "mapped_legacy_ids": [
@@ -1619,8 +2566,8 @@
       ]
     },
     "sr": {
-      "contract_present": false,
-      "status": "MISSING_INHERITED_CONTRACT",
+      "contract_present": true,
+      "status": "PRESENT",
       "note": "QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; SR status is unverified and not fabricated."
     }
   },
@@ -1668,7 +2615,7 @@
   ],
   "current_hr03_baseline": {
     "artifact": "artifacts/reports/hr03_baseline.json",
-    "status": "PASS",
+    "status": "FAIL",
     "protocol_hash": "c14f431bd7ff09f6ef6fdc35c88dc47c869d8c00c8b30733191c20b6c9f8555c",
     "checks": {
       "cold_cli_counts_valid_and_deterministic": true,
@@ -1677,7 +2624,7 @@
       "planner_identity_stable": true,
       "warm_benchmark_completed": true,
       "service_jobs_succeeded": true,
-      "gpu_executed_without_fallback": true,
+      "gpu_executed_without_fallback": false,
       "historical_reports_unchanged": true,
       "scopes_present": [
         "cold_cli",
@@ -1691,192 +2638,197 @@
     "metrics": {
       "cold_cli": {
         "layered_8q": {
-          "p50_seconds": 0.011476900021079928,
-          "p95_seconds": 0.011704899952746928,
+          "p50_seconds": 0.012080100015737116,
+          "p95_seconds": 0.013506799994502217,
           "samples": 5
         },
         "layered_12q": {
-          "p50_seconds": 0.013328800036106259,
-          "p95_seconds": 0.014123100030701607,
+          "p50_seconds": 0.015286200039554387,
+          "p95_seconds": 0.01599410001654178,
           "samples": 5
         },
         "layered_16q": {
-          "p50_seconds": 0.0202164999791421,
-          "p95_seconds": 0.02038689999608323,
+          "p50_seconds": 0.02282120002200827,
+          "p95_seconds": 0.023837999964598566,
           "samples": 3
         },
         "layered_20q": {
-          "p50_seconds": 0.1754122999846004,
-          "p95_seconds": 0.1779746999964118,
+          "p50_seconds": 0.20330180000746623,
+          "p95_seconds": 0.21008550003170967,
           "samples": 2
         },
         "layered_23q": {
-          "p50_seconds": 0.8515666000312194,
-          "p95_seconds": 0.8515666000312194,
+          "p50_seconds": 0.870153299998492,
+          "p95_seconds": 0.870153299998492,
           "samples": 1
         },
         "layered_24q": {
-          "p50_seconds": 0.009450399957131594,
-          "p95_seconds": 0.009450399957131594,
+          "p50_seconds": 0.011080199969001114,
+          "p95_seconds": 0.011080199969001114,
           "samples": 1
         }
       },
       "cli_startup": {
         "samples": 8,
         "samples_seconds": [
-          0.007644500001333654,
-          0.008731800015084445,
-          0.008081799955107272,
-          0.007725799980107695,
-          0.007404299976769835,
-          0.009343500016257167,
-          0.009809200011659414,
-          0.008473100024275482
+          0.008128500019665807,
+          0.007723200018517673,
+          0.008847300021443516,
+          0.007622600009199232,
+          0.008266999968327582,
+          0.007667400001082569,
+          0.007179400010500103,
+          0.007240599952638149
         ],
-        "p50_seconds": 0.008277449989691377,
-        "p95_seconds": 0.009809200011659414,
-        "min_seconds": 0.007404299976769835,
-        "max_seconds": 0.009809200011659414
+        "p50_seconds": 0.007695300009800121,
+        "p95_seconds": 0.008847300021443516,
+        "min_seconds": 0.007179400010500103,
+        "max_seconds": 0.008847300021443516
       },
       "warm_inprocess": {
         "statevector_prepare_4q": {
-          "median_seconds": 6.9499999999999995e-06,
-          "p95_seconds": 1.03e-05
+          "median_seconds": 6.8e-06,
+          "p95_seconds": 1.04e-05
         },
         "statevector_sample_4q": {
-          "median_seconds": 1.85e-05,
-          "p95_seconds": 2.01e-05
+          "median_seconds": 2.28e-05,
+          "p95_seconds": 2.9e-05
         },
         "statevector_prepare_8q": {
-          "median_seconds": 4.17e-05,
-          "p95_seconds": 4.19e-05
+          "median_seconds": 4.11e-05,
+          "p95_seconds": 4.15e-05
         },
         "statevector_sample_8q": {
-          "median_seconds": 9.75e-05,
-          "p95_seconds": 0.0001124
+          "median_seconds": 0.0001027,
+          "p95_seconds": 0.0001168
         },
         "statevector_prepare_12q": {
-          "median_seconds": 0.00075735,
-          "p95_seconds": 0.0007675
+          "median_seconds": 0.00077635,
+          "p95_seconds": 0.0009158
         },
         "statevector_sample_12q": {
-          "median_seconds": 0.0015991,
-          "p95_seconds": 0.0016254
+          "median_seconds": 0.0016224,
+          "p95_seconds": 0.0018034
         },
         "statevector_prepare_16q": {
-          "median_seconds": 0.0080181,
-          "p95_seconds": 0.0081369
+          "median_seconds": 0.008794,
+          "p95_seconds": 0.0088103
         },
         "statevector_sample_16q": {
-          "median_seconds": 0.0102651,
-          "p95_seconds": 0.0117825
+          "median_seconds": 0.0110567,
+          "p95_seconds": 0.0115252
         },
         "stabilizer_ghz_16q": {
-          "median_seconds": 1.97e-05,
-          "p95_seconds": 2.1e-05
+          "median_seconds": 3.1e-05,
+          "p95_seconds": 3.23e-05
         },
         "stabilizer_ghz_32q": {
-          "median_seconds": 5.69e-05,
-          "p95_seconds": 5.75e-05
+          "median_seconds": 9.14e-05,
+          "p95_seconds": 9.17e-05
         },
         "stabilizer_ghz_64q": {
-          "median_seconds": 0.0001819,
-          "p95_seconds": 0.0001829
+          "median_seconds": 0.0003009,
+          "p95_seconds": 0.0003038
         },
         "stabilizer_ghz_100q": {
-          "median_seconds": 0.0004853,
-          "p95_seconds": 0.0004929
+          "median_seconds": 0.000865,
+          "p95_seconds": 0.0009056
         },
         "end_to_end_bell_run": {
-          "median_seconds": 0.00035775,
-          "p95_seconds": 0.0004704
+          "median_seconds": 0.00031435,
+          "p95_seconds": 0.0004178
         },
         "planner_20_plans": {
-          "median_seconds": 0.0016158,
-          "p95_seconds": 0.0016813
+          "median_seconds": 0.0006515,
+          "p95_seconds": 0.0007464
         },
         "adaptive_expectation_z": {
-          "median_seconds": 0.0002767,
-          "p95_seconds": 0.0003932
+          "median_seconds": 0.00026695,
+          "p95_seconds": 0.0003438
         }
       },
       "kernel_modes": {
-        "20q_1q_scalar": 1.8848999999999998,
-        "20q_1q_sse2": 0.7306,
-        "20q_1q_avx2": 0.7414000000000001,
-        "20q_1q_asm_sse2": 1.111,
-        "20q_1q_optimized": 0.7523,
-        "20q_2q_scalar": 1.5143000000000002,
-        "20q_2q_sse2": 1.5214,
-        "20q_2q_avx2": 1.5761,
-        "20q_2q_asm_sse2": 2.5492000000000004,
-        "20q_2q_optimized": 1.646,
-        "24q_1q_scalar": 32.6507,
-        "24q_1q_sse2": 14.6219,
-        "24q_1q_avx2": 13.0378,
-        "24q_1q_asm_sse2": 18.166800000000002,
-        "24q_1q_optimized": 13.768799999999999,
-        "24q_2q_scalar": 25.9087,
-        "24q_2q_sse2": 26.0676,
-        "24q_2q_avx2": 26.7685,
-        "24q_2q_asm_sse2": 26.7073,
-        "24q_2q_optimized": 26.4211
+        "20q_1q_scalar": 1.8706,
+        "20q_1q_sse2": 0.9712,
+        "20q_1q_avx2": 0.8961,
+        "20q_1q_asm_sse2": 1.1236,
+        "20q_1q_optimized": 0.8279,
+        "20q_2q_scalar": 1.5415999999999999,
+        "20q_2q_sse2": 1.5236,
+        "20q_2q_avx2": 1.5285,
+        "20q_2q_asm_sse2": 1.5329,
+        "20q_2q_optimized": 1.5329,
+        "24q_1q_scalar": 32.8098,
+        "24q_1q_sse2": 14.3062,
+        "24q_1q_avx2": 21.8079,
+        "24q_1q_asm_sse2": 23.0316,
+        "24q_1q_optimized": 14.683399999999999,
+        "24q_2q_scalar": 27.885299999999997,
+        "24q_2q_sse2": 28.2319,
+        "24q_2q_avx2": 29.1223,
+        "24q_2q_asm_sse2": 27.2191,
+        "24q_2q_optimized": 25.336000000000002
       },
       "planner": {
         "layered_8q": {
-          "p50_seconds": 0.011340599972754717,
-          "p95_seconds": 0.01259820000268519
+          "p50_seconds": 0.010948000010102987,
+          "p95_seconds": 0.01278190000448376
         },
         "planner_bell_2q": {
-          "p50_seconds": 0.01089000003412366,
-          "p95_seconds": 0.013304300024174154
+          "p50_seconds": 0.010105800000019372,
+          "p95_seconds": 0.010523399978410453
         }
       },
       "service": {
         "samples": 5,
         "samples_seconds": [
-          0.03017859999090433,
-          0.004763100005220622,
-          0.026302599988412112,
-          0.04119789996184409,
-          0.03665379999438301
+          0.061241500021424145,
+          0.0436906999675557,
+          0.04989329999079928,
+          0.04733589995885268,
+          0.03172989998711273
         ],
-        "p50_seconds": 0.03017859999090433,
-        "p95_seconds": 0.04119789996184409,
-        "min_seconds": 0.004763100005220622,
-        "max_seconds": 0.04119789996184409
+        "p50_seconds": 0.04733589995885268,
+        "p95_seconds": 0.061241500021424145,
+        "min_seconds": 0.03172989998711273,
+        "max_seconds": 0.061241500021424145
       },
       "gpu_bridge": {
         "layered_8q": {
-          "gpu_p50_seconds": 2.284633200004464,
-          "gpu_p95_seconds": 2.342601799988188,
-          "cpu_companion_p50_seconds": 0.01248635002411902
+          "gpu_p50_seconds": 1.1328035999904387,
+          "gpu_p95_seconds": 1.1354157999739982,
+          "cpu_companion_p50_seconds": 0.012634699989575893
         },
         "layered_12q": {
-          "gpu_p50_seconds": 2.430143200006569,
-          "gpu_p95_seconds": 2.439837699988857,
-          "cpu_companion_p50_seconds": 0.017572199983987957
+          "gpu_p50_seconds": 1.1828029500029515,
+          "gpu_p95_seconds": 1.2145944000221789,
+          "cpu_companion_p50_seconds": 0.014653049991466105
         },
         "layered_16q": {
-          "gpu_p50_seconds": 2.2203496000147425,
-          "gpu_p95_seconds": 2.2203496000147425,
-          "cpu_companion_p50_seconds": 0.021795100008603185
+          "gpu_p50_seconds": 1.1135791999986395,
+          "gpu_p95_seconds": 1.1135791999986395,
+          "cpu_companion_p50_seconds": 0.023223399999551475
         },
         "layered_20q": {
-          "gpu_p50_seconds": 2.415933699987363,
-          "gpu_p95_seconds": 2.415933699987363,
-          "cpu_companion_p50_seconds": 0.1717740999883972
+          "gpu_p50_seconds": 1.2327576999668963,
+          "gpu_p95_seconds": 1.2327576999668963,
+          "cpu_companion_p50_seconds": 0.19261319999350235
         },
         "layered_23q": {
-          "gpu_p50_seconds": 3.4888415999594145,
-          "gpu_p95_seconds": 3.4888415999594145,
-          "cpu_companion_p50_seconds": 0.8361207999987528
+          "gpu_p50_seconds": null,
+          "gpu_p95_seconds": null,
+          "cpu_companion_p50_seconds": 0.8610925000393763
         }
       }
     }
   },
   "historical_privacy": {
-    "historical_report_personal_path_occurrences": [],
+    "historical_report_personal_path_occurrences": [
+      {
+        "path": "docs/reports/HR2_CERTIFICATION.md",
+        "personal_path_occurrences": 1
+      }
+    ],
     "new_hr_curated_output_sanitized": true,
     "policy": "Preserve historical bytes; new curated evidence uses placeholders."
   }

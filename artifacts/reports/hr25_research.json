@@ -1,6 +1,6 @@
 {
   "schema": "qrt-research/hr25-research-evidence/1",
-  "generated_utc": "2026-11-30T18:36:40Z",
+  "generated_utc": "2026-12-01T21:01:55Z",
   "checks": {
     "focused_tests_pass": true,
     "zero_invariant_violations": true,
@@ -17,8 +17,8 @@
       "command": "cargo test -p qrt-engine adaptive_research::tests",
       "exit_code": 0,
       "status": "pass",
-      "stdout_tail": "\nrunning 6 tests\ntest adaptive_research::tests::safety_mask_rejects_ineligible_billable_and_duplicate_arms ... ok\ntest adaptive_research::tests::drift_events_are_counted_and_bounded_state_is_enforced ... ok\ntest adaptive_research::tests::updates_restart_shadow_kill_and_rollback_are_deterministic ... ok\ntest adaptive_research::tests::hybrid_vqe_qaoa_dag_boundaries_are_reused_and_never_split ... ok\ntest adaptive_research::tests::frozen_holdout_comparison_records_decisions_without_holdout_tuning ... ok\ntest adaptive_research::tests::actual_local_workloads_supply_the_comparison_measurements ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 207 filtered out; finished in 0.09s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+      "stdout_tail": "e_deterministic ... ok\ntest adaptive_research::tests::hybrid_vqe_qaoa_dag_boundaries_are_reused_and_never_split ... ok\ntest adaptive_research::tests::frozen_holdout_comparison_records_decisions_without_holdout_tuning ... ok\ntest adaptive_research::tests::actual_local_workloads_supply_the_comparison_measurements ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 215 filtered out; finished in 0.10s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-bc6dbe3c380b8cfa.exe)\n     Running tests\\hr2_auto_engines.rs (target\\debug\\deps\\hr2_auto_engines-5ded916e0e7afd7a.exe)\n     Running tests\\hr2_calibration.rs (target\\debug\\deps\\hr2_calibration-1d3a7993d5236cfd.exe)\n     Running tests\\hr2_compile.rs (target\\debug\\deps\\hr2_compile-6457c02769622675.exe)\n     Running tests\\hr2_discovery.rs (target\\debug\\deps\\hr2_discovery-699a6fd1cb027387.exe)\n     Running tests\\hr2_durable.rs (target\\debug\\deps\\hr2_durable-ece7641b42eff9f2.exe)\n     Running tests\\hr2_graph.rs (target\\debug\\deps\\hr2_graph-552c194a51dc4c22.exe)\n     Running tests\\hr2_learning.rs (target\\debug\\deps\\hr2_learning-2177c44fac569636.exe)\n     Running tests\\hr2_parallel.rs (target\\debug\\deps\\hr2_parallel-cef8df7ff2b255e9.exe)\n     Running tests\\hr2_planner.rs (target\\debug\\deps\\hr2_planner-ab3228811e02dcca.exe)\n     Running tests\\hr2_provider_children.rs (target\\debug\\deps\\hr2_provider_children-51f61006aab5ce5c.exe)\n     Running tests\\hr2_quality.rs (target\\debug\\deps\\hr2_quality-b52ed29c93357c08.exe)\n     Running tests\\hr2_statistics.rs (target\\debug\\deps\\hr2_statistics-df7cea0ce9e7537d.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-b9a33e1e2d14c9cd.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-44a96e908cede058.exe)\n"
     }
   ],
   "replay_comparison": {
@@ -115,7 +115,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.0029957666666666667,
+        "mean_latency_seconds": 0.003099833333333333,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -126,7 +126,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.0029957666666666667,
+        "mean_latency_seconds": 0.003099833333333333,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -137,7 +137,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.0029957666666666667,
+        "mean_latency_seconds": 0.003099833333333333,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -148,7 +148,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.0026961900000000007,
+        "mean_latency_seconds": 0.00278985,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "INCONCLUSIVE",
@@ -159,7 +159,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.0026961900000000007,
+        "mean_latency_seconds": 0.00278985,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "BASELINE_RETAINED",
@@ -170,7 +170,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.0026961900000000007,
+        "mean_latency_seconds": 0.00278985,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "INCONCLUSIVE",

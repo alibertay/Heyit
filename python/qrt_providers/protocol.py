@@ -1,4 +1,4 @@
-﻿"""Versioned provider bridge protocol with strict, hostile-input validation.
+"""Versioned provider bridge protocol with strict, hostile-input validation.
 
 The wire format is JSON. Both directions are validated with exact key sets:
 unknown fields, wrong types, out-of-range sizes and unknown enums are rejected
@@ -27,6 +27,7 @@ MAX_TREE_DEPTH = 12
 PROVIDERS = ("ibm-quantum", "aws-braket")
 COMMANDS = (
     "doctor",
+    "discover",
     "capabilities",
     "plan",
     "run-offline",

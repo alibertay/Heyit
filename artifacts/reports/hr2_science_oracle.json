@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "clifford_1000": {
+      "attempted": 1000,
+      "failures": [],
+      "passed": 1000
+    },
+    "cudaq_parity": {
+      "attempted": 2,
+      "failures": [],
+      "passed": 2,
+      "skipped": 3
+    },
+    "dynamic_200": {
+      "attempted": 200,
+      "failures": [],
+      "passed": 200
+    },
+    "exact_reference": {
+      "attempted": 5,
+      "failures": [],
+      "passed": 5
+    },
+    "gpu_parity": {
+      "attempted": 10,
+      "failures": [],
+      "passed": 10,
+      "skipped": 0
+    },
+    "unitary_2000": {
+      "attempted": 2000,
+      "failures": [],
+      "passed": 2000
+    }
+  },
+  "elapsed_seconds": 9.311,
+  "environment": {
+    "numpy": "2.5.5",
+    "python": "3.13.1",
+    "qrt": "0.1.0"
+  },
+  "failed": [],
+  "incomplete": [],
+  "limitations": [
+    "CUDA-Q parity skipped: the optional WSL2/Linux bridge is not configured on this host",
+    "no hardware QPU/provider/fidelity claim is made",
+    "binomial comparison uses five sigma plus one finite-sample floor"
+  ],
+  "ok": true,
+  "schema": "qrt-hr2-science-oracle/1",
+  "seed": 20261201,
+  "shots": 200,
+  "targets": {
+    "clifford_1000": 1000,
+    "dynamic_200": 200,
+    "exact_reference": 5,
+    "unitary_2000": 2000
+  },
+  "time_budget_seconds": 240.0,
+  "timeboxed": false
+}

@@ -10,6 +10,7 @@ are restricted to the configured destination prefix.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import time
@@ -466,6 +467,25 @@ class BraketBoundary:
     def create_task(self, session: Any, **kwargs: Any) -> str:
         return session.create_quantum_task(**kwargs)
 
+    def create_client(self, credential_env: str, region: str | None) -> Any:
+        """Create a read-only boto3 Braket client for discovery."""
+        profile = os.environ.get(credential_env) if credential_env else None
+        if not profile:
+            raise ProtocolError(
+                AUTH_REQUIRED,
+                "the referenced AWS credential/profile environment variable is not set",
+            )
+        os.environ.setdefault("AWS_EC2_METADATA_DISABLED", "true")
+        import boto3
+
+        try:
+            session = boto3.Session(profile_name=profile, region_name=region)
+            return session.client("braket")
+        except Exception as error:  # noqa: BLE001
+            raise ProtocolError(
+                PROVIDER_AUTH_FAILED, "could not create the AWS Braket client"
+            ) from error
+
 
 def _classify_client_error(error: Exception) -> ProtocolError:
     name = type(error).__name__.lower()
@@ -760,3 +780,195 @@ def result(
         "usage": {"status": "UNKNOWN", "source": "braket_usage_not_available"},
         "notes": ["result decoded with the actual pinned Braket task-result parser"],
     }
+
+# ---------------------------------------------------------------------------
+# Read-only live discovery (HR207). Official boto3/braket read APIs only; no
+# S3 write, no task creation, no bucket provisioning. Tests intercept the
+# boto3 client/transport; live use is owner-run.
+# ---------------------------------------------------------------------------
+
+DISCOVERY_MAX_DEVICES = 256
+DISCOVERY_DEFAULT_MAX_SHOTS = 100_000
+
+
+def _region_from_arn(arn: str) -> str | None:
+    match = re.match(r"^arn:aws:braket:([a-z0-9-]+):", str(arn))
+    return match.group(1) if match else None
+
+
+def discover(
+    credential_env: str,
+    config: dict[str, Any] | None = None,
+    client: Any = None,
+    max_devices: int = DISCOVERY_MAX_DEVICES,
+) -> dict[str, Any]:
+    """List Braket devices read-only through official boto3 APIs.
+
+    ``search_devices`` is paginated with a bounded token loop; ``get_device``
+    supplies capabilities/status metadata. Prices and queue seconds stay
+    unknown when the API does not expose them.
+    """
+
+    config = config or {}
+    if not credential_env:
+        raise ProtocolError(AUTH_REQUIRED, "live Braket discovery requires a credential reference")
+    profile = os.environ.get(credential_env)
+    if not profile:
+        raise ProtocolError(
+            AUTH_REQUIRED, "the referenced AWS credential/profile environment variable is not set"
+        )
+    region = config.get("region")
+    if client is None:
+        client = BraketBoundary().create_client(credential_env, region)
+    devices: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+    token: str | None = None
+    pages = 0
+    sdk = sdk_info()
+    while True:
+        pages += 1
+        if pages > 64:
+            raise ProtocolError(INTERNAL, "Braket device pagination exceeded the bound")
+        kwargs: dict[str, Any] = {"maxResults": 100}
+        if token:
+            kwargs["nextToken"] = token
+        try:
+            page = client.search_devices(**kwargs)
+        except Exception as error:  # noqa: BLE001
+            raise _classify_client_error(error) from error
+        for summary in page.get("devices", [])[: int(max_devices)]:
+            if len(devices) >= int(max_devices):
+                break
+            arn = str(summary.get("deviceArn", ""))
+            name = str(summary.get("deviceName", ""))[:128]
+            if not name or not _DEVICE_ARN.fullmatch(arn):
+                errors.append({"device": name or "unknown", "code": "MALFORMED_DEVICE_SUMMARY"})
+                continue
+            try:
+                detail = client.get_device(deviceArn=arn)
+            except Exception as error:  # noqa: BLE001
+                errors.append({"device": name, "code": type(error).__name__})
+                continue
+            capabilities_text = detail.get("deviceCapabilities")
+            if not isinstance(capabilities_text, str):
+                errors.append({"device": name, "code": "MISSING_CAPABILITIES"})
+                continue
+            try:
+                capabilities_doc = json.loads(capabilities_text)
+            except (TypeError, ValueError):
+                errors.append({"device": name, "code": "MALFORMED_CAPABILITIES"})
+                continue
+            if not isinstance(capabilities_doc, dict):
+                errors.append({"device": name, "code": "MALFORMED_CAPABILITIES"})
+                continue
+            device_type = str(summary.get("deviceType") or detail.get("deviceType") or "")
+            if device_type not in ("QPU", "SIMULATOR"):
+                errors.append({"device": name, "code": "UNKNOWN_DEVICE_TYPE"})
+                continue
+            paradigm = capabilities_doc.get("paradigm") or {}
+            if not isinstance(paradigm, dict):
+                paradigm = {}
+            num_qubits = paradigm.get("qubitCount")
+            if num_qubits is None:
+                action = capabilities_doc.get("action") or {}
+                action_paradigm = action.get("paradigm") if isinstance(action, dict) else None
+                if isinstance(action_paradigm, dict):
+                    num_qubits = action_paradigm.get("qubitCount")
+            if not isinstance(num_qubits, int) or not (1 <= num_qubits <= 4096):
+                errors.append({"device": name, "code": "MISSING_QUBIT_COUNT"})
+                continue
+            status = str(summary.get("deviceStatus") or detail.get("deviceStatus") or "UNKNOWN")
+            region_value = _region_from_arn(arn) or region
+            queue_info = detail.get("deviceQueueInfo") or []
+            queue_depth = None
+            if isinstance(queue_info, list) and queue_info and isinstance(queue_info[0], dict):
+                depth = queue_info[0].get("queueSize")
+                queue_depth = str(depth)[:32] if depth is not None else None
+            fixture = {
+                "schema_version": 1,
+                "provider": "aws-braket",
+                "device_name": name,
+                "device_arn": arn,
+                "device_type": device_type,
+                "region": region_value,
+                "max_shots": DISCOVERY_DEFAULT_MAX_SHOTS,
+                "max_qubits": num_qubits,
+                "cost": {
+                    "fixed_microusd": None,
+                    "per_shot_microusd": None,
+                    "source": "braket_live_discovery_price_unknown",
+                    "quoted_unix": None,
+                },
+                "queue": {
+                    "known": False,
+                    "estimate_seconds": None,
+                    "source": "braket_discovery_queue_not_exposed_as_seconds",
+                },
+                "device_capabilities": capabilities_doc,
+            }
+            fixture_path = _write_discovery_fixture(fixture)
+            try:
+                wire = capabilities(fixture_path)
+            except ProtocolError as error:
+                errors.append({"device": name, "code": error.code})
+                continue
+            finally:
+                try:
+                    os.unlink(fixture_path)
+                except OSError:
+                    pass
+            wire["cost"] = fixture["cost"]
+            wire["queue"] = fixture["queue"]
+            wire["live"] = True
+            wire["region"] = region_value
+            wire["max_shots_source"] = "braket_documented_default_not_device_specific"
+            wire["device_queue"] = {"depth": queue_depth, "source": "braket_device_queue_info"}
+            wire["sdk"] = sdk
+            wire["device_status"] = "online" if status.upper() in {"ONLINE", "AVAILABLE"} else "unavailable"
+            wire["target_summary"] = {
+                "provider_name": summary.get("providerName"),
+                "device_status": status,
+            }
+            devices.append(
+                {
+                    "provider": "aws-braket",
+                    "device": arn,
+                    "device_name": name,
+                    "device_kind": "qpu" if device_type == "QPU" else "simulator",
+                    "status": wire["device_status"],
+                    "disabled": False,
+                    "sdk_version": (sdk.get("versions") or {}).get("amazon-braket-sdk"),
+                    "source": "braket_sdk_read_only_discovery",
+                    "evidence_class": "configured_live",
+                    "fixture": fixture,
+                    "wire_capabilities": wire,
+                }
+            )
+        token = page.get("nextToken")
+        if not token:
+            break
+    return {
+        "provider": "aws-braket",
+        "devices": devices,
+        "errors": errors,
+        "auth_attempted": True,
+        "network_attempted": True,
+        "sdk": sdk,
+        "notes": [
+            "read-only device search/get; no task, S3 write or bucket provisioning occurred",
+            "max_shots uses the documented Braket task limit when the API does not expose a per-device value",
+        ],
+    }
+
+
+def _write_discovery_fixture(fixture: dict[str, Any]) -> str:
+    import tempfile
+
+    handle = tempfile.NamedTemporaryFile(
+        mode="w", suffix=".json", prefix="qrt-braket-discovery-", delete=False, encoding="utf-8"
+    )
+    try:
+        json.dump(fixture, handle)
+    finally:
+        handle.close()
+    return handle.name

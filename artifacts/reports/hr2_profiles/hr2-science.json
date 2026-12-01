@@ -1,0 +1,89 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "hr2-science/science": {
+        "commands": 1,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 1,
+    "unique_commands": 1
+  },
+  "commands": [
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/hr2/test_science_oracle.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_science_oracle.py",
+      "duration_ms": 6948,
+      "exit_code": 0,
+      "group": "science",
+      "log_sha256": "daa842f36ded52c7e9ae1ed837981dada88a8bb03d57cd648a889460d3358c7c",
+      "origin": "hr2-science/science",
+      "started_utc": "2026-12-01T08:10:45Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T081044Z-hr2-verify-hr2-science-68d35eee\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T081044Z-hr2-verify-hr2-science-68d35eee\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 1,
+    "fail": 0,
+    "pass": 1,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261201T081044Z-hr2-verify-hr2-science-68d35eee",
+  "ledger": "hr2",
+  "ledger_problems": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "hr2-science",
+  "run_id": "20261201T081044Z-hr2-verify-hr2-science-68d35eee",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
+    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "git_dirty": true,
+    "ledger_sha256": "7f5b01e379cab3176accede764cf1762ac2576fe48cfc95b293974b35f3f39a7"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 4,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 36
+  },
+  "warnings": [
+    "HR205: no automated checks registered yet",
+    "HR206: no automated checks registered yet",
+    "HR207: no automated checks registered yet",
+    "HR208: no automated checks registered yet",
+    "HR209: no automated checks registered yet",
+    "HR210: no automated checks registered yet",
+    "HR211: no automated checks registered yet",
+    "HR212: no automated checks registered yet",
+    "HR213: no automated checks registered yet",
+    "HR214: no automated checks registered yet",
+    "HR215: no automated checks registered yet",
+    "HR216: no automated checks registered yet",
+    "HR217: no automated checks registered yet",
+    "HR218: no automated checks registered yet",
+    "HR219: no automated checks registered yet",
+    "HR221: no automated checks registered yet",
+    "HR223: no automated checks registered yet",
+    "HR232: no automated checks registered yet",
+    "HR233: no automated checks registered yet",
+    "HR234: no automated checks registered yet",
+    "HR235: no automated checks registered yet",
+    "HR236: no automated checks registered yet",
+    "HR237: no automated checks registered yet",
+    "HR238: no automated checks registered yet",
+    "HR239: no automated checks registered yet",
+    "HR240: no automated checks registered yet"
+  ]
+}

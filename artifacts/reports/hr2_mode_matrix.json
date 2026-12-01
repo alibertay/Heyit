@@ -1,0 +1,58 @@
+{
+  "cudaq": "verified local WSL2 simulation qpp-cpu/nvidia; not QPU",
+  "generated_utc": "2026-12-01T21:21:09Z",
+  "learning": "implemented, disabled by default, explicit promotion gate",
+  "modes": {
+    "adaptive": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    },
+    "failover": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    },
+    "hybrid": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    },
+    "noise_aware_split": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    },
+    "redundant_validation": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    },
+    "single": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    },
+    "split": {
+      "cli": true,
+      "common_graph": true,
+      "evidence": "artifacts/reports/hr2_public_surfaces.json",
+      "http": true,
+      "sdk": true
+    }
+  },
+  "provider_live": "LIVE_EXEMPT / NOT_RUN_NO_AUTHORIZATION",
+  "schema": "qrt-hr2-mode-matrix/1"
+}

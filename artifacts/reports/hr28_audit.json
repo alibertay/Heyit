@@ -8,7 +8,7 @@
     "requirements_tools_lock_sha256": "c0efa0651282bfd82f8407d83b0f6662d1465b0d313c5b2cbd9cbaca53f2c1a0",
     "sbom": {
       "path": "artifacts/reports/sbom.cdx.json",
-      "sha256": "36b5ee8625f5371434f9e2a73610cac833a4487d660791747949e08618201616",
+      "sha256": "7b2cef142d5767ba9c396b332613a95ceb794d71ec11dd18ffcdbf3a2e4e43f8",
       "components": 205,
       "cargo_components": 135,
       "python_components": 70,
@@ -158,7 +158,7 @@
     }
   },
   "source": {
-    "git_commit": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
     "git_dirty": true,
     "cargo_lock_sha256": "3f0c7f3c4c83115546a275e38c9ddaa015e0b83f189461507b394e93ceb52ccb"
   },
@@ -172,6 +172,6 @@
   "live_provider_calls": false,
   "credentials_read": false,
   "secrets_printed": false,
-  "duration_seconds": 15.65,
-  "generated_utc": "2026-11-30T21:53:09Z"
+  "duration_seconds": 14.51,
+  "generated_utc": "2026-12-01T21:17:41Z"
 }

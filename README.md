@@ -18,13 +18,14 @@ when authorization, credentials, an allowlisted device, a fresh quote or a
 positive capped budget is missing.
 
 This tree is a **local engineering certification candidate**, not a public
-release or a live-QPU certification. The authoritative task state is generated
-from `harness/tasks_hr1.json` and `harness/tasks_v2.json` into
-`docs/STATUS_HR1.md` and `docs/STATUS_V2.md`. Live IBM Quantum and AWS Braket
-execution were not run by the agent because no live authorization or
-credentials were supplied; those two inherited items remain
-`LIVE_EXEMPT / NOT_RUN_NO_AUTHORIZATION`. The inherited SR roadmap file is
-absent from this checkout, so SR gates are reported as unverified, not passed.
+release or a live-QPU certification. The authoritative HR2 task state is
+generated from `harness/tasks_hr2.json` into `docs/STATUS_HR2.md`; inherited
+v2/HR1 state remains in `docs/STATUS_V2.md` and `docs/STATUS_HR1.md`. The
+inherited SR contract is imported and crosswalked row-for-row in
+`harness/sr_crosswalk_hr2.json`. Live IBM Quantum and AWS Braket execution were
+not run because no live authorization or credentials were supplied; Q19/Q20
+remain `LIVE_EXEMPT / NOT_RUN_NO_AUTHORIZATION`. No benchmark number, provider
+result or GPU label in this tree is fabricated.
 
 ## What is implemented
 
@@ -36,20 +37,29 @@ absent from this checkout, so SR gates are reported as unverified, not passed.
 - Real local RTX 4060 GPU execution through a persistent CuPy/CUDA worker with
   bounded framed IPC, CPU parity, explicit admission and no silent fallback.
 - Actual pinned Qiskit Aer statevector/counts/expectation paths plus explicit
-  noise/MPS backends. CUDA-Q is an optional local extension: `cudaq==0.17.0`
-  was executed on real `qpp-cpu` and `nvidia` fp64 targets through an isolated
-  WSL2/Linux Python 3.12 bridge. The pinned Windows Python 3.13 has no wheel;
-  the bridge is opt-in and fails closed when not configured.
+  noise/MPS backends. CUDA-Q is an optional local extension: the HR2 final host
+  configured `cudaq==0.17.0` in an isolated WSL2/Linux Python 3.12 bridge and
+  executed real local `qpp-cpu` and `nvidia` fp64 targets. This is local
+  simulation, not a QPU or provider claim. The pinned Windows Python 3.13 has
+  no wheel and the bridge fails closed when absent.
 - Versioned Smart Router policy axes: objectives `BALANCED` (default),
   `MAX_PERFORMANCE`, `MIN_COST`, `MAX_ACCURACY`, `CUSTOM` plus legacy
-  `min-time`/`min-cost`; allocations `SINGLE` (default), explicit `SPLIT`,
+  `min-time`/`min-cost`; allocations `SINGLE` (default), automatic `SPLIT`,
   `NOISE_AWARE_SPLIT`, `REDUNDANT_VALIDATION`, `ADAPTIVE`, `HYBRID`, `FAILOVER`;
   and scopes `ANY`, `LOCAL_ONLY`, `QPU_ONLY`. `MANUAL` backend selection is
-  orthogonal and still bound by hard constraints.
+  orthogonal and still bound by hard constraints. Every allocation mode executes
+  through the same planner, durable graph scheduler, result contract, QEA and
+  CLI/SDK/HTTP surfaces.
 - Whole-shot split plans with semantic identity, unique child seeds, exact shot
   conservation, validated pooling and explicit heterogeneous strata/mixtures.
 - Durable jobs, cancellation, reconciliation, leases/fencing, Quantum Execution
   Analysis (QEA), bounded observation replay and tenant isolation.
+- Bounded local observation learning: actual QEA observations train versioned
+  per-target latency models with time-ordered validation/holdout, OOD/drift
+  gates, shadow/promote/rollback/kill controls and a deterministic safety
+  filter. The learner cannot add an ineligible arm, spend money or explore
+  paid resources; inference is applied to an automatic SINGLE plan only when an
+  explicitly promoted model passes its provenance gate.
 - Intercepted pinned IBM/Braket SDK lifecycle behind one authorization/admission
   object: discovery, plan, offline fixture execution, dry-run submit, durable
   provider jobs, poll/result/cancel/reconcile. No live call in this tree.
@@ -86,12 +96,43 @@ qrt --json --no-store plan examples/bell.qasm --shots 1000 --seed 42
 The only expected outcomes are `00` and `11`. `plan` is pure: it creates no job,
 reserves no money and performs no provider network call.
 
-Explicit whole-shot split (all children execute the complete circuit):
+Automatic whole-shot split, no caller-supplied child list (the planner chooses
+eligible local targets and exact integer slices; 100k is used in the evidence):
+
+```bash
+qrt --json --no-store run examples/bell.qasm --shots 1000 --seed 5 \
+  --allocation split --min-distinct-targets 2 --max-distinct-targets 2
+```
+
+Legacy explicit whole-shot split remains available (all children execute the
+complete circuit and shots must sum to `--shots`):
 
 ```bash
 qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 \
   --allocation split --split-shots 40,50,10
 ```
+
+All seven allocation modes through the common CLI (the same graph request also
+runs through `Runtime.execute`/`plan_graph` and `/v1/plan` + `/v1/jobs`):
+
+<!-- qrt-check: run -->
+```bash
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation single
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation split --min-distinct-targets 2 --max-distinct-targets 2
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation noise_aware_split --min-distinct-targets 2 --max-distinct-targets 2 --mixture-weights local-aer-noise=0.5,local-statevector=0.5 --allow-approximation --backend-option noise_model=depolarizing
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation redundant_validation --min-distinct-targets 2 --max-distinct-targets 2 --redundancy-tolerance 0.25
+qrt --json --no-store run examples/bell.qasm --shots 200 --seed 5 --allocation adaptive --adaptive-epsilon 0.5 --adaptive-confidence 0.9 --adaptive-max-shots 200 --adaptive-max-batches 4
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation hybrid
+qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation failover --min-distinct-targets 2 --max-distinct-targets 2
+```
+
+`NOISE_AWARE_SPLIT` returns separate declared strata/mixture weights and never
+calls the result ideal truth or derives fidelity from Bell counts.
+`REDUNDANT_VALIDATION` returns separate per-target results and a discrepancy
+test. `ADAPTIVE` reports pilot/production shots and `TARGET_UNMET` when the cap
+is reached. `HYBRID` runs typed staged bindings with a checkpoint; it does not
+accept arbitrary remote code. `FAILOVER` selects an ordered alternative only for
+safe undispatched work and never resubmits an ambiguous provider attempt.
 
 Local GPU selection (fails closed if the verified bridge is absent):
 
@@ -159,13 +200,23 @@ result = runtime.sample(bell, shots=1000, seed=42, policy=Policy())
 print(result.counts, result.provenance.plan_hash)
 
 plan = runtime.plan(bell, shots=100, seed=42)
-split = runtime.run_split(bell, shots=100, split_shots=[40, 60], seed=42)
-print(plan["explanation"], split["qea_children"])
+graph = runtime.plan_graph(
+    bell, shots=1000, seed=42,
+    policy=Policy(allocation="split"),
+    graph={"min_distinct_targets": 2, "max_distinct_targets": 2},
+)
+execution = runtime.execute(
+    bell, shots=1000, seed=42,
+    policy=Policy(allocation="split"),
+    graph={"min_distinct_targets": 2, "max_distinct_targets": 2},
+)
+print(plan["explanation"], graph["graph"]["nodes"], execution["qea"]["distinct_targets"])
 ```
 
-`Runtime.with_store(path)` enables durable jobs, cancellation and QEA. Typed
-exceptions mirror the Rust error taxonomy. See `docs/SDK.md` and the stubs in
-`python/qrt/__init__.pyi`.
+`Runtime.execute` accepts the same seven allocation strings and graph options
+as the CLI. `Runtime.with_store(path)` enables durable jobs, cancellation and
+QEA. Typed exceptions mirror the Rust error taxonomy. See `docs/SDK.md` and the
+stubs in `python/qrt/__init__.pyi`.
 
 ## HTTP service
 
@@ -225,11 +276,16 @@ multi-host WAN deployment is not certified. See `docs/DEPLOYMENT.md`.
 
 ```bash
 python harness/run.py doctor
+python harness/run.py validate-ledger --ledger hr2
+python harness/run.py verify --profile hr2-quick
+python harness/run.py verify --profile hr2-execution
+python harness/run.py verify --profile hr2-release
+python harness/run.py report --ledger hr2
 python harness/run.py validate-ledger
 python harness/run.py validate-ledger --ledger hr1
+python harness/run.py verify --profile release-v1
 python harness/run.py verify --profile review-release
 python harness/run.py report
-python harness/run.py report --ledger hr1
 ```
 
 Local quality gates:
@@ -263,10 +319,9 @@ a green remote pipeline.
   unsupported classification
 - `docs/PROVIDERS_ONBOARDING.md` — owner-run IBM/Braket onboarding
 - `docs/LIMITATIONS.md` — honest remaining limits
-- `docs/reports/HR1_*.md` — review, product, performance, provider, router,
-  security, science and release evidence summaries
-- `docs/STATUS_HR1.md`, `docs/STATUS_V2.md` — generated task state
-- `docs/HANDOFF_HR1.md` — checkpoint and continuation notes
+- `docs/reports/HR1_*.md`, `docs/reports/HR2_CERTIFICATION.md` - evidence summaries
+- `docs/STATUS_HR2.md`, `docs/STATUS_HR1.md`, `docs/STATUS_V2.md` - generated task state
+- `docs/HANDOFF_HR2.md`, `docs/HANDOFF_HR1.md` - checkpoints and continuation notes
 
 ## License
 

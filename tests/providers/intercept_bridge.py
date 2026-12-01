@@ -40,6 +40,10 @@ PREFIX = os.environ.get("QRT_INTERCEPT_PREFIX", "")
 USAGE_MICROUSD = os.environ.get("QRT_INTERCEPT_USAGE_MICROUSD")
 STATUS = os.environ.get("QRT_INTERCEPT_STATUS", "DONE")
 STATUS_FILE = os.environ.get("QRT_INTERCEPT_STATUS_FILE")
+IBM_DEVICE_COUNT = int(os.environ.get("QRT_INTERCEPT_IBM_DEVICE_COUNT", "2"))
+BRAKET_DEVICE_COUNT = int(os.environ.get("QRT_INTERCEPT_BRAKET_DEVICE_COUNT", "2"))
+DEVICE_STATUS = os.environ.get("QRT_INTERCEPT_DEVICE_STATUS", "ONLINE")
+MALFORMED_DISCOVERY = os.environ.get("QRT_INTERCEPT_MALFORMED_DISCOVERY") == "1"
 
 _CANCELLED = {"value": False}
 
@@ -89,11 +93,11 @@ def _ibm_patches():
         def status(self):
             if self._cancelled or _CANCELLED["value"]:
                 return "CANCELLED"
+            if MODE == "failed":
+                return "ERROR"
             value = _status("RUNNING" if MODE == "running" else self._status)
             if value == "DONE":
                 return "DONE"
-            if MODE == "failed":
-                return "ERROR"
             return value
 
         def result(self):
@@ -127,6 +131,35 @@ def _ibm_patches():
                 raise TimeoutError("simulated lost IBM acknowledgement")
             return FakeJob()
 
+    class FakeProperties:
+        last_update_date = "2026-12-01T00:00:00Z"
+
+    class FakeStatus:
+        def __init__(self):
+            self.operational = DEVICE_STATUS.upper() in {"ONLINE", "AVAILABLE"}
+            self.pending_jobs = 3
+
+    class FakeBackend:
+        def __init__(self, index):
+            self.name = f"ibm-discovery-{index}"
+            self.num_qubits = 5
+            self.operation_names = ["cx", "h", "id", "measure", "reset", "rz", "sx", "x"]
+            self.target = None
+
+        def status(self):
+            return FakeStatus()
+
+        def configuration(self):
+            return {
+                "n_qubits": self.num_qubits,
+                "max_shots": 100_000,
+                "basis_gates": ["cx", "id", "rz", "sx", "x"],
+                "coupling_map": [[0, 1], [1, 2], [2, 3], [3, 4]],
+            }
+
+        def properties(self):
+            return FakeProperties()
+
     class FakeService:
         def __init__(self, **kwargs):
             self.kwargs = kwargs
@@ -136,6 +169,9 @@ def _ibm_patches():
 
         def job(self, job_id):
             return FakeJob()
+
+        def backends(self):
+            return [FakeBackend(index) for index in range(IBM_DEVICE_COUNT)]
 
     import qiskit_ibm_runtime
 
@@ -228,10 +264,62 @@ def _braket_patches():
             _CANCELLED["value"] = True
             _write_status("CANCELLED")
 
+    class FakeBraketClient:
+        def search_devices(self, maxResults=100, nextToken=None):
+            devices = []
+            for index in range(BRAKET_DEVICE_COUNT):
+                devices.append(
+                    {
+                        "deviceArn": (
+                            f"arn:aws:braket:us-east-1::device/qpu/fixture/discovery-{index}"
+                        ),
+                        "deviceName": f"braket-discovery-{index}",
+                        "deviceType": "QPU",
+                        "deviceStatus": DEVICE_STATUS,
+                        "providerName": "fixture-provider",
+                    }
+                )
+            return {"devices": devices}
+
+        def get_device(self, deviceArn=None):
+            index = str(deviceArn).rsplit("-", 1)[-1]
+            capabilities = {
+                "action": {
+                    "openqasm": {
+                        "supportedOperations": [
+                            "h",
+                            "x",
+                            "rz",
+                            "cnot",
+                        ]
+                    },
+                    "paradigm": {"qubitCount": 5},
+                },
+                "paradigm": {"qubitCount": 5},
+            }
+            return {
+                "deviceArn": deviceArn,
+                "deviceName": f"braket-discovery-{index}",
+                "deviceType": "QPU",
+                "deviceStatus": DEVICE_STATUS,
+                "providerName": "fixture-provider",
+                "deviceCapabilities": (
+                    "{malformed" if MALFORMED_DISCOVERY else json.dumps(capabilities)
+                ),
+                "deviceQueueInfo": [{"queueSize": "SHORT"}],
+            }
+
+    class FakeBotoSession:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def client(self, service_name, **kwargs):
+            return FakeBraketClient()
+
     import boto3
     import braket.aws
 
-    boto3.Session = lambda *args, **kwargs: object()
+    boto3.Session = FakeBotoSession
     braket.aws.AwsSession = FakeSession
     braket.aws.AwsQuantumTask = FakeTask
 

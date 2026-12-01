@@ -73,6 +73,16 @@ enum Commands {
     },
     /// Quantum Execution Analysis for a durable job
     Qea(QeaArgs),
+    /// Replay frozen QEA evidence or inspect a serialized local model state
+    Router {
+        #[command(subcommand)]
+        command: RouterCommand,
+    },
+    /// Inspect or replay a serialized local learning state
+    Model {
+        #[command(subcommand)]
+        command: ModelCommand,
+    },
     /// Run the local benchmark suite and write a JSON report
     Benchmark {
         #[arg(long, default_value = "quick")]
@@ -179,6 +189,11 @@ struct PolicyCommand {
     max_provider_cost_usd: Option<String>,
     #[arg(long)]
     allow_approximation: bool,
+    #[arg(
+        long,
+        help = "Allow AUTO routing to explicitly enabled external local engines (Aer/CUDA-Q/GPU)"
+    )]
+    allow_external_engines: bool,
     #[arg(long = "backend-option", value_name = "KEY=VALUE")]
     backend_options: Vec<String>,
     #[arg(long)]
@@ -197,6 +212,30 @@ struct PolicyCommand {
     max_abs_error: Option<f64>,
     #[arg(long)]
     min_quality_confidence: Option<f64>,
+    #[arg(long)]
+    min_distinct_targets: Option<usize>,
+    #[arg(long)]
+    max_distinct_targets: Option<usize>,
+    #[arg(long, value_name = "ENGINE=WEIGHT,..")]
+    mixture_weights: Option<String>,
+    #[arg(long)]
+    redundancy_tolerance: Option<f64>,
+    #[arg(long)]
+    redundancy_confidence: Option<f64>,
+    #[arg(long)]
+    adaptive_epsilon: Option<f64>,
+    #[arg(long)]
+    adaptive_confidence: Option<f64>,
+    #[arg(long)]
+    adaptive_max_batches: Option<usize>,
+    #[arg(long)]
+    adaptive_max_shots: Option<u64>,
+    #[arg(long)]
+    parity_qubit: Vec<usize>,
+    #[arg(long, value_name = "ENGINE")]
+    failover_alternative: Vec<String>,
+    #[arg(long)]
+    max_parallelism: Option<usize>,
 }
 
 #[derive(Debug, Args)]
@@ -258,6 +297,11 @@ enum JobsCommand {
     Get {
         id: String,
     },
+    Explain {
+        id: String,
+        #[arg(long, default_value = "local")]
+        tenant: String,
+    },
     Cancel {
         id: String,
     },
@@ -269,6 +313,29 @@ struct QeaArgs {
     job: String,
     #[arg(long, default_value = "local")]
     tenant: String,
+}
+
+#[derive(Debug, Subcommand)]
+enum RouterCommand {
+    /// Replay a frozen QEA JSON record without re-execution
+    Replay {
+        /// Path to a QEA record JSON document
+        trace: PathBuf,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+enum ModelCommand {
+    /// Show serialized local-learning status; absent state means baseline
+    Status {
+        #[arg(long, value_name = "PATH")]
+        state: Option<PathBuf>,
+    },
+    /// Reconstruct and validate a serialized local-learning state
+    Replay {
+        #[arg(long, value_name = "PATH")]
+        state: PathBuf,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -425,6 +492,8 @@ fn dispatch(cli: &Cli) -> Result<CommandOutput> {
         Commands::Estimate(cmd) => cmd_estimate(cli, cmd),
         Commands::Jobs { command } => cmd_jobs(cli, command),
         Commands::Qea(args) => cmd_qea(cli, args),
+        Commands::Router { command } => cmd_router(command),
+        Commands::Model { command } => cmd_model(command),
         Commands::Provider { command } => cmd_provider(cli, command),
         Commands::Benchmark { suite, output } => bench::run(cli.json, suite, output),
         Commands::OracleStatevectors { input } => cmd_oracle_statevectors(input),
@@ -666,6 +735,9 @@ fn build_policy(args: &PolicyCommand) -> Result<ExecutionPolicy> {
     if args.allow_approximation {
         policy.allow_approximation = true;
     }
+    if args.allow_external_engines {
+        policy.allow_external_engines = true;
+    }
     policy.validate()?;
     Ok(policy)
 }
@@ -704,6 +776,33 @@ fn build_request(
             id: args.backend.clone(),
         }
     };
+    request.graph.min_distinct_targets = args.min_distinct_targets;
+    request.graph.max_distinct_targets = args.max_distinct_targets;
+    request.graph.redundancy_tolerance = args.redundancy_tolerance;
+    request.graph.redundancy_confidence = args.redundancy_confidence;
+    request.graph.adaptive_epsilon = args.adaptive_epsilon;
+    request.graph.adaptive_confidence = args.adaptive_confidence;
+    request.graph.adaptive_max_batches = args.adaptive_max_batches;
+    request.graph.adaptive_max_shots = args.adaptive_max_shots;
+    request.graph.adaptive_parity_qubits = args.parity_qubit.clone();
+    request.graph.failover_alternatives = args.failover_alternative.clone();
+    request.graph.max_parallelism = args.max_parallelism;
+    if let Some(raw) = &args.mixture_weights {
+        for part in raw.split(',') {
+            let (engine, weight) = part.trim().split_once('=').ok_or_else(|| {
+                RuntimeError::invalid("--mixture-weights must be ENGINE=WEIGHT,...")
+            })?;
+            let weight = weight
+                .trim()
+                .parse::<f64>()
+                .map_err(|_| RuntimeError::invalid("mixture weight is not a number"))?;
+            request
+                .graph
+                .mixture_weights
+                .insert(engine.trim().to_string(), weight);
+        }
+    }
+    request.graph.validate()?;
     Ok(request)
 }
 
@@ -1019,38 +1118,65 @@ fn cmd_plan(cli: &Cli, cmd: &PlanCommand) -> Result<CommandOutput> {
         &cmd.qasm.params,
         &cmd.policy.backend,
     )?;
+    if cmd.split_shots.is_some() && request.policy.allocation.is_single() {
+        request.policy.allocation = AllocationPolicy::Split;
+    }
     if !matches!(request.policy.allocation, AllocationPolicy::Single) {
-        let child_shots = cmd.split_shots.as_deref().ok_or_else(|| {
-            RuntimeError::invalid(
-                "split planning requires explicit --split-shots with exactly the requested total",
-            )
-        })?;
-        let child_shots = parse_split_shots(child_shots)?;
-        let plan = runtime.plan_split(&circuit, &request, &child_shots)?;
-        let value = serde_json::to_value(&plan)?;
+        if let Some(text) = cmd.split_shots.as_deref() {
+            let child_shots = parse_split_shots(text)?;
+            let plan = runtime.plan_split(&circuit, &request, &child_shots)?;
+            let value = serde_json::to_value(&plan)?;
+            let mut human = String::new();
+            human.push_str(&format!(
+                "legacy split plan {}: parent={} children={} shots={}/{} target={}\n",
+                plan.hash()?,
+                plan.parent_id,
+                plan.children.len(),
+                plan.reserved_shots,
+                plan.requested_shots,
+                plan.identity.target.backend_id
+            ));
+            return Ok(CommandOutput { human, json: value });
+        }
+        let graph = runtime.plan_graph(&circuit, &request)?;
+        let graph_hash = graph.hash()?;
+        let value = serde_json::json!({
+            "graph": graph,
+            "graph_hash": graph_hash,
+            "plan_hash": graph_hash,
+            "allocation": graph.mode,
+            "mode": graph.mode,
+            "nodes": graph.nodes,
+            "decision_trace": graph.decision_trace,
+            "distinct_targets": graph.distinct_resource_keys(),
+        });
         let mut human = String::new();
         human.push_str(&format!(
-            "split plan {}: parent={} children={} shots={}/{} target={}\n",
-            plan.hash()?,
-            plan.parent_id,
-            plan.children.len(),
-            plan.reserved_shots,
-            plan.requested_shots,
-            plan.identity.target.backend_id
+            "graph plan {}: mode={} nodes={} shots={}/{} distinct_targets={}\n",
+            graph_hash,
+            graph.mode.as_str(),
+            graph.nodes.len(),
+            graph.reserved_shots,
+            graph.requested_shots,
+            graph.distinct_resource_keys().len()
         ));
-        for child in &plan.children {
-            human.push_str(&format!(
-                "child {} attempt {} shots={} seed={}\n",
-                child.child_id, child.attempt_id, child.shots, child.seed
-            ));
+        for node in &graph.nodes {
+            if let Some(target) = &node.target {
+                human.push_str(&format!(
+                    "node {} role={:?} target={} method={} device={} shots={} seed={}\n",
+                    node.node_id,
+                    node.role,
+                    target.engine,
+                    target.method,
+                    target.device,
+                    node.shots,
+                    node.seed
+                ));
+            }
         }
-        human.push_str(&format!(
-            "identity: basis={} mapping={} noise={} source={}\n",
-            plan.identity.measurement_basis,
-            plan.identity.output_mapping_hash,
-            plan.identity.target.noise_semantics,
-            plan.identity.target.evidence_class
-        ));
+        for entry in &graph.decision_trace {
+            human.push_str(&format!("trace: {entry}\n"));
+        }
         return Ok(CommandOutput { human, json: value });
     }
     if !circuit.has_measurements() {
@@ -1153,53 +1279,85 @@ fn cmd_run(cli: &Cli, cmd: &RunCommand) -> Result<CommandOutput> {
     } else {
         DesiredResult::Counts { shots: cmd.shots }
     };
-    let request = build_request(desired, &cmd.policy, &cmd.qasm.params, &cmd.policy.backend)?;
+    let mut request = build_request(desired, &cmd.policy, &cmd.qasm.params, &cmd.policy.backend)?;
+    if cmd.split_shots.is_some() && request.policy.allocation.is_single() {
+        request.policy.allocation = AllocationPolicy::Split;
+    }
     if !matches!(request.policy.allocation, AllocationPolicy::Single) {
         if cmd.statevector {
             return Err(RuntimeError::unsupported(
-                "state-vector requests cannot be split into shot jobs",
+                "state-vector requests cannot be split into shot nodes",
             ));
         }
-        let child_shots = cmd.split_shots.as_deref().ok_or_else(|| {
-            RuntimeError::invalid(
-                "split execution requires explicit --split-shots with exactly the requested total",
-            )
-        })?;
-        let child_shots = parse_split_shots(child_shots)?;
-        let execution = runtime.run_split(&circuit, &request, &child_shots)?;
-        let qea_children = runtime.qea_split(&execution, "local")?;
-        let mut value = serde_json::to_value(&execution)?;
-        value["qea_children"] = serde_json::to_value(&qea_children)?;
+        if let Some(text) = cmd.split_shots.as_deref() {
+            let child_shots = parse_split_shots(text)?;
+            let execution = runtime.run_split(&circuit, &request, &child_shots)?;
+            let qea_children = runtime.qea_split(&execution, "local")?;
+            let mut value = serde_json::to_value(&execution)?;
+            value["qea_children"] = serde_json::to_value(&qea_children)?;
+            let mut human = String::new();
+            human.push_str(&format!(
+                "legacy split parent: {} plan {} revision {}\n",
+                execution.plan.parent_id, execution.plan_hash, execution.plan.revision
+            ));
+            human.push_str(&format!(
+                "shots: requested={} observed={} children={}\n",
+                execution.pooled.requested_shots,
+                execution.pooled.observed_shots,
+                execution.children.len()
+            ));
+            for child in &execution.children {
+                human.push_str(&format!(
+                    "child {} shots={} seed={} backend={}\n",
+                    child.child.child_id,
+                    child.observed_shots,
+                    child.child.seed,
+                    child.selected_backend
+                ));
+            }
+            for (bits, count) in &execution.pooled.counts.counts {
+                human.push_str(&format!("{bits} {count}\n"));
+            }
+            return Ok(CommandOutput { human, json: value });
+        }
+        let execution = runtime.run_graph(&circuit, &request)?;
+        let value = serde_json::to_value(&execution)?;
         let mut human = String::new();
         human.push_str(&format!(
-            "split parent: {} plan {} revision {}\n",
-            execution.plan.parent_id, execution.plan_hash, execution.plan.revision
+            "graph execution {}: mode={} plan={} revision={} partial={} cancelled={}\n",
+            execution.graph.graph_id,
+            execution.graph.mode.as_str(),
+            execution.graph_hash,
+            execution.plan_revision,
+            execution.partial,
+            execution.cancelled
         ));
         human.push_str(&format!(
-            "shots: requested={} observed={} children={}\n",
-            execution.pooled.requested_shots,
-            execution.pooled.observed_shots,
-            execution.children.len()
+            "shots: requested={} reserved={} observed={} nodes={} distinct_targets={}\n",
+            execution.graph.requested_shots,
+            execution.graph.reserved_shots,
+            execution.qea.observed_shots,
+            execution.results.len(),
+            execution.qea.distinct_targets.len()
         ));
-        human.push_str(&format!(
-            "target: {} noise={} basis={}\n",
-            execution.target.backend_id,
-            execution.target.noise_semantics,
-            execution.plan.identity.measurement_basis
-        ));
-        for child in &execution.children {
+        for result in &execution.results {
             human.push_str(&format!(
-                "child {} shots={} seed={} backend={}\n",
-                child.child.child_id,
-                child.observed_shots,
-                child.child.seed,
-                child.selected_backend
+                "node {} role={:?} target={} status={} shots={} seed={} interval_us=[{},{}]\n",
+                result.node_id,
+                result.role,
+                result
+                    .target
+                    .as_ref()
+                    .map(|target| target.engine.as_str())
+                    .unwrap_or("classical"),
+                result.status,
+                result.shots_observed,
+                result.seed,
+                result.started_unix_micros,
+                result.finished_unix_micros
             ));
         }
-        for (bits, count) in &execution.pooled.counts.counts {
-            human.push_str(&format!("{bits} {count}\n"));
-        }
-        human.push_str(&format!("bias: {:?}\n", execution.pooled.bias));
+        human.push_str(&format!("outcome: {}\n", execution.outcome.kind()));
         return Ok(CommandOutput { human, json: value });
     }
     let report = runtime.run(&circuit, &request)?;
@@ -1734,6 +1892,101 @@ fn cmd_qea(cli: &Cli, args: &QeaArgs) -> Result<CommandOutput> {
     Ok(CommandOutput { human, json: value })
 }
 
+fn cmd_router(command: &RouterCommand) -> Result<CommandOutput> {
+    match command {
+        RouterCommand::Replay { trace } => {
+            let text = std::fs::read_to_string(trace)?;
+            let record: qrt_engine::QeaRecord = serde_json::from_str(&text)?;
+            record.verify()?;
+            let replay = qrt_engine::replay(&record);
+            let human = format!(
+                "QEA {} job={} state={}\nhash_matches={} money_consistent={} stages_consistent={} issues={:?}\n",
+                record.record_id,
+                record.job_id,
+                record.state,
+                replay.hash_matches,
+                replay.money_consistent,
+                replay.stages_consistent,
+                replay.issues
+            );
+            let value = serde_json::json!({"replay": replay, "record_id": record.record_id});
+            Ok(CommandOutput { human, json: value })
+        }
+    }
+}
+
+fn cmd_model(command: &ModelCommand) -> Result<CommandOutput> {
+    match command {
+        ModelCommand::Status { state } => {
+            let path = state
+                .clone()
+                .unwrap_or_else(|| PathBuf::from(".qrt").join("model_state.json"));
+            if !path.exists() {
+                let value = serde_json::json!({
+                    "schema": "qrt-learning-status/1",
+                    "state_path": path.to_string_lossy(),
+                    "present": false,
+                    "enabled": false,
+                    "shadow": true,
+                    "kill_switch": false,
+                    "promoted": null,
+                    "candidate": null,
+                    "history": [],
+                    "note": "No serialized LearningState exists; the deterministic baseline is active and learning is disabled."
+                });
+                let human = format!(
+                    "learning state: absent ({})\nbaseline active; learning disabled by default\n",
+                    path.display()
+                );
+                return Ok(CommandOutput { human, json: value });
+            }
+            let text = std::fs::read_to_string(&path)?;
+            let state: qrt_engine::LearningState = serde_json::from_str(&text)?;
+            let pipeline = qrt_engine::LearningPipeline::from_state(state)?;
+            let state = pipeline.state();
+            let promoted = state
+                .promoted
+                .as_ref()
+                .map(|model| model.model_version.clone());
+            let human = format!(
+                "learning state: {}\nenabled={} shadow={} kill_switch={}\npromoted={:?} candidate={:?} history={} fallbacks={}/{}\n",
+                path.display(),
+                state.config.enabled,
+                state.config.shadow_mode,
+                state.config.kill_switch,
+                promoted,
+                state.candidate.as_ref().map(|model| model.model_version.clone()),
+                state.history.len(),
+                state.fallback_count,
+                state.predict_count
+            );
+            Ok(CommandOutput {
+                human,
+                json: serde_json::json!({"schema": "qrt-learning-status/1", "state": state}),
+            })
+        }
+        ModelCommand::Replay { state } => {
+            let text = std::fs::read_to_string(state)?;
+            let state_value: qrt_engine::LearningState = serde_json::from_str(&text)?;
+            let pipeline = qrt_engine::LearningPipeline::from_state(state_value)?;
+            let state = pipeline.state();
+            let human = format!(
+                "learning replay verified: observations={} promoted={:?} history={}\n",
+                state.observations.len(),
+                state
+                    .promoted
+                    .as_ref()
+                    .map(|model| model.model_version.clone()),
+                state.history.len()
+            );
+            Ok(CommandOutput {
+                human,
+                json: serde_json::json!({"schema": "qrt-learning-replay/1", "replayed": true, "state": state}),
+            })
+        }
+    }
+}
+
 fn cmd_jobs(cli: &Cli, command: &JobsCommand) -> Result<CommandOutput> {
     let runtime = load_runtime(cli)?;
     match command {
@@ -1798,6 +2051,13 @@ fn cmd_jobs(cli: &Cli, command: &JobsCommand) -> Result<CommandOutput> {
             }
             Ok(CommandOutput { human, json: value })
         }
+        JobsCommand::Explain { id, tenant } => cmd_qea(
+            cli,
+            &QeaArgs {
+                job: id.clone(),
+                tenant: tenant.clone(),
+            },
+        ),
         JobsCommand::Cancel { id } => {
             qrt_core::JobId::parse(id.clone())?;
             let state = runtime.cancel_job(id)?;
@@ -1838,6 +2098,7 @@ mod tests {
             max_shots: None,
             max_provider_cost_usd: Some("0".to_string()),
             allow_approximation: false,
+            allow_external_engines: false,
             backend_options: Vec::new(),
             objective: Some("min-time".to_string()),
             allocation: None,
@@ -1847,6 +2108,18 @@ mod tests {
             quality_weight: None,
             max_abs_error: None,
             min_quality_confidence: None,
+            min_distinct_targets: None,
+            max_distinct_targets: None,
+            mixture_weights: None,
+            redundancy_tolerance: None,
+            redundancy_confidence: None,
+            adaptive_epsilon: None,
+            adaptive_confidence: None,
+            adaptive_max_batches: None,
+            adaptive_max_shots: None,
+            parity_qubit: Vec::new(),
+            failover_alternative: Vec::new(),
+            max_parallelism: None,
         };
         assert!(build_policy(&args).is_err());
     }

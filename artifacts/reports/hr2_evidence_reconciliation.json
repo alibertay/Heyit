@@ -1,0 +1,8 @@
+{
+  "change_count": 0,
+  "changes": [],
+  "generated_utc": "2026-12-01T21:19:33Z",
+  "label": "aggregate",
+  "policy": "only passing entries with existing curated artifacts; statuses are never changed",
+  "schema": "qrt-hr2-evidence-reconciliation/1"
+}

@@ -44,7 +44,7 @@
     "cudaq_importable": true,
     "documented_install": "isolated Linux/WSL2 Python 3.11/3.12 venv plus QRT_CUDAQ_WSL_DISTRO/QRT_CUDAQ_WSL_PYTHON (the pinned Windows Python 3.13 has no wheel)",
     "evidence": "artifacts/reports/hr18_cudaq.json",
-    "evidence_sha256": "a051d9b7500a61b49b96c81ac5f97263139ae9cd543f0a0e34693b579a451d99",
+    "evidence_sha256": "1efe67be764116bcf7cbb33d6511bd89fe1a81417e3f32134746572ab2491b18",
     "metrics": {
       "bell_nvidia": {
         "00": 201,
@@ -62,7 +62,7 @@
         "1111": 93
       },
       "invalid_target": "backend_unavailable",
-      "unsupported_cp": "backend_unavailable"
+      "unsupported_cp": "unsupported"
     },
     "status": "PASS"
   },
@@ -154,7 +154,7 @@
   },
   "source": {
     "binary": "target\\debug\\qrt.exe",
-    "binary_sha256": "0887470a6ea291372056de166f03acef10f275876f0d3ed9c31a735e641c0574"
+    "binary_sha256": "f63b0ba33d481fd80af27421fa8e2dee63f203fbb1f9420d94294a634155d5e8"
   },
   "live_calls_made": false
 }

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """HR16-HR18 acceptance evidence: policy schema, Smart Router parity, engines.
 
 Runs the actual debug CLI and HTTP service, the pinned Aer bridge, the optional
@@ -218,7 +218,7 @@ def policy_matrix(temp: Path):
             "all-zero-weights",
         ),
         (["--objective", "custom", "--cost-weight", "NaN", "--time-weight", "1"], "nan-weight"),
-        (["--allocation", "split"], "split-not-single-backend"),
+        (["--allocation", "bogus-allocation"], "unknown-allocation"),
         (["--scope", "qpu-only", "--mode", "hardware"], "qpu-only-no-fallback"),
     ]
     for extra, name in failures:

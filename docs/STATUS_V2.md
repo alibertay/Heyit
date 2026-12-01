@@ -1,6 +1,6 @@
 # QRT v2 Completion Status
 
-Generated (UTC): 2026-12-01T05:45:23Z
+Generated (UTC): 2026-12-01T20:59:51Z
 
 Derived from `harness/tasks_v2.json`. LIVE_EXEMPT and MANDATORY_ENV_BLOCKED
 are not counted as passes. Historical v1 evidence remains in

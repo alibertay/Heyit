@@ -2,9 +2,7 @@
   "last_ledger_validation": {
     "errors": [],
     "ok": true,
-    "warnings": [
-      "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
-    ]
+    "warnings": []
   },
   "last_next": {
     "acceptance": [
@@ -60,9 +58,7 @@
     "ok": true,
     "status_artifact": "artifacts/reports/hr1_status.json",
     "task_count": 30,
-    "warnings": [
-      "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
-    ]
+    "warnings": []
   },
   "last_seal_foundation": {
     "source": {
@@ -115,18 +111,18 @@
   "last_verify": {
     "counts": {
       "blocked": 0,
-      "deduplicated": 0,
-      "executed": 6,
+      "deduplicated": 1,
+      "executed": 45,
       "fail": 0,
-      "pass": 6,
+      "pass": 45,
       "timeout": 0
     },
     "ok": true,
     "overall": "PASS",
-    "profile": "review-quick",
-    "run_id": "20261130T165811Z-hr1-verify-review-quick-96d7ef74"
+    "profile": "review-release",
+    "run_id": "20261201T210156Z-hr1-verify-review-release-87d13d32"
   },
-  "updated_utc": "2026-12-01T05:50:52Z",
+  "updated_utc": "2026-12-01T21:20:00Z",
   "warnings": [
     "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
   ]

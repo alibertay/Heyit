@@ -1,6 +1,6 @@
 {
   "schema": "qrt-stabilizer-perf-evidence/1",
-  "generated_unix": 1796029042,
+  "generated_unix": 1796136315,
   "platform": {
     "machine": "AMD64",
     "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
@@ -18,8 +18,9 @@
         "qrt-cli"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.174172,
-      "peak_rss_bytes": 13058048,
+      "timed_out": false,
+      "wall_seconds": 0.168937,
+      "peak_rss_bytes": 13070336,
       "stdout_tail": "",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.11s\n"
     },
@@ -34,8 +35,9 @@
         "stabilizer_bench"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.106884,
-      "peak_rss_bytes": 13078528,
+      "timed_out": false,
+      "wall_seconds": 0.108845,
+      "peak_rss_bytes": 13033472,
       "stdout_tail": "",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n"
     }
@@ -57,7 +59,7 @@
       },
       "qrt_outcomes": 8,
       "stim_nonzero_outcomes": 8,
-      "qrt_peak_rss_bytes": 6479872,
+      "qrt_peak_rss_bytes": 7585792,
       "pass": true
     },
     {
@@ -76,7 +78,7 @@
       },
       "qrt_outcomes": 2,
       "stim_nonzero_outcomes": 2,
-      "qrt_peak_rss_bytes": 6787072,
+      "qrt_peak_rss_bytes": 7909376,
       "pass": true
     },
     {
@@ -95,7 +97,7 @@
       },
       "qrt_outcomes": 2,
       "stim_nonzero_outcomes": 2,
-      "qrt_peak_rss_bytes": 7032832,
+      "qrt_peak_rss_bytes": 7852032,
       "pass": true
     },
     {
@@ -114,7 +116,7 @@
       },
       "qrt_outcomes": 1,
       "stim_nonzero_outcomes": 1,
-      "qrt_peak_rss_bytes": 6713344,
+      "qrt_peak_rss_bytes": 7524352,
       "pass": true
     },
     {
@@ -133,7 +135,7 @@
       },
       "qrt_outcomes": 1,
       "stim_nonzero_outcomes": 1,
-      "qrt_peak_rss_bytes": 7036928,
+      "qrt_peak_rss_bytes": 7528448,
       "pass": true
     },
     {
@@ -152,7 +154,7 @@
       },
       "qrt_outcomes": 1,
       "stim_nonzero_outcomes": 1,
-      "qrt_peak_rss_bytes": 7041024,
+      "qrt_peak_rss_bytes": 7294976,
       "pass": true
     },
     {
@@ -171,7 +173,7 @@
       },
       "qrt_outcomes": 4,
       "stim_nonzero_outcomes": 4,
-      "qrt_peak_rss_bytes": 7036928,
+      "qrt_peak_rss_bytes": 7528448,
       "pass": true
     },
     {
@@ -190,7 +192,7 @@
       },
       "qrt_outcomes": 2,
       "stim_nonzero_outcomes": 2,
-      "qrt_peak_rss_bytes": 7041024,
+      "qrt_peak_rss_bytes": 7958528,
       "pass": true
     },
     {
@@ -209,7 +211,7 @@
       },
       "qrt_outcomes": 8,
       "stim_nonzero_outcomes": 8,
-      "qrt_peak_rss_bytes": 7036928,
+      "qrt_peak_rss_bytes": 7790592,
       "pass": true
     },
     {
@@ -228,7 +230,7 @@
       },
       "qrt_outcomes": 1,
       "stim_nonzero_outcomes": 1,
-      "qrt_peak_rss_bytes": 6504448,
+      "qrt_peak_rss_bytes": 7208960,
       "pass": true
     }
   ],
@@ -244,7 +246,7 @@
       },
       "qrt_exact": true,
       "stim_exact": true,
-      "qrt_peak_rss_bytes": 5910528
+      "qrt_peak_rss_bytes": 7823360
     },
     {
       "label": "X Sdg",
@@ -257,7 +259,7 @@
       },
       "qrt_exact": true,
       "stim_exact": true,
-      "qrt_peak_rss_bytes": 7020544
+      "qrt_peak_rss_bytes": 7548928
     },
     {
       "label": "Y",
@@ -270,7 +272,7 @@
       },
       "qrt_exact": true,
       "stim_exact": true,
-      "qrt_peak_rss_bytes": 7000064
+      "qrt_peak_rss_bytes": 7593984
     },
     {
       "label": "X Y",
@@ -283,7 +285,7 @@
       },
       "qrt_exact": true,
       "stim_exact": true,
-      "qrt_peak_rss_bytes": 6090752
+      "qrt_peak_rss_bytes": 7819264
     },
     {
       "label": "H Z H",
@@ -296,7 +298,7 @@
       },
       "qrt_exact": true,
       "stim_exact": true,
-      "qrt_peak_rss_bytes": 6529024
+      "qrt_peak_rss_bytes": 7811072
     },
     {
       "label": "H S S H",
@@ -309,7 +311,7 @@
       },
       "qrt_exact": true,
       "stim_exact": true,
-      "qrt_peak_rss_bytes": 5914624
+      "qrt_peak_rss_bytes": 7548928
     }
   ],
   "large_cases": [
@@ -317,8 +319,8 @@
       "qubits": 100,
       "shots": 20,
       "exit_code": 0,
-      "wall_seconds": 0.018417,
-      "peak_rss_bytes": 3997696,
+      "wall_seconds": 0.020609,
+      "peak_rss_bytes": 4587520,
       "payload": {
         "distinct_outcomes": 2,
         "limits": {
@@ -326,7 +328,7 @@
           "max_qubits": 100,
           "max_shots": 20
         },
-        "median_ms": 0.9756,
+        "median_ms": 1.6750999999999998,
         "qubits": 100,
         "repeats": 3,
         "rng": "qrt-xoshiro256starstar-splitmix64-v1",
@@ -334,20 +336,20 @@
         "seed": 42,
         "shots": 20,
         "timings_ms": [
-          0.9756,
-          0.9548,
-          1.0567
+          1.7152,
+          1.6647999999999998,
+          1.6750999999999998
         ]
       },
-      "stim_seconds_in_process": 8.099997648969293e-05,
+      "stim_seconds_in_process": 0.0001265000319108367,
       "stim_keys_are_ghz": true
     },
     {
       "qubits": 500,
       "shots": 20,
       "exit_code": 0,
-      "wall_seconds": 0.150816,
-      "peak_rss_bytes": 4501504,
+      "wall_seconds": 0.277278,
+      "peak_rss_bytes": 4448256,
       "payload": {
         "distinct_outcomes": 2,
         "limits": {
@@ -355,7 +357,7 @@
           "max_qubits": 500,
           "max_shots": 20
         },
-        "median_ms": 46.082699999999996,
+        "median_ms": 86.5399,
         "qubits": 500,
         "repeats": 3,
         "rng": "qrt-xoshiro256starstar-splitmix64-v1",
@@ -363,20 +365,20 @@
         "seed": 42,
         "shots": 20,
         "timings_ms": [
-          46.126,
-          46.082699999999996,
-          45.657999999999994
+          87.9133,
+          86.47290000000001,
+          86.5399
         ]
       },
-      "stim_seconds_in_process": 0.0005129000055603683,
+      "stim_seconds_in_process": 0.000506600015796721,
       "stim_keys_are_ghz": true
     },
     {
       "qubits": 1000,
       "shots": 20,
       "exit_code": 0,
-      "wall_seconds": 0.93074,
-      "peak_rss_bytes": 5349376,
+      "wall_seconds": 1.599289,
+      "peak_rss_bytes": 5410816,
       "payload": {
         "distinct_outcomes": 2,
         "limits": {
@@ -384,7 +386,7 @@
           "max_qubits": 1000,
           "max_shots": 20
         },
-        "median_ms": 304.86469999999997,
+        "median_ms": 528.5135,
         "qubits": 1000,
         "repeats": 3,
         "rng": "qrt-xoshiro256starstar-splitmix64-v1",
@@ -392,12 +394,12 @@
         "seed": 42,
         "shots": 20,
         "timings_ms": [
-          309.9246,
-          301.5279,
-          304.86469999999997
+          526.4594000000001,
+          531.3637,
+          528.5135
         ]
       },
-      "stim_seconds_in_process": 0.0016008999664336443,
+      "stim_seconds_in_process": 0.0012115000281482935,
       "stim_keys_are_ghz": true
     }
   ],
@@ -443,10 +445,11 @@
         "stabilizer::tests::ghz_500_and_1000_qubits_are_tractable"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.16119,
-      "peak_rss_bytes": 12865536,
-      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::ghz_500_and_1000_qubits_are_tractable ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.04s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "timed_out": false,
+      "wall_seconds": 0.205717,
+      "peak_rss_bytes": 12591104,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::ghz_500_and_1000_qubits_are_tractable ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.07s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.07s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "test": "stabilizer::tests::ghz_500_and_1000_qubits_are_tractable"
     },
     {
@@ -459,10 +462,11 @@
         "stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.120162,
-      "peak_rss_bytes": 12955648,
-      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "timed_out": false,
+      "wall_seconds": 0.134162,
+      "peak_rss_bytes": 12562432,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "test": "stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly"
     },
     {
@@ -475,10 +479,11 @@
         "stabilizer::tests::nontrivial_clifford_signs_are_deterministic"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.118607,
-      "peak_rss_bytes": 12845056,
-      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::nontrivial_clifford_signs_are_deterministic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "timed_out": false,
+      "wall_seconds": 0.1305,
+      "peak_rss_bytes": 13082624,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::nontrivial_clifford_signs_are_deterministic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "test": "stabilizer::tests::nontrivial_clifford_signs_are_deterministic"
     },
     {
@@ -491,10 +496,11 @@
         "stabilizer::tests::non_clifford_is_rejected"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.117674,
-      "peak_rss_bytes": 12812288,
-      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::non_clifford_is_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "timed_out": false,
+      "wall_seconds": 0.133197,
+      "peak_rss_bytes": 13094912,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::non_clifford_is_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "test": "stabilizer::tests::non_clifford_is_rejected"
     },
     {
@@ -507,10 +513,11 @@
         "stabilizer::tests::sg_adg_and_swap_update_phases"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.115934,
-      "peak_rss_bytes": 12935168,
-      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::sg_adg_and_swap_update_phases ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "timed_out": false,
+      "wall_seconds": 0.135279,
+      "peak_rss_bytes": 12996608,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::sg_adg_and_swap_update_phases ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "test": "stabilizer::tests::sg_adg_and_swap_update_phases"
     },
     {
@@ -523,16 +530,17 @@
         "stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling"
       ],
       "exit_code": 0,
-      "wall_seconds": 0.118553,
-      "peak_rss_bytes": 13033472,
-      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-54a54381bedb9ad1.exe)\n",
+      "timed_out": false,
+      "wall_seconds": 0.144073,
+      "peak_rss_bytes": 13115392,
+      "stdout_tail": "\nrunning 1 test\ntest stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "test": "stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling"
     }
   ],
   "non_clifford_rejection": {
-    "exit_code": 8,
-    "stderr_tail": "qrt: QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: requested backend 'local-stabilizer' is not eligible: gate t is not supported by backend local-stabilizer; backend=local-stabilizer\n",
+    "exit_code": 3,
+    "stderr_tail": "qrt: QRT-E-UNSUPPORTED [QRT-E-UNSUPPORTED]: selected backend 'local-stabilizer' is not eligible: gate t is not supported by backend local-stabilizer; code=MANUAL_BACKEND_INELIGIBLE\n",
     "ok": true
   },
   "pass": true

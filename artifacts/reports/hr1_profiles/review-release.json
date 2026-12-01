@@ -1,0 +1,909 @@
+{
+  "aggregation": {
+    "duplicate_commands": [
+      {
+        "command": "@PYTOOLS@ tests/adaptive/adaptive_v2.py",
+        "duplicate_origin": "review-science/science",
+        "first_origin": "review-router/router"
+      }
+    ],
+    "groups": {
+      "review-gpu/gpu": {
+        "commands": 3,
+        "duplicates": 0
+      },
+      "review-perf/performance": {
+        "commands": 2,
+        "duplicates": 0
+      },
+      "review-provider/provider": {
+        "commands": 7,
+        "duplicates": 0
+      },
+      "review-quick/foundation": {
+        "commands": 2,
+        "duplicates": 0
+      },
+      "review-quick/harness": {
+        "commands": 4,
+        "duplicates": 0
+      },
+      "review-release/release": {
+        "commands": 21,
+        "duplicates": 0
+      },
+      "review-router/router": {
+        "commands": 4,
+        "duplicates": 0
+      },
+      "review-science/science": {
+        "commands": 3,
+        "duplicates": 1
+      }
+    },
+    "profile_commands": 46,
+    "unique_commands": 45
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "command": "cargo fmt --all -- --check",
+      "duration_ms": 939,
+      "exit_code": 0,
+      "group": "foundation",
+      "log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "origin": "review-quick/foundation",
+      "started_utc": "2026-12-01T21:01:57Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/tooling/hr1_audit.py",
+        "--check"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/hr1_audit.py --check",
+      "duration_ms": 144,
+      "exit_code": 0,
+      "group": "foundation",
+      "log_sha256": "2ca5977d88da14c261c3e638fc28bd659ad072a501262d5432dd323d5a6778ca",
+      "origin": "review-quick/foundation",
+      "started_utc": "2026-12-01T21:01:58Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_hr1",
+        "-v"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_hr1 -v",
+      "duration_ms": 295,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "19e593119a882e81550f157157e9946f9b6517a049577efe8ab34fe775d249a0",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-12-01T21:01:58Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "harness/tests_v2",
+        "-v"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s harness/tests_v2 -v",
+      "duration_ms": 1461,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "8eb6d96cf19acd6a8941c547b217330bb415a67e4414ead64fb80018e0204ef9",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-12-01T21:01:58Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "harness/run.py",
+        "validate-ledger"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py validate-ledger",
+      "duration_ms": 156,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "4581750634f998791a4b8604dc3062063b0cd1ef2638128c89322e618ba570f7",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-12-01T21:02:00Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "harness/run.py",
+        "validate-ledger",
+        "--ledger",
+        "hr1"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py validate-ledger --ledger hr1",
+      "duration_ms": 213,
+      "exit_code": 0,
+      "group": "harness",
+      "log_sha256": "b64f71884ece1b4357e1452db6ebf7b4410c0ca1c9ffe77af6fc817aa1f020b1",
+      "origin": "review-quick/harness",
+      "started_utc": "2026-12-01T21:02:00Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_offline_tests.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_offline_tests.py",
+      "duration_ms": 33729,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "8f8ba1a2f080158953b918832eeb88df1c1e9395019649927b9b38a9c9556417",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:02:00Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_egress_trap.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_egress_trap.py",
+      "duration_ms": 11677,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "ff37fb2d6ccbd158bcd2cbea450ddcf26843394c148c6902e5f19c1da108afb8",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:02:34Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_capability_matrix.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_capability_matrix.py",
+      "duration_ms": 14515,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "2ecef5c3cde21acc678d524453f47e3bc2b9d88c8cb384db4084d13c5df7b35e",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:02:45Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_runtime_tests.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_runtime_tests.py",
+      "duration_ms": 142833,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "1721792481e03ec74c58f169c3e85616b6fe49767a2dedb3d70162feacec9cf9",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:03:00Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_runtime_egress_trap.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_runtime_egress_trap.py",
+      "duration_ms": 23287,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "6bd52b753a8dec7ca46d8b65a0caeec636fcc83d3629b4de019ea0fca2fa513f",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:05:23Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "providers::tests"
+      ],
+      "command": "cargo test -p qrt-engine providers::tests",
+      "duration_ms": 6607,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "bcd20272f5eda2955484406ba0fba70a761e03af26a23cc03724965c0d1a7ec1",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:05:46Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "provider_lifecycle"
+      ],
+      "command": "cargo test -p qrt-engine --test provider_lifecycle",
+      "duration_ms": 157342,
+      "exit_code": 0,
+      "group": "provider",
+      "log_sha256": "6024393b76aaf12e1af854fb33e502185d4921be831f3fba3916fb562cf8ddf3",
+      "origin": "review-provider/provider",
+      "started_utc": "2026-12-01T21:05:53Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/gpu/gpu_probe.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_probe.py",
+      "duration_ms": 2077,
+      "exit_code": 0,
+      "group": "gpu",
+      "log_sha256": "820ab07a229cb1b3fcb40284b701eec197882b9701a93c31c3c080686cdcd908",
+      "origin": "review-gpu/gpu",
+      "started_utc": "2026-12-01T21:08:30Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/gpu/gpu_parity.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_parity.py",
+      "duration_ms": 23678,
+      "exit_code": 0,
+      "group": "gpu",
+      "log_sha256": "f223c14df46d3acc3bde310d495fdbb8cc0acebf21c892875f2522ab799c20b9",
+      "origin": "review-gpu/gpu",
+      "started_utc": "2026-12-01T21:08:32Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/gpu/gpu_benchmark.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/gpu/gpu_benchmark.py",
+      "duration_ms": 101780,
+      "exit_code": 0,
+      "group": "gpu",
+      "log_sha256": "cf77d209eff9d15caa8780499ab06f8cbaffa23c9e3ad4c4a0a0f69d4c93e3fc",
+      "origin": "review-gpu/gpu",
+      "started_utc": "2026-12-01T21:08:56Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "adaptive_planner::tests"
+      ],
+      "command": "cargo test -p qrt-engine adaptive_planner::tests",
+      "duration_ms": 317,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "622b87dffff32eb1a72ffc5cf78eb077447e1315235d6eb680e027b85a4c819b",
+      "origin": "review-router/router",
+      "started_utc": "2026-12-01T21:10:38Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "planner::tests"
+      ],
+      "command": "cargo test -p qrt-engine planner::tests",
+      "duration_ms": 307,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "b6d1a8b113d9b14198fe009eb17e0f62b9c2c4b581ede32ccfb674d6662480e4",
+      "origin": "review-router/router",
+      "started_utc": "2026-12-01T21:10:38Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/e2e/test_api_parity.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
+      "duration_ms": 2963,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "9afaa2c9975497ed4a685b9bb12339e760c6e9fcc525a36f292e48d8cf31abd1",
+      "origin": "review-router/router",
+      "started_utc": "2026-12-01T21:10:38Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/adaptive/adaptive_v2.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/adaptive/adaptive_v2.py",
+      "duration_ms": 26789,
+      "exit_code": 0,
+      "group": "router",
+      "log_sha256": "9a6bd49eef14af5473d2e3ed892cc96a4ecbf7d0ca974380def63f514e564e77",
+      "origin": "review-router/router",
+      "started_utc": "2026-12-01T21:10:41Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/bench/hr1_baseline.py",
+        "--profile",
+        "quick"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/bench/hr1_baseline.py --profile quick",
+      "duration_ms": 24303,
+      "exit_code": 0,
+      "group": "performance",
+      "log_sha256": "dfeb1e19348be1819f8b2077600637c1a326f96e275a592a507cd820e18cedc4",
+      "origin": "review-perf/performance",
+      "started_utc": "2026-12-01T21:11:08Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "--release",
+        "statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets"
+      ],
+      "command": "cargo test -p qrt-sim --release statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets",
+      "duration_ms": 153,
+      "exit_code": 0,
+      "group": "performance",
+      "log_sha256": "c61777dad5e35f1960323041b446bed9b5e57fc6719c8ef0b339ca6b1f72d0da",
+      "origin": "review-perf/performance",
+      "started_utc": "2026-12-01T21:11:32Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/oracle/oracle_v2.py",
+        "--count",
+        "2000",
+        "--clifford-count",
+        "1000",
+        "--dynamic-count",
+        "200",
+        "--seed",
+        "20261128",
+        "--cli",
+        "target/debug/qrt"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/oracle/oracle_v2.py --count 2000 --clifford-count 1000 --dynamic-count 200 --seed 20261128 --cli target/debug/qrt",
+      "duration_ms": 4151,
+      "exit_code": 0,
+      "group": "science",
+      "log_sha256": "8b35967f42e155120fb5a8333ec947993c19d15d14f0061c0a6ab5ee1bfba31b",
+      "origin": "review-science/science",
+      "started_utc": "2026-12-01T21:11:32Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/advanced/advanced_sim_tests.py"
+      ],
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
+      "duration_ms": 4376,
+      "exit_code": 0,
+      "group": "science",
+      "log_sha256": "fb6f4af377d527d157426f10dfe3eed5ae13e4d08e9a21292e24b90229c4d523",
+      "origin": "review-science/science",
+      "started_utc": "2026-12-01T21:11:37Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace"
+      ],
+      "command": "cargo test --workspace",
+      "duration_ms": 339709,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "b3825cb6585d0635346b0d70dd03c4182c6255dfb9681e1f21b7d5db5f00190c",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:11:41Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--exclude",
+        "qrt-python",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "command": "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
+      "duration_ms": 369,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "aabb724f397cb5f045cb9d676a74aaf90acd14205fb23f221384c27ecaaad408",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:21Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "check",
+        "-p",
+        "qrt-python"
+      ],
+      "command": "cargo check -p qrt-python",
+      "duration_ms": 200,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "6e5de9a1ccd26da43b1ea730c8caf1e24e2f7cd6af6d4df6a40d3c8a98aae727",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:21Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-cli"
+      ],
+      "command": "cargo build --release -p qrt-cli",
+      "duration_ms": 178,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "4ea93bc6f73ca6cf28f9b558d4b6e7d885d636d4c37de91068821050237b8673",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:21Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/security/security_suite.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/security_suite.py",
+      "duration_ms": 1240,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "e273e84fa4d6e2c8be36e10466e04647facc592b3c2ba06e09dd3ba656c7b65a",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:21Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/security/test_http_multiuser.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/test_http_multiuser.py",
+      "duration_ms": 2390,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "72aa4b9e427603e5646e08dd99b6b95b03d6a1585a568d17edfcaf68b1a8e8b4",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:23Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/security/hr28_boundaries.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/hr28_boundaries.py",
+      "duration_ms": 352,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "c4be8dae84e813373a3020107020af77194232eb9501db1467080ba4d8451e16",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:25Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/security/hr28_public_scan.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/hr28_public_scan.py",
+      "duration_ms": 1132,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "0d8eb592d2d1370319795e1537cac858dc2ce440bbe3b7b7ed9c439fde398b14",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:25Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/security/hr28_audit.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/hr28_audit.py",
+      "duration_ms": 14600,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "ca43efe8f99715dcfc7ed5f316019ee38ebbdd3eaebc487af357fc3053a5c81d",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:27Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/security/fuzz_v2.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/security/fuzz_v2.py",
+      "duration_ms": 10432,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "2fdb8eaad3c5e50ee5fb4ede93dbe071bd82d1b80b1a7ebcfaf6a24c49fe0d9b",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:41Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/distributed/tls_topology.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/distributed/tls_topology.py",
+      "duration_ms": 10118,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "6a2be42ca304c698813059ead4a4d48766635ae24d251bad1597a9530e6540a0",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:17:52Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/sdk/test_sdk.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+      "duration_ms": 22134,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "b8cf242312b90b9554810371634b3acd9264f68059c743edf75fa2589d9907b5",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:02Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/e2e/test_cli.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_cli.py",
+      "duration_ms": 592,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "1bf1ac0d2f6f5852a36bfecde929c8760c5698f576bd9f3d789ac2ed12d59913",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:24Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/e2e/test_http.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_http.py",
+      "duration_ms": 421,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "50105d3bf1b135d326c067c1dab721a7afd70c827de92ab0b6de1689226fbe1e",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:24Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/product/hr26_product.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/product/hr26_product.py",
+      "duration_ms": 16600,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "ccd00f68090e6df95e2defb0f989ddcd29988636414434223a599e75d37debec",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:25Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/bench/hr27_final.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/bench/hr27_final.py",
+      "duration_ms": 231,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "7527cef6d4d6b815ca156dfce0f6b3759cd7952ebb01d7e6dee3a869fa098dde",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:41Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/advanced/cudaq_wsl_tests.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/advanced/cudaq_wsl_tests.py",
+      "duration_ms": 5683,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "4121b6a9b5c13b305b0473e45cc337ae895bcc7b54ae8c4526cdf66500ffabda",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:42Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/docs/check_docs.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/docs/check_docs.py",
+      "duration_ms": 33410,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "0762f0a1366d922f1fa647cfe080576044917b4b1d713c58fd9fb8b7e56d196e",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:18:47Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/package_release.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts/package_release.py",
+      "duration_ms": 11346,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "246785981a788547305fe08af3f7b23469105cdb3af673929e7232476c9018c1",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:19:21Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/hr2/reconcile_evidence_hashes.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/reconcile_evidence_hashes.py",
+      "duration_ms": 172,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "67d412061c428a3e42d9e3f514e460e672e1aef83b87190e78c503245bca0898",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:19:32Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "harness/run.py",
+        "report",
+        "--ledger",
+        "hr1"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py report --ledger hr1",
+      "duration_ms": 209,
+      "exit_code": 0,
+      "group": "release",
+      "log_sha256": "3358a1fa4ff491ca0fcb4dd46835de78677fb86ad96686c184e5dad9f621ce64",
+      "origin": "review-release/release",
+      "started_utc": "2026-12-01T21:19:32Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 1,
+    "executed": 45,
+    "fail": 0,
+    "pass": 45,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261201T210156Z-hr1-verify-review-release-87d13d32",
+  "inherited_sr_contract_present": true,
+  "ledger": "hr1",
+  "ledger_problems": [],
+  "live_exempt": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "review-release",
+  "run_id": "20261201T210156Z-hr1-verify-review-release-87d13d32",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "94303765a791e0a4382f92df65259c9d613216c92eefca168945558bdaa3a457",
+    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "git_dirty": true,
+    "ledger_sha256": "622d3a1dba68d60dbf31ddb5c66f80ae614aeda0ad10fd92662b0dca23e51ebb"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 30,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 0
+  },
+  "warnings": []
+}

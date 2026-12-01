@@ -80,6 +80,7 @@ pub struct QrtRuntime {
     clock: Arc<dyn Clock>,
     recovered_unknown: u64,
     owner_id: String,
+    device_catalog: crate::device_registry::DeviceCatalog,
 }
 
 fn runtime_owner_id() -> String {
@@ -114,6 +115,7 @@ impl QrtRuntime {
             clock: Arc::new(SystemClock),
             recovered_unknown: 0,
             owner_id: runtime_owner_id(),
+            device_catalog: crate::device_registry::DeviceCatalog::new(),
         })
     }
 
@@ -130,6 +132,7 @@ impl QrtRuntime {
             clock: Arc::new(SystemClock),
             recovered_unknown: recovery.unknown_after_restart,
             owner_id: runtime_owner_id(),
+            device_catalog: crate::device_registry::DeviceCatalog::new(),
         })
     }
 
@@ -147,7 +150,87 @@ impl QrtRuntime {
             clock,
             recovered_unknown: 0,
             owner_id: runtime_owner_id(),
+            device_catalog: crate::device_registry::DeviceCatalog::new(),
         }
+    }
+
+    /// Current device-keyed catalog populated by explicit discovery refreshes.
+    pub fn device_catalog(&self) -> &crate::device_registry::DeviceCatalog {
+        &self.device_catalog
+    }
+
+    /// Explicit, opt-in provider discovery refresh. Live SDK calls happen only
+    /// here; planning/execution still fail closed unless a discovered snapshot
+    /// was persisted and registered. The registry swap is atomic.
+    pub fn refresh_provider_discovery(
+        &mut self,
+        provider_id: &str,
+        explicit_config: Option<&Path>,
+        discovery_root: Option<&Path>,
+    ) -> Result<Vec<crate::device_registry::DeviceSnapshot>> {
+        let batch = crate::providers::discover_live_provider(provider_id, explicit_config)?;
+        let config_path = crate::providers::resolve_config_path(explicit_config)?
+            .ok_or_else(crate::providers::not_configured_public)?;
+        let config = crate::providers::ProvidersConfig::load(&config_path)?;
+        let provider = config.get(provider_id).ok_or_else(|| {
+            RuntimeError::backend_unavailable("provider is not configured")
+                .with_detail("provider_code", "NOT_CONFIGURED")
+        })?;
+        let root = discovery_root
+            .map(Path::to_path_buf)
+            .unwrap_or_else(crate::providers::default_discovery_root);
+        let now = self.clock.now_unix();
+        let mut snapshots = Vec::new();
+        let mut new_backends: Vec<Arc<dyn Backend>> = self
+            .registry
+            .backends()
+            .iter()
+            .filter(|backend| {
+                !backend
+                    .capabilities()
+                    .id
+                    .starts_with(&format!("provider-{provider_id}"))
+            })
+            .cloned()
+            .collect();
+        for device in &batch.devices {
+            let mut device = device.clone();
+            if let Some(cost) = &provider.cost {
+                crate::providers::apply_configured_cost(&mut device, cost);
+            }
+            if !provider.device_allowlist.is_empty() {
+                let allowed = provider.device_allowlist.iter().any(|entry| {
+                    entry == &device.device
+                        || device.device_name.as_deref() == Some(entry.as_str())
+                        || device
+                            .fixture
+                            .get("device_arn")
+                            .and_then(serde_json::Value::as_str)
+                            == Some(entry.as_str())
+                });
+                if !allowed {
+                    continue;
+                }
+            }
+            let fixture = crate::providers::persist_discovered_fixture(&root, &device)?;
+            let backend =
+                crate::providers::ProviderBackend::from_discovered(provider, &fixture, now)?;
+            let snapshot = crate::providers::device_snapshot_from_discovery(&device, now)?;
+            snapshots.push(snapshot);
+            new_backends.push(Arc::new(backend));
+        }
+        let next_registry = Registry::new(new_backends)?;
+        let mut next_catalog = self.device_catalog.clone();
+        next_catalog
+            .snapshots
+            .retain(|_, snapshot| snapshot.key.provider != provider_id);
+        let mut merged = next_catalog.snapshots.into_values().collect::<Vec<_>>();
+        merged.extend(snapshots.clone());
+        let mut catalog = crate::device_registry::DeviceCatalog::new();
+        catalog.refresh(merged)?;
+        self.registry = next_registry;
+        self.device_catalog = catalog;
+        Ok(snapshots)
     }
 
     pub fn limits(&self) -> &Limits {
@@ -296,6 +379,566 @@ impl QrtRuntime {
         self.planner.plan(&self.registry, &bound, &request, now)
     }
 
+    /// Pure versioned execution-graph planning for every allocation mode. No
+    /// durable job, reservation, network refresh or provider call is created.
+    pub fn plan_graph(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+    ) -> Result<crate::execution_graph::ExecutionGraph> {
+        circuit.validate(&self.limits)?;
+        request.validate(&self.limits)?;
+        let mut request = request.clone();
+        if request.seed.is_none() {
+            request.seed = Some(generate_seed());
+        }
+        crate::execution_graph::plan_execution_graph(
+            &self.planner,
+            &self.registry,
+            &self.limits,
+            circuit,
+            &request,
+            self.clock.now_unix(),
+        )
+    }
+
+    /// Pure graph planning with an explicit, already-fitted local learning
+    /// pipeline. The model may narrow an automatic SINGLE plan to one eligible
+    /// local simulator target; it cannot add targets, change scope, spend money
+    /// or override hard constraints. When the model gate, shadow state, drift or
+    /// feature envelope does not allow inference, the deterministic baseline
+    /// plan is retained. The effective request is returned because a narrowed
+    /// allowlist is part of the frozen request fingerprint.
+    pub fn plan_graph_with_learning(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+        pipeline: &mut crate::learning::LearningPipeline,
+    ) -> Result<(
+        crate::execution_graph::ExecutionGraph,
+        ExecutionRequest,
+        crate::learning::LearningPlanReport,
+    )> {
+        circuit.validate(&self.limits)?;
+        request.validate(&self.limits)?;
+        let baseline = self.plan_graph(circuit, request)?;
+        let mut effective = request.clone();
+        effective.seed = Some(baseline.parent_seed);
+        let baseline_backend = baseline
+            .nodes
+            .iter()
+            .find_map(|node| node.target.as_ref().map(|target| target.engine.clone()));
+        let family = request
+            .backend_options
+            .get("workload_family")
+            .cloned()
+            .unwrap_or_else(|| request.policy.allocation.as_str().to_string());
+        let model_version_hint = pipeline.promoted().map(|model| model.model_version.clone());
+        let shadow_hint = pipeline.config().shadow_mode;
+        let fallback = |reason: String| crate::learning::LearningPlanReport {
+            schema_version: crate::learning::LEARNING_SCHEMA_VERSION,
+            model_version: model_version_hint.clone(),
+            family: family.clone(),
+            applied: false,
+            shadow: shadow_hint,
+            fallback: true,
+            reason,
+            predicted_backend: None,
+            predicted_latency_seconds: None,
+            baseline_backend: baseline_backend.clone(),
+        };
+        if !matches!(request.policy.allocation, AllocationPolicy::Single) {
+            return Ok((
+                baseline,
+                effective,
+                fallback(
+                    "learning target ranking is only applied to automatic SINGLE planning; multi-node allocation retains the planner decision"
+                        .to_string(),
+                ),
+            ));
+        }
+        if request.backend.id().is_some() {
+            return Ok((
+                baseline,
+                effective,
+                fallback(
+                    "manual backend selection is preserved; learning does not override it"
+                        .to_string(),
+                ),
+            ));
+        }
+        if pipeline.promoted().is_none()
+            || !pipeline.config().enabled
+            || pipeline.config().kill_switch
+        {
+            let reason = if pipeline.config().kill_switch {
+                "learning kill switch is engaged; deterministic baseline retained"
+            } else if pipeline.config().shadow_mode {
+                "learning shadow mode; deterministic baseline retained"
+            } else {
+                "no promoted learning model; deterministic baseline retained"
+            };
+            return Ok((baseline, effective, fallback(reason.to_string())));
+        }
+        let analysis = analyze(circuit, &self.limits)?;
+        let now = self.clock.now_unix();
+        let mut predictions = Vec::new();
+        for backend in self.registry.backends() {
+            let caps = backend.capabilities();
+            if !matches!(caps.kind, qrt_core::BackendKind::Simulator) || caps.live {
+                continue;
+            }
+            if !matches!(caps.cost.per_shot_microusd, Some(0)) {
+                continue;
+            }
+            if !request.policy.backend_allowlist.is_empty()
+                && !request
+                    .policy
+                    .backend_allowlist
+                    .iter()
+                    .any(|allowed| allowed == &caps.id)
+            {
+                continue;
+            }
+            if !backend.availability().available {
+                continue;
+            }
+            let Some(method) = caps.methods.first() else {
+                continue;
+            };
+            let query = crate::learning::LearningQuery {
+                family: family.clone(),
+                backend: caps.id.clone(),
+                method: method.as_str().to_string(),
+                qubits: u32::try_from(analysis.qubits).unwrap_or(1).max(1),
+                gates: u32::try_from(analysis.gates).unwrap_or(1).max(1),
+                shots: request.reserved_shots(),
+            };
+            let prediction = pipeline.predict(&query, now);
+            if prediction.allowed {
+                predictions.push((
+                    caps.id.clone(),
+                    prediction.latency_seconds.unwrap_or(f64::INFINITY),
+                    prediction,
+                ));
+            }
+        }
+        predictions.sort_by(|left, right| {
+            left.1
+                .partial_cmp(&right.1)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| left.0.cmp(&right.0))
+        });
+        let Some((predicted_backend, predicted_latency, prediction)) =
+            predictions.into_iter().next()
+        else {
+            return Ok((
+                baseline,
+                effective,
+                fallback(
+                    "learning predictions were unavailable or outside the trained envelope for every eligible local target; deterministic baseline retained"
+                        .to_string(),
+                ),
+            ));
+        };
+        let model_version = prediction.model_version.clone();
+        if baseline_backend.as_deref() == Some(predicted_backend.as_str()) {
+            let mut graph = baseline;
+            graph.decision_trace.push(format!(
+                "learning model {} confirmed eligible target '{}' (predicted {:.9}s, holdout relative MAE {:.6})",
+                model_version.as_deref().unwrap_or("unknown"),
+                predicted_backend,
+                predicted_latency,
+                prediction.holdout_relative_mae
+            ));
+            graph.assumptions.push(
+                "learned target ranking only confirmed the planner's frozen eligible target; no hard constraint changed"
+                    .to_string(),
+            );
+            return Ok((
+                graph,
+                effective,
+                crate::learning::LearningPlanReport {
+                    schema_version: crate::learning::LEARNING_SCHEMA_VERSION,
+                    model_version,
+                    family: family.clone(),
+                    applied: true,
+                    shadow: false,
+                    fallback: false,
+                    reason: prediction.reason,
+                    predicted_backend: Some(predicted_backend),
+                    predicted_latency_seconds: Some(predicted_latency),
+                    baseline_backend,
+                },
+            ));
+        }
+        effective.policy.backend_allowlist = vec![predicted_backend.clone()];
+        match self.plan_graph(circuit, &effective) {
+            Ok(mut graph) => {
+                graph.decision_trace.push(format!(
+                    "learning model {} preferred eligible target '{}' over planner baseline {:?} (predicted {:.9}s, holdout relative MAE {:.6})",
+                    model_version.as_deref().unwrap_or("unknown"),
+                    predicted_backend,
+                    baseline_backend,
+                    predicted_latency,
+                    prediction.holdout_relative_mae
+                ));
+                graph.assumptions.push(
+                    "learned target ranking narrowed an automatic SINGLE plan to a model-preferred eligible local target; hard eligibility, scope, authorization and budget were rechecked by the planner"
+                        .to_string(),
+                );
+                Ok((
+                    graph,
+                    effective,
+                    crate::learning::LearningPlanReport {
+                        schema_version: crate::learning::LEARNING_SCHEMA_VERSION,
+                        model_version,
+                        family,
+                        applied: true,
+                        shadow: false,
+                        fallback: false,
+                        reason: prediction.reason,
+                        predicted_backend: Some(predicted_backend),
+                        predicted_latency_seconds: Some(predicted_latency),
+                        baseline_backend,
+                    },
+                ))
+            }
+            Err(error) => {
+                effective = request.clone();
+                effective.seed = Some(baseline.parent_seed);
+                Ok((
+                    baseline,
+                    effective,
+                    crate::learning::LearningPlanReport {
+                        schema_version: crate::learning::LEARNING_SCHEMA_VERSION,
+                        model_version,
+                        family,
+                        applied: false,
+                        shadow: pipeline.config().shadow_mode,
+                        fallback: true,
+                        reason: format!(
+                            "model-preferred target '{}' failed planner revalidation ({}); deterministic baseline retained",
+                            predicted_backend, error.message
+                        ),
+                        predicted_backend: Some(predicted_backend),
+                        predicted_latency_seconds: Some(predicted_latency),
+                        baseline_backend,
+                    },
+                ))
+            }
+        }
+    }
+
+    /// Revalidate and execute a previously planned graph through the common
+    /// child executor. This does not create a durable parent job.
+    pub fn execute_graph(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+        graph: &crate::execution_graph::ExecutionGraph,
+        cancel: CancelToken,
+    ) -> Result<crate::execution_graph::GraphExecution> {
+        crate::execution_graph::revalidate_execution_graph(self, circuit, graph, request)?;
+        crate::execution_graph::execute_execution_graph(self, circuit, graph, request, &cancel)
+    }
+
+    /// Plan, execute and aggregate an execution graph through the common path.
+    pub fn run_graph(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+    ) -> Result<crate::execution_graph::GraphExecution> {
+        self.run_graph_with_cancel(circuit, request, CancelToken::new())
+    }
+
+    pub fn run_graph_with_cancel(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+        cancel: CancelToken,
+    ) -> Result<crate::execution_graph::GraphExecution> {
+        let graph = self.plan_graph(circuit, request)?;
+        let mut effective = request.clone();
+        effective.seed = Some(graph.parent_seed);
+        self.execute_graph(circuit, &effective, &graph, cancel)
+    }
+
+    /// Durable parent job for a multi-mode execution graph. The parent job is
+    /// admitted and recorded before any child dispatch. Execution is synchronous
+    /// in this engineering phase; the durable record, graph snapshot and result
+    /// are available through the normal jobs/QEA surfaces.
+    pub fn submit_graph(
+        &self,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+    ) -> Result<(JobId, crate::execution_graph::GraphExecution)> {
+        let store = self.store.as_ref().ok_or_else(|| {
+            RuntimeError::storage("a durable store is required for graph submission")
+        })?;
+        let graph = self.plan_graph(circuit, request)?;
+        let graph_hash = graph.hash()?;
+        let id = JobId::generate();
+        let now = self.clock.now_unix();
+        let mut effective = request.clone();
+        effective.seed = Some(graph.parent_seed);
+        let cost = graph
+            .quantum_nodes()
+            .filter_map(|node| node.estimated_cost_microusd)
+            .try_fold(0u64, |total, cost| total.checked_add(cost))
+            .ok_or_else(|| RuntimeError::budget("graph estimated cost overflows u64"))?;
+        let tenant = effective
+            .backend_options
+            .get(crate::admission::TENANT_BACKEND_OPTION)
+            .map(String::as_str)
+            .filter(|value| !value.is_empty())
+            .unwrap_or("default");
+        let _admission = store.admit_graph_budget(
+            id.as_str(),
+            tenant,
+            cost,
+            effective
+                .policy
+                .max_provider_cost_microusd
+                .unwrap_or(u64::MAX),
+        )?;
+        store.create_job(&NewJob {
+            id: id.clone(),
+            request_fingerprint: graph.request_fingerprint.clone(),
+            input_hash: graph.circuit_hash.clone(),
+            created_unix: now,
+            reserved_cost_microusd: cost,
+            seed: effective.seed,
+        })?;
+        store.transition(
+            id.as_str(),
+            JobState::Validated,
+            now,
+            "graph_validated",
+            None,
+        )?;
+        store.attach_plan(
+            id.as_str(),
+            &graph_hash,
+            &format!("graph-{}", graph.mode.as_str()),
+            cost,
+            now,
+        )?;
+        store.transition(id.as_str(), JobState::Queued, now, "graph_enqueued", None)?;
+        store.save_execution_graph(
+            id.as_str(),
+            &graph.graph_id,
+            &graph_hash,
+            &serde_json::to_string(&graph)?,
+            now,
+        )?;
+        store.save_graph_children(id.as_str(), &graph, now)?;
+        store.transition(
+            id.as_str(),
+            JobState::Submitting,
+            now,
+            "graph_submitting",
+            None,
+        )?;
+        store.transition(id.as_str(), JobState::Running, now, "graph_running", None)?;
+        let outcome = crate::execution_graph::revalidate_execution_graph_against_hash(
+            self,
+            circuit,
+            &graph,
+            &effective,
+            Some(&graph_hash),
+        )
+        .and_then(|_| {
+            crate::execution_graph::execute_execution_graph_persisted(
+                self,
+                circuit,
+                &graph,
+                &effective,
+                &CancelToken::new(),
+                Some(store),
+                Some(id.as_str()),
+                Vec::new(),
+            )
+        });
+        match outcome {
+            Ok(execution) => {
+                let finished = self.clock.now_unix();
+                let _ = store.release_graph_budget(id.as_str(), "released");
+                store.save_execution_graph_result(
+                    id.as_str(),
+                    &serde_json::to_string(&execution)?,
+                    finished,
+                )?;
+                let terminal = if execution.cancelled {
+                    JobState::Cancelled
+                } else if execution.partial {
+                    JobState::Failed
+                } else {
+                    JobState::Succeeded
+                };
+                if terminal != JobState::Succeeded {
+                    store.transition(
+                        id.as_str(),
+                        terminal,
+                        finished,
+                        if terminal == JobState::Cancelled {
+                            "graph_cancelled"
+                        } else {
+                            "graph_partial"
+                        },
+                        None,
+                    )?;
+                } else {
+                    store.transition(
+                        id.as_str(),
+                        JobState::Succeeded,
+                        finished,
+                        "graph_succeeded",
+                        None,
+                    )?;
+                }
+                Ok((id, execution))
+            }
+            Err(error) => {
+                let _ = store.release_graph_budget(id.as_str(), "released");
+                let _ = store.transition(
+                    id.as_str(),
+                    JobState::Failed,
+                    self.clock.now_unix(),
+                    "graph_failed",
+                    Some(&error.message),
+                );
+                Err(error)
+            }
+        }
+    }
+
+    /// Resume a durable graph parent. Existing successful child receipts are
+    /// never re-dispatched; undispatched children continue through the common
+    /// scheduler. The frozen graph and request fingerprint are revalidated.
+    pub fn resume_graph(
+        &self,
+        job_id: &str,
+        circuit: &Circuit,
+        request: &ExecutionRequest,
+    ) -> Result<crate::execution_graph::GraphExecution> {
+        let store = self
+            .store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("a durable store is required for graph resume"))?;
+        if let Some(existing) = self.graph_execution(job_id)? {
+            return Ok(existing);
+        }
+        let stored = store
+            .load_execution_graph(job_id)?
+            .ok_or_else(|| RuntimeError::storage("execution graph parent does not exist"))?;
+        let graph: crate::execution_graph::ExecutionGraph =
+            serde_json::from_str(&stored.graph_json)
+                .map_err(|_| RuntimeError::storage("stored execution graph is corrupt"))?;
+        graph.validate()?;
+        if graph.hash()? != stored.graph_hash {
+            return Err(RuntimeError::storage(
+                "stored execution graph hash does not match its payload",
+            ));
+        }
+        crate::execution_graph::revalidate_execution_graph_against_hash(
+            self,
+            circuit,
+            &graph,
+            request,
+            Some(&stored.graph_hash),
+        )?;
+        let now = self.clock.now_unix();
+        let state = store.get_job(job_id)?.state;
+        if state == JobState::Queued || state == JobState::Planned || state == JobState::Validated {
+            store.transition(
+                job_id,
+                JobState::Submitting,
+                now,
+                "graph_resume_submitting",
+                None,
+            )?;
+            store.transition(job_id, JobState::Running, now, "graph_resume_running", None)?;
+        } else if state == JobState::Created {
+            return Err(RuntimeError::storage(
+                "graph parent was never validated or enqueued",
+            ));
+        }
+        let initial = store
+            .load_graph_child_results(job_id)?
+            .into_iter()
+            .map(|(_, result)| result)
+            .collect::<Vec<_>>();
+        let execution = crate::execution_graph::execute_execution_graph_persisted(
+            self,
+            circuit,
+            &graph,
+            request,
+            &CancelToken::new(),
+            Some(store),
+            Some(job_id),
+            initial,
+        )?;
+        let finished = self.clock.now_unix();
+        store.save_execution_graph_result(job_id, &serde_json::to_string(&execution)?, finished)?;
+        let terminal = if execution.cancelled {
+            JobState::Cancelled
+        } else if execution.partial {
+            JobState::Failed
+        } else {
+            JobState::Succeeded
+        };
+        store.transition(job_id, terminal, finished, "graph_resumed", None)?;
+        let _ = store.release_graph_budget(job_id, "released");
+        Ok(execution)
+    }
+
+    pub fn graph_children(&self, job_id: &str) -> Result<Vec<crate::store::StoredGraphChild>> {
+        self.store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("no durable store configured"))?
+            .load_graph_children(job_id)
+    }
+
+    pub fn graph_admission(
+        &self,
+        job_id: &str,
+    ) -> Result<Option<crate::store::GraphAdmissionEntry>> {
+        self.store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("no durable store configured"))?
+            .graph_admission(job_id)
+    }
+
+    pub fn graph_job(&self, job_id: &str) -> Result<Option<crate::store::StoredExecutionGraph>> {
+        self.store
+            .as_ref()
+            .ok_or_else(|| RuntimeError::storage("no durable store configured"))?
+            .load_execution_graph(job_id)
+    }
+
+    pub fn graph_execution(
+        &self,
+        job_id: &str,
+    ) -> Result<Option<crate::execution_graph::GraphExecution>> {
+        let Some(stored) = self.graph_job(job_id)? else {
+            return Ok(None);
+        };
+        match stored.result_json {
+            Some(payload) => Ok(Some(serde_json::from_str(&payload).map_err(|_| {
+                RuntimeError::storage("stored execution graph result is corrupt")
+            })?)),
+            None => Ok(None),
+        }
+    }
+
+    /// Build a QEA record for a durable graph parent.
+    pub fn qea_graph(&self, job_id: &str) -> Result<crate::execution_graph::GraphQea> {
+        self.graph_execution(job_id)?
+            .map(|execution| execution.qea)
+            .ok_or_else(|| RuntimeError::storage("graph QEA is not available for this job"))
+    }
+
     /// Build a versioned whole-shot parent/child plan. The target backend is
     /// selected by the same router used for single-backend execution, then each
     /// child receives an exact shot budget and deterministic distinct seed.
@@ -391,6 +1034,25 @@ impl QrtRuntime {
         cancel: CancelToken,
     ) -> Result<ExecutionOutcome> {
         self.execute_direct(prepared, cancel)
+    }
+
+    /// Execute one provider graph child as its own durable job. This keeps
+    /// provider authorization, attempts and budget records separate per child
+    /// while the parent graph owns the single aggregate ledger.
+    pub fn run_provider_child(
+        &self,
+        prepared: &PreparedJob,
+        cancel: CancelToken,
+    ) -> Result<(JobId, ExecutionOutcome)> {
+        if self.store.is_none() {
+            return Err(RuntimeError::storage(
+                "provider graph children require the durable runtime store",
+            ));
+        }
+        let id = self.record_job(prepared)?;
+        self.enqueue_job(&id)?;
+        let report = self.execute_recorded(prepared, &id, cancel)?;
+        Ok((id, report.outcome))
     }
 
     pub fn planner_cache_stats(&self) -> PlannerCacheStats {

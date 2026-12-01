@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "durable_run": true,
+    "jobs_explain": true,
+    "model_replay_serialized": true,
+    "model_status_baseline": true,
+    "model_status_serialized": true,
+    "qea_reconciliation": true,
+    "qea_router_replay": true
+  },
+  "limitations": [
+    "model status/replay reads a serialized LearningState; it does not train a model itself.",
+    "No provider, credential, paid job or QPU call is made."
+  ],
+  "ok": true,
+  "schema": "qrt-hr2-sr53-surfaces/1",
+  "scope": "CLI durable explain/QEA replay and serialized learning state; SDK/HTTP seven-mode parity is in hr2_public_surfaces.json"
+}

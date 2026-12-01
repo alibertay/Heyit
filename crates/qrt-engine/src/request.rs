@@ -261,6 +261,12 @@ pub struct ExecutionPolicy {
     pub max_provider_cost_microusd: Option<u64>,
     #[serde(default)]
     pub allow_approximation: bool,
+    /// Explicit policy opt-in for external local engines (Aer, CUDA-Q) and the
+    /// local GPU worker when the planner legitimately prefers/requires them.
+    /// Native local engines are always eligible. Without this flag those
+    /// engines remain explicit-selection-only.
+    #[serde(default)]
+    pub allow_external_engines: bool,
     #[serde(default)]
     pub objective: PlanObjective,
     /// Custom objective weights. Required for `CUSTOM`, optional otherwise.
@@ -298,6 +304,7 @@ impl Default for ExecutionPolicy {
             max_shots: None,
             max_provider_cost_microusd: Some(0),
             allow_approximation: false,
+            allow_external_engines: false,
             objective: PlanObjective::Balanced,
             custom_weights: None,
             allocation: AllocationPolicy::Single,
@@ -527,6 +534,201 @@ impl DesiredResult {
     }
 }
 
+/// Typed hybrid stage input. A spec stage executes a complete bounded circuit
+/// with its own parameter binding set; `depends_on` creates a barrier so a
+/// stage cannot start before every prerequisite stage committed. There is no
+/// arbitrary classical code surface here.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HybridStageSpec {
+    pub id: usize,
+    #[serde(default)]
+    pub depends_on: Vec<usize>,
+    #[serde(default)]
+    pub bindings: BTreeMap<String, f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shots: Option<u64>,
+    #[serde(default)]
+    pub label: String,
+}
+
+/// Mode-specific graph policy. All fields are optional and default to the
+/// documented versioned defaults, so existing request JSON remains readable.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+pub struct GraphOptions {
+    /// Minimum number of distinct physical resource identities required by the
+    /// automatic planner. `None` uses the mode default (two for split-like
+    /// modes, one for SINGLE/ADAPTIVE).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_distinct_targets: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_distinct_targets: Option<usize>,
+    /// Explicit fixed mixture weights keyed by engine/backend id. Required for
+    /// NOISE_AWARE_SPLIT; the normalized weights are stored in the plan.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub mixture_weights: BTreeMap<String, f64>,
+    /// Absolute observable tolerance for REDUNDANT_VALIDATION.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub redundancy_tolerance: Option<f64>,
+    /// Confidence for the redundant discrepancy interval.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub redundancy_confidence: Option<f64>,
+    /// Adaptive bounded-observable target half-width and confidence.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adaptive_epsilon: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adaptive_confidence: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adaptive_min_shots: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adaptive_max_shots: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adaptive_max_batches: Option<usize>,
+    /// Qubit indices used by the adaptive parity observable. Defaults to [0].
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub adaptive_parity_qubits: Vec<usize>,
+    /// Ordered alternative backend ids for FAILOVER. When empty the planner
+    /// derives a deterministic ordered list from eligible candidates.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub failover_alternatives: Vec<String>,
+    /// Optional typed workflow stages for HYBRID. Empty means a bounded
+    /// one-quantum-stage plus checkpoint DAG.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hybrid_stages: Vec<HybridStageSpec>,
+    /// Bounded parallel dispatch slots for independent graph nodes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_parallelism: Option<usize>,
+    /// Per-provider-child admission documents keyed by engine/backend id. Each
+    /// provider child uses its own authorization and durable child job; there is
+    /// no blanket provider-child rejection and no credential sharing.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub child_provider_admissions: BTreeMap<String, String>,
+}
+
+impl GraphOptions {
+    pub fn validate(&self) -> Result<()> {
+        if self.min_distinct_targets == Some(0) || self.max_distinct_targets == Some(0) {
+            return Err(RuntimeError::invalid(
+                "graph distinct-target bounds must be positive",
+            ));
+        }
+        if let (Some(min), Some(max)) = (self.min_distinct_targets, self.max_distinct_targets) {
+            if min > max {
+                return Err(RuntimeError::invalid(
+                    "graph min_distinct_targets exceeds max_distinct_targets",
+                ));
+            }
+        }
+        if self
+            .max_distinct_targets
+            .map(|value| value > 64)
+            .unwrap_or(false)
+        {
+            return Err(RuntimeError::invalid(
+                "graph max_distinct_targets is outside a safe range",
+            ));
+        }
+        for (key, weight) in &self.mixture_weights {
+            if key.is_empty() || key.len() > 128 || !weight.is_finite() || *weight < 0.0 {
+                return Err(RuntimeError::invalid(
+                    "mixture weights must name engines with finite nonnegative values",
+                ));
+            }
+        }
+        if !self.mixture_weights.is_empty() {
+            let sum: f64 = self.mixture_weights.values().sum();
+            if (sum - 1.0).abs() > 1e-9 {
+                return Err(RuntimeError::invalid(format!(
+                    "mixture weights sum to {sum}, expected 1"
+                )));
+            }
+        }
+        for value in [self.redundancy_tolerance, self.adaptive_epsilon]
+            .into_iter()
+            .flatten()
+        {
+            if !value.is_finite() || value <= 0.0 {
+                return Err(RuntimeError::invalid(
+                    "graph tolerance/epsilon must be finite and positive",
+                ));
+            }
+        }
+        for value in [self.redundancy_confidence, self.adaptive_confidence]
+            .into_iter()
+            .flatten()
+        {
+            if !(0.0..1.0).contains(&value) {
+                return Err(RuntimeError::invalid(
+                    "graph confidence must be strictly between 0 and 1",
+                ));
+            }
+        }
+        if let Some(batches) = self.adaptive_max_batches {
+            if batches == 0 || batches > 4096 {
+                return Err(RuntimeError::invalid(
+                    "adaptive max_batches is outside a safe range",
+                ));
+            }
+        }
+        if let (Some(min), Some(max)) = (self.adaptive_min_shots, self.adaptive_max_shots) {
+            if min == 0 || max == 0 || min > max {
+                return Err(RuntimeError::invalid("adaptive shot bounds are invalid"));
+            }
+        }
+        if let Some(parallelism) = self.max_parallelism {
+            if parallelism == 0 || parallelism > 64 {
+                return Err(RuntimeError::invalid(
+                    "graph max_parallelism must be in 1..=64",
+                ));
+            }
+        }
+        for (engine, path) in &self.child_provider_admissions {
+            if engine.is_empty() || path.is_empty() || path.len() > 1024 {
+                return Err(RuntimeError::invalid(
+                    "child provider admission entries must name an engine and path",
+                ));
+            }
+        }
+        let mut seen = BTreeMap::new();
+        for stage in &self.hybrid_stages {
+            if seen.insert(stage.id, ()).is_some() {
+                return Err(RuntimeError::invalid("duplicate hybrid stage id"));
+            }
+            for (name, value) in &stage.bindings {
+                if name.is_empty() || !value.is_finite() {
+                    return Err(RuntimeError::invalid(
+                        "hybrid stage bindings must be named and finite",
+                    ));
+                }
+            }
+            if stage.shots == Some(0) {
+                return Err(RuntimeError::invalid("hybrid stage shots must be positive"));
+            }
+        }
+        for stage in &self.hybrid_stages {
+            let mut deps = BTreeMap::new();
+            for dep in &stage.depends_on {
+                if dep == &stage.id {
+                    return Err(RuntimeError::invalid(
+                        "hybrid stage cannot depend on itself",
+                    ));
+                }
+                if !seen.contains_key(dep) {
+                    return Err(RuntimeError::invalid(format!(
+                        "hybrid stage {} depends on missing stage {dep}",
+                        stage.id
+                    )));
+                }
+                if deps.insert(*dep, ()).is_some() {
+                    return Err(RuntimeError::invalid("duplicate hybrid dependency"));
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(tag = "backend", rename_all = "snake_case", deny_unknown_fields)]
 pub enum BackendSelection {
@@ -559,6 +761,8 @@ pub struct ExecutionRequest {
     pub bindings: BTreeMap<String, f64>,
     #[serde(default)]
     pub backend_options: BTreeMap<String, String>,
+    #[serde(default)]
+    pub graph: GraphOptions,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
 }
@@ -572,6 +776,7 @@ impl ExecutionRequest {
             backend: BackendSelection::Auto,
             bindings: BTreeMap::new(),
             backend_options: BTreeMap::new(),
+            graph: GraphOptions::default(),
             note: None,
         }
     }
@@ -579,6 +784,15 @@ impl ExecutionRequest {
     pub fn validate(&self, limits: &Limits) -> Result<()> {
         self.policy.validate()?;
         self.desired.validate(limits)?;
+        self.graph.validate()?;
+        if !matches!(self.policy.allocation, AllocationPolicy::Single)
+            && matches!(self.desired, DesiredResult::StateVector)
+        {
+            return Err(RuntimeError::unsupported(
+                "an exact state vector is one coherent object and cannot use a multi-node graph allocation",
+            )
+            .with_detail("code", "STATEEVECTOR_SPLIT_REJECTED"));
+        }
         for (name, value) in &self.bindings {
             if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
                 return Err(RuntimeError::invalid("invalid parameter binding name"));

@@ -1,9 +1,5 @@
 {
   "ok": true,
-  "status": "PASS",
-  "targets": [
-    "qpp-cpu",
-    "nvidia"
-  ],
+  "status": "SKIPPED_ENV",
   "evidence": "artifacts\\reports\\hr27_cudaq.json"
 }

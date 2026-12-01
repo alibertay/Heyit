@@ -542,6 +542,7 @@ async fn submit(args: SubmitArgs) -> DistResult<()> {
         backend,
         bindings: Default::default(),
         backend_options: Default::default(),
+        graph: Default::default(),
         note: None,
     };
     let placement = PlacementPolicy {

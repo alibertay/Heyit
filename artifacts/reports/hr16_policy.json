@@ -14,7 +14,7 @@
     "reject-custom-without-weights",
     "reject-all-zero-weights",
     "reject-nan-weight",
-    "reject-split-not-single-backend",
+    "reject-unknown-allocation",
     "reject-qpu-only-no-fallback"
   ],
   "default_objective": "balanced",
@@ -29,7 +29,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -38,7 +38,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -47,7 +47,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -56,7 +56,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -65,7 +65,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -119,7 +119,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -128,7 +128,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -137,7 +137,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -146,7 +146,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -155,7 +155,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -209,7 +209,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -218,7 +218,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -227,7 +227,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -236,7 +236,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -245,7 +245,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -299,7 +299,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -308,7 +308,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -317,7 +317,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -326,7 +326,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -335,7 +335,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -389,7 +389,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -398,7 +398,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -407,7 +407,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -416,7 +416,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -425,7 +425,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -479,7 +479,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -488,7 +488,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -497,7 +497,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -506,7 +506,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -515,7 +515,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -569,7 +569,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -578,7 +578,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -587,7 +587,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -596,7 +596,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -605,7 +605,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -659,7 +659,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -668,7 +668,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": false,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -677,7 +677,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -686,7 +686,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "advanced simulator requires explicit backend selection",
+          "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -695,7 +695,7 @@
           "eligible": false,
           "frontier": false,
           "quality_known": true,
-          "rejection_reason": "GPU statevector requires explicit backend selection (or QRT_GPU_AUTO opt-in)",
+          "rejection_reason": "GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in",
           "scope": "local"
         },
         {
@@ -743,7 +743,7 @@
   },
   "source": {
     "binary": "target\\debug\\qrt.exe",
-    "binary_sha256": "0887470a6ea291372056de166f03acef10f275876f0d3ed9c31a735e641c0574"
+    "binary_sha256": "f63b0ba33d481fd80af27421fa8e2dee63f203fbb1f9420d94294a634155d5e8"
   },
   "live_calls_made": false
 }

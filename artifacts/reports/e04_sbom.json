@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "output": "<repo>\\artifacts\\release\\sbom.cdx.json",
+  "output": "artifacts/reports/sbom.cdx.json",
   "components": 205,
   "cargo_components": 135,
   "python_components": 70,
-  "sha256": "869817681163712398a11da9046428d1338f01715ddcb16eca412e202007e8aa",
+  "sha256": "7b2cef142d5767ba9c396b332613a95ceb794d71ec11dd18ffcdbf3a2e4e43f8",
   "license_findings": {
     "unknown_license_metadata": 70,
     "disallowed": []

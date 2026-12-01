@@ -417,6 +417,10 @@ pub fn start_supervisor(
             .arg("--test-hang-after-assign-ms")
             .arg(hang.to_string());
         command.env("QRTD_TEST_FAULTS", "1");
+        // Keep the late-result/fencing scenario deterministic under heavy
+        // parallel workspace load: only the first worker hangs, so a second
+        // worker can complete the requeued attempt.
+        command.env("QRTD_TEST_HANG_FIRST_ONLY", "1");
     }
     if options.duplicate_result {
         command.arg("--duplicate-result");

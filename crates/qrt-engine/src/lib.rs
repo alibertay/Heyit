@@ -1,4 +1,4 @@
-//! QRT execution engine: analysis, compilation, capabilities, backends, planner,
+﻿//! QRT execution engine: analysis, compilation, capabilities, backends, planner,
 //! lifecycle, durable store, runtime orchestration, workflow and local workers.
 
 pub mod adaptive;
@@ -17,13 +17,17 @@ pub mod backend;
 pub mod capabilities;
 pub mod compiler;
 pub mod cost;
+pub mod device_registry;
+pub mod execution_graph;
 pub mod executor;
 pub mod gpu;
+pub mod learning;
 pub mod lifecycle;
 pub mod noise_proxy;
 pub mod planner;
 pub mod providers;
 pub mod qea;
+pub mod quality;
 pub mod request;
 pub mod runtime;
 pub mod split;
@@ -45,8 +49,8 @@ pub use adaptive_cost::{
     CostTraceSet, COST_MODEL_VERSION, COST_TRACE_SCHEMA_VERSION,
 };
 pub use adaptive_eval::{
-    evaluate_statevector_holdout, evaluate_synthetic_holdout, CalibrationReport,
-    EvaluationProtocol, StatevectorWorkload, SyntheticWorkload,
+    evaluate_statevector_holdout, evaluate_synthetic_holdout, CalibrationReport, DatasetSplit,
+    EvaluationProtocol, EvaluationStrategy, StatevectorWorkload, SyntheticWorkload,
 };
 pub use adaptive_planner::{
     plan_pareto, AdaptivePlanOutcome, BanditConfig, OnlineBandit, ParetoPlan, PlanCandidate,
@@ -87,7 +91,25 @@ pub use capabilities::{
 };
 pub use compiler::{lower_to, optimize, Compiled, ConnectivityTarget, Lowered, COMPILER_VERSION};
 pub use cost::{CostModel, ResourceEstimate};
+pub use device_registry::{
+    DeviceCatalog, DeviceKey, DeviceSnapshot, DEVICE_CATALOG_SCHEMA_VERSION,
+};
+pub use execution_graph::{
+    execute_execution_graph, graph_cost_traces, graph_uses_targets, plan_execution_graph,
+    redundant_stratified_estimate, revalidate_execution_graph,
+    revalidate_execution_graph_against_hash, supported_graph_modes, validation_strata,
+    AdaptiveGraphBatch, AdaptiveGraphReport, ExecutionGraph, FailoverGraphReport,
+    GraphAggregationPlan, GraphExecution, GraphNode, GraphNodeResult, GraphNodeRole, GraphOutcome,
+    GraphQea, GraphTarget, HybridGraphReport, HybridStageReport, RedundantValidationReport,
+    ValidationComparison, GRAPH_SCHEMA_VERSION, GRAPH_VERSION,
+};
 pub use executor::{JobService, ServiceConfig};
+pub use learning::{
+    LearnedModel, LearnedTarget, LearningConfig, LearningDataset, LearningFitReport,
+    LearningIngestReport, LearningObservation, LearningPipeline, LearningPlanReport,
+    LearningPrediction, LearningQuery, LearningState, ModelMetrics, PromotionDecision,
+    LEARNING_MODEL_VERSION, LEARNING_PROTOCOL_VERSION, LEARNING_SCHEMA_VERSION,
+};
 pub use lifecycle::{CommitDisposition, JobEvent, JobRecord, JobState, NewJob};
 pub use noise_proxy::{
     estimate_with_mps_proxy, estimate_with_noise_proxy, rank_calibrations, CalibrationSnapshot,
@@ -109,10 +131,11 @@ pub use qea::{
     QeaQuality, QeaRecord, QeaReplay, QeaStage, QeaTimelineEvent, TrainingSetClassification,
     QEA_PROTOCOL_VERSION, QEA_SCHEMA_VERSION,
 };
+pub use quality::{evidence_for, QualityEvidence, QUALITY_SCHEMA_VERSION};
 pub use request::{
     AllocationPolicy, BackendSelection, DesiredResult, EstimationMode, ExecutionModePolicy,
-    ExecutionPolicy, ExecutionRequest, ExecutionScope, ObjectiveWeights, PlanObjective,
-    POLICY_SCHEMA_VERSION,
+    ExecutionPolicy, ExecutionRequest, ExecutionScope, GraphOptions, HybridStageSpec,
+    ObjectiveWeights, PlanObjective, POLICY_SCHEMA_VERSION,
 };
 pub use runtime::{BackendInfo, DoctorReport, PreparedJob, QrtRuntime, RunReport};
 pub use split::{

@@ -1,46 +1,49 @@
    Compiling qrt-sim v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-sim)
+   Compiling qrt-engine v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-engine)
    Compiling qrt-distributed v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-distributed)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.97s
-     Running unittests src\main.rs (target\debug\deps\qrt-9438b5b5ab79d0c5.exe)
+   Compiling qrt-python v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-python)
+   Compiling qrt-cli v0.1.0 (C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\crates\qrt-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.16s
+     Running unittests src\main.rs (target\debug\deps\qrt-63ee63bd12d28237.exe)
 
 running 10 tests
-test server::tests::http_status_mapping_is_safe ... ok
-test server::tests::request_builder_validates_modes ... ok
-test server::tests::body_parsing_rejects_unknown_fields ... ok
-test server::tests::tenant_quota_is_enforced_before_execution ... ok
-test tests::decimal_usd_parser_is_exact ... ok
 test auth::tests::token_digest_is_standard_sha256 ... ok
+test server::tests::http_status_mapping_is_safe ... ok
+test tests::decimal_usd_parser_is_exact ... ok
 test tests::param_parser_is_typed ... ok
+test server::tests::request_builder_validates_modes ... ok
+test server::tests::tenant_quota_is_enforced_before_execution ... ok
 test tests::policy_parser_rejects_unknown_modes ... ok
-test auth::tests::auth_validation_and_replay_are_enforced ... ok
+test server::tests::body_parsing_rejects_unknown_fields ... ok
 test auth::tests::ownership_sidecar_survives_reopen ... ok
+test auth::tests::auth_validation_and_replay_are_enforced ... ok
 
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
-     Running unittests src\lib.rs (target\debug\deps\qrt_core-5d761da04df83c92.exe)
+     Running unittests src\lib.rs (target\debug\deps\qrt_core-aeaa588c0eca7367.exe)
 
 running 53 tests
-test circuit::tests::gate_metadata_is_consistent ... ok
 test cancel::tests::cancellation_is_shared_between_clones ... ok
-test expr::tests::depth_limit_is_enforced ... ok
-test circuit::tests::unknown_version_and_limits_rejected ... ok
-test circuit::tests::empty_circuit_policy ... ok
-test expr::tests::division_by_zero_is_rejected ... ok
-test circuit::tests::asymmetric_bit_order_fixture_builds ... ok
-test circuit::tests::invalid_operands_are_rejected ... ok
-test circuit::tests::binding_rules ... ok
-test error::tests::error_codes_are_stable_and_distinct ... ok
-test error::tests::span_and_details_render_safely ... ok
-test expr::tests::constant_folding_and_format ... ok
-test circuit::tests::defaults_are_used_when_binding ... ok
-test circuit::tests::measure_all_requires_clbits ... ok
 test circuit::tests::conditional_validation ... ok
+test circuit::tests::invalid_operands_are_rejected ... ok
+test circuit::tests::unknown_version_and_limits_rejected ... ok
+test circuit::tests::binding_rules ... ok
+test circuit::tests::defaults_are_used_when_binding ... ok
+test circuit::tests::gate_metadata_is_consistent ... ok
+test circuit::tests::asymmetric_bit_order_fixture_builds ... ok
+test circuit::tests::measure_all_requires_clbits ... ok
+test circuit::tests::empty_circuit_policy ... ok
+test error::tests::span_and_details_render_safely ... ok
+test expr::tests::depth_limit_is_enforced ... ok
+test expr::tests::constant_folding_and_format ... ok
+test expr::tests::division_by_zero_is_rejected ... ok
+test error::tests::error_codes_are_stable_and_distinct ... ok
 test expr::tests::folding_rejects_non_finite ... ok
 test expr::tests::precedence_display ... ok
 test expr::tests::undeclared_parameters_are_rejected ... ok
+test hash::tests::display_name_does_not_change_semantic_hash ... ok
 test algorithms::tests::qft_shape_is_bounded ... ok
 test hash::tests::hash_is_deterministic ... ok
-test hash::tests::display_name_does_not_change_semantic_hash ... ok
 test hash::tests::negative_zero_constant_hashes_like_zero ... ok
 test hash::tests::operation_order_changes_hash ... ok
 test limits::tests::state_bytes_are_checked ... ok
@@ -48,21 +51,21 @@ test hash::tests::version_changes_hash ... ok
 test observable::tests::case_insensitive_input ... ok
 test observable::tests::parses_single_and_weighted_terms ... ok
 test observable::tests::rejects_bad_observables ... ok
-test qasm::tests::bounded_static_loops_expand ... ok
 test qasm::tests::empty_quantum_program_is_allowed_but_meaningless_execution_is_rejected_elsewhere ... ok
+test qasm::tests::bounded_static_loops_expand ... ok
 test qasm::tests::broadcasting_rules ... ok
-test qasm::tests::conditionals_and_mid_circuit_measure ... ok
 test qasm::tests::limits_are_enforced_before_parse ... ok
+test qasm::tests::conditionals_and_mid_circuit_measure ... ok
 test qasm::tests::export_roundtrip_preserves_hash ... ok
 test qasm::tests::no_dynamic_indices ... ok
-test qasm::tests::parses_bell_and_measure_assignment ... ok
 test qasm::tests::malformed_input_is_rejected_not_panicked ... ok
+test qasm::tests::parses_bell_and_measure_assignment ... ok
 test qasm::tests::custom_gates_expand_safely ... ok
-test qasm::tests::unsupported_constructs_fail_with_spans ... ok
-test qasm::tests::rotation_expressions_and_unitaries ... ok
-test result::tests::bitstring_display_order ... ok
 test qasm::tests::unsafe_custom_gate_bodies_and_recursion_are_rejected ... ok
+test qasm::tests::unsupported_constructs_fail_with_spans ... ok
+test result::tests::bitstring_display_order ... ok
 test result::tests::counts_validation ... ok
+test qasm::tests::rotation_expressions_and_unitaries ... ok
 test result::tests::expectation_modes ... ok
 test result::tests::outcome_consistency ... ok
 test result::tests::provenance_truthfulness_rules ... ok
@@ -76,31 +79,31 @@ test util::tests::roundtrip_holds_for_representative_values ... ok
 
 test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src\lib.rs (target\debug\deps\qrt_distributed-b0f249907bd303c8.exe)
+     Running unittests src\lib.rs (target\debug\deps\qrt_distributed-c29cf0218d8e6a1d.exe)
 
 running 27 tests
 test error::tests::engine_errors_map_to_typed_fail_closed_errors ... ok
-test protocol::tests::hello_nonce_replay_and_expiry_are_bounded ... ok
 test job::tests::explicit_seed_is_preserved ... ok
-test placement::tests::explicit_missing_backend_is_typed_failure_not_fallback ... ok
-test placement::tests::gpu_requirement_never_downgrades_to_cpu ... ok
-test error::tests::codes_are_stable_and_distinct ... ok
-test placement::tests::node_allowlist_is_a_hard_constraint ... ok
-test placement::tests::gpu_requirement_selects_only_real_gpu_advertisement ... ok
 test protocol::tests::hello_validation_is_fail_closed ... ok
+test error::tests::codes_are_stable_and_distinct ... ok
+test placement::tests::gpu_requirement_never_downgrades_to_cpu ... ok
+test placement::tests::explicit_missing_backend_is_typed_failure_not_fallback ... ok
+test protocol::tests::hello_nonce_replay_and_expiry_are_bounded ... ok
+test placement::tests::gpu_requirement_selects_only_real_gpu_advertisement ... ok
+test placement::tests::node_allowlist_is_a_hard_constraint ... ok
 test protocol::tests::framing_roundtrip_and_oversize_rejection ... ok
-test job::tests::seed_resolution_and_fingerprint_are_stable ... ok
 test supervisor::tests::config_validation_rejects_bad_worker_counts ... ok
 test tls::tests::fingerprints_and_address_validation_fail_closed ... ok
+test job::tests::seed_resolution_and_fingerprint_are_stable ... ok
 test tls::tests::trust_policy_rejects_unknown_and_revoked_clients ... ok
-test store::tests::corruption_in_payload_is_detected ... ok
-test store::tests::idempotent_submission_returns_same_job ... ok
 test store::tests::bounded_queue_rejects_when_capacity_is_exhausted ... ok
+test store::tests::idempotent_submission_returns_same_job ... ok
+test store::tests::corruption_in_payload_is_detected ... ok
 test store::tests::lease_expiry_requeues_then_exhausts ... ok
-test store::tests::cancellation_of_queued_and_running_jobs_is_durable ... ok
-test store::tests::claim_result_commit_is_idempotent_and_fenced ... ok
-test store::tests::coordinator_restart_fences_and_requeues ... ok
 test store::tests::queue_and_memory_quotas_fail_closed_and_release_reservations ... ok
+test store::tests::claim_result_commit_is_idempotent_and_fenced ... ok
+test store::tests::cancellation_of_queued_and_running_jobs_is_durable ... ok
+test store::tests::coordinator_restart_fences_and_requeues ... ok
 test protocol::tests::nonces_and_leases_are_unique_and_safe ... ok
 test certs::tests::generated_dev_pki_has_valid_pinned_fingerprints ... ok
 test coordinator::tests::json_config_roundtrips_and_refuses_non_loopback_defaults ... ok
@@ -109,13 +112,13 @@ test store::tests::persistence_backup_and_restore_roundtrip ... ok
 
 test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
-     Running unittests src\bin\qrtd.rs (target\debug\deps\qrtd-9c5e6ca7d4109675.exe)
+     Running unittests src\bin\qrtd.rs (target\debug\deps\qrtd-911e18be7c3b51ff.exe)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests\durability.rs (target\debug\deps\durability-d61591d9db5e2ffb.exe)
+     Running tests\durability.rs (target\debug\deps\durability-ace0eb98f2cb6042.exe)
 
 running 3 tests
 test partial_result_write_and_payload_corruption_are_detected ... ok
@@ -124,31 +127,31 @@ test durable_queue_survives_each_restart_commit_point_without_loss_or_duplicatio
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 
-     Running tests\faults.rs (target\debug\deps\faults-e10002b6968a0be1.exe)
+     Running tests\faults.rs (target\debug\deps\faults-35ec5d8e194471cc.exe)
 
 running 2 tests
 test duplicate_result_delivery_is_idempotent ... ok
 test late_result_after_lease_expiry_is_fenced_and_job_completes_once ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
 
-     Running tests\gpu_routing.rs (target\debug\deps\gpu_routing-b3f720b94a4320ca.exe)
+     Running tests\gpu_routing.rs (target\debug\deps\gpu_routing-4513b64f12c61100.exe)
 
 running 1 test
 test distributed_gpu_worker_executes_and_matches_cpu_reference ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
 
-     Running tests\security.rs (target\debug\deps\security-26f41acd2db830c0.exe)
+     Running tests\security.rs (target\debug\deps\security-aed7b16a5fe49722.exe)
 
 running 3 tests
 test protocol_version_and_frame_bounds_are_stable ... ok
 test valid_mtls_roundtrip_and_certificate_rejections ... ok
 test role_and_node_identity_cannot_be_confused ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 
-     Running tests\split.rs (target\debug\deps\split-9cce86a496c6df20.exe)
+     Running tests\split.rs (target\debug\deps\split-e72821ba5cce9d4b.exe)
 
 running 5 tests
 test undispatched_only_replan_and_provider_children_are_rejected ... ok
@@ -157,9 +160,9 @@ test deadline_target_unmet_is_visible_and_not_pooled ... ok
 test coordinator_restart_mid_batch_reconstructs_durable_children ... ok
 test worker_failure_requeues_split_child_and_batch_completes ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.58s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.18s
 
-     Running tests\topology.rs (target\debug\deps\topology-0b3abd20db6b7d60.exe)
+     Running tests\topology.rs (target\debug\deps\topology-b874653e782381a2.exe)
 
 running 5 tests
 test unavailable_gpu_is_typed_and_never_downgraded ... ok
@@ -168,105 +171,109 @@ test running_job_cancellation_propagates_and_releases_reservation ... ok
 test worker_kill_isolated_and_job_recovered_on_survivor ... ok
 test coordinator_restart_resumes_job_and_preserves_terminal_result ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.11s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.04s
 
-     Running unittests src\lib.rs (target\debug\deps\qrt_engine-fc149e6ef0a579ca.exe)
+     Running unittests src\lib.rs (target\debug\deps\qrt_engine-dc98f287683bf899.exe)
 
-running 214 tests
+running 221 tests
 test adaptive::tests::allocation_is_exact_deterministic_and_starves_no_term ... ok
 test adaptive::tests::cancellation_and_bad_config_fail_typed ... ok
 test adaptive::tests::zero_operator_is_exact_without_draws ... ok
-test adaptive_controller::tests::budget_exhaustion_is_reported_and_never_exceeds_reservation ... ok
-test adaptive_controller::tests::controller_options_are_typed_and_backward_compatible ... ok
-test adaptive_controller::tests::zero_operator_is_exact_and_respects_reservation ... ok
 test adaptive_controller::tests::bias_status_is_explicit_and_declared_bound_scales_with_weight_bound ... ok
+test adaptive_controller::tests::budget_exhaustion_is_reported_and_never_exceeds_reservation ... ok
+test adaptive_controller::tests::zero_operator_is_exact_and_respects_reservation ... ok
+test adaptive_controller::tests::controller_options_are_typed_and_backward_compatible ... ok
 test adaptive_cost::tests::fit_uses_only_train_actual_rows_and_marks_unknown ... ok
-test adaptive_cost::tests::ood_family_uses_method_fit_with_explicit_status ... ok
-test adaptive_cost::tests::stale_training_data_is_not_used ... ok
 test adaptive_controller::tests::drift_detection_suspends_confidence_instead_of_claiming_coverage ... ok
+test adaptive_cost::tests::ood_family_uses_method_fit_with_explicit_status ... ok
 test adaptive_controller::tests::block_correlated_source_is_flagged_instead_of_claiming_independence ... ok
+test adaptive_cost::tests::stale_training_data_is_not_used ... ok
+test adaptive_cost::tests::conformal_intervals_use_independent_validation_and_cover_holdout ... ok
 test adaptive_eval::tests::protocol_hash_detects_tuned_parameters ... ok
+test adaptive_cost::tests::ood_range_refuses_interval_and_clock_skew_is_stale ... ok
 test adaptive_planner::tests::bandit_is_disabled_by_default_and_never_uses_billable_arms ... ok
 test adaptive_planner::tests::drift_detection_and_invalid_rewards_are_typed ... ok
-test adaptive_cost::tests::conformal_intervals_use_independent_validation_and_cover_holdout ... ok
-test adaptive_cost::tests::ood_range_refuses_interval_and_clock_skew_is_stale ... ok
-test adaptive_planner::tests::exact_approximation_requires_opt_in ... ok
-test adaptive_planner::tests::pareto_plan_executes_on_a_real_local_registry ... ok
-test adaptive_planner::tests::hard_constraints_filter_before_ranking_and_infeasible_is_typed ... ok
 test adaptive_controller::tests::replays_deterministically_and_records_batches_and_overhead ... ok
-test adaptive_research::tests::drift_events_are_counted_and_bounded_state_is_enforced ... ok
+test adaptive_planner::tests::exact_approximation_requires_opt_in ... ok
 test adaptive_cost::tests::calibrate_from_actual_artifact_if_present ... ok
-test adaptive_planner::tests::selection_is_deterministic_and_hash_is_stable ... ok
-test adaptive_controller::tests::statevector_controller_uses_exact_truth_and_reports_unmet_targets ... ok
-test adaptive_research::tests::safety_mask_rejects_ineligible_billable_and_duplicate_arms ... ok
 test adaptive::tests::max_shots_and_deterministic_replay_are_reported ... ok
+test adaptive_planner::tests::hard_constraints_filter_before_ranking_and_infeasible_is_typed ... ok
+test adaptive_controller::tests::statevector_controller_uses_exact_truth_and_reports_unmet_targets ... ok
+test adaptive_planner::tests::pareto_plan_executes_on_a_real_local_registry ... ok
+test adaptive_planner::tests::selection_is_deterministic_and_hash_is_stable ... ok
+test adaptive_research::tests::safety_mask_rejects_ineligible_billable_and_duplicate_arms ... ok
+test adaptive_research::tests::drift_events_are_counted_and_bounded_state_is_enforced ... ok
 test adaptive_research::tests::updates_restart_shadow_kill_and_rollback_are_deterministic ... ok
 test adaptive_workflow::tests::budgets_cancellation_and_checkpoint_mismatch_fail_closed ... ok
 test adaptive_research::tests::hybrid_vqe_qaoa_dag_boundaries_are_reused_and_never_split ... ok
-test adaptive_research::tests::frozen_holdout_comparison_records_decisions_without_holdout_tuning ... ok
-test adaptive_workflow::tests::exact_vqe_gradient_matches_reference_and_improves ... ok
 test adaptive::tests::statevector_engine_replays_exactly_with_same_seed ... ok
+test adaptive_research::tests::frozen_holdout_comparison_records_decisions_without_holdout_tuning ... ok
 test adaptive_planner::tests::enabled_ucb_reduces_regret_against_baseline_and_recovers_state ... ok
 test admission::tests::admission_requires_consent_ceiling_currency_and_expiry ... ok
 test advanced::tests::cudaq_capability_is_explicit_counts_only ... ok
+test adaptive_workflow::tests::exact_vqe_gradient_matches_reference_and_improves ... ok
 test advanced::tests::fixed_shot_expectation_is_typed_unsupported_for_aer_statevector ... ok
 test advanced::tests::statevector_capability_is_exact_and_explicit ... ok
 test aggregation::tests::asymmetric_mapping_and_mitigation_are_refused ... ok
-test aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability ... ok
+test admission::tests::admission_binds_to_request_fingerprint_and_positive_cap ... ok
 test aggregation::tests::bell_circuit_identity_is_hashable_and_fidelity_is_refused ... ok
+test aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability ... ok
 test aggregation::tests::duplicate_partial_and_drift_are_rejected ... ok
+test aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias ... ok
 test aggregation::tests::equivalent_pooling_sums_validated_counts_and_rejects_mismatch ... ok
 test aggregation::tests::semantic_hash_ignores_seed_and_shots_but_not_bindings ... ok
-test admission::tests::admission_binds_to_request_fingerprint_and_positive_cap ... ok
-test aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias ... ok
-test allocation::tests::capacity_granularity_and_deadline_are_hard_constraints ... ok
 test allocation::tests::all_infeasible_and_single_only_are_typed ... ok
+test adaptive_workflow::tests::artifact_roundtrip_is_atomic_and_valid_json ... ok
 test allocation::tests::expensive_activation_makes_a_single_backend_better ... ok
 test allocation::tests::large_feasible_case_has_feasible_incumbent_and_disclosure ... ok
 test adaptive_workflow::tests::qaoa_sweep_reaches_a_positive_cut_and_is_typed ... ok
-test allocation::tests::unknown_or_stale_cost_is_not_zero ... ok
+test allocation::tests::capacity_granularity_and_deadline_are_hard_constraints ... ok
 test allocation::tests::tight_deadline_makes_a_split_useful ... ok
 test analyze::tests::clifford_classification_is_conservative ... ok
+test allocation::tests::unknown_or_stale_cost_is_not_zero ... ok
+test analyze::tests::parameterized_flag ... ok
 test analyze::tests::measurement_and_condition_depth ... ok
 test analyze::tests::parallel_and_sequential_depth ... ok
-test analyze::tests::parameterized_flag ... ok
 test backend::tests::expectation_requires_unitary_circuit ... ok
-test backend::tests::backend_profiles_keep_unknown_price_and_staleness_explicit ... ok
-test adaptive_workflow::tests::artifact_roundtrip_is_atomic_and_valid_json ... ok
 test backend::tests::hardware_mode_never_routes_to_simulator ... ok
-test backend::tests::adaptive_engine_backend_options_are_explicit_and_typed ... ok
-test backend::tests::local_backends_conform ... ok
+test backend::tests::backend_profiles_keep_unknown_price_and_staleness_explicit ... ok
 test backend::tests::lost_acknowledgement_stores_result_for_reconciliation ... ok
+test backend::tests::local_backends_conform ... ok
 test backend::tests::mock_conformance_is_explicitly_labelled ... ok
 test backend::tests::mock_requires_explicit_allowlist ... ok
-test backend::tests::optional_discovery_never_claims_unverified_capabilities ... ok
 test backend::tests::stale_capabilities_are_detected ... ok
+test backend::tests::optional_discovery_never_claims_unverified_capabilities ... ok
 test capabilities::tests::calibration_descriptor_ttl_and_unknown_are_explicit ... ok
 test capabilities::tests::candidate_features_are_method_specific_and_do_not_invent_quality ... ok
+test backend::tests::adaptive_engine_backend_options_are_explicit_and_typed ... ok
 test capabilities::tests::exact_unknown_fields_are_rejected_by_serde ... ok
 test capabilities::tests::local_capabilities_are_valid_and_zero_cost_sourced ... ok
 test backend::tests::registry_is_sorted_and_unique ... ok
 test capabilities::tests::price_arithmetic_uses_activation_granularity_and_minimum ... ok
 test capabilities::tests::price_freshness_is_explicit_and_rejects_clock_skew ... ok
-test capabilities::tests::stabilizer_capabilities_are_clifford_only ... ok
 test capabilities::tests::simulated_hardware_without_live_path_is_rejected ... ok
+test capabilities::tests::stabilizer_capabilities_are_clifford_only ... ok
 test capabilities::tests::stale_snapshots_are_detected ... ok
 test capabilities::tests::unknown_cost_is_not_zero ... ok
 test compiler::tests::cancels_inverse_pairs_and_noops ... ok
 test compiler::tests::controlled_phase_decomposition_matches_state_up_to_global_phase ... ok
-test compiler::tests::does_not_cancel_phase_sensitive_or_controlled_mismatch ... ok
 test compiler::tests::does_not_cross_barrier_or_measurement ... ok
+test compiler::tests::does_not_cancel_phase_sensitive_or_controlled_mismatch ... ok
 test compiler::tests::directional_lowering_emits_monotone_cx ... ok
-test compiler::tests::line_lowering_preserves_count_distribution_and_adjacency ... ok
 test compiler::tests::full_lowering_is_identity ... ok
-test adaptive_workflow::tests::adaptive_sweep_vqe_agrees_with_exact_reference_within_interval ... ok
 test compiler::tests::optimization_preserves_state_semantics ... ok
+test compiler::tests::line_lowering_preserves_count_distribution_and_adjacency ... ok
 test compiler::tests::safe_gate_fusion_preserves_semantics ... ok
-test cost::tests::adaptive_reservation_uses_max_shots ... ok
 test cost::tests::stabilizer_method_is_selected_from_capabilities ... ok
-test cost::tests::statevector_estimates_scale_with_shots_and_qubits ... ok
-test allocation::tests::exhaustive_small_oracle_matches_brute_force ... ok
+test cost::tests::adaptive_reservation_uses_max_shots ... ok
 test cost::tests::unknown_provider_cost_stays_unknown ... ok
+test cost::tests::statevector_estimates_scale_with_shots_and_qubits ... ok
+test device_registry::tests::legacy_alias_migration_refuses_device_collisions ... ok
+test device_registry::tests::stale_disabled_and_unknown_states_are_typed ... ok
+test device_registry::tests::alias_collision_is_refused_and_catalog_unchanged ... ok
+test device_registry::tests::two_ibm_and_two_braket_devices_are_distinct_and_bounded ... ok
+test adaptive_workflow::tests::adaptive_sweep_vqe_agrees_with_exact_reference_within_interval ... ok
+test allocation::tests::exhaustive_small_oracle_matches_brute_force ... ok
 test executor::tests::service_rejects_zero_workers_and_missing_store ... ok
 test adaptive::tests::prespecified_look_union_bound_covers ... ok
 test gpu::tests::admission_distinguishes_support_availability_and_memory ... ok
@@ -276,11 +283,14 @@ test gpu::tests::frame_round_trip_and_bounds ... ok
 test gpu::tests::latency_model_is_monotonic_and_refuses_ood ... ok
 test gpu::tests::worker_error_kinds_are_typed ... ok
 test gpu::tests::workspace_accounting_is_conservative_and_checked ... ok
+test learning::tests::model_hash_and_ood_gate_are_content_bound ... ok
+test learning::tests::sealed_qea_records_train_only_when_labelled_actual_local ... ok
+test learning::tests::shadow_and_rollback_never_apply_the_candidate ... ok
 test lifecycle::tests::cancellation_races_are_explicit ... ok
 test lifecycle::tests::happy_path_transitions ... ok
 test lifecycle::tests::illegal_transitions_are_rejected ... ok
-test executor::tests::memory_exhaustion_fails_closed ... ok
 test lifecycle::tests::submission_unknown_only_reconciles_or_fails ... ok
+test executor::tests::memory_exhaustion_fails_closed ... ok
 test noise_proxy::tests::analytic_depolarizing_reference_matches_known_factor ... ok
 test noise_proxy::tests::calibration_ranking_is_deterministic_and_ignores_unknown_fidelity ... ok
 test allocation::tests::statistical_objective_requires_declared_bias_and_weights ... ok
@@ -291,114 +301,365 @@ test planner::tests::allowlist_is_a_hard_constraint ... ok
 test planner::tests::cache_eviction_is_bounded_by_entries ... ok
 test planner::tests::cache_expiry_recomputes_instead_of_serving_an_old_entry ... ok
 test planner::tests::cache_hit_preserves_plan_hash_and_explanation ... ok
-test planner::tests::cache_misses_on_request_target_and_shots ... ok
-test planner::tests::concurrent_requests_share_a_consistent_cache ... ok
-test planner::tests::custom_weights_are_normalized_and_validated ... ok
-test planner::tests::failed_budget_plans_are_not_cached_as_authorization ... ok
 test compiler::tests::randomized_compiler_differential_corpus ... ok
+test planner::tests::cache_misses_on_request_target_and_shots ... ok
+test planner::tests::custom_weights_are_normalized_and_validated ... ok
+test planner::tests::concurrent_requests_share_a_consistent_cache ... ok
+test planner::tests::failed_budget_plans_are_not_cached_as_authorization ... ok
 test planner::tests::hardware_mode_never_uses_a_simulator ... ok
 test planner::tests::forced_backend_is_honored_and_unknown_backends_fail ... ok
-test planner::tests::legacy_plan_schema_deserializes_with_defaults ... ok
 test planner::tests::max_accuracy_refuses_unknown_quality_and_prefers_known_bounds ... ok
+test planner::tests::legacy_plan_schema_deserializes_with_defaults ... ok
+test gpu::tests::bounded_queue_admits_and_rejects_without_deadlock ... ok
 test planner::tests::memory_budget_rejects_infeasible_circuits ... ok
 test planner::tests::min_cost_prefers_the_cheaper_mock_and_unknown_cost_fails_closed ... ok
-test gpu::tests::bounded_queue_admits_and_rejects_without_deadlock ... ok
-test planner::tests::objectives_change_the_deterministic_choice_on_frozen_fixtures ... ok
 test planner::tests::planner_selects_an_eligible_local_backend_and_explains ... ok
-test planner::tests::small_exhaustive_policy_oracle_matches_hand_computed_and_finds_no_dominated_selection ... ok
 test planner::tests::revalidation_detects_expiry_seed_and_changed_circuits ... ok
+test planner::tests::small_exhaustive_policy_oracle_matches_hand_computed_and_finds_no_dominated_selection ... ok
+test planner::tests::objectives_change_the_deterministic_choice_on_frozen_fixtures ... ok
 test planner::tests::stale_capabilities_are_never_selected ... ok
 test planner::tests::stale_capability_is_never_served_from_cache ... ok
-test planner::tests::tampered_cache_entry_is_rejected_and_recomputed ... ok
 test planner::tests::scope_is_a_hard_filter_and_manual_override_cannot_bypass_it ... ok
 test planner::tests::topology_and_snapshot_changes_change_the_registry_fingerprint ... ok
+test planner::tests::tampered_cache_entry_is_rejected_and_recomputed ... ok
 test providers::tests::canonical_circuit_rejects_unsupported_features ... ok
 test providers::tests::canonical_circuit_serializes_exact_measurement_mapping ... ok
 test planner::tests::unknown_queue_rejects_time_objective_but_forced_backend_reports_unknown ... ok
-test planner::tests::tenant_policy_allowlists_do_not_cross_reuse ... ok
 test providers::tests::credential_references_store_names_only ... ok
+test planner::tests::tenant_policy_allowlists_do_not_cross_reuse ... ok
 test providers::tests::missing_configuration_is_typed_not_configured ... ok
 test providers::tests::provider_authorization_requires_live_consent_and_cost_ceiling ... ok
 test providers::tests::hostile_bridge_payloads_are_rejected ... ok
-test executor::tests::two_workers_complete_jobs_and_release_reservations ... ok
 test providers::tests::provider_config_rejects_secret_fields_and_unknown_schema ... ok
+test executor::tests::two_workers_complete_jobs_and_release_reservations ... ok
 test providers::tests::provider_statuses_are_typed_without_configuration ... ok
-test adaptive_research::tests::actual_local_workloads_supply_the_comparison_measurements ... ok
-test qea::tests::model_provenance_refuses_synthetic_stale_and_ood ... ok
-test executor::tests::queued_job_can_be_cancelled ... ok
 test qea::tests::intercepted_provider_and_counterfactual_labels_are_distinct ... ok
-test executor::tests::backpressure_and_no_overcommit_under_load ... ok
+test executor::tests::queued_job_can_be_cancelled ... ok
+test qea::tests::model_provenance_refuses_synthetic_stale_and_ood ... ok
+test adaptive_research::tests::actual_local_workloads_supply_the_comparison_measurements ... ok
+test executor::tests::shutdown_cancels_in_flight_work ... ok
 test request::tests::adaptive_bounds_are_validated ... ok
 test request::tests::allocation_and_scope_parsing_is_typed ... ok
 test request::tests::custom_weights_validate_and_normalize_deterministically ... ok
 test request::tests::fingerprints_are_stable_and_sensitive ... ok
-test executor::tests::shutdown_cancels_in_flight_work ... ok
 test request::tests::legacy_objectives_and_schema_migrate ... ok
 test request::tests::policy_defaults_are_zero_spend_simulation ... ok
 test request::tests::quality_bounds_and_statevector_scope_are_validated ... ok
 test request::tests::request_validation_rejects_bad_values ... ok
-test qea::tests::qea_reconciles_with_job_and_budget_ledger ... ok
-test runtime::tests::bindings_are_applied_and_extra_bindings_rejected ... ok
 test runtime::tests::adaptive_expectation_path_and_reservation ... ok
 test qea::tests::unknown_and_partial_are_preserved_not_zeroed ... ok
 test qea::tests::retention_export_replay_and_cross_tenant_are_bounded ... ok
+test qea::tests::qea_reconciles_with_job_and_budget_ledger ... ok
 test runtime::tests::direct_run_produces_valid_counts_and_provenance ... ok
+test runtime::tests::bindings_are_applied_and_extra_bindings_rejected ... ok
 test runtime::tests::exact_expectation_path ... ok
+test runtime::tests::plan_is_read_only_and_has_no_job_side_effect ... ok
 test split::tests::binding_mismatch_and_target_layout_mismatch_are_rejected ... ok
 test split::tests::duplicate_children_and_bad_mapping_are_rejected ... ok
-test runtime::tests::plan_is_read_only_and_has_no_job_side_effect ... ok
+test runtime::tests::recorded_run_persists_result ... ok
 test split::tests::dynamic_feed_forward_executes_inside_each_child ... ok
-test runtime::tests::lost_acknowledgement_is_reconciled_not_retried ... ok
 test split::tests::statevector_exact_and_overflow_are_rejected ... ok
 test split::tests::hundred_thousand_bell_plan_conserves_shots_and_seeds ... ok
 test store::tests::cancel_terminal_is_rejected ... ok
+test runtime::tests::lost_acknowledgement_is_reconciled_not_retried ... ok
 test store::tests::cancellation_race_allows_success_commit ... ok
 test store::tests::create_get_list_and_events ... ok
+test store::tests::different_terminal_result_is_rejected ... ok
 test store::tests::concurrent_provider_reservations_never_exceed_the_cap ... ok
 test store::tests::invalid_transition_is_rejected ... ok
-test store::tests::different_terminal_result_is_rejected ... ok
 test store::tests::late_bill_is_visible_without_overwriting_state ... ok
-test runtime::tests::recorded_run_persists_result ... ok
-test store::tests::provider_budget_overflow_cannot_wrap ... ok
 test store::tests::provider_attempt_records_round_trip_and_late_results_are_visible ... ok
+test store::tests::provider_budget_overflow_cannot_wrap ... ok
 test store::tests::provider_budget_reservation_is_atomic_and_bounded ... ok
 test store::tests::reconciliation_path ... ok
 test store::tests::recovery_marks_in_flight_unknown_without_duplicating_results ... ok
 test store::tests::recovery_respects_active_worker_leases_and_expires_crashed_ones ... ok
+test store::tests::result_commit_is_idempotent_and_fenced ... ok
 test store::tests::stale_attempt_failure_is_rejected ... ok
 test time::tests::epoch_and_known_timestamps ... ok
-test store::tests::result_commit_is_idempotent_and_fenced ... ok
 test time::tests::system_clock_returns_recent_epoch ... ok
 test workflow::tests::cycle_and_missing_dependency_are_rejected ... ok
 test workflow::tests::host_task_requires_typed_inputs ... ok
 test workflow::tests::quantum_binding_feeds_parameterized_circuit ... ok
-test workflow::tests::vqe_example_converges_and_logs_against_exact_reference ... ok
 test store::tests::persistence_survives_reopen ... ok
+test workflow::tests::vqe_example_converges_and_logs_against_exact_reference ... ok
 test store::tests::unknown_schema_version_is_rejected ... ok
 test runtime::tests::deadline_is_enforced_and_job_marked_timed_out ... ok
+test executor::tests::backpressure_and_no_overcommit_under_load ... ok
 test adaptive::tests::anytime_sequence_covers_repeated_looks ... ok
+test noise_proxy::tests::mps_proxy_is_labelled_approximate_or_typed_unavailable ... ok
 test advanced::tests::aer_statevector_actual_counts_and_expectation_when_bridge_available ... ok
 test noise_proxy::tests::aer_depolarizing_proxy_matches_reference_when_bridge_is_available ... ok
 test providers::tests::provider_offline_run_for_braket_when_bridge_is_available ... ok
-test noise_proxy::tests::mps_proxy_is_labelled_approximate_or_typed_unavailable ... ok
 test providers::tests::configured_registry_registers_provider_backend_only_with_fixture ... ok
 test adaptive_controller::tests::aer_noise_actual_controller_run_reports_sampling_interval_not_hardware_truth ... ok
 test providers::tests::provider_offline_plan_and_run_when_bridge_is_available ... ok
-test adaptive_eval::tests::synthetic_holdout_protocol_calibrates_and_writes_artifact ... ok
 test adaptive_eval::tests::statevector_holdout_calibration_writes_artifact ... ok
+test adaptive_eval::tests::synthetic_holdout_protocol_calibrates_and_writes_artifact ... ok
 test adaptive_controller::tests::preregistered_controller_calibration_writes_evidence ... ok
 
-test result: ok. 214 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.84s
+test result: ok. 221 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.54s
 
-     Running tests\provider_lifecycle.rs (target\debug\deps\provider_lifecycle-3beabad58bf83110.exe)
+     Running tests\hr2_auto_engines.rs (target\debug\deps\hr2_auto_engines-09ff2d1aab5f1810.exe)
+
+running 3 tests
+test approximation_still_requires_explicit_opt_in_separately ... ok
+test gpu_auto_after_measured_probe_executes_real_worker_when_available ... ok
+test external_engine_requires_policy_opt_in_then_runs_real_aer_auto ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+     Running tests\hr2_calibration.rs (target\debug\deps\hr2_calibration-e096eb41d3cd8dfb.exe)
+
+running 1 test
+test actual_graph_traces_fit_a_versioned_calibration_model_with_holdout ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\hr2_compile.rs (target\debug\deps\hr2_compile-1835658bc6a35336.exe)
+
+running 3 tests
+test explicit_backend_override_still_uses_candidate_compile ... ok
+test nonadjacent_directed_topology_and_reversed_measurements_are_preserved ... ok
+test graph_child_stores_candidate_specific_layout_and_hash ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\hr2_discovery.rs (target\debug\deps\hr2_discovery-d5b51f1cc1a74350.exe)
+
+running 2 tests
+test malformed_discovery_payload_is_typed_and_does_not_register ... ok
+test intercepted_sdk_discovery_refreshes_device_keyed_registry_and_plans ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.10s
+
+     Running tests\hr2_durable.rs (target\debug\deps\hr2_durable-daddebbe1e298b17.exe)
+
+running 3 tests
+test atomic_aggregate_admission_serializes_concurrent_parents ... ok
+test submit_persists_parent_children_receipts_and_qea_totals ... ok
+test queued_and_partially_completed_parents_resume_from_receipts ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\hr2_graph.rs (target\debug\deps\hr2_graph-98f1693b16d8c082.exe)
+
+running 9 tests
+test invalid_constraints_fail_before_dispatch ... ok
+test single_counts_graph_is_equivalent_and_keeps_legacy_selection ... ok
+test hybrid_checkpoint_commits_after_quantum_stage ... ok
+test noise_aware_split_preserves_fixed_weights_and_separate_strata ... ok
+test redundant_validation_keeps_results_separate ... ok
+test adaptive_executes_pilot_and_production_batches ... ok
+test graph_contract_roundtrip_and_tamper_rejection ... ok
+test failover_uses_real_alternate_after_primary_timeout ... ok
+test automatic_split_uses_multiple_real_local_engines_and_conserves_shots ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\hr2_learning.rs (target\debug\deps\hr2_learning-af3d75ed02382594.exe)
+
+running 3 tests
+test shadow_ood_drift_and_kill_never_apply_unsafe_inference ... ok
+test promoted_inference_changes_a_real_plan_and_rollback_restores_baseline ... ok
+test real_local_qea_updates_are_versioned_replayable_and_bounded ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests\hr2_parallel.rs (target\debug\deps\hr2_parallel-d08ad488ad3d2205.exe)
+
+running 1 test
+test cpu_and_gpu_children_overlap_with_independent_slots_and_serialize_with_one ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running tests\hr2_planner.rs (target\debug\deps\hr2_planner-aebd13380104c333.exe)
+
+running 3 tests
+test manual_single_target_split_is_explicit_and_revalidates_request_binding ... ok
+test stale_and_ineligible_candidates_are_excluded_before_the_solver ... ok
+test hundred_thousand_shot_graph_materializes_solver_slices_exactly ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests\hr2_provider_children.rs (target\debug\deps\hr2_provider_children-327abf8966e24581.exe)
+
+running 3 tests
+test provider_primary_failure_fails_over_to_the_other_provider ... ok
+test ibm_and_braket_children_use_separate_admissions_and_one_parent_ledger has been running for over 60 seconds
+test single_provider_child_executes_and_records_attempt has been running for over 60 seconds
+test ibm_and_braket_children_use_separate_admissions_and_one_parent_ledger ... ok
+test single_provider_child_executes_and_records_attempt ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 98.06s
+
+     Running tests\hr2_quality.rs (target\debug\deps\hr2_quality-7f06c35f2d05acbd.exe)
+
+running 4 tests
+test unknown_bias_never_certifies_a_hard_total_error ... ok
+test exact_local_quality_has_zero_numerical_error_and_separate_sampling ... ok
+test shot_change_only_changes_sampling_component ... ok
+test graph_children_carry_result_specific_quality ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\hr2_statistics.rs (target\debug\deps\hr2_statistics-a93e6358836a0a0a.exe)
+
+running 3 tests
+test estimator_requests_and_partial_strata_are_not_misrepresented ... ok
+test adaptive_estimator_respects_caps_and_returns_target_unmet ... ok
+test bounded_statistical_promotion_gate ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.80s
+
+     Running tests\provider_lifecycle.rs (target\debug\deps\provider_lifecycle-920484000c370b54.exe)
 
 running 8 tests
-test admission_and_budget_refusals_have_no_provider_side_effects ... ok
-test ambiguous_submission_survives_restart_and_is_never_resubmitted ... ok
+test ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced ... ok
+test split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts ... ok
+test admission_and_budget_refusals_have_no_provider_side_effects has been running for over 60 seconds
+test ambiguous_submission_survives_restart_and_is_never_resubmitted has been running for over 60 seconds
 test braket_cancellation_uses_the_real_task_boundary_and_retains_funds has been running for over 60 seconds
 test braket_generic_run_reports_unknown_usage_and_late_billing_incident has been running for over 60 seconds
 test cancellation_is_requested_but_never_treated_as_no_bill has been running for over 60 seconds
-test ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced has been running for over 60 seconds
 test malformed_result_does_not_commit_a_job has been running for over 60 seconds
-test split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts has been running for over 60 seconds
+test admission_and_budget_refusals_have_no_provider_side_effects ... ok
+test cancellation_is_requested_but_never_treated_as_no_bill ... ok
+test braket_cancellation_uses_the_real_task_boundary_and_retains_funds ... ok
+test malformed_result_does_not_commit_a_job ... ok
+test ambiguous_submission_survives_restart_and_is_never_resubmitted ... ok
 test braket_generic_run_reports_unknown_usage_and_late_billing_incident ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 155.17s
+
+     Running tests\split_runtime.rs (target\debug\deps\split_runtime-7b8fe46c1d193e72.exe)
+
+running 5 tests
+test exact_statevector_and_wrong_totals_are_typed_rejections ... ok
+test split_results_keep_code_metadata_out_of_aggregation ... ok
+test dynamic_feed_forward_remains_inside_each_shot ... ok
+test lost_acknowledgement_is_reconciled_before_pooling ... ok
+test hundred_thousand_shot_bell_split_executes_whole_children_and_conserves_shots ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\lib.rs (target\debug\deps\_qrt-b67e252f68c1941d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\qrt_sim-10f9b897e70b6453.exe)
+
+running 65 tests
+test complex::tests::layout_is_interleaved_re_im ... ok
+test asm_kernel::tests::identity_matrix_is_a_no_op ... ok
+test complex::tests::multiplication_follows_complex_arithmetic ... ok
+test asm_kernel::tests::assembly_matches_scalar_reference_for_every_stride ... ok
+test estimator::tests::invalid_configurations_fail ... ok
+test estimator::tests::deterministic_target_reached_and_interval_contains_truth ... ok
+test estimator::tests::max_shots_unmet_is_reported ... ok
+test estimator::tests::deterministic_replay_for_fixed_seed ... ok
+test rng::tests::different_seeds_differ ... ok
+test estimator::tests::zero_operator_is_exact ... ok
+test sampling::tests::adaptive_statevector_reports_union_bound_interval ... ok
+test rng::tests::known_stream_prefix_is_stable ... ok
+test rng::tests::same_seed_same_stream ... ok
+test sampling::tests::counts_constructor_rejects_invalid_mapping ... ok
+test sampling::tests::exact_expectations_match_bell_signs ... ok
+test sampling::tests::cancellation_is_observed ... ok
+test sampling::tests::fixed_shot_interval_covers_exact_bell_values ... ok
+test sampling::tests::missing_measurement_is_explicit_error ... ok
+test sampling::tests::terminal_distribution_matches_sampling ... ok
+test sampling::tests::zero_probability_outcomes_are_absent ... ok
+test sampling::tests::weighted_exact_expectation ... ok
+test stabilizer::tests::cancellation_is_observed_for_stabilizer_sampling ... ok
+test sampling::tests::bell_counts_only_correlated ... ok
+test stabilizer::tests::deterministic_single_qubit_measurement ... ok
+test stabilizer::tests::non_clifford_is_rejected ... ok
+test stabilizer::tests::reset_and_conditional_control ... ok
+test statevector::tests::asymmetric_control_target ... ok
+test statevector::tests::avx2_and_reference_match ... ok
+test statevector::tests::bell_state_amplitudes ... ok
+test statevector::tests::cancelled_tokens_stop_statevector_gates ... ok
+test stabilizer::tests::bell_counts_are_correlated ... ok
+test statevector::tests::dispatch_report_is_runtime_and_self_consistent ... ok
+test stabilizer::tests::nontrivial_clifford_signs_are_deterministic ... ok
+test statevector::tests::forced_dispatch_refuses_unsupported_kernels ... ok
+test statevector::tests::generic_local_operator_validates_targets_and_arity ... ok
+test statevector::tests::gates_are_self_inverse_or_inverse_pairs ... ok
+test statevector::tests::ghz_three_qubits ... ok
+test statevector::tests::generic_two_qubit_matches_specialized_kernel ... ok
+test statevector::tests::measurement_collapse_and_correlation ... ok
+test sampling::tests::mid_circuit_circuit_uses_trajectory_path ... ok
+test rng::tests::floats_are_bounded ... ok
+test statevector::tests::memory_budget_is_enforced_before_allocation ... ok
+test statevector::tests::optimized_and_reference_match ... ok
+test statevector::tests::reset_handles_all_one_component ... ok
+test statevector::tests::rotation_inverse_for_gate_on_second_qubit ... ok
+test statevector::tests::rotations_are_inverses ... ok
+test statevector::tests::s_maps_x_to_y ... ok
+test statevector::tests::thread_override_is_checked_and_bounded ... ok
+test statevector::tests::state_vector_result_schema_roundtrip ... ok
+test statevector::tests::unitary_requirement_rejects_measurement ... ok
+test statevector::tests::two_three_and_four_qubit_gates_match_composed_reference ... ok
+test statevector::tests::x_uses_little_endian_bit_index ... ok
+test statevector::tests::y_and_phase_gate_matrices ... ok
+test statevector::tests::reset_clears_entanglement_on_measured_qubit ... ok
+test stabilizer::hr232_regressions::descending_cx_then_h_s_keeps_measurement_mapping ... ok
+test statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets ... ok
+test sampling::tests::same_seed_reproduces_terminal_and_trajectory_counts ... ok
+test stabilizer::hr232_regressions::deterministic_second_measurement_matches_bell_parity ... ok
+test stabilizer::tests::ghz_hundred_qubits_is_analytically_verifiable ... ok
+test stabilizer::tests::sg_adg_and_swap_update_phases ... ok
+test stabilizer::tests::terminal_fast_path_matches_trajectory_replay_exactly ... ok
+test estimator::tests::coverage_is_consistent_for_representative_distributions ... ok
+test statevector::tests::bounded_parallel_statevector_matches_serial ... ok
+test statevector::tests::bounded_parallel_two_qubit_matches_serial ... ok
+test stabilizer::tests::ghz_500_and_1000_qubits_are_tractable ... ok
+
+test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+
+     Running tests\hr07_kernels.rs (target\debug\deps\hr07_kernels-3a2cf029adef552a.exe)
+
+running 7 tests
+test cancellation_is_honored_before_and_during_long_gate_sequences ... ok
+test non_diagonal_and_tail_cases_stay_generic_and_correct ... ok
+test arity_three_and_four_local_operators_match_sequential_composition ... ok
+test unsupported_forced_features_are_typed_refusals ... ok
+test assembly_handles_unaligned_misaligned_buffers_and_tails ... ok
+test diagonal_two_qubit_fast_path_matches_independent_generic_path ... ok
+test randomized_1q_modes_and_targets_match_scalar_reference ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qrt_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qrt_distributed
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qrt_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests _qrt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qrt_sim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

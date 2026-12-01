@@ -1,4 +1,4 @@
-//! Quantum Execution Analysis (QEA): auditable per-job/child execution evidence.
+﻿//! Quantum Execution Analysis (QEA): auditable per-job/child execution evidence.
 //!
 //! QEA deliberately separates observations from counterfactual estimates. The
 //! default record contains identifiers, durations, decisions and money amounts;
@@ -158,6 +158,21 @@ pub struct QeaProvenance {
     pub provider: Option<String>,
     pub device: Option<String>,
     pub transport: Option<String>,
+    /// Workload family label supplied by the execution path or an explicit
+    /// annotation. It is a bounded label, not circuit contents; learning
+    /// ingestion refuses an unlabelled row instead of guessing a family.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub workload_family: Option<String>,
+    /// Coarse circuit feature counts for the local learning pipeline. They are
+    /// aggregate integers, never circuit contents or gate lists.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub circuit_qubits: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub circuit_gates: Option<u32>,
+    /// Observed production shots for this record when the lifecycle recorded a
+    /// completed result. Unknown remains absent rather than zero.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub completed_shots: Option<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -223,7 +238,86 @@ impl QeaRecord {
                 "QEA record hash is not content-bound",
             ));
         }
+        if let Some(family) = &self.provenance.workload_family {
+            if family.is_empty()
+                || family.len() > 128
+                || family.chars().any(|character| character.is_control())
+            {
+                return Err(RuntimeError::invalid(
+                    "QEA workload family is not a bounded safe label",
+                ));
+            }
+        }
+        if self.provenance.completed_shots == Some(0) {
+            return Err(RuntimeError::invalid(
+                "QEA completed shot count must be positive when present",
+            ));
+        }
+        if let Some(qubits) = self.provenance.circuit_qubits {
+            if qubits == 0 || qubits > 1024 {
+                return Err(RuntimeError::invalid(
+                    "QEA circuit qubit feature is outside a safe range",
+                ));
+            }
+        }
+        if let Some(gates) = self.provenance.circuit_gates {
+            if gates == 0 || gates > 10_000_000 {
+                return Err(RuntimeError::invalid(
+                    "QEA circuit gate feature is outside a safe range",
+                ));
+            }
+        }
         Ok(())
+    }
+
+    /// Attach a bounded workload-family label used by the local learning
+    /// pipeline. The record is resealed so the label is covered by its content
+    /// hash. This never adds circuit contents or credentials.
+    pub fn with_workload_family(mut self, family: impl Into<String>) -> Result<Self> {
+        let family = family.into();
+        if family.is_empty()
+            || family.len() > 128
+            || family.chars().any(|character| character.is_control())
+        {
+            return Err(RuntimeError::invalid(
+                "QEA workload family is not a bounded safe label",
+            ));
+        }
+        self.provenance.workload_family = Some(family);
+        self.seal()
+    }
+
+    /// Attach the coarse workload features required for local model training and
+    /// out-of-distribution checks. The record is resealed.
+    pub fn with_workload_features(
+        mut self,
+        family: impl Into<String>,
+        qubits: u32,
+        gates: u32,
+    ) -> Result<Self> {
+        let family = family.into();
+        if family.is_empty()
+            || family.len() > 128
+            || family.chars().any(|character| character.is_control())
+        {
+            return Err(RuntimeError::invalid(
+                "QEA workload family is not a bounded safe label",
+            ));
+        }
+        if qubits == 0 || qubits > 1024 {
+            return Err(RuntimeError::invalid(
+                "QEA circuit qubit feature is outside a safe range",
+            ));
+        }
+        if gates == 0 || gates > 10_000_000 {
+            return Err(RuntimeError::invalid(
+                "QEA circuit gate feature is outside a safe range",
+            ));
+        }
+        self.provenance.workload_family = Some(family);
+        self.provenance.circuit_qubits = Some(qubits);
+        self.provenance.circuit_gates = Some(gates);
+        self.seal()
     }
 
     pub fn human_summary(&self) -> String {
@@ -632,6 +726,14 @@ pub fn build_qea(input: QeaInput<'_>) -> Result<QeaRecord> {
         provider: input.attempt.map(|attempt| attempt.provider.clone()),
         device: input.attempt.map(|attempt| attempt.device.clone()),
         transport: input.attempt.map(|attempt| attempt.transport.clone()),
+        workload_family: None,
+        circuit_qubits: None,
+        circuit_gates: None,
+        completed_shots: job
+            .result
+            .as_ref()
+            .map(|outcome| outcome.provenance.completed_shots)
+            .filter(|shots| *shots > 0),
     };
     let failures = job
         .error
@@ -817,6 +919,10 @@ pub fn build_split_child_qea(
                 provider: None,
                 device: target.device_id.clone(),
                 transport: Some(target.noise_semantics.clone()),
+                workload_family: None,
+                circuit_qubits: None,
+                circuit_gates: None,
+                completed_shots: Some(observed_shots).filter(|shots| *shots > 0),
             },
             failures: Vec::new(),
             unresolved_usage: false,

@@ -19,12 +19,19 @@ Requests declare independent axes:
 - `custom` requires `custom_weights: {cost, time, quality}` with finite,
   nonnegative values not all zero. Weights are normalized by their positive sum.
 - Allocation `single` (default), `split`, `noise_aware_split`,
-  `redundant_validation`, `adaptive`, `hybrid`, `failover`. `single` is the
-  production default. Explicit `split`/`noise_aware_split` require declared
-  whole-circuit child shot budgets and execute through the verified split path.
-  The other allocation labels are accepted by the typed schema but are not
-  silently promoted; unsupported execution combinations return a typed
-  unsupported/invalid error.
+  `redundant_validation`, `adaptive`, `hybrid`, `failover`. All seven allocations
+  execute through the common execution graph, admission, scheduler, aggregation
+  and QEA path. Automatic `split` chooses eligible targets and exact integer
+  slices without a caller child list; legacy explicit whole-shot `split_shots`
+  remains supported. `noise_aware_split` declares fixed target weights/strata
+  and never treats the mixture as ideal truth. `redundant_validation` keeps
+  independent results separate. `adaptive` reports pilot/production shots and
+  target-unmet. `hybrid` runs typed staged bindings with a checkpoint, never
+  arbitrary remote code. `failover` routes only safe undispatched work and never
+  blindly resubmits an ambiguous external attempt. Unsupported scientific
+  combinations (for example unsplit coherent statevector requests, unknown bias
+  for a hard total-error guarantee, or contradictory graph limits) still return
+  typed errors before dispatch.
 - `MANUAL` is the backend override (`backend: {backend: "id"}`), orthogonal to
   the objective. Manual selection is still subject to availability, allowlist,
   scope, capability, budget, deadline and quality hard filters.

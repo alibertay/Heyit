@@ -1,65 +1,12 @@
 {
   "schema": "qrt-hr27-cudaq/1",
-  "status": "PASS",
-  "bridge": "wsl2",
-  "source": {
-    "binary": "target\\release\\qrt.exe",
-    "binary_sha256": "497d66155c86c0bef2712900f87fa3f229eca0a3f32c3bdb8c9ba48332b9ef5c"
-  },
-  "workload": {
-    "circuit": "ghz6",
-    "shots": 200,
-    "seed": 17,
-    "repetitions": 3
-  },
-  "native": {
-    "timing_seconds": 0.0245,
-    "counts": {
-      "000000": 98,
-      "111111": 102
-    }
-  },
-  "targets": {
-    "qpp-cpu": {
-      "timing": {
-        "count": 3,
-        "p50_seconds": 0.9949,
-        "p95_seconds": 0.9949,
-        "min_seconds": 0.9649,
-        "max_seconds": 1.0985
-      },
-      "counts_support_matches_native": true,
-      "counts": {
-        "000000": 103,
-        "111111": 97
-      },
-      "provenance": "cudaq(qpp-cpu)",
-      "fp64_target_notes": [
-        "cudaq metadata={\"cudaq_version\":\"CUDA-Q Version 0.17.0 (https://github.com/NVIDIA/cuda-quantum 1750574c92c613ff76c52fdbaa9289d864a3d640)\",\"engine\":\"cudaq\",\"gpu_target\":false,\"measurements\":[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5]],\"method\":\"cudaq_statevector\",\"note\":\"local CUDA-Q target execution in an isolated Linux/WSL2 environment; not a hardware-QPU or provider claim\",\"result_kind\":\"counts\",\"seed\":17,\"seed_applied\":true,\"seed_bridge_value\":17,\"shots\":200,\"shots_requested\":200,\"target\":\"qpp-cpu\",\"target_name\":\"Target qpp-cpu\\n\\tsimulator=qpp\\n\\tplatform=default\\n\\tdescription=QPP-based CPU-only backend target\\n\\tprecision=fp64\\n\"}"
-      ]
-    },
-    "nvidia": {
-      "timing": {
-        "count": 3,
-        "p50_seconds": 1.2426,
-        "p95_seconds": 1.2426,
-        "min_seconds": 1.2082,
-        "max_seconds": 1.2917
-      },
-      "counts_support_matches_native": true,
-      "counts": {
-        "000000": 103,
-        "111111": 97
-      },
-      "provenance": "cudaq(nvidia)",
-      "fp64_target_notes": [
-        "cudaq metadata={\"cudaq_version\":\"CUDA-Q Version 0.17.0 (https://github.com/NVIDIA/cuda-quantum 1750574c92c613ff76c52fdbaa9289d864a3d640)\",\"engine\":\"cudaq\",\"gpu_target\":true,\"measurements\":[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5]],\"method\":\"cudaq_statevector\",\"note\":\"local CUDA-Q target execution in an isolated Linux/WSL2 environment; not a hardware-QPU or provider claim\",\"result_kind\":\"counts\",\"seed\":17,\"seed_applied\":true,\"seed_bridge_value\":17,\"shots\":200,\"shots_requested\":200,\"target\":\"nvidia\",\"target_name\":\"Target nvidia\\n\\tsimulator=custatevec_fp64\\n\\tplatform=default\\n\\tdescription=The NVIDIA Target provides a simulated QPU via cuStateVec (state-vector simulation) integration.\\n\\tprecision=fp64\\nSupported Arguments:\\n  - option (Specify the target options as a comma-separated list.\\nSupported options are 'fp32', 'fp64', 'mgpu', 'mqpu'.\\nFor example, the 'fp32,mgpu' option combination will activate multi-GPU distribution with single-precision. Not all option combinations are supported.)\\n\"}"
-      ]
-    }
-  },
+  "status": "SKIPPED_ENV",
+  "reason": "CUDA-Q bridge is not configured; optional external-engine measurement was not claimed.",
+  "limitations": [
+    "CUDA-Q is an optional local extension. The Windows Python 3.13 environment has no wheel; configure an isolated WSL2/Linux Python 3.11-3.12 venv to measure it."
+  ],
   "network_used": false,
   "credentials_read": false,
   "live_provider_calls": false,
-  "hardware_qpu": false,
-  "generated_utc": "2026-11-30T21:35:55Z"
+  "generated_utc": "2026-12-01T14:51:48Z"
 }

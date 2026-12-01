@@ -137,8 +137,12 @@ def main() -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(document, indent=2), encoding="utf-8")
     findings = license_findings(components)
+    try:
+        output_label = output.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        output_label = output.name
     summary = {
-        "output": str(output),
+        "output": output_label,
         "components": len(components),
         "cargo_components": sum(
             1 for c in components if c["properties"][0]["value"] == "cargo"

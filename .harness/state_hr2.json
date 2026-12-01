@@ -1,0 +1,77 @@
+{
+  "last_ledger_validation": {
+    "errors": [],
+    "ok": true,
+    "warnings": []
+  },
+  "last_next": {
+    "acceptance": [
+      "Implement the task obligation with production integration and a named acceptance test on current source."
+    ],
+    "attempts": 0,
+    "blockers": [],
+    "depends_on": [
+      "HR203"
+    ],
+    "evidence": [],
+    "id": "HR205",
+    "implementation_files": [
+      "crates/qrt-engine/src/execution_graph.rs"
+    ],
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "SR07"
+    ],
+    "next_action": "Complete the mandatory acceptance criteria and rerun registered checks.",
+    "scope": "discovery",
+    "source_refs": [
+      "plan/HEYIT_FINAL_ROUTER_ROADMAP.md#5"
+    ],
+    "status": "TODO",
+    "title": "Device-keyed registry"
+  },
+  "last_report": {
+    "blocked_chains": {},
+    "counts": {
+      "BLOCKED_ENV": 0,
+      "DONE": 40,
+      "FAILED": 0,
+      "IN_PROGRESS": 0,
+      "TODO": 0
+    },
+    "dag_fingerprint": "43582335695e42dfa91c7465c281ce5707ab7a0856f3a0b72aa966ca0e7e76c2",
+    "errors": [],
+    "ledger": "hr2",
+    "ok": true,
+    "sr_crosswalk": {
+      "counts": {
+        "DONE": 58
+      },
+      "row_count": 58
+    },
+    "status_artifact": "artifacts/reports/hr2_status.json",
+    "task_count": 40,
+    "warnings": []
+  },
+  "last_task": {
+    "id": "HR240",
+    "overall": "PASS",
+    "run_id": "20261201T181648Z-hr2-task-HR240-a45d3e73"
+  },
+  "last_verify": {
+    "counts": {
+      "blocked": 0,
+      "deduplicated": 5,
+      "executed": 41,
+      "fail": 0,
+      "pass": 41,
+      "timeout": 0
+    },
+    "ok": true,
+    "overall": "PASS",
+    "profile": "hr2-release",
+    "run_id": "20261201T203453Z-hr2-verify-hr2-release-8162bfe7"
+  },
+  "updated_utc": "2026-12-01T21:21:09Z",
+  "warnings": []
+}

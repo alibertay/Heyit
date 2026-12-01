@@ -1,0 +1,113 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "hr2-planner/planner": {
+        "commands": 2,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 2,
+    "unique_commands": 2
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "allocation::tests"
+      ],
+      "command": "cargo test -p qrt-engine allocation::tests",
+      "duration_ms": 245,
+      "exit_code": 0,
+      "group": "planner",
+      "log_sha256": "6a7fd60ff2ffee940d7327e48fd260feb894c90484c51d06174c99e3e5dbf6f4",
+      "origin": "hr2-planner/planner",
+      "started_utc": "2026-12-01T07:53:10Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T075309Z-hr2-verify-hr2-planner-d3755757\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T075309Z-hr2-verify-hr2-planner-d3755757\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph"
+      ],
+      "command": "cargo test -p qrt-engine --test hr2_graph",
+      "duration_ms": 286,
+      "exit_code": 0,
+      "group": "planner",
+      "log_sha256": "167252348de0cb689db94f7734847fe19fa62e6ec14a11198b86b92657ddbe9b",
+      "origin": "hr2-planner/planner",
+      "started_utc": "2026-12-01T07:53:10Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261201T075309Z-hr2-verify-hr2-planner-d3755757\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261201T075309Z-hr2-verify-hr2-planner-d3755757\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 2,
+    "fail": 0,
+    "pass": 2,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261201T075309Z-hr2-verify-hr2-planner-d3755757",
+  "ledger": "hr2",
+  "ledger_problems": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "hr2-planner",
+  "run_id": "20261201T075309Z-hr2-verify-hr2-planner-d3755757",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "d868c5166069c72f544abbdc9f3eceb6d71b568a80ca7cd550994ebaf424feaf",
+    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "git_dirty": true,
+    "ledger_sha256": "7f5b01e379cab3176accede764cf1762ac2576fe48cfc95b293974b35f3f39a7"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 4,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 36
+  },
+  "warnings": [
+    "HR205: no automated checks registered yet",
+    "HR206: no automated checks registered yet",
+    "HR207: no automated checks registered yet",
+    "HR208: no automated checks registered yet",
+    "HR209: no automated checks registered yet",
+    "HR210: no automated checks registered yet",
+    "HR211: no automated checks registered yet",
+    "HR212: no automated checks registered yet",
+    "HR213: no automated checks registered yet",
+    "HR214: no automated checks registered yet",
+    "HR215: no automated checks registered yet",
+    "HR216: no automated checks registered yet",
+    "HR217: no automated checks registered yet",
+    "HR218: no automated checks registered yet",
+    "HR219: no automated checks registered yet",
+    "HR221: no automated checks registered yet",
+    "HR223: no automated checks registered yet",
+    "HR232: no automated checks registered yet",
+    "HR233: no automated checks registered yet",
+    "HR234: no automated checks registered yet",
+    "HR235: no automated checks registered yet",
+    "HR236: no automated checks registered yet",
+    "HR237: no automated checks registered yet",
+    "HR238: no automated checks registered yet",
+    "HR239: no automated checks registered yet",
+    "HR240: no automated checks registered yet"
+  ]
+}

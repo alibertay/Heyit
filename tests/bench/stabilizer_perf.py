@@ -35,30 +35,46 @@ if not EXAMPLE.exists():
 
 def run(command: list[str], timeout: int = 900) -> dict:
     start = time.perf_counter()
+    print("RUN", " ".join(map(str, command)), flush=True)
+    stdout_file = tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace")
+    stderr_file = tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace")
     proc = subprocess.Popen(
         command,
         cwd=str(ROOT),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stdout=stdout_file,
+        stderr=stderr_file,
         text=True,
         encoding="utf-8",
         errors="replace",
     )
     peak = 0
+    timed_out = False
     while proc.poll() is None:
+        if time.perf_counter() - start > timeout:
+            proc.kill()
+            proc.wait(timeout=10)
+            timed_out = True
+            break
         try:
             info = psutil.Process(proc.pid).memory_info()
             peak = max(peak, getattr(info, "peak_wset", info.rss))
         except psutil.Error:
             pass
         time.sleep(0.002)
-    stdout, stderr = proc.communicate()
+    proc.wait()
+    stdout_file.seek(0)
+    stderr_file.seek(0)
+    stdout = stdout_file.read()
+    stderr = stderr_file.read()
+    stdout_file.close()
+    stderr_file.close()
     return {
         "command": command,
-        "exit_code": proc.returncode,
+        "exit_code": None if timed_out else proc.returncode,
+        "timed_out": timed_out,
         "wall_seconds": round(time.perf_counter() - start, 6),
         "peak_rss_bytes": peak,
-        "stdout_tail": stdout[-8000:],
+        "stdout_tail": stdout[-64000:],
         "stderr_tail": stderr[-4000:],
     }
 

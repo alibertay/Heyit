@@ -855,3 +855,260 @@ def submit(
         ],
     }
 
+
+# ---------------------------------------------------------------------------
+# Read-only live discovery (HR206). This is the only code path that creates a
+# real QiskitRuntimeService from a credential reference. Offline commands never
+# call it. Tests intercept the documented SDK boundary; live use is owner-run.
+# ---------------------------------------------------------------------------
+
+DISCOVERY_MAX_DEVICES = 256
+
+
+def _backend_name(backend: Any) -> str:
+    for attribute in ("name", "backend_name"):
+        value = getattr(backend, attribute, None)
+        if callable(value):
+            value = value()
+        if isinstance(value, str) and value:
+            return value[:128]
+    raise ProtocolError(UNSUPPORTED, "IBM SDK returned a backend without a name")
+
+
+def _backend_configuration(backend: Any) -> dict[str, Any]:
+    for attribute in ("configuration", "config"):
+        value = getattr(backend, attribute, None)
+        if callable(value):
+            value = value()
+        if isinstance(value, dict):
+            return value
+        if value is not None and hasattr(value, "to_dict"):
+            try:
+                converted = value.to_dict()
+            except Exception:  # noqa: BLE001
+                converted = None
+            if isinstance(converted, dict):
+                return converted
+    return {}
+
+
+def _backend_status(backend: Any) -> dict[str, Any]:
+    status = getattr(backend, "status", None)
+    if callable(status):
+        try:
+            status = status()
+        except Exception:  # noqa: BLE001 - status outage must not crash discovery
+            return {"operational": None, "pending_jobs": None, "source": "status_unavailable"}
+    operational = getattr(status, "operational", None)
+    pending = getattr(status, "pending_jobs", None)
+    return {
+        "operational": bool(operational) if operational is not None else None,
+        "pending_jobs": int(pending) if isinstance(pending, int) else None,
+        "source": "sdk_backend_status",
+    }
+
+
+def _backend_coupling(backend: Any, configuration: dict[str, Any]) -> list[list[int]]:
+    coupling = configuration.get("coupling_map")
+    if coupling is None:
+        target = getattr(backend, "target", None)
+        if target is not None and hasattr(target, "build_coupling_map"):
+            try:
+                built = target.build_coupling_map()
+                coupling = list(built) if built is not None else []
+            except Exception:  # noqa: BLE001
+                coupling = []
+    edges: list[list[int]] = []
+    if isinstance(coupling, (list, tuple)):
+        for edge in coupling[:100_000]:
+            try:
+                pair = [int(edge[0]), int(edge[1])]
+            except (TypeError, ValueError, IndexError):
+                continue
+            if pair[0] != pair[1]:
+                edges.append(pair)
+    return edges
+
+
+def _backend_calibration_epoch(backend: Any) -> str | None:
+    properties = getattr(backend, "properties", None)
+    if not callable(properties):
+        return None
+    try:
+        value = properties()
+    except Exception:  # noqa: BLE001 - calibration is optional read-only metadata
+        return None
+    for attribute in ("last_update_date", "datetime"):
+        candidate = getattr(value, attribute, None)
+        if candidate is not None:
+            text = str(candidate)
+            return text[:128] if text else None
+    return None
+
+
+def discover(
+    credential_env: str,
+    config: dict[str, Any] | None = None,
+    service: Any = None,
+    boundary: "IbmRuntimeBoundary | None" = None,
+    max_devices: int = DISCOVERY_MAX_DEVICES,
+) -> dict[str, Any]:
+    """List IBM devices read-only through the official pinned SDK.
+
+    Returns one explicit fixture document per discovered device plus provider
+    wire capabilities. Missing required fields are reported as per-device errors
+    and never replaced with invented values.
+    """
+
+    config = config or {}
+    if not credential_env:
+        raise ProtocolError(AUTH_REQUIRED, "live IBM discovery requires a credential reference")
+    boundary = boundary or IbmRuntimeBoundary()
+    if service is None:
+        service = boundary.create_service(
+            credential_env, config.get("channel"), config.get("instance"), config.get("region")
+        )
+    try:
+        backends = list(service.backends())
+    except Exception as error:  # noqa: BLE001 - classify transport failures
+        text = str(error).lower()
+        if "auth" in text or "token" in text or "unauthor" in text:
+            from .protocol import PROVIDER_AUTH_FAILED
+
+            raise ProtocolError(PROVIDER_AUTH_FAILED, "IBM discovery authentication failed") from error
+        from .protocol import PROVIDER_TIMEOUT
+
+        raise ProtocolError(PROVIDER_TIMEOUT, "IBM device listing failed") from error
+    if len(backends) > int(max_devices):
+        backends = backends[: int(max_devices)]
+    devices: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+    sdk = sdk_info()
+    for backend in backends:
+        try:
+            name = _backend_name(backend)
+        except ProtocolError as error:
+            errors.append({"device": "unknown", "code": error.code})
+            continue
+        configuration = _backend_configuration(backend)
+        num_qubits = getattr(backend, "num_qubits", None) or configuration.get("n_qubits")
+        if not isinstance(num_qubits, int) or not (1 <= num_qubits <= 4096):
+            errors.append({"device": name, "code": "MISSING_NUM_QUBITS"})
+            continue
+        max_shots = configuration.get("max_shots")
+        if not isinstance(max_shots, int) or not (1 <= max_shots <= 1_000_000_000):
+            max_shots = 100_000
+            shots_source = "ibm_documented_default_not_device_specific"
+        else:
+            shots_source = "sdk_backend_configuration"
+        coupling = _backend_coupling(backend, configuration)
+        status = _backend_status(backend)
+        basis = configuration.get("basis_gates") or []
+        if not isinstance(basis, list):
+            basis = []
+        fixture_probe = {
+            "num_qubits": num_qubits,
+            "coupling_map": coupling,
+        }
+        try:
+            from qiskit.transpiler import CouplingMap, Target
+            from qiskit.circuit import Measure, Reset
+
+            target = Target.from_configuration(
+                basis_gates=list(basis) or ["rz", "sx", "x", "cx"],
+                num_qubits=num_qubits,
+                coupling_map=CouplingMap([tuple(edge) for edge in coupling]) if coupling else None,
+            )
+            target.add_instruction(Measure(), {(index,): None for index in range(num_qubits)})
+            target.add_instruction(Reset(), {(index,): None for index in range(num_qubits)})
+            gates = _probe_gates(target, fixture_probe)
+        except Exception:  # noqa: BLE001 - fall back to advertised names
+            advertised = set()
+            op_names = getattr(backend, "operation_names", None) or configuration.get("basis_gates") or []
+            for item in op_names:
+                text = str(item).lower()
+                if text in GATE_SET:
+                    advertised.add(text)
+            gates = sorted(advertised)
+        if not gates:
+            errors.append({"device": name, "code": "NO_QRT_GATE_SUPPORT"})
+            continue
+        connectivity = _connectivity(fixture_probe)
+        calibration_epoch = _backend_calibration_epoch(backend)
+        fixture = {
+            "schema_version": 1,
+            "provider": "ibm-quantum",
+            "device": name,
+            "device_kind": "qpu",
+            "num_qubits": num_qubits,
+            "basis_gates": list(basis) or gates,
+            "coupling_map": coupling,
+            "max_shots": max_shots,
+            "precision": "f64",
+            "cost": {
+                "fixed_microusd": None,
+                "per_shot_microusd": None,
+                "source": "ibm_live_discovery_price_unknown",
+                "quoted_unix": None,
+            },
+            "queue": {
+                "known": False,
+                "estimate_seconds": None,
+                "source": "ibm_discovery_queue_not_exposed_as_seconds",
+            },
+            "region": config.get("region"),
+        }
+        wire = {
+            "provider": "ibm-quantum",
+            "device": name,
+            "device_kind": "qpu",
+            "max_qubits": num_qubits,
+            "max_shots": max_shots,
+            "max_shots_source": shots_source,
+            "gates": gates,
+            "basis_gates": list(basis),
+            "connectivity": connectivity,
+            "edges": coupling[:10_000],
+            "supports_mid_circuit": bool(configuration.get("supports_mid_circuit", False)),
+            "supports_reset": bool(configuration.get("supports_reset", False)),
+            "supports_conditionals": bool(configuration.get("supports_conditionals", False)),
+            "precision": "f64",
+            "cost": fixture["cost"],
+            "queue": fixture["queue"],
+            "region": config.get("region"),
+            "live": True,
+            "sdk": sdk,
+            "target_summary": {
+                "calibration_epoch": calibration_epoch,
+                "backend_status": status,
+                "sdk_version": (sdk.get("versions") or {}).get("qiskit-ibm-runtime"),
+            },
+            "device_status": "online" if status.get("operational") is not False else "unavailable",
+            "disabled": False,
+        }
+        devices.append(
+            {
+                "provider": "ibm-quantum",
+                "device": name,
+                "device_kind": "qpu",
+                "status": wire["device_status"],
+                "disabled": False,
+                "sdk_version": (sdk.get("versions") or {}).get("qiskit-ibm-runtime"),
+                "source": "ibm_sdk_read_only_discovery",
+                "evidence_class": "configured_live",
+                "fixture": fixture,
+                "wire_capabilities": wire,
+            }
+        )
+    return {
+        "provider": "ibm-quantum",
+        "devices": devices,
+        "errors": errors,
+        "auth_attempted": True,
+        "network_attempted": True,
+        "sdk": sdk,
+        "notes": [
+            "read-only device listing; no job, reservation, bucket or spend was created",
+            "missing max_shots uses a documented provider default and is labelled",
+        ],
+    }

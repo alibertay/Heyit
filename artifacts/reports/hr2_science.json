@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "adaptive_interval_contains_zero": true,
+    "adaptive_pilot_excluded": true,
+    "adaptive_production_positive": true,
+    "adaptive_stop_reason": true,
+    "hybrid_checkpoint": true,
+    "hybrid_not_pooled": true,
+    "mixture_fixed_weights": true,
+    "mixture_has_noisy_and_ideal": true,
+    "mixture_not_fidelity": true,
+    "mixture_separate_strata": true,
+    "split_bell_support": true,
+    "split_count_conservation": true,
+    "split_distinct_engines": true,
+    "split_independent_engines": true
+  },
+  "limitations": [
+    "focused bounded checks only; not the full 2000-case HR232 corpus",
+    "no hardware truth or fidelity claim"
+  ],
+  "ok": true,
+  "schema": "qrt-hr2-science-focused/1"
+}

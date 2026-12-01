@@ -22,6 +22,48 @@ const SCHEMA_VERSION: i64 = 1;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct StoredGraphChild {
+    pub job_id: String,
+    pub node_id: String,
+    pub ordinal: usize,
+    pub role: String,
+    pub attempt_id: String,
+    pub target_json: Option<String>,
+    pub compiled_hash: String,
+    pub shots: u64,
+    pub status: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub result_json: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub receipt_hash: Option<String>,
+    pub updated_unix: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GraphAdmissionEntry {
+    pub job_id: String,
+    pub tenant: String,
+    pub amount_microusd: u64,
+    pub state: String,
+    pub updated_unix: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StoredExecutionGraph {
+    pub job_id: String,
+    pub graph_id: String,
+    pub graph_hash: String,
+    pub graph_json: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub result_json: Option<String>,
+    pub created_unix: u64,
+    pub updated_unix: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct JobSummary {
     pub id: String,
     pub state: String,
@@ -337,6 +379,368 @@ impl Store {
             }
             None => Ok(None),
         }
+    }
+
+    /// Persist a versioned execution graph as the durable parent authority.
+    /// The graph JSON contains no credentials or provider receipts.
+    pub fn save_execution_graph(
+        &self,
+        job_id: &str,
+        graph_id: &str,
+        graph_hash: &str,
+        graph_json: &str,
+        at_unix: u64,
+    ) -> Result<()> {
+        let conn = self.lock()?;
+        conn.execute(
+            "INSERT INTO execution_graphs (job_id, graph_id, graph_hash, graph_json, result_json, created_unix, updated_unix)
+             VALUES (?1, ?2, ?3, ?4, NULL, ?5, ?5)
+             ON CONFLICT(job_id) DO UPDATE SET graph_id = excluded.graph_id, graph_hash = excluded.graph_hash,
+                graph_json = excluded.graph_json, updated_unix = excluded.updated_unix",
+            params![job_id, graph_id, graph_hash, graph_json, at_unix as i64],
+        )
+        .map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn save_execution_graph_result(
+        &self,
+        job_id: &str,
+        result_json: &str,
+        at_unix: u64,
+    ) -> Result<()> {
+        let conn = self.lock()?;
+        let changed = conn
+            .execute(
+                "UPDATE execution_graphs SET result_json = ?2, updated_unix = ?3 WHERE job_id = ?1",
+                params![job_id, result_json, at_unix as i64],
+            )
+            .map_err(sql_error)?;
+        if changed == 0 {
+            return Err(RuntimeError::storage(
+                "execution graph job does not exist for result commit",
+            ));
+        }
+        Ok(())
+    }
+
+    pub fn load_execution_graph(&self, job_id: &str) -> Result<Option<StoredExecutionGraph>> {
+        let conn = self.lock()?;
+        conn.query_row(
+            "SELECT job_id, graph_id, graph_hash, graph_json, result_json, created_unix, updated_unix
+             FROM execution_graphs WHERE job_id = ?1",
+            params![job_id],
+            |row| {
+                Ok(StoredExecutionGraph {
+                    job_id: row.get(0)?,
+                    graph_id: row.get(1)?,
+                    graph_hash: row.get(2)?,
+                    graph_json: row.get(3)?,
+                    result_json: row.get(4)?,
+                    created_unix: row.get::<_, i64>(5)? as u64,
+                    updated_unix: row.get::<_, i64>(6)? as u64,
+                })
+            },
+        )
+        .optional()
+        .map_err(sql_error)
+    }
+
+    /// Persist immutable child node definitions for a graph parent. The graph
+    /// hash must match the stored parent; a changed graph revision is refused
+    /// instead of silently mixing materializations.
+    pub fn save_graph_children(
+        &self,
+        job_id: &str,
+        graph: &crate::execution_graph::ExecutionGraph,
+        at_unix: u64,
+    ) -> Result<()> {
+        let graph_hash = graph.hash()?;
+        let conn = self.lock()?;
+        let tx = conn.unchecked_transaction().map_err(sql_error)?;
+        let stored_hash: Option<String> = tx
+            .query_row(
+                "SELECT graph_hash FROM execution_graphs WHERE job_id = ?1",
+                params![job_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        if stored_hash.as_deref() != Some(graph_hash.as_str()) {
+            return Err(RuntimeError::storage(
+                "stored execution graph hash does not match child materialization",
+            ));
+        }
+        for node in &graph.nodes {
+            let target_json = node
+                .target
+                .as_ref()
+                .map(serde_json::to_string)
+                .transpose()?;
+            tx.execute(
+                "INSERT INTO graph_children
+                    (job_id, node_id, ordinal, role, attempt_id, target_json, compiled_hash, shots, status, result_json, receipt_hash, updated_unix)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'pending', NULL, NULL, ?9)
+                 ON CONFLICT(job_id, node_id) DO UPDATE SET
+                    ordinal = excluded.ordinal,
+                    role = excluded.role,
+                    target_json = excluded.target_json,
+                    compiled_hash = excluded.compiled_hash,
+                    shots = excluded.shots,
+                    updated_unix = excluded.updated_unix
+                 WHERE graph_children.attempt_id = excluded.attempt_id",
+                params![
+                    job_id,
+                    node.node_id,
+                    node.ordinal as i64,
+                    format!("{:?}", node.role).to_ascii_lowercase(),
+                    node.attempt_id,
+                    target_json,
+                    node.compiled_hash,
+                    node.shots as i64,
+                    at_unix as i64
+                ],
+            )
+            .map_err(sql_error)?;
+        }
+        tx.commit().map_err(sql_error)?;
+        Ok(())
+    }
+
+    /// Commit one child result with attempt fencing and idempotent receipts.
+    /// A duplicate identical receipt is accepted; a conflicting receipt or a
+    /// stale attempt is refused.
+    pub fn commit_graph_child(
+        &self,
+        job_id: &str,
+        node_id: &str,
+        attempt_id: &str,
+        result: &crate::execution_graph::GraphNodeResult,
+        at_unix: u64,
+    ) -> Result<CommitDisposition> {
+        let result_json = serde_json::to_string(result)?;
+        let receipt_hash = qrt_core::hash_bytes(result_json.as_bytes());
+        let conn = self.lock()?;
+        let tx = conn.unchecked_transaction().map_err(sql_error)?;
+        let stored: Option<(String, Option<String>, Option<String>)> = tx
+            .query_row(
+                "SELECT attempt_id, status, receipt_hash FROM graph_children WHERE job_id = ?1 AND node_id = ?2",
+                params![job_id, node_id],
+                |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+            )
+            .optional()
+            .map_err(sql_error)?;
+        let (stored_attempt, status, existing_receipt) = stored.ok_or_else(|| {
+            RuntimeError::storage("graph child is not materialized for this parent")
+        })?;
+        if stored_attempt != attempt_id {
+            return Err(
+                RuntimeError::invalid("stale graph child attempt cannot commit a result")
+                    .with_detail("attempt_id", attempt_id.to_string())
+                    .with_detail("stored_attempt_id", stored_attempt),
+            );
+        }
+        if let Some(existing) = &existing_receipt {
+            if existing == &receipt_hash {
+                return Ok(CommitDisposition::AlreadyCommitted);
+            }
+            return Err(RuntimeError::storage(
+                "graph child already has a different terminal receipt",
+            ));
+        }
+        tx.execute(
+            "INSERT INTO graph_receipts (job_id, node_id, attempt_id, receipt_hash, status, created_unix)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![
+                job_id,
+                node_id,
+                attempt_id,
+                receipt_hash,
+                result.status,
+                at_unix as i64
+            ],
+        )
+        .map_err(sql_error)?;
+        tx.execute(
+            "UPDATE graph_children SET status = ?3, result_json = ?4, receipt_hash = ?5, updated_unix = ?6
+             WHERE job_id = ?1 AND node_id = ?2",
+            params![
+                job_id,
+                node_id,
+                result.status,
+                result_json,
+                receipt_hash,
+                at_unix as i64
+            ],
+        )
+        .map_err(sql_error)?;
+        tx.commit().map_err(sql_error)?;
+        let _ = status;
+        Ok(CommitDisposition::Committed)
+    }
+
+    pub fn load_graph_children(&self, job_id: &str) -> Result<Vec<StoredGraphChild>> {
+        let conn = self.lock()?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT job_id, node_id, ordinal, role, attempt_id, target_json, compiled_hash, shots, status, result_json, receipt_hash, updated_unix
+                 FROM graph_children WHERE job_id = ?1 ORDER BY ordinal ASC",
+            )
+            .map_err(sql_error)?;
+        let rows = stmt
+            .query_map(params![job_id], |row| {
+                Ok(StoredGraphChild {
+                    job_id: row.get(0)?,
+                    node_id: row.get(1)?,
+                    ordinal: row.get::<_, i64>(2)? as usize,
+                    role: row.get(3)?,
+                    attempt_id: row.get(4)?,
+                    target_json: row.get(5)?,
+                    compiled_hash: row.get(6)?,
+                    shots: row.get::<_, i64>(7)? as u64,
+                    status: row.get(8)?,
+                    result_json: row.get(9)?,
+                    receipt_hash: row.get(10)?,
+                    updated_unix: row.get::<_, i64>(11)? as u64,
+                })
+            })
+            .map_err(sql_error)?;
+        let mut children = Vec::new();
+        for row in rows {
+            children.push(row.map_err(sql_error)?);
+        }
+        Ok(children)
+    }
+
+    pub fn load_graph_child_results(
+        &self,
+        job_id: &str,
+    ) -> Result<Vec<(String, crate::execution_graph::GraphNodeResult)>> {
+        let children = self.load_graph_children(job_id)?;
+        let mut results = Vec::new();
+        for child in children {
+            if let Some(payload) = child.result_json {
+                let result: crate::execution_graph::GraphNodeResult =
+                    serde_json::from_str(&payload).map_err(|_| {
+                        RuntimeError::storage("stored graph child result is corrupt")
+                    })?;
+                results.push((child.node_id, result));
+            }
+        }
+        Ok(results)
+    }
+
+    /// Atomic cross-parent aggregate admission against a shared money cap.
+    /// Concurrent calls are serialized by the store mutex and a transaction.
+    pub fn admit_graph_budget(
+        &self,
+        job_id: &str,
+        tenant: &str,
+        amount_microusd: u64,
+        cap_microusd: u64,
+    ) -> Result<GraphAdmissionEntry> {
+        if tenant.is_empty() || tenant.len() > 128 {
+            return Err(RuntimeError::invalid("graph admission tenant is invalid"));
+        }
+        let mut conn = self.lock()?;
+        let tx = conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(sql_error)?;
+        if let Some(existing) = tx
+            .query_row(
+                "SELECT tenant, amount_microusd, state FROM graph_admissions WHERE job_id = ?1",
+                params![job_id],
+                |row| {
+                    Ok((
+                        row.get::<_, String>(0)?,
+                        row.get::<_, i64>(1)? as u64,
+                        row.get::<_, String>(2)?,
+                    ))
+                },
+            )
+            .optional()
+            .map_err(sql_error)?
+        {
+            if existing.2 != "released" {
+                return Ok(GraphAdmissionEntry {
+                    job_id: job_id.to_string(),
+                    tenant: existing.0,
+                    amount_microusd: existing.1,
+                    state: existing.2,
+                    updated_unix: crate::time::now_unix(),
+                });
+            }
+        }
+        let held: i64 = tx
+            .query_row(
+                "SELECT COALESCE(SUM(amount_microusd), 0) FROM graph_admissions
+                 WHERE tenant = ?1 AND state IN ('held', 'unknown') AND job_id != ?2",
+                params![tenant, job_id],
+                |row| row.get(0),
+            )
+            .map_err(sql_error)?;
+        let held = held.max(0) as u64;
+        let total = held
+            .checked_add(amount_microusd)
+            .ok_or_else(|| RuntimeError::budget("graph admission amount overflows u64"))?;
+        if total > cap_microusd {
+            return Err(RuntimeError::budget(format!(
+                "aggregate graph admission {total} micro-USD exceeds cap {cap_microusd}"
+            ))
+            .with_detail("code", "AGGREGATE_BUDGET_EXCEEDED")
+            .with_detail("tenant", tenant.to_string()));
+        }
+        let now = crate::time::now_unix();
+        tx.execute(
+            "INSERT INTO graph_admissions (job_id, tenant, amount_microusd, state, updated_unix)
+             VALUES (?1, ?2, ?3, 'held', ?4)
+             ON CONFLICT(job_id) DO UPDATE SET tenant = excluded.tenant,
+                amount_microusd = excluded.amount_microusd, state = 'held', updated_unix = excluded.updated_unix",
+            params![job_id, tenant, amount_microusd as i64, now as i64],
+        )
+        .map_err(sql_error)?;
+        tx.commit().map_err(sql_error)?;
+        Ok(GraphAdmissionEntry {
+            job_id: job_id.to_string(),
+            tenant: tenant.to_string(),
+            amount_microusd,
+            state: "held".to_string(),
+            updated_unix: now,
+        })
+    }
+
+    pub fn release_graph_budget(&self, job_id: &str, state: &str) -> Result<()> {
+        if !matches!(state, "released" | "overrun" | "unknown") {
+            return Err(RuntimeError::invalid(
+                "invalid graph admission release state",
+            ));
+        }
+        let conn = self.lock()?;
+        conn.execute(
+            "UPDATE graph_admissions SET state = ?2, updated_unix = ?3 WHERE job_id = ?1",
+            params![job_id, state, crate::time::now_unix() as i64],
+        )
+        .map_err(sql_error)?;
+        Ok(())
+    }
+
+    pub fn graph_admission(&self, job_id: &str) -> Result<Option<GraphAdmissionEntry>> {
+        let conn = self.lock()?;
+        conn.query_row(
+            "SELECT job_id, tenant, amount_microusd, state, updated_unix FROM graph_admissions WHERE job_id = ?1",
+            params![job_id],
+            |row| {
+                Ok(GraphAdmissionEntry {
+                    job_id: row.get(0)?,
+                    tenant: row.get(1)?,
+                    amount_microusd: row.get::<_, i64>(2)? as u64,
+                    state: row.get(3)?,
+                    updated_unix: row.get::<_, i64>(4)? as u64,
+                })
+            },
+        )
+        .optional()
+        .map_err(sql_error)
     }
 
     pub fn enqueue(&self, id: &str, at_unix: u64) -> Result<()> {
@@ -1294,6 +1698,15 @@ fn init_schema(conn: &mut Connection) -> Result<()> {
         "CREATE TABLE IF NOT EXISTS meta (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
+         );
+         CREATE TABLE IF NOT EXISTS execution_graphs (
+            job_id TEXT PRIMARY KEY,
+            graph_id TEXT NOT NULL,
+            graph_hash TEXT NOT NULL,
+            graph_json TEXT NOT NULL,
+            result_json TEXT,
+            created_unix INTEGER NOT NULL,
+            updated_unix INTEGER NOT NULL
          );",
     )
     .map_err(sql_error)?;
@@ -1384,6 +1797,39 @@ fn init_schema(conn: &mut Connection) -> Result<()> {
                     owner TEXT NOT NULL,
                     expires_unix INTEGER NOT NULL
                  );
+                 CREATE TABLE IF NOT EXISTS graph_children (
+                    job_id TEXT NOT NULL,
+                    node_id TEXT NOT NULL,
+                    ordinal INTEGER NOT NULL,
+                    role TEXT NOT NULL,
+                    attempt_id TEXT NOT NULL,
+                    target_json TEXT,
+                    compiled_hash TEXT NOT NULL,
+                    shots INTEGER NOT NULL,
+                    status TEXT NOT NULL,
+                    result_json TEXT,
+                    receipt_hash TEXT,
+                    updated_unix INTEGER NOT NULL,
+                    PRIMARY KEY (job_id, node_id)
+                 );
+                 CREATE INDEX IF NOT EXISTS idx_graph_children_job ON graph_children(job_id, ordinal);
+                 CREATE TABLE IF NOT EXISTS graph_receipts (
+                    job_id TEXT NOT NULL,
+                    node_id TEXT NOT NULL,
+                    attempt_id TEXT NOT NULL,
+                    receipt_hash TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    created_unix INTEGER NOT NULL,
+                    PRIMARY KEY (job_id, node_id, attempt_id)
+                 );
+                 CREATE TABLE IF NOT EXISTS graph_admissions (
+                    job_id TEXT PRIMARY KEY,
+                    tenant TEXT NOT NULL,
+                    amount_microusd INTEGER NOT NULL,
+                    state TEXT NOT NULL,
+                    updated_unix INTEGER NOT NULL
+                 );
+                 CREATE INDEX IF NOT EXISTS idx_graph_admission_tenant ON graph_admissions(tenant, state);
                  INSERT INTO meta (key, value) VALUES ('schema_version', '1');",
             )
             .map_err(sql_error)?;
@@ -1455,7 +1901,40 @@ fn create_tables(conn: &mut Connection) -> Result<()> {
             job_id TEXT PRIMARY KEY,
             owner TEXT NOT NULL,
             expires_unix INTEGER NOT NULL
-         );",
+         );
+         CREATE TABLE IF NOT EXISTS graph_children (
+            job_id TEXT NOT NULL,
+            node_id TEXT NOT NULL,
+            ordinal INTEGER NOT NULL,
+            role TEXT NOT NULL,
+            attempt_id TEXT NOT NULL,
+            target_json TEXT,
+            compiled_hash TEXT NOT NULL,
+            shots INTEGER NOT NULL,
+            status TEXT NOT NULL,
+            result_json TEXT,
+            receipt_hash TEXT,
+            updated_unix INTEGER NOT NULL,
+            PRIMARY KEY (job_id, node_id)
+         );
+         CREATE INDEX IF NOT EXISTS idx_graph_children_job ON graph_children(job_id, ordinal);
+         CREATE TABLE IF NOT EXISTS graph_receipts (
+            job_id TEXT NOT NULL,
+            node_id TEXT NOT NULL,
+            attempt_id TEXT NOT NULL,
+            receipt_hash TEXT NOT NULL,
+            status TEXT NOT NULL,
+            created_unix INTEGER NOT NULL,
+            PRIMARY KEY (job_id, node_id, attempt_id)
+         );
+         CREATE TABLE IF NOT EXISTS graph_admissions (
+            job_id TEXT PRIMARY KEY,
+            tenant TEXT NOT NULL,
+            amount_microusd INTEGER NOT NULL,
+            state TEXT NOT NULL,
+            updated_unix INTEGER NOT NULL
+         );
+         CREATE INDEX IF NOT EXISTS idx_graph_admission_tenant ON graph_admissions(tenant, state);",
     )
     .map_err(sql_error)?;
     Ok(())
