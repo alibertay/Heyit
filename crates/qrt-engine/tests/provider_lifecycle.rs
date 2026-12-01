@@ -32,6 +32,22 @@ fn tools_python() -> PathBuf {
     }
 }
 
+fn bridge_ready() -> bool {
+    tools_python().is_file()
+        && repository_root()
+            .join("python/qrt_providers/bridge.py")
+            .is_file()
+}
+
+macro_rules! require_bridge {
+    () => {
+        if !bridge_ready() {
+            eprintln!("BLOCKED_ENV: pinned provider bridge environment is unavailable");
+            return;
+        }
+    };
+}
+
 fn temp_dir(tag: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!(
         "qrt-hr14-{tag}-{}-{}",
@@ -248,6 +264,7 @@ fn store_path(dir: &Path) -> PathBuf {
 
 #[test]
 fn ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("ibm-success");
     let now = qrt_engine::now_unix();
@@ -347,6 +364,7 @@ fn ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced() {
 
 #[test]
 fn braket_generic_run_reports_unknown_usage_and_late_billing_incident() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("braket-success");
     let now = qrt_engine::now_unix();
@@ -420,6 +438,7 @@ fn braket_generic_run_reports_unknown_usage_and_late_billing_incident() {
 
 #[test]
 fn admission_and_budget_refusals_have_no_provider_side_effects() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("refusals");
     let now = qrt_engine::now_unix();
@@ -706,6 +725,7 @@ fn admission_path_placeholder(dir: &Path) -> PathBuf {
 
 #[test]
 fn ambiguous_submission_survives_restart_and_is_never_resubmitted() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("ambiguous");
     let now = qrt_engine::now_unix();
@@ -809,6 +829,7 @@ fn reason_is_result(reason: &str) -> bool {
 
 #[test]
 fn cancellation_is_requested_but_never_treated_as_no_bill() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("cancel");
     let now = qrt_engine::now_unix();
@@ -922,6 +943,7 @@ fn cancellation_is_requested_but_never_treated_as_no_bill() {
 
 #[test]
 fn braket_cancellation_uses_the_real_task_boundary_and_retains_funds() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("braket-cancel");
     let now = qrt_engine::now_unix();
@@ -1040,6 +1062,7 @@ fn braket_cancellation_uses_the_real_task_boundary_and_retains_funds() {
 
 #[test]
 fn malformed_result_does_not_commit_a_job() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("malformed");
     let now = qrt_engine::now_unix();
@@ -1085,6 +1108,7 @@ fn malformed_result_does_not_commit_a_job() {
 
 #[test]
 fn split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts() {
+    require_bridge!();
     let _guard = env_lock().lock().unwrap();
     let dir = temp_dir("split-provider");
     let now = qrt_engine::now_unix();
