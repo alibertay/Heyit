@@ -1379,7 +1379,17 @@ def cmd_verify(args) -> int:
     results = []
     for argv in profile.get("commands", []):
         print(f"[verify {profile_name}] {' '.join(argv)}", file=sys.stderr)
-        results.append(execute(argv, run_dir, int(profile.get("timeout_seconds", config["command_timeout_seconds"])), facts))
+        result = execute(argv, run_dir, int(profile.get("timeout_seconds", config["command_timeout_seconds"])), facts)
+        results.append(result)
+        if result["status"] != "pass":
+            print(f"[verify {profile_name}] FAILED: {' '.join(argv)} (exit {result['exit_code']})", file=sys.stderr)
+            for key in ("stdout_path", "stderr_path"):
+                path = ROOT / result[key]
+                if path.exists():
+                    text = path.read_text(encoding="utf-8", errors="replace")
+                    print(f"----- {key} (last 8000 chars) -----", file=sys.stderr)
+                    print(text[-8000:], file=sys.stderr)
+            break
     failed = [r for r in results if r["status"] == "fail"]
     timed_out = [r for r in results if r["status"] == "timeout"]
     blocked = [r for r in results if r["status"] == "blocked"]
