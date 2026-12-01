@@ -23,6 +23,13 @@ jobs:
       - run: python harness/run.py doctor
       - run: python harness/run.py validate-ledger
       - run: python harness/run.py verify --profile quick
+      - name: Show failed harness logs
+        if: failure()
+        run: |
+          for f in $(find artifacts/runs -name stdout.log -o -name stderr.log); do
+            echo "===== $f ====="
+            tail -n 300 "$f" || true
+          done
 
   cpu-features:
     runs-on: ubuntu-latest
