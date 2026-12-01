@@ -28,7 +28,7 @@ jobs:
         run: |
           for f in $(find artifacts/runs -name stdout.log -o -name stderr.log); do
             echo "===== $f ====="
-            tail -n 300 "$f" || true
+            grep -n -C 6 -E "FAILED|panicked|error: test failed|test result: FAILED|assertion" "$f" || true
           done
 
   cpu-features:
