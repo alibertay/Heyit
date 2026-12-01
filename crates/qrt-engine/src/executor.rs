@@ -490,7 +490,7 @@ mod tests {
                 max_memory_bytes: 64 * 1024 * 1024,
                 max_cost_microusd: 100_000,
             },
-            5,
+            500,
         );
         let mut accepted = Vec::new();
         let mut rejected = 0usize;
