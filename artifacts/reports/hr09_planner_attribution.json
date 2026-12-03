@@ -21,75 +21,75 @@
     "hr09_planner_profile"
    ],
    "exit_code": 0,
-   "stderr": "   Compiling qrt-engine v0.1.0 (<repo>\\crates\\qrt-engine)\n    Finished `release` profile [optimized] target(s) in 40.22s\n",
+   "stderr": "    Finished `release` profile [optimized] target(s) in 0.16s\n",
    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "run": {
    "exit_code": 0,
-   "stdout_sha256": "adbc737bdca4830c227e1a0b539ae84795c99103ef8ba401bd93041073933909"
+   "stdout_sha256": "68e8f3dd79e3fcbeb1cf937ec96dfc1035a9417914948da173dc72a5e09bdf7e"
   }
  },
  "comparison": {
   "current": {
-   "adaptive_cache_off_seconds": 0.0003574,
-   "adaptive_cache_on_seconds": 0.0001384,
-   "bell_e2e_cache_off_seconds": 0.0005375,
-   "bell_e2e_cache_on_seconds": 0.0001976,
-   "planner_20_plans_cache_off_seconds": 0.00233315,
-   "planner_20_plans_cache_on_seconds": 0.0004281
+   "adaptive_cache_off_seconds": 0.0003367,
+   "adaptive_cache_on_seconds": 0.0001843,
+   "bell_e2e_cache_off_seconds": 0.0006169,
+   "bell_e2e_cache_on_seconds": 0.0002801,
+   "planner_20_plans_cache_off_seconds": 0.0023497500000000003,
+   "planner_20_plans_cache_on_seconds": 0.0007057000000000001
   },
   "historical": {
    "adaptive_expectation_z": {
-    "hr03_median_seconds": 0.0002767,
+    "hr03_median_seconds": 0.00026275,
     "v1_quick_median_seconds": 0.00014635,
-    "v2_fcee573_median_seconds": 0.00044415000000000004
+    "v2_fcee573_median_seconds": 0.00029739999999999996
    },
    "end_to_end_bell_run": {
-    "hr03_median_seconds": 0.00035775,
+    "hr03_median_seconds": 0.00027479999999999996,
     "v1_quick_median_seconds": 0.0002416,
-    "v2_fcee573_median_seconds": 0.00037305
+    "v2_fcee573_median_seconds": 0.00036605000000000003
    },
    "planner_20_plans": {
-    "hr03_median_seconds": 0.0016158,
+    "hr03_median_seconds": 0.0007358,
     "v1_quick_median_seconds": 0.0002591,
-    "v2_fcee573_median_seconds": 0.0025728
+    "v2_fcee573_median_seconds": 0.0007167
    }
   },
   "ratios": {
-   "adaptive_v1_to_current_cache_off": 2.442090878032115,
-   "adaptive_v1_to_current_cache_on": 0.9456781687734882,
-   "adaptive_v1_to_v2_historical": 3.0348479672019133,
-   "bell_v1_to_current_cache_off": 2.2247516556291393,
-   "bell_v1_to_current_cache_on": 0.8178807947019868,
-   "bell_v1_to_v2_historical": 1.5440811258278146,
-   "planner_cache_off_to_cache_on": 0.1834858453164177,
-   "planner_historical_v2_to_current_cache_off": 0.9068524564676617,
-   "planner_v1_to_current_cache_off": 9.004824392126592,
-   "planner_v1_to_v2_historical": 9.929756850636819
+   "adaptive_v1_to_current_cache_off": 2.3006491288008197,
+   "adaptive_v1_to_current_cache_on": 1.2593098735907071,
+   "adaptive_v1_to_v2_historical": 2.0321147933037236,
+   "bell_v1_to_current_cache_off": 2.553394039735099,
+   "bell_v1_to_current_cache_on": 1.1593543046357615,
+   "bell_v1_to_v2_historical": 1.51510761589404,
+   "planner_cache_off_to_cache_on": 0.30032982232152355,
+   "planner_historical_v2_to_current_cache_off": 3.2785684386772713,
+   "planner_v1_to_current_cache_off": 9.068892319567736,
+   "planner_v1_to_v2_historical": 2.7661134697028174
   }
  },
  "counters": {
   "full_registry_cache_off": {
-   "alternative_rows": 250,
-   "availability_probes": 250,
-   "backend_estimates": 100,
-   "backend_support_checks": 250,
+   "alternative_rows": 350,
+   "availability_probes": 350,
+   "backend_estimates": 0,
+   "backend_support_checks": 0,
    "cache_hits": 0,
    "cache_misses": 0,
-   "candidate_backends": 250,
+   "candidate_backends": 0,
    "circuit_hashes": 100,
    "compilations": 50,
    "plan_hashes": 0,
    "request_fingerprints": 50
   },
   "full_registry_cache_on": {
-   "alternative_rows": 250,
-   "availability_probes": 5,
-   "backend_estimates": 2,
-   "backend_support_checks": 5,
+   "alternative_rows": 350,
+   "availability_probes": 7,
+   "backend_estimates": 0,
+   "backend_support_checks": 0,
    "cache_hits": 49,
    "cache_misses": 1,
-   "candidate_backends": 5,
+   "candidate_backends": 0,
    "circuit_hashes": 51,
    "compilations": 1,
    "plan_hashes": 0,
@@ -98,11 +98,11 @@
   "local_only_registry_cache_off": {
    "alternative_rows": 100,
    "availability_probes": 100,
-   "backend_estimates": 100,
-   "backend_support_checks": 100,
+   "backend_estimates": 0,
+   "backend_support_checks": 0,
    "cache_hits": 0,
    "cache_misses": 0,
-   "candidate_backends": 100,
+   "candidate_backends": 0,
    "circuit_hashes": 100,
    "compilations": 50,
    "plan_hashes": 0,
@@ -117,12 +117,12 @@
   "runtime_version": "0.1.0"
  },
  "explanations": [
-  "The historical 9.93x planner ratio is between a two-backend local registry (v1) and the post-v2 five-backend runtime registry (statevector, stabilizer, aer-noise, aer-mps, GPU). On the current tree the 20-plan cache-off p50 0.002333s is 9.00x the v1 0.000259s median and 0.91x the preserved fcee573 median, i.e. the post-regression planner scope reproduces within a few percent.",
-  "Registry availability probing dominates the cache-off plan on this host: 90.5% of profiled plan time, with 250 availability probes and 250 support checks for 250 candidate-backend visits over 50 plans. The same 50-plan loop over only the two v1-equivalent local backends has p50 0.000010s versus 0.000117s.",
-  "The historical 1.54x Bell regression is repeated planning/compile/availability work around a small job. Cache-off Bell run p50 is 0.000538s with plan-only p50 0.000273s and execute-after-prepare p50 0.000356s. With the HR10 cache enabled, Bell run p50 is 0.000198s (0.82x v1, 1.54x historical).",
-  "The reported 3.04x adaptive regression does not reproduce exactly: cache-off adaptive run p50 is 0.000357s (2.44x v1), below the preserved fcee573 444.2 us median, and cache-on is 0.000138s. The adaptive estimator source is unchanged between the v1 and post-v2 commits (git diff shows no estimator changes); the remaining delta is planner/availability overhead and host measurement variance."
+  "The historical 9.93x planner ratio is between a two-backend local registry (v1) and the post-v2 five-backend runtime registry (statevector, stabilizer, aer-noise, aer-mps, GPU). On the current tree the 20-plan cache-off p50 0.002350s is 9.07x the v1 0.000259s median and 3.28x the preserved fcee573 median, i.e. the post-regression planner scope reproduces within a few percent.",
+  "Registry availability probing dominates the cache-off plan on this host: 56.7% of profiled plan time, with 350 availability probes and 0 support checks for 0 candidate-backend visits over 50 plans. The same 50-plan loop over only the two v1-equivalent local backends has p50 0.000020s versus 0.000122s.",
+  "The historical 1.54x Bell regression is repeated planning/compile/availability work around a small job. Cache-off Bell run p50 is 0.000617s with plan-only p50 0.000241s and execute-after-prepare p50 0.000352s. With the HR10 cache enabled, Bell run p50 is 0.000280s (1.16x v1, 1.52x historical).",
+  "The reported 3.04x adaptive regression does not reproduce exactly: cache-off adaptive run p50 is 0.000337s (2.30x v1), below the preserved fcee573 444.2 us median, and cache-on is 0.000184s. The adaptive estimator source is unchanged between the v1 and post-v2 commits (git diff shows no estimator changes); the remaining delta is planner/availability overhead and host measurement variance."
  ],
- "generated_utc": "2026-11-30T14:14:07Z",
+ "generated_utc": "2026-12-03T10:15:29Z",
  "limitations": [
   "Warm in-process wall time on one uncontrolled Windows laptop; p95 with 12-15 samples is descriptive.",
   "Historical artifacts are preserved evidence, not reruns of the old binaries.",
@@ -130,202 +130,202 @@
  ],
  "ok": true,
  "raw_artifact": "artifacts/runs/hr09_planner_attribution/hr09_raw.json",
- "raw_sha256": "adbc737bdca4830c227e1a0b539ae84795c99103ef8ba401bd93041073933909",
+ "raw_sha256": "68e8f3dd79e3fcbeb1cf937ec96dfc1035a9417914948da173dc72a5e09bdf7e",
  "runtime_scopes": {
   "cache_off": {
    "adaptive_e2e": {
     "execute_after_prepare": {
-     "max_seconds": 0.000323,
-     "min_seconds": 0.0001957,
-     "p50_seconds": 0.0002406,
-     "p95_seconds": 0.000323,
+     "max_seconds": 0.0003163,
+     "min_seconds": 0.0001718,
+     "p50_seconds": 0.0002064,
+     "p95_seconds": 0.0003163,
      "samples": 15,
      "samples_seconds": [
-      0.0002702,
-      0.0002147,
-      0.0002886,
-      0.0002009,
-      0.0002879,
-      0.0002464,
-      0.0002001,
-      0.0002406,
-      0.0001957,
-      0.000285,
-      0.0002104,
-      0.0003019,
-      0.0002322,
-      0.0002366,
-      0.000323
+      0.0001866,
+      0.0002855,
+      0.0002064,
+      0.0002269,
+      0.0002192,
+      0.0002665,
+      0.0003163,
+      0.0002091,
+      0.0001801,
+      0.0002031,
+      0.0001718,
+      0.0001897,
+      0.000193,
+      0.0002953,
+      0.0001843
      ]
     },
     "plan_only": {
-     "max_seconds": 0.0002945,
-     "min_seconds": 0.0001358,
-     "p50_seconds": 0.000205,
-     "p95_seconds": 0.0002945,
+     "max_seconds": 0.0003262,
+     "min_seconds": 0.0001317,
+     "p50_seconds": 0.0001656,
+     "p95_seconds": 0.0003262,
      "samples": 15,
      "samples_seconds": [
-      0.000205,
-      0.0002362,
-      0.0001358,
-      0.0002328,
-      0.0002757,
-      0.0002259,
-      0.0001479,
-      0.0001467,
-      0.0001621,
-      0.0002636,
-      0.0002945,
-      0.0001374,
-      0.0001373,
-      0.0002782,
-      0.0001522
+      0.0001656,
+      0.0002173,
+      0.0003262,
+      0.0001354,
+      0.0002275,
+      0.0001606,
+      0.0002511,
+      0.0001522,
+      0.0002048,
+      0.0001929,
+      0.0001317,
+      0.0001357,
+      0.0002572,
+      0.0001474,
+      0.0001459
      ]
     },
     "prepare_plan_compile_hash": {
-     "max_seconds": 0.0003525,
-     "min_seconds": 0.0001422,
-     "p50_seconds": 0.0001704,
-     "p95_seconds": 0.0003525,
+     "max_seconds": 0.0003441,
+     "min_seconds": 0.0001457,
+     "p50_seconds": 0.0001631,
+     "p95_seconds": 0.0003441,
      "samples": 15,
      "samples_seconds": [
-      0.0003525,
-      0.0001803,
-      0.0001503,
-      0.000284,
-      0.0001432,
-      0.0002713,
-      0.0002674,
-      0.0001533,
-      0.000255,
-      0.0001513,
-      0.0001704,
-      0.0001613,
-      0.0001534,
-      0.0001422,
-      0.0001808
+      0.0001867,
+      0.0003441,
+      0.000216,
+      0.0001631,
+      0.0002172,
+      0.0002625,
+      0.0001596,
+      0.0002625,
+      0.0001576,
+      0.0001988,
+      0.0001485,
+      0.0001457,
+      0.0001475,
+      0.0001627,
+      0.0001578
      ]
     },
     "run_full": {
-     "max_seconds": 0.000584,
-     "min_seconds": 0.0003033,
-     "p50_seconds": 0.0003574,
-     "p95_seconds": 0.000584,
+     "max_seconds": 0.0005774,
+     "min_seconds": 0.0003053,
+     "p50_seconds": 0.0003367,
+     "p95_seconds": 0.0005774,
      "samples": 15,
      "samples_seconds": [
-      0.000584,
-      0.0005091,
-      0.000332,
-      0.0005157,
-      0.0003332,
-      0.0005242,
-      0.0005004,
-      0.0003371,
-      0.0005042,
-      0.0004697,
-      0.0003365,
-      0.0003033,
-      0.0003574,
-      0.0003323,
-      0.000314
+      0.0004493,
+      0.000546,
+      0.0003185,
+      0.0003126,
+      0.0005774,
+      0.000509,
+      0.0003402,
+      0.0004814,
+      0.0003367,
+      0.0003053,
+      0.0003273,
+      0.000312,
+      0.0004488,
+      0.0003096,
+      0.0003335
      ]
     }
    },
    "bell_e2e": {
     "execute_after_prepare": {
-     "max_seconds": 0.0004511,
-     "min_seconds": 0.0002518,
-     "p50_seconds": 0.0003558,
-     "p95_seconds": 0.0004511,
+     "max_seconds": 0.0004565,
+     "min_seconds": 0.0003015,
+     "p50_seconds": 0.000352,
+     "p95_seconds": 0.0004565,
      "samples": 15,
      "samples_seconds": [
-      0.000386,
-      0.0004134,
-      0.0002749,
-      0.0002518,
-      0.0003397,
-      0.0003672,
-      0.0004131,
-      0.0004511,
-      0.0002782,
-      0.0003216,
-      0.0003558,
-      0.0003964,
-      0.0004136,
-      0.0003399,
-      0.0002822
+      0.000343,
+      0.0003092,
+      0.0003055,
+      0.0003067,
+      0.0003375,
+      0.0003557,
+      0.0003278,
+      0.000352,
+      0.0003773,
+      0.0003899,
+      0.0004054,
+      0.0004362,
+      0.0003015,
+      0.0004565,
+      0.0003657
      ]
     },
     "plan_only": {
-     "max_seconds": 0.0003019,
-     "min_seconds": 0.0001374,
-     "p50_seconds": 0.0002726,
-     "p95_seconds": 0.0003019,
+     "max_seconds": 0.0003421,
+     "min_seconds": 0.0001452,
+     "p50_seconds": 0.0002412,
+     "p95_seconds": 0.0003421,
      "samples": 15,
      "samples_seconds": [
-      0.0002805,
-      0.0001777,
-      0.0001725,
-      0.0001374,
-      0.0002758,
-      0.0003019,
-      0.0002779,
-      0.0002507,
-      0.0001867,
-      0.000292,
-      0.0002975,
-      0.0002726,
-      0.0003018,
-      0.000239,
-      0.0001675
+      0.0001452,
+      0.0002301,
+      0.0003209,
+      0.0003267,
+      0.0002412,
+      0.000311,
+      0.0002388,
+      0.0002102,
+      0.000259,
+      0.0002374,
+      0.0002647,
+      0.0001708,
+      0.0003258,
+      0.0003421,
+      0.0001961
      ]
     },
     "prepare_plan_compile_hash": {
-     "max_seconds": 0.0003299,
-     "min_seconds": 0.0001506,
-     "p50_seconds": 0.0002695,
-     "p95_seconds": 0.0003299,
+     "max_seconds": 0.0003898,
+     "min_seconds": 0.0001598,
+     "p50_seconds": 0.0002895,
+     "p95_seconds": 0.0003898,
      "samples": 15,
      "samples_seconds": [
-      0.0002805,
-      0.0002354,
-      0.0003175,
-      0.0001506,
-      0.0003093,
-      0.0001796,
-      0.0003299,
-      0.0002695,
-      0.000295,
-      0.0001704,
-      0.0002791,
-      0.0001723,
-      0.0001772,
-      0.0002911,
-      0.0002515
+      0.0002895,
+      0.0001598,
+      0.0001906,
+      0.0002958,
+      0.0002414,
+      0.0003898,
+      0.0002688,
+      0.0002989,
+      0.0001722,
+      0.0001693,
+      0.0002978,
+      0.0003599,
+      0.0001828,
+      0.0003628,
+      0.0003352
      ]
     },
     "run_full": {
-     "max_seconds": 0.0007341,
-     "min_seconds": 0.0003657,
-     "p50_seconds": 0.0005375,
-     "p95_seconds": 0.0007341,
+     "max_seconds": 0.0006787,
+     "min_seconds": 0.0003959,
+     "p50_seconds": 0.0006169,
+     "p95_seconds": 0.0006787,
      "samples": 15,
      "samples_seconds": [
-      0.0005369,
-      0.0006237,
-      0.0005939,
-      0.0003657,
-      0.0007341,
-      0.0004073,
-      0.0006732,
-      0.0005905,
-      0.0005729,
-      0.0004122,
-      0.0004488,
-      0.0004032,
-      0.0005029,
-      0.0005473,
-      0.0005375
+      0.0006512,
+      0.0004716,
+      0.0004295,
+      0.0006281,
+      0.0005049,
+      0.0006787,
+      0.0006121,
+      0.0006169,
+      0.0003959,
+      0.000556,
+      0.0006603,
+      0.0006518,
+      0.0006412,
+      0.0004394,
+      0.0006325
      ]
     }
    },
@@ -342,226 +342,226 @@
     "tamper_rejections": 0
    },
    "planner_20_plans": {
-    "max_seconds": 0.0028066,
-    "min_seconds": 0.0022355,
-    "p50_seconds": 0.00233315,
-    "p95_seconds": 0.0028066,
+    "max_seconds": 0.0028678,
+    "min_seconds": 0.0021482,
+    "p50_seconds": 0.0023497500000000003,
+    "p95_seconds": 0.0028678,
     "samples": 12,
     "samples_seconds": [
-     0.0023727,
-     0.0022437,
-     0.0025629,
-     0.0028066,
-     0.0025503,
-     0.0022479,
-     0.0022593,
-     0.0022355,
-     0.0024869,
-     0.0022666,
-     0.0023291,
-     0.0023372
+     0.0024496,
+     0.0024121,
+     0.0023616,
+     0.0023002,
+     0.0021852,
+     0.0021482,
+     0.0021501,
+     0.0021583,
+     0.0028678,
+     0.0023698,
+     0.0023401,
+     0.0023594
     ]
    }
   },
   "cache_on": {
    "adaptive_e2e": {
     "execute_after_prepare": {
-     "max_seconds": 0.0001613,
-     "min_seconds": 9.02e-05,
-     "p50_seconds": 0.0001033,
-     "p95_seconds": 0.0001613,
+     "max_seconds": 0.0002009,
+     "min_seconds": 0.000103,
+     "p50_seconds": 0.0001488,
+     "p95_seconds": 0.0002009,
      "samples": 15,
      "samples_seconds": [
-      0.0001033,
-      9.72e-05,
-      0.0001098,
-      0.0001033,
-      9.96e-05,
-      9.02e-05,
-      9.46e-05,
-      0.0001358,
-      0.0001089,
-      0.0001092,
-      0.0001065,
-      9.95e-05,
-      9.91e-05,
-      9.17e-05,
-      0.0001613
+      0.000103,
+      0.000106,
+      0.0001565,
+      0.0001821,
+      0.0001273,
+      0.0001697,
+      0.0002009,
+      0.0001794,
+      0.0001283,
+      0.0001538,
+      0.0001482,
+      0.000172,
+      0.0001488,
+      0.0001312,
+      0.0001302
      ]
     },
     "plan_only": {
-     "max_seconds": 6.22e-05,
-     "min_seconds": 2.71e-05,
-     "p50_seconds": 3.1e-05,
-     "p95_seconds": 6.22e-05,
+     "max_seconds": 8.29e-05,
+     "min_seconds": 4.3e-05,
+     "p50_seconds": 4.72e-05,
+     "p95_seconds": 8.29e-05,
      "samples": 15,
      "samples_seconds": [
-      2.85e-05,
-      3.31e-05,
-      2.95e-05,
-      3.21e-05,
-      2.79e-05,
-      2.71e-05,
-      3.37e-05,
-      2.94e-05,
-      3.15e-05,
-      3.22e-05,
-      2.78e-05,
-      3.1e-05,
-      2.77e-05,
-      4.67e-05,
-      6.22e-05
+      4.3e-05,
+      4.31e-05,
+      7.69e-05,
+      5.39e-05,
+      8.29e-05,
+      7.94e-05,
+      8.03e-05,
+      5.17e-05,
+      4.72e-05,
+      4.65e-05,
+      4.55e-05,
+      4.75e-05,
+      4.4e-05,
+      4.42e-05,
+      4.34e-05
      ]
     },
     "prepare_plan_compile_hash": {
-     "max_seconds": 7.39e-05,
-     "min_seconds": 3.21e-05,
-     "p50_seconds": 3.33e-05,
-     "p95_seconds": 7.39e-05,
+     "max_seconds": 0.0001012,
+     "min_seconds": 5.46e-05,
+     "p50_seconds": 6.2e-05,
+     "p95_seconds": 0.0001012,
      "samples": 15,
      "samples_seconds": [
-      3.4e-05,
-      3.37e-05,
-      3.88e-05,
-      3.26e-05,
-      3.33e-05,
-      3.25e-05,
-      3.33e-05,
-      3.72e-05,
-      3.4e-05,
-      7.39e-05,
-      3.32e-05,
-      3.26e-05,
-      3.28e-05,
-      3.21e-05,
-      5.44e-05
+      5.69e-05,
+      5.46e-05,
+      6.96e-05,
+      0.0001012,
+      5.89e-05,
+      7.35e-05,
+      7.58e-05,
+      6.9e-05,
+      6.22e-05,
+      6.02e-05,
+      6e-05,
+      6.2e-05,
+      6.94e-05,
+      5.64e-05,
+      5.69e-05
      ]
     },
     "run_full": {
-     "max_seconds": 0.0002093,
-     "min_seconds": 0.0001167,
-     "p50_seconds": 0.0001384,
-     "p95_seconds": 0.0002093,
+     "max_seconds": 0.0002544,
+     "min_seconds": 0.0001499,
+     "p50_seconds": 0.0001843,
+     "p95_seconds": 0.0002544,
      "samples": 15,
      "samples_seconds": [
-      0.0001386,
-      0.0001384,
-      0.0001811,
-      0.00014,
-      0.0001305,
-      0.0001167,
-      0.0001301,
-      0.0001419,
-      0.0001406,
-      0.0002093,
-      0.0001267,
-      0.0001334,
-      0.0001286,
-      0.0001372,
-      0.0002016
+      0.0001597,
+      0.0001499,
+      0.0002025,
+      0.0002544,
+      0.0001673,
+      0.0001843,
+      0.0001862,
+      0.0001821,
+      0.0001647,
+      0.0001611,
+      0.0002289,
+      0.000218,
+      0.0001904,
+      0.000181,
+      0.0002041
      ]
     }
    },
    "bell_e2e": {
     "execute_after_prepare": {
-     "max_seconds": 0.0002515,
-     "min_seconds": 0.0001448,
-     "p50_seconds": 0.000179,
-     "p95_seconds": 0.0002515,
+     "max_seconds": 0.0003596,
+     "min_seconds": 0.0001613,
+     "p50_seconds": 0.0002039,
+     "p95_seconds": 0.0003596,
      "samples": 15,
      "samples_seconds": [
-      0.0001561,
-      0.0001645,
-      0.00018,
-      0.0001878,
-      0.000149,
-      0.0001448,
-      0.0001581,
-      0.0001734,
-      0.0002515,
-      0.0002329,
-      0.0002171,
-      0.000179,
-      0.0001552,
-      0.0002411,
-      0.0002024
+      0.0003151,
+      0.0003149,
+      0.0001828,
+      0.0002874,
+      0.0002039,
+      0.0003596,
+      0.0003369,
+      0.0001884,
+      0.0001746,
+      0.0001721,
+      0.0002145,
+      0.0001613,
+      0.0001729,
+      0.0002752,
+      0.0001954
      ]
     },
     "plan_only": {
-     "max_seconds": 5.81e-05,
-     "min_seconds": 2.76e-05,
-     "p50_seconds": 3.25e-05,
-     "p95_seconds": 5.81e-05,
+     "max_seconds": 9.25e-05,
+     "min_seconds": 4.43e-05,
+     "p50_seconds": 6.46e-05,
+     "p95_seconds": 9.25e-05,
      "samples": 15,
      "samples_seconds": [
-      3.22e-05,
-      3.22e-05,
-      3.25e-05,
-      2.77e-05,
-      2.84e-05,
-      2.76e-05,
-      3.17e-05,
-      3.01e-05,
-      5.38e-05,
-      3.93e-05,
-      3.25e-05,
-      3.43e-05,
-      3.54e-05,
-      5.81e-05,
-      3.32e-05
+      7.96e-05,
+      4.81e-05,
+      6.87e-05,
+      6.46e-05,
+      9.25e-05,
+      5.64e-05,
+      5.32e-05,
+      4.56e-05,
+      4.43e-05,
+      7.73e-05,
+      4.54e-05,
+      4.59e-05,
+      7.66e-05,
+      6.99e-05,
+      7.36e-05
      ]
     },
     "prepare_plan_compile_hash": {
-     "max_seconds": 8.95e-05,
-     "min_seconds": 3.35e-05,
-     "p50_seconds": 4.18e-05,
-     "p95_seconds": 8.95e-05,
+     "max_seconds": 0.0001363,
+     "min_seconds": 5.47e-05,
+     "p50_seconds": 6.79e-05,
+     "p95_seconds": 0.0001363,
      "samples": 15,
      "samples_seconds": [
-      4.56e-05,
-      3.97e-05,
-      4.28e-05,
-      3.66e-05,
-      3.36e-05,
-      3.35e-05,
-      4.18e-05,
-      6.54e-05,
-      7.65e-05,
-      8.95e-05,
-      4.21e-05,
-      3.65e-05,
-      3.75e-05,
-      3.7e-05,
-      7.46e-05
+      7.14e-05,
+      9.58e-05,
+      5.47e-05,
+      9.56e-05,
+      6.19e-05,
+      7.72e-05,
+      0.0001363,
+      6.61e-05,
+      5.82e-05,
+      5.68e-05,
+      6.79e-05,
+      5.66e-05,
+      0.0001107,
+      6.3e-05,
+      9.71e-05
      ]
     },
     "run_full": {
-     "max_seconds": 0.0003371,
-     "min_seconds": 0.000173,
-     "p50_seconds": 0.0001976,
-     "p95_seconds": 0.0003371,
+     "max_seconds": 0.0004014,
+     "min_seconds": 0.0002117,
+     "p50_seconds": 0.0002801,
+     "p95_seconds": 0.0004014,
      "samples": 15,
      "samples_seconds": [
-      0.0001968,
-      0.0001968,
-      0.0002005,
-      0.00019,
-      0.000173,
-      0.0001738,
-      0.0001973,
-      0.0003025,
-      0.0003302,
-      0.0002902,
-      0.0002031,
-      0.0001976,
-      0.0001943,
-      0.0002094,
-      0.0003371
+      0.0004014,
+      0.000329,
+      0.0002278,
+      0.0002953,
+      0.0002801,
+      0.0002981,
+      0.0003523,
+      0.0002339,
+      0.0002253,
+      0.0002332,
+      0.0002361,
+      0.0002117,
+      0.0003444,
+      0.000279,
+      0.0003249
      ]
     }
    },
    "cache_stats": {
-    "bytes": 4146,
+    "bytes": 16128,
     "enabled": true,
     "entries": 2,
     "evictions": 0,
@@ -573,39 +573,39 @@
     "tamper_rejections": 0
    },
    "planner_20_plans": {
-    "max_seconds": 0.0004429,
-    "min_seconds": 0.0004217,
-    "p50_seconds": 0.0004281,
-    "p95_seconds": 0.0004429,
+    "max_seconds": 0.0007203,
+    "min_seconds": 0.0006961,
+    "p50_seconds": 0.0007057000000000001,
+    "p95_seconds": 0.0007203,
     "samples": 12,
     "samples_seconds": [
-     0.0004361,
-     0.000426,
-     0.0004303,
-     0.000428,
-     0.0004252,
-     0.0004217,
-     0.000428,
-     0.0004282,
-     0.0004258,
-     0.0004388,
-     0.0004312,
-     0.0004429
+     0.0007146,
+     0.0007006,
+     0.000698,
+     0.0006961,
+     0.0007046,
+     0.0007039,
+     0.0007068,
+     0.0007203,
+     0.0007073,
+     0.0007184,
+     0.0007079,
+     0.000703
     ]
    }
   }
  },
  "schema": "qrt-hr09-attribution/1",
  "source": {
-  "git_head": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+  "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
   "tree_dirty": true
  },
  "stage_attribution": {
   "full_registry_cache_off": {
    "assembly_and_hash": {
-    "mean_nanos": 950.0,
-    "share": 0.007904677905177147,
-    "total_nanos": 47500
+    "mean_nanos": 3468.0,
+    "share": 0.022017649673036634,
+    "total_nanos": 173400
    },
    "cache_lookup": {
     "mean_nanos": 0.0,
@@ -613,73 +613,73 @@
     "total_nanos": 0
    },
    "candidate_evaluation": {
-    "mean_nanos": 6730.0,
-    "share": 0.0559984024229918,
-    "total_nanos": 336500
+    "mean_nanos": 29864.0,
+    "share": 0.18960066027553807,
+    "total_nanos": 1493200
    },
    "compile": {
-    "mean_nanos": 3092.0,
-    "share": 0.025727646402955516,
-    "total_nanos": 154600
+    "mean_nanos": 4318.0,
+    "share": 0.02741413243603581,
+    "total_nanos": 215900
    },
    "registry_probe": {
-    "mean_nanos": 108740.0,
-    "share": 0.9047943951673295,
-    "total_nanos": 5437000
+    "mean_nanos": 89296.0,
+    "share": 0.5669227350644404,
+    "total_nanos": 4464800
    },
    "selection": {
-    "mean_nanos": 240.0,
-    "share": 0.0019969712602552793,
-    "total_nanos": 12000
+    "mean_nanos": 29896.0,
+    "share": 0.18980382197955686,
+    "total_nanos": 1494800
    },
    "validate": {
-    "mean_nanos": 430.0,
-    "share": 0.003577906841290709,
-    "total_nanos": 21500
+    "mean_nanos": 668.0,
+    "share": 0.004241000571392293,
+    "total_nanos": 33400
    }
   },
   "full_registry_cache_on": {
    "assembly_and_hash": {
-    "mean_nanos": 632.0,
-    "share": 0.026346506586626645,
-    "total_nanos": 31600
+    "mean_nanos": 1964.0,
+    "share": 0.05558071088974417,
+    "total_nanos": 98200
    },
    "cache_lookup": {
-    "mean_nanos": 6320.0,
-    "share": 0.26346506586626645,
-    "total_nanos": 316000
+    "mean_nanos": 15702.0,
+    "share": 0.4443626896083315,
+    "total_nanos": 785100
    },
    "candidate_evaluation": {
-    "mean_nanos": 152.0,
-    "share": 0.006336501584125396,
-    "total_nanos": 7600
+    "mean_nanos": 490.0,
+    "share": 0.01386687797147385,
+    "total_nanos": 24500
    },
    "compile": {
-    "mean_nanos": 64.0,
-    "share": 0.0026680006670001667,
-    "total_nanos": 3200
+    "mean_nanos": 72.0,
+    "share": 0.0020375820692777906,
+    "total_nanos": 3600
    },
    "registry_probe": {
-    "mean_nanos": 16630.0,
-    "share": 0.6932632983158246,
-    "total_nanos": 831500
+    "mean_nanos": 16418.0,
+    "share": 0.4646253112972606,
+    "total_nanos": 820900
    },
    "selection": {
-    "mean_nanos": 4.0,
-    "share": 0.00016675004168751042,
-    "total_nanos": 200
+    "mean_nanos": 490.0,
+    "share": 0.01386687797147385,
+    "total_nanos": 24500
    },
    "validate": {
-    "mean_nanos": 186.0,
-    "share": 0.0077538769384692344,
-    "total_nanos": 9300
+    "mean_nanos": 200.0,
+    "share": 0.005659950192438306,
+    "total_nanos": 10000
    }
   },
   "local_only_registry_cache_off": {
    "assembly_and_hash": {
-    "mean_nanos": 488.0,
-    "share": 0.05375633399427186,
-    "total_nanos": 24400
+    "mean_nanos": 1256.0,
+    "share": 0.04309634916277793,
+    "total_nanos": 62800
    },
    "cache_lookup": {
     "mean_nanos": 0.0,
@@ -687,29 +687,29 @@
     "total_nanos": 0
    },
    "candidate_evaluation": {
-    "mean_nanos": 2188.0,
-    "share": 0.24102225159726812,
-    "total_nanos": 109400
+    "mean_nanos": 10338.0,
+    "share": 0.35472138347515786,
+    "total_nanos": 516900
    },
    "compile": {
-    "mean_nanos": 2152.0,
-    "share": 0.23705662040096936,
-    "total_nanos": 107600
+    "mean_nanos": 3022.0,
+    "share": 0.10369201207795772,
+    "total_nanos": 151100
    },
    "registry_probe": {
-    "mean_nanos": 3954.0,
-    "share": 0.4355584930601454,
-    "total_nanos": 197700
+    "mean_nanos": 3980.0,
+    "share": 0.1365632720285479,
+    "total_nanos": 199000
    },
    "selection": {
-    "mean_nanos": 158.0,
-    "share": 0.01740471469486671,
-    "total_nanos": 7900
+    "mean_nanos": 10370.0,
+    "share": 0.3558193796321713,
+    "total_nanos": 518500
    },
    "validate": {
-    "mean_nanos": 138.0,
-    "share": 0.01520158625247852,
-    "total_nanos": 6900
+    "mean_nanos": 178.0,
+    "share": 0.006107603623387318,
+    "total_nanos": 8900
    }
   }
  }

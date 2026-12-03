@@ -1,0 +1,149 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "hr3-quick/quick": {
+        "commands": 5,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 5,
+    "unique_commands": 5
+  },
+  "commands": [
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/hr3/hr3_audit.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr3_audit.py",
+      "duration_ms": 222,
+      "exit_code": 0,
+      "group": "quick",
+      "log_sha256": "70b77361290b898a8cab86dbaf5e8de338ade96c53bfcc0de00cc92c76f3c607",
+      "origin": "hr3-quick/quick",
+      "started_utc": "2026-12-02T08:53:05Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "harness/tests_hr3/test_harness_hr3.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/tests_hr3/test_harness_hr3.py",
+      "duration_ms": 2720,
+      "exit_code": 0,
+      "group": "quick",
+      "log_sha256": "78a80a97d26818d985c0a0cc52e7bce53b6b4962ba78cdb7765a1b4fd7f4ab46",
+      "origin": "hr3-quick/quick",
+      "started_utc": "2026-12-02T08:53:05Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/hr3/validate_inherited_crosswalk.py"
+      ],
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/validate_inherited_crosswalk.py",
+      "duration_ms": 72,
+      "exit_code": 0,
+      "group": "quick",
+      "log_sha256": "5c89e33dd11beda707fa9c8bb7a6b1bc47e58565f9c1fcee1e272eac85c0deaa",
+      "origin": "hr3-quick/quick",
+      "started_utc": "2026-12-02T08:53:08Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "inference"
+      ],
+      "command": "cargo test -p qrt-core inference",
+      "duration_ms": 196,
+      "exit_code": 0,
+      "group": "quick",
+      "log_sha256": "681586eb6535711fab5383f2c0ac293333d76d1a3897f281816d413ac244260f",
+      "origin": "hr3-quick/quick",
+      "started_utc": "2026-12-02T08:53:08Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_contract"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_contract",
+      "duration_ms": 158,
+      "exit_code": 0,
+      "group": "quick",
+      "log_sha256": "6061463d685685a3fc9a37acba2892c1117f5fbef1861627283fdcec414d3aa5",
+      "origin": "hr3-quick/quick",
+      "started_utc": "2026-12-02T08:53:08Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 5,
+    "fail": 0,
+    "pass": 5,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261202T085304Z-hr3-verify-hr3-quick-f60aa47f",
+  "ledger": "hr3",
+  "ledger_problems": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "hr3-quick",
+  "run_id": "20261202T085304Z-hr3-verify-hr3-quick-f60aa47f",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "dde75815f4c99fd15a490f7f21677641e01727d04ac98e9094a85ae0d8b41e6d",
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "git_dirty": true,
+    "ledger_sha256": "613b3ca7a1f180fb032f97f5b8567c56f0a6e9dcaa2ff9b71b4a84f75d5a9e3e"
+  },
+  "source_tree": {
+    "dirty": true,
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "sha256": "bab1e1c0960b84806bcaa3247e6afd8da695ceae2d3a2e47cd2a93f465c9a63a"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 18,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 6
+  },
+  "warnings": [
+    "HR319: no automated checks registered yet",
+    "HR320: no automated checks registered yet",
+    "HR321: no automated checks registered yet",
+    "HR322: no automated checks registered yet",
+    "HR323: no automated checks registered yet",
+    "HR324: no automated checks registered yet"
+  ]
+}

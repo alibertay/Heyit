@@ -23,7 +23,7 @@
     "failures": []
   },
   "corpus_sha256": "544a9d77cf5eec51c8802591a870ebe4f8e5a1d90b0d8bd8b8c273b5a43daf6c",
-  "duration_seconds": 10.47,
+  "duration_seconds": 10.99,
   "limitations": [
     "Windows host: libFuzzer/ASAN/UBSAN and cargo-fuzz are not available in this toolchain; this is a bounded deterministic smoke harness, not exhaustive fuzzing.",
     "QIR corpus coverage depends on the optional pinned PyQIR tool environment; absence is recorded rather than silently skipped."

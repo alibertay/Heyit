@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "journeys": 21,
+  "ok": true,
+  "schema": "qrt-hr3-public-lifecycle/1",
+  "scope": "local engines only; no live provider call; HR2 21-journey suite rerun on current source",
+  "surface_artifact": "artifacts\\reports\\hr2_public_surfaces.json"
+}

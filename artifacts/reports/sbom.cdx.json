@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:7b014e67-ab7a-4cdc-b5c8-dce407c079de",
+  "serialNumber": "urn:uuid:c349b8aa-4dff-4f96-9304-d2d5fc6c05f0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-01T21:17:27Z",
+    "timestamp": "2026-12-03T08:14:56Z",
     "tools": [
       {
         "vendor": "QRT",

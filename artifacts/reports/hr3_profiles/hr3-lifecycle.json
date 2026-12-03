@@ -1,0 +1,120 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "hr3-lifecycle/lifecycle": {
+        "commands": 3,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 3,
+    "unique_commands": 3
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_lifecycle"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_lifecycle",
+      "duration_ms": 185,
+      "exit_code": 0,
+      "group": "lifecycle",
+      "log_sha256": "b8ee9a60a8edfa9b4540e2e5b689356e64ff67e376243e80e777060f2ba26112",
+      "origin": "hr3-lifecycle/lifecycle",
+      "started_utc": "2026-12-02T08:35:15Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable"
+      ],
+      "command": "cargo test -p qrt-engine --test hr2_durable",
+      "duration_ms": 215,
+      "exit_code": 0,
+      "group": "lifecycle",
+      "log_sha256": "182aead61ab4726fa0e61843dff6e2a7315fd5cda287d455429843735e4b4827",
+      "origin": "hr3-lifecycle/lifecycle",
+      "started_utc": "2026-12-02T08:35:15Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_parallel"
+      ],
+      "command": "cargo test -p qrt-engine --test hr2_parallel",
+      "duration_ms": 1225,
+      "exit_code": 0,
+      "group": "lifecycle",
+      "log_sha256": "9741de46b59e33d881f6d9ec808b7f1225142608c65e4ae264cbd626d4422628",
+      "origin": "hr3-lifecycle/lifecycle",
+      "started_utc": "2026-12-02T08:35:16Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 3,
+    "fail": 0,
+    "pass": 3,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5",
+  "ledger": "hr3",
+  "ledger_problems": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "hr3-lifecycle",
+  "run_id": "20261202T083514Z-hr3-verify-hr3-lifecycle-330f0db5",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "dde75815f4c99fd15a490f7f21677641e01727d04ac98e9094a85ae0d8b41e6d",
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "git_dirty": true,
+    "ledger_sha256": "613b3ca7a1f180fb032f97f5b8567c56f0a6e9dcaa2ff9b71b4a84f75d5a9e3e"
+  },
+  "source_tree": {
+    "dirty": true,
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "sha256": "bab1e1c0960b84806bcaa3247e6afd8da695ceae2d3a2e47cd2a93f465c9a63a"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 18,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 6
+  },
+  "warnings": [
+    "HR319: no automated checks registered yet",
+    "HR320: no automated checks registered yet",
+    "HR321: no automated checks registered yet",
+    "HR322: no automated checks registered yet",
+    "HR323: no automated checks registered yet",
+    "HR324: no automated checks registered yet"
+  ]
+}

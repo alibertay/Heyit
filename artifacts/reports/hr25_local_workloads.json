@@ -13,7 +13,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.004551716666666666,
+        "mean_latency_seconds": 0.005552383333333333,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -24,7 +24,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.004551716666666666,
+        "mean_latency_seconds": 0.005552383333333333,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -35,7 +35,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.004551716666666666,
+        "mean_latency_seconds": 0.005552383333333333,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -46,7 +46,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.004096545000000001,
+        "mean_latency_seconds": 0.004997145000000001,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "INCONCLUSIVE",
@@ -57,7 +57,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.004096545000000001,
+        "mean_latency_seconds": 0.004997145000000001,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "BASELINE_RETAINED",
@@ -68,7 +68,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.004096545000000001,
+        "mean_latency_seconds": 0.004997145000000001,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "INCONCLUSIVE",

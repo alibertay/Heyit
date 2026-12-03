@@ -167,6 +167,13 @@ pub struct Expectation {
     pub method: String,
     pub effective_shots: u64,
     pub num_terms: usize,
+    /// Declared range of the weighted observable. `None` means the range is not
+    /// established by this result and must not be assumed to be `[-1, 1]`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub observable_range: Option<[f64; 2]>,
+    /// Absolute per-term Pauli coefficients when the result is a weighted sum.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub term_coefficients: Vec<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stop_reason: Option<String>,
     pub assumptions: String,
@@ -183,6 +190,8 @@ impl Expectation {
             method: "exact_state_vector".to_string(),
             effective_shots: 0,
             num_terms,
+            observable_range: None,
+            term_coefficients: Vec::new(),
             stop_reason: Some("exact".to_string()),
             assumptions: "Exact local state-vector computation; floating-point tolerance applies."
                 .to_string(),
@@ -208,6 +217,8 @@ impl Expectation {
             method: method.into(),
             effective_shots,
             num_terms,
+            observable_range: None,
+            term_coefficients: Vec::new(),
             stop_reason: None,
             assumptions: assumptions.into(),
             bias_caveat:
@@ -216,6 +227,19 @@ impl Expectation {
         };
         value.validate()?;
         Ok(value)
+    }
+
+    /// Attach the declared weighted-observable range and coefficients. The
+    /// range is used by quality evidence; it is never silently assumed.
+    pub fn with_observable_range(
+        mut self,
+        range: [f64; 2],
+        coefficients: Vec<f64>,
+    ) -> Result<Self> {
+        self.observable_range = Some(range);
+        self.term_coefficients = coefficients;
+        self.validate()?;
+        Ok(self)
     }
 
     pub fn validate(&self) -> Result<()> {
@@ -237,6 +261,25 @@ impl Expectation {
         if self.method.is_empty() || self.assumptions.is_empty() {
             return Err(RuntimeError::invalid(
                 "expectation method and assumptions must be documented",
+            ));
+        }
+        if let Some(range) = self.observable_range {
+            if !range[0].is_finite() || !range[1].is_finite() || range[0] >= range[1] {
+                return Err(RuntimeError::invalid(
+                    "expectation observable range must be finite and non-degenerate",
+                ));
+            }
+        }
+        for coefficient in &self.term_coefficients {
+            if !coefficient.is_finite() {
+                return Err(RuntimeError::invalid(
+                    "expectation term coefficients must be finite",
+                ));
+            }
+        }
+        if !self.term_coefficients.is_empty() && self.term_coefficients.len() != self.num_terms {
+            return Err(RuntimeError::invalid(
+                "expectation coefficient count must match its term count",
             ));
         }
         if self.exact {

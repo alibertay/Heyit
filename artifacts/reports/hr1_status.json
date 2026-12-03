@@ -7,7 +7,7 @@
     "TODO": 0
   },
   "dag_fingerprint": "6e960b76414a5ad1e08860da3940e86c49881f98eb35c63537444cfda9d55b69",
-  "generated_utc": "2026-12-01T21:19:32Z",
+  "generated_utc": "2026-12-02T16:20:28Z",
   "inherited_sr_contract_present": true,
   "ledger": "harness/tasks_hr1.json",
   "live_exempt": [],

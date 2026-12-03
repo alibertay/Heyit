@@ -13,28 +13,28 @@
   "latency_ms": {
     "feasible": {
       "count": 700,
-      "p50": 22.556,
-      "p95": 26.09
+      "p50": 22.207,
+      "p95": 25.965
     },
     "exact-oracle": {
       "count": 150,
-      "p50": 22.153,
-      "p95": 24.696
+      "p50": 22.187,
+      "p95": 24.569
     },
     "infeasible": {
       "count": 80,
-      "p50": 19.711,
-      "p95": 24.546
+      "p50": 18.928,
+      "p95": 21.895
     },
     "stale-drift": {
       "count": 40,
-      "p50": 3048.964,
-      "p95": 3259.069
+      "p50": 2945.563,
+      "p95": 3006.638
     },
     "fault": {
       "count": 30,
-      "p50": 17.041,
-      "p95": 22.116
+      "p50": 16.881,
+      "p95": 19.548
     }
   },
   "failures": [],
@@ -43,5 +43,5 @@
   "network_used": false,
   "credentials_read": false,
   "live_provider_calls": false,
-  "generated_utc": "2026-12-01T20:45:32Z"
+  "generated_utc": "2026-12-03T10:10:07Z"
 }

@@ -2,11 +2,11 @@
   "task": "E05",
   "schema": "qrt-e05-evidence/1",
   "status": "PASS",
-  "generated_utc": "2026-12-01T15:00:11Z",
-  "source_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
-  "source_tree_hash": "6b41616c9dc0c8bd7e3c8e594cc532c1cbd2fc59cdad723183238d3b516df3d4",
-  "code_tree_hash": "31b02473e334ded51376c654c6529775d6db71e9db201ae1cbae9ad1c8030783",
-  "runtime_tree_hash": "0bbeb2d0995ee6ace69f34ceb01a8a4d7a1374876863451c661daef914458845",
+  "generated_utc": "2026-12-02T16:39:58Z",
+  "source_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+  "source_tree_hash": "5f1f2215f2686ecba85fd42043ee820796a7ad6a9b0ca339b23b79ece7d125a5",
+  "code_tree_hash": "3218a58dcf4664ad474ac115073e80fcf55de367c6e5643d9e49a5b1b8a3160b",
+  "runtime_tree_hash": "35f619817ad63446f2bb845f7b48ad57214e297bbbb608882922bd1d77f06aa1",
   "tree_unchanged_during_run": true,
   "environment_artifact": "artifacts\\benchmarks\\final_v2\\raw\\environment.json",
   "summary_artifact": "artifacts\\benchmarks\\final_v2\\summary\\final_summary.json",
@@ -17,260 +17,260 @@
       "name": "build-release-cli",
       "command": "cargo build --release -p qrt-cli",
       "exit_code": 0,
-      "duration_seconds": 0.175,
-      "log_sha256": "2d5694fb348541fae3d68a033b004800c9c79f8f6edb468d5763b1d8f389597a"
+      "duration_seconds": 0.17,
+      "log_sha256": "85c8dbac64ed6a362d668bf3988686e26e947620bb15cfdbe2e999a0ff8261b2"
     },
     {
       "name": "build-release-qrtd",
       "command": "cargo build --release -p qrt-distributed --bin qrtd",
       "exit_code": 0,
-      "duration_seconds": 88.032,
-      "log_sha256": "6cfee61b9d7145f588d79d1967537753fcb70c1c5cf1e95ee7929dadb0e08357"
+      "duration_seconds": 0.267,
+      "log_sha256": "6b1c8cbe0bd9cb3b12baa322a9182419af04da4050d3affc7c9798b1b46e30b5"
     },
     {
       "name": "build-release-examples",
       "command": "cargo build --release -p qrt-sim --examples",
       "exit_code": 0,
-      "duration_seconds": 0.132,
-      "log_sha256": "3997fc6790b8063b86c119e91f87ac7395ac6cf26135da637dcb229006bc32dc"
+      "duration_seconds": 0.116,
+      "log_sha256": "64d0cbd4b7e4c6329fde55978dd3d261407b55f34c21add0feebf7e0575ee531"
     },
     {
       "name": "build-debug-cli",
       "command": "cargo build -p qrt-cli",
       "exit_code": 0,
-      "duration_seconds": 0.183,
-      "log_sha256": "22e0df986057b9ba5be07526ac5fb348862a3dedef42108383cc3e088acbb889"
+      "duration_seconds": 0.173,
+      "log_sha256": "4cf86278c1e6d659943a46a3d7e3da429ac15be90f0f17742e24ef85228e7d3e"
     },
     {
       "name": "build-debug-qrtd",
       "command": "cargo build -p qrt-distributed --bin qrtd",
       "exit_code": 0,
-      "duration_seconds": 5.503,
-      "log_sha256": "cc1e06e641b6737c6cf20f4bce8d1a8c17a9d2eed9f3d703220d686542a6bb80"
+      "duration_seconds": 0.201,
+      "log_sha256": "fecede7c2157efe2f16c8c8b9dce94b0fb4dd384dca8207046c8bf7636eb0ffe"
     },
     {
       "name": "build-debug-examples",
       "command": "cargo build -p qrt-sim --examples",
       "exit_code": 0,
-      "duration_seconds": 0.88,
-      "log_sha256": "b9f8ff45e613b1f72583392cdbdfdcea1fa63b32b86430d32d9facaec41ff4e3"
+      "duration_seconds": 0.908,
+      "log_sha256": "18cbe55e4fca8809047c3cca53042d7dc587379452552bf600f147ea73a85f97"
     },
     {
       "name": "cpu-dispatch",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_dispatch_check.py",
       "exit_code": 0,
-      "duration_seconds": 1.657,
-      "log_sha256": "e20befbfe55b4969a259fc1f403cb6c2cbef4e917d6786c5c6c67e76b9c49130"
+      "duration_seconds": 1.655,
+      "log_sha256": "bcf81de17dc8fb40c54d0dad57c6cd78c6649c24cac17fe4c577a34ac0381c48"
     },
     {
       "name": "cpu-scaling",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/cpu_scaling.py",
       "exit_code": 0,
-      "duration_seconds": 5.311,
-      "log_sha256": "c29325d3d3228072b5d17d65804a09ebc44cd28431038fa629db4d68be218c1f"
+      "duration_seconds": 5.3,
+      "log_sha256": "af8e5e6e16d712034b1c9b8ffe1f17ed6f2da8fef442dcd47844f117cd9512b4"
     },
     {
       "name": "stabilizer",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/stabilizer_perf.py",
       "exit_code": 0,
-      "duration_seconds": 5.126,
-      "log_sha256": "02824bb497ecdaf15b09a0644652f879579920ce673c3b1f048114cc753aed2d"
+      "duration_seconds": 5.203,
+      "log_sha256": "349c6e35a4a913c355328aafd6afada5a22551d0893c32cc7eaff16fe38ca7e0"
     },
     {
       "name": "competitive-cpu",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/final_competitive.py",
       "exit_code": 0,
-      "duration_seconds": 9.256,
-      "log_sha256": "7e89c9ad4047274d6117dd2cbff3e3a53fa58af4c7a1be8f280ac21d4fac0988"
+      "duration_seconds": 8.883,
+      "log_sha256": "a1439b4c2420bc0898f579b10b3ae1b18f3d559490519688e0c262fc5f277eb1"
     },
     {
       "name": "cli-full-suite",
       "command": "<repo>\\target\\release\\qrt.exe --json benchmark --suite full --output <repo>\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json",
       "exit_code": 0,
-      "duration_seconds": 2.064,
-      "log_sha256": "f57eca63967d82ee312add6e5efafcf89739514ae1fedc7434a091a418c9b57f"
+      "duration_seconds": 2.005,
+      "log_sha256": "c98fb484f310a8558e61c996c61c1b3848e238d19edb0b2afe9a50b80f295195"
     },
     {
       "name": "gpu",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/final_gpu.py",
       "exit_code": 0,
-      "duration_seconds": 54.744,
-      "log_sha256": "500602f2c1b60aa532ae234c1b60e9a598648e2cd2c1352502fd097bc09e5893"
+      "duration_seconds": 53.991,
+      "log_sha256": "69ab8a9f967dabeaba3405235a3d4171c331ea4d084cf6fc5b0f22a90cebb83a"
     },
     {
       "name": "distributed-tls",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/distributed/tls_topology.py",
       "exit_code": 0,
-      "duration_seconds": 7.5,
-      "log_sha256": "246a393ebbbefc612253667eca2f8df0e8578c528b2f0b80d8551d3efa6dae6e"
+      "duration_seconds": 6.634,
+      "log_sha256": "b9b76e1b767ea64f078b8613166256da8f4d7dfce7d8542952c781121c13159b"
     },
     {
       "name": "distributed-gpu-routing",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/distributed/gpu_routing.py",
       "exit_code": 0,
-      "duration_seconds": 4.484,
-      "log_sha256": "37e2c1b001286fc2ddd2c75026ecb1bc32e142d621e3735eca885bd5c0e55bc3"
+      "duration_seconds": 1.824,
+      "log_sha256": "63cba523fde591f347ec487b474a6ee949886f88f5e394294437ac619a3491c9"
     },
     {
       "name": "distributed-fault-injection",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/distributed/fault_injection.py",
       "exit_code": 0,
-      "duration_seconds": 48.393,
-      "log_sha256": "dea8fde7199e9ba8e5d2e617ca09d3d6cdd495865c9d61e54ca1624200d79bf0"
+      "duration_seconds": 37.373,
+      "log_sha256": "7abff22ed77240d158c90888e5d7903969dd523658f693203164e0e7bd57ef5f"
     },
     {
       "name": "providers-offline",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_offline_tests.py",
       "exit_code": 0,
-      "duration_seconds": 32.083,
-      "log_sha256": "5e843cf7d49394bef67d72a9be290cc27fe6b854bcc11305a90fc26120f99d1e"
+      "duration_seconds": 31.388,
+      "log_sha256": "d35be625e65bf1bf2036594e57ad7717ef6947428a34996dea4bb6a08dd6ec4c"
     },
     {
       "name": "providers-egress-trap",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_egress_trap.py",
       "exit_code": 0,
-      "duration_seconds": 11.011,
+      "duration_seconds": 10.825,
       "log_sha256": "d34f8ae249382ea3b920972752b7320e27f53e82cbd79862e50768b34d13fb60"
     },
     {
       "name": "qir",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/qir/qir_tests.py",
       "exit_code": 0,
-      "duration_seconds": 2.462,
+      "duration_seconds": 2.515,
       "log_sha256": "880d688719ee06725ea4155d2d33163bc6a7a842baa9ac7191f5c0ca111b4286"
     },
     {
       "name": "advanced-sim",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/advanced/advanced_sim_tests.py",
       "exit_code": 0,
-      "duration_seconds": 4.206,
+      "duration_seconds": 4.229,
       "log_sha256": "00d309102b130a4f47e5ecc6b711e5d26b7da08dc45458caa86e21702f483477"
     },
     {
       "name": "adaptive-cost-traces",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/adaptive/measure_costs.py",
       "exit_code": 0,
-      "duration_seconds": 21.248,
-      "log_sha256": "bfcb54b4e2bcfad63f1756f4ffe6a27241176bb7ccc2d0dc0c74f9a90522d1df"
+      "duration_seconds": 21.514,
+      "log_sha256": "2389ddda3ea79628c678b20054d22f27e1269ab06b88d88e84169e48fc762950"
     },
     {
       "name": "adaptive-research",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/adaptive/adaptive_v2.py --repeat 1",
       "exit_code": 0,
-      "duration_seconds": 42.561,
-      "log_sha256": "a4f3b82852ce9ab69c1a46e40d53679e6c4b8d2796f35c37eddb2011260102b0"
+      "duration_seconds": 26.76,
+      "log_sha256": "0dc169bf7ccd5187d6e88df2388eede76e99ad9f580482fb01e82789c69f5b40"
     },
     {
       "name": "oracle-full",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/oracle/oracle_v2.py --count 2000 --cli <repo>\\target\\debug\\qrt.exe",
       "exit_code": 0,
-      "duration_seconds": 4.195,
-      "log_sha256": "b89194fed47320d7f109b0f297e1e5445510468f4dd9a3aab04fc320dbcbfe95"
+      "duration_seconds": 4.284,
+      "log_sha256": "2ab80029db5fad05e9ad48a55d7a2bbdaff0531203d834941994bee2f11d8275"
     },
     {
       "name": "planner-scenarios",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/hr27_planner_scenarios.py",
       "exit_code": 0,
-      "duration_seconds": 144.157,
+      "duration_seconds": 139.165,
       "log_sha256": "b281e3a680805f9ccac8e984078ab6c4467693c5b21919fd05bb7deae25f97aa"
     },
     {
       "name": "cudaq-optional",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/hr27_cudaq.py",
       "exit_code": 0,
-      "duration_seconds": 0.11,
-      "log_sha256": "6f19792cdb40d0d926f493079d633bf122219cc7d14b19ce7a344b34fbbb1676"
+      "duration_seconds": 6.688,
+      "log_sha256": "c34c97770da0bad3493b7ce4d324a4eab74fd0bd4acecbbc5540d9e4a9dbf266"
     },
     {
       "name": "planner-cache",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/bench/hr10_plan_cache.py",
       "exit_code": 0,
-      "duration_seconds": 74.815,
-      "log_sha256": "7c4d56480a79d3b1942e6e784ccfc5935ce5c666e38da0bd8159a3e0ad011ef5"
+      "duration_seconds": 0.481,
+      "log_sha256": "210bb707b9094c58ca4f39a0e1c96011045ae7879b0c9b96b6498954cb60922b"
     },
     {
       "name": "e2e-test_cli",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_cli.py",
       "exit_code": 0,
-      "duration_seconds": 0.579,
+      "duration_seconds": 0.591,
       "log_sha256": "28c0ffb4eec9d9ea73ee003e3fb043ff11629350a0bdd092644b536cbbf5211c"
     },
     {
       "name": "e2e-test_http",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_http.py",
       "exit_code": 0,
-      "duration_seconds": 1.029,
+      "duration_seconds": 1.036,
       "log_sha256": "7d3bbc56263476e1a016e779748a4c5d92bb54c78e351a6f78fa905b436978aa"
     },
     {
       "name": "e2e-test_workers",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_workers.py",
       "exit_code": 0,
-      "duration_seconds": 2.152,
+      "duration_seconds": 2.302,
       "log_sha256": "7e7f0ee27cddea0eca77771c75166d0c49b7a64f1766bdf056d94f970031f2a8"
     },
     {
       "name": "e2e-test_api_parity",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/e2e/test_api_parity.py",
       "exit_code": 0,
-      "duration_seconds": 1.643,
+      "duration_seconds": 3.459,
       "log_sha256": "d2ea917a2f652067b319cb862a81e3a2ff7ab88ae890c3703a3fd005dc1d64f0"
     },
     {
       "name": "security-suite",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/security/security_suite.py",
       "exit_code": 0,
-      "duration_seconds": 1.291,
+      "duration_seconds": 1.28,
       "log_sha256": "8653b2b138912cdd9bfb38bc27ac8837f73c1ed062e8def8789b2ef060f8d41b"
     },
     {
       "name": "security-fuzz",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/security/fuzz_v2.py",
       "exit_code": 0,
-      "duration_seconds": 10.636,
+      "duration_seconds": 10.336,
       "log_sha256": "905f404418c222a611444267fd01278d4d739fa4adaf09d22396a44759c3361c"
     },
     {
       "name": "docs-check",
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/docs/check_docs.py",
       "exit_code": 0,
-      "duration_seconds": 30.271,
+      "duration_seconds": 28.222,
       "log_sha256": "50e1155c36e8ed14be657cbdc78308c1599d5d6ae135ccaaf11850c58048cb20"
     },
     {
       "name": "quality-fmt",
       "command": "cargo fmt --all -- --check",
       "exit_code": 0,
-      "duration_seconds": 0.867,
+      "duration_seconds": 0.915,
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "quality-workspace-tests",
       "command": "cargo test --workspace",
       "exit_code": 0,
-      "duration_seconds": 363.87,
-      "log_sha256": "dccb8ee97d44ef7df21be6d0686df1bff0b7481036608dec4ef4a4778f499a95"
+      "duration_seconds": 411.046,
+      "log_sha256": "222a4de9efc6684b939fb9cd5949a10a320e70f6c48aa7eef805f50b34a9befc"
     },
     {
       "name": "quality-clippy",
       "command": "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
       "exit_code": 0,
-      "duration_seconds": 9.662,
-      "log_sha256": "6cbde3bf9cf1ef0f409595133c09f162a71049dd83dfcc46957ab45c4d805072"
+      "duration_seconds": 0.399,
+      "log_sha256": "f591e097f22f91dd5c31fbbf7e587d80c0a4e0ed594f9c9012a544f38c52d926"
     },
     {
       "name": "quality-python-check",
       "command": "cargo check -p qrt-python",
       "exit_code": 0,
-      "duration_seconds": 3.081,
-      "log_sha256": "15b56f7c2f14eec6f67a985765465e13035e7c351b54c69d879f4325c3179f9f"
+      "duration_seconds": 0.198,
+      "log_sha256": "f0788aa36d1c86b6ccdfb7f4042a5574102d82061c046422a2d42e008a1e4710"
     },
     {
       "name": "quality-no-default-features",
       "command": "cargo test -p qrt-sim --no-default-features",
       "exit_code": 0,
-      "duration_seconds": 3.173,
-      "log_sha256": "b5fd8d3586a43c1ff0e4ffe49e08005da5d836969ae9163c2167c7701d1e867a"
+      "duration_seconds": 2.841,
+      "log_sha256": "3e1ac3a93765068da4951e3216ed5371ca413da84e3649a7a81ce5c20d86bc22"
     }
   ],
   "steps": [
@@ -284,10 +284,10 @@
         "qrt-cli"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.175,
+      "duration_seconds": 0.17,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\build-release-cli.log",
-      "log_sha256": "2d5694fb348541fae3d68a033b004800c9c79f8f6edb468d5763b1d8f389597a",
+      "log_sha256": "85c8dbac64ed6a362d668bf3988686e26e947620bb15cfdbe2e999a0ff8261b2",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -304,10 +304,10 @@
         "qrtd"
       ],
       "exit_code": 0,
-      "duration_seconds": 88.032,
+      "duration_seconds": 0.267,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\build-release-qrtd.log",
-      "log_sha256": "6cfee61b9d7145f588d79d1967537753fcb70c1c5cf1e95ee7929dadb0e08357",
+      "log_sha256": "6b1c8cbe0bd9cb3b12baa322a9182419af04da4050d3affc7c9798b1b46e30b5",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -323,10 +323,10 @@
         "--examples"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.132,
+      "duration_seconds": 0.116,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\build-release-examples.log",
-      "log_sha256": "3997fc6790b8063b86c119e91f87ac7395ac6cf26135da637dcb229006bc32dc",
+      "log_sha256": "64d0cbd4b7e4c6329fde55978dd3d261407b55f34c21add0feebf7e0575ee531",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -340,10 +340,10 @@
         "qrt-cli"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.183,
+      "duration_seconds": 0.173,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\build-debug-cli.log",
-      "log_sha256": "22e0df986057b9ba5be07526ac5fb348862a3dedef42108383cc3e088acbb889",
+      "log_sha256": "4cf86278c1e6d659943a46a3d7e3da429ac15be90f0f17742e24ef85228e7d3e",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -359,10 +359,10 @@
         "qrtd"
       ],
       "exit_code": 0,
-      "duration_seconds": 5.503,
+      "duration_seconds": 0.201,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\build-debug-qrtd.log",
-      "log_sha256": "cc1e06e641b6737c6cf20f4bce8d1a8c17a9d2eed9f3d703220d686542a6bb80",
+      "log_sha256": "fecede7c2157efe2f16c8c8b9dce94b0fb4dd384dca8207046c8bf7636eb0ffe",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -377,10 +377,10 @@
         "--examples"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.88,
+      "duration_seconds": 0.908,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\build-debug-examples.log",
-      "log_sha256": "b9f8ff45e613b1f72583392cdbdfdcea1fa63b32b86430d32d9facaec41ff4e3",
+      "log_sha256": "18cbe55e4fca8809047c3cca53042d7dc587379452552bf600f147ea73a85f97",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -392,15 +392,15 @@
         "tests/bench/cpu_dispatch_check.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 1.657,
+      "duration_seconds": 1.655,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\cpu-dispatch.log",
-      "log_sha256": "e20befbfe55b4969a259fc1f403cb6c2cbef4e917d6786c5c6c67e76b9c49130",
+      "log_sha256": "bcf81de17dc8fb40c54d0dad57c6cd78c6649c24cac17fe4c577a34ac0381c48",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\cpu_dispatch.json",
-          "sha256": "02069e174b2dec56ee5abcd7175bfb346c1b35edeb7341cbdb4ff1aaa38bd5a1",
-          "bytes": 8928
+          "sha256": "6043acc4c96551a2c882be40686466dbfe904d00dfb68bba7a380d8813a6ff28",
+          "bytes": 8929
         }
       ],
       "missing_artifacts": [],
@@ -413,15 +413,15 @@
         "tests/bench/cpu_scaling.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 5.311,
+      "duration_seconds": 5.3,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\cpu-scaling.log",
-      "log_sha256": "c29325d3d3228072b5d17d65804a09ebc44cd28431038fa629db4d68be218c1f",
+      "log_sha256": "af8e5e6e16d712034b1c9b8ffe1f17ed6f2da8fef442dcd47844f117cd9512b4",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\cpu_scaling.json",
-          "sha256": "ac001d417d9e2d2ca21d5d5cc2514092c6dda29a33af81c5939f9683d69d67b2",
-          "bytes": 66034
+          "sha256": "ae12b6cb6486e0bffe6435fbe770f362eebc9f69b29efa0dcb02e3f71b06b8bd",
+          "bytes": 65863
         }
       ],
       "missing_artifacts": [],
@@ -434,15 +434,15 @@
         "tests/bench/stabilizer_perf.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 5.126,
+      "duration_seconds": 5.203,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\stabilizer.log",
-      "log_sha256": "02824bb497ecdaf15b09a0644652f879579920ce673c3b1f048114cc753aed2d",
+      "log_sha256": "349c6e35a4a913c355328aafd6afada5a22551d0893c32cc7eaff16fe38ca7e0",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\stabilizer.json",
-          "sha256": "fcd46cda778738a53ca36e7dae1f2bbd8e21f749bbc7193ea055b24eb86f24c7",
-          "bytes": 16767
+          "sha256": "4cbc2f1e9964624c22f90bfb93b54ae3d53966ff4d92975277bb3b641898ed06",
+          "bytes": 16749
         }
       ],
       "missing_artifacts": [],
@@ -455,15 +455,15 @@
         "tests/bench/final_competitive.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 9.256,
+      "duration_seconds": 8.883,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\competitive-cpu.log",
-      "log_sha256": "7e89c9ad4047274d6117dd2cbff3e3a53fa58af4c7a1be8f280ac21d4fac0988",
+      "log_sha256": "a1439b4c2420bc0898f579b10b3ae1b18f3d559490519688e0c262fc5f277eb1",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\competitive_cpu.json",
-          "sha256": "f132dd59b4c4463de453b6ee832956258b50dc34a369b727096e958a495cc4a8",
-          "bytes": 30972
+          "sha256": "412abad3692692e9afb42b11c5d642a11c9a1a1ce100ccb75700a9e1ef6b1914",
+          "bytes": 31092
         }
       ],
       "missing_artifacts": [],
@@ -481,10 +481,10 @@
         "<repo>\\artifacts\\benchmarks\\final_v2\\raw\\cli_suite_full.json"
       ],
       "exit_code": 0,
-      "duration_seconds": 2.064,
+      "duration_seconds": 2.005,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\cli-full-suite.log",
-      "log_sha256": "f57eca63967d82ee312add6e5efafcf89739514ae1fedc7434a091a418c9b57f",
+      "log_sha256": "c98fb484f310a8558e61c996c61c1b3848e238d19edb0b2afe9a50b80f295195",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -496,15 +496,15 @@
         "tests/bench/final_gpu.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 54.744,
+      "duration_seconds": 53.991,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\gpu.log",
-      "log_sha256": "500602f2c1b60aa532ae234c1b60e9a598648e2cd2c1352502fd097bc09e5893",
+      "log_sha256": "69ab8a9f967dabeaba3405235a3d4171c331ea4d084cf6fc5b0f22a90cebb83a",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\gpu.json",
-          "sha256": "94337e21b5e411c1fd0541d969d0fc8a02978723ff98ecbf7f874cc8e1c24c65",
-          "bytes": 7650
+          "sha256": "388bb555d94c8d302cc9df14c64e95a559369fe7d2604c1639143a6963edf874",
+          "bytes": 7632
         }
       ],
       "missing_artifacts": [],
@@ -517,15 +517,15 @@
         "tests/distributed/tls_topology.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 7.5,
+      "duration_seconds": 6.634,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\distributed-tls.log",
-      "log_sha256": "246a393ebbbefc612253667eca2f8df0e8578c528b2f0b80d8551d3efa6dae6e",
+      "log_sha256": "b9b76e1b767ea64f078b8613166256da8f4d7dfce7d8542952c781121c13159b",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\distributed_tls.json",
-          "sha256": "02307db0b304b16da4aef870f1cf65821a29e5822d4506580bac9ea6a7a88ec6",
-          "bytes": 2256
+          "sha256": "9f46da96737c1fc8c4a9289812fe8d3ab40d733f4109aeee57c36c11a4b57f23",
+          "bytes": 2259
         }
       ],
       "missing_artifacts": [],
@@ -538,15 +538,15 @@
         "tests/distributed/gpu_routing.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 4.484,
+      "duration_seconds": 1.824,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\distributed-gpu-routing.log",
-      "log_sha256": "37e2c1b001286fc2ddd2c75026ecb1bc32e142d621e3735eca885bd5c0e55bc3",
+      "log_sha256": "63cba523fde591f347ec487b474a6ee949886f88f5e394294437ac619a3491c9",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\distributed_gpu.json",
-          "sha256": "19943581364dad685f0aa75212c59e11501bc6a45a9085d90f208ce9f91e70f1",
-          "bytes": 1348
+          "sha256": "1b420245b1305927ea3bd62936c1093fbfee54320448d51330a3a21fb5175c10",
+          "bytes": 1216
         }
       ],
       "missing_artifacts": [],
@@ -559,14 +559,14 @@
         "tests/distributed/fault_injection.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 48.393,
+      "duration_seconds": 37.373,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\distributed-fault-injection.log",
-      "log_sha256": "dea8fde7199e9ba8e5d2e617ca09d3d6cdd495865c9d61e54ca1624200d79bf0",
+      "log_sha256": "7abff22ed77240d158c90888e5d7903969dd523658f693203164e0e7bd57ef5f",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\distributed_fault.json",
-          "sha256": "5e20b87276f7e26417ae3d1de00d28513c6dd42ca4cbe4b43f5db1da2abd18d8",
+          "sha256": "76942ebf4d7752bdb9156040e106857cc5577246c5efe37a18f0ca8f3f185e46",
           "bytes": 5831
         }
       ],
@@ -580,14 +580,14 @@
         "tests/providers/provider_offline_tests.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 32.083,
+      "duration_seconds": 31.388,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\providers-offline.log",
-      "log_sha256": "5e843cf7d49394bef67d72a9be290cc27fe6b854bcc11305a90fc26120f99d1e",
+      "log_sha256": "d35be625e65bf1bf2036594e57ad7717ef6947428a34996dea4bb6a08dd6ec4c",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\providers_offline.json",
-          "sha256": "797ec9664c159db49c2c1ad56663f735493867c71825e4e9e24ea990ec0c6905",
+          "sha256": "68c51f1eb25fedd86cccc789b8a06bc2ed365cfb8abcf5c9052b77d02a9418ca",
           "bytes": 702
         }
       ],
@@ -601,7 +601,7 @@
         "tests/providers/provider_egress_trap.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 11.011,
+      "duration_seconds": 10.825,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\providers-egress-trap.log",
       "log_sha256": "d34f8ae249382ea3b920972752b7320e27f53e82cbd79862e50768b34d13fb60",
@@ -622,7 +622,7 @@
         "tests/qir/qir_tests.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 2.462,
+      "duration_seconds": 2.515,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\qir.log",
       "log_sha256": "880d688719ee06725ea4155d2d33163bc6a7a842baa9ac7191f5c0ca111b4286",
@@ -643,7 +643,7 @@
         "tests/advanced/advanced_sim_tests.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 4.206,
+      "duration_seconds": 4.229,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\advanced-sim.log",
       "log_sha256": "00d309102b130a4f47e5ecc6b711e5d26b7da08dc45458caa86e21702f483477",
@@ -664,15 +664,15 @@
         "tests/adaptive/measure_costs.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 21.248,
+      "duration_seconds": 21.514,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\adaptive-cost-traces.log",
-      "log_sha256": "bfcb54b4e2bcfad63f1756f4ffe6a27241176bb7ccc2d0dc0c74f9a90522d1df",
+      "log_sha256": "2389ddda3ea79628c678b20054d22f27e1269ab06b88d88e84169e48fc762950",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_cost_traces.json",
-          "sha256": "b9617f5a71e626d127441a6a7805851beb61dac773fae18e6df6eb02e4af2b1e",
-          "bytes": 21906
+          "sha256": "35bd15daef079d71f5da2d67a868924d4f7a89f7e6510009be4230e1fa9c447c",
+          "bytes": 21901
         }
       ],
       "missing_artifacts": [],
@@ -687,14 +687,14 @@
         "1"
       ],
       "exit_code": 0,
-      "duration_seconds": 42.561,
+      "duration_seconds": 26.76,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\adaptive-research.log",
-      "log_sha256": "a4f3b82852ce9ab69c1a46e40d53679e6c4b8d2796f35c37eddb2011260102b0",
+      "log_sha256": "0dc169bf7ccd5187d6e88df2388eede76e99ad9f580482fb01e82789c69f5b40",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\adaptive_research_summary.json",
-          "sha256": "cdf0ad4c8316cccfecb5e3f9632cf76a00b81cdbecd58528250fadc7c6d6779c",
+          "sha256": "c75ea54119b2066aecf96938c866f2c2be81ba60047b4fa5352a652fe53e98ff",
           "bytes": 27377
         },
         {
@@ -737,14 +737,14 @@
         "<repo>\\target\\debug\\qrt.exe"
       ],
       "exit_code": 0,
-      "duration_seconds": 4.195,
+      "duration_seconds": 4.284,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\oracle-full.log",
-      "log_sha256": "b89194fed47320d7f109b0f297e1e5445510468f4dd9a3aab04fc320dbcbfe95",
+      "log_sha256": "2ab80029db5fad05e9ad48a55d7a2bbdaff0531203d834941994bee2f11d8275",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\oracle_v2.json",
-          "sha256": "5213142968ccd0b3f9b1492b8225d2fd98eda65e4a3ba72a1629d5f73b98103f",
+          "sha256": "5e0891bb78321dba3a3cc48afe55d3d388cee94aceb6fc1998a6d6cfa8a81faa",
           "bytes": 788
         }
       ],
@@ -758,14 +758,14 @@
         "tests/bench/hr27_planner_scenarios.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 144.157,
+      "duration_seconds": 139.165,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\planner-scenarios.log",
       "log_sha256": "b281e3a680805f9ccac8e984078ab6c4467693c5b21919fd05bb7deae25f97aa",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\hr27_planner_scenarios.json",
-          "sha256": "ff685bb8cb1b83992fd2d27577985e55c3c0c2de85a09994eb901c3ab4257b8d",
+          "sha256": "a606756be382fcec08317cac9b7f520488b1e7270a9073251ecea0e74ac73834",
           "bytes": 978
         }
       ],
@@ -779,15 +779,15 @@
         "tests/bench/hr27_cudaq.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.11,
+      "duration_seconds": 6.688,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\cudaq-optional.log",
-      "log_sha256": "6f19792cdb40d0d926f493079d633bf122219cc7d14b19ce7a344b34fbbb1676",
+      "log_sha256": "c34c97770da0bad3493b7ce4d324a4eab74fd0bd4acecbbc5540d9e4a9dbf266",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\hr27_cudaq.json",
-          "sha256": "9268a9421189ee1c0b73089d6e607398a6d26d2f0d87c4b88621d18d33980337",
-          "bytes": 492
+          "sha256": "8ae8364c25851717f2520fa748150c185ca9dd58a3a6f86ab89ac06b25a4bcf6",
+          "bytes": 3207
         }
       ],
       "missing_artifacts": [],
@@ -800,15 +800,15 @@
         "tests/bench/hr10_plan_cache.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 74.815,
+      "duration_seconds": 0.481,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\planner-cache.log",
-      "log_sha256": "7c4d56480a79d3b1942e6e784ccfc5935ce5c666e38da0bd8159a3e0ad011ef5",
+      "log_sha256": "210bb707b9094c58ca4f39a0e1c96011045ae7879b0c9b96b6498954cb60922b",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\hr10_plan_cache.json",
-          "sha256": "9e224fe5ef3095346b1286648593fe2e627d075d07e824f4dce2edd1a6fbbc8c",
-          "bytes": 3905
+          "sha256": "02e3d9db4c4b182317ca30c5a0adfc6a83209f2e56b61fc3f66b2683cf13a47d",
+          "bytes": 3917
         }
       ],
       "missing_artifacts": [],
@@ -821,7 +821,7 @@
         "tests/e2e/test_cli.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.579,
+      "duration_seconds": 0.591,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_cli.log",
       "log_sha256": "28c0ffb4eec9d9ea73ee003e3fb043ff11629350a0bdd092644b536cbbf5211c",
@@ -836,7 +836,7 @@
         "tests/e2e/test_http.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 1.029,
+      "duration_seconds": 1.036,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_http.log",
       "log_sha256": "7d3bbc56263476e1a016e779748a4c5d92bb54c78e351a6f78fa905b436978aa",
@@ -851,7 +851,7 @@
         "tests/e2e/test_workers.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 2.152,
+      "duration_seconds": 2.302,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_workers.log",
       "log_sha256": "7e7f0ee27cddea0eca77771c75166d0c49b7a64f1766bdf056d94f970031f2a8",
@@ -866,7 +866,7 @@
         "tests/e2e/test_api_parity.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 1.643,
+      "duration_seconds": 3.459,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\e2e-test_api_parity.log",
       "log_sha256": "d2ea917a2f652067b319cb862a81e3a2ff7ab88ae890c3703a3fd005dc1d64f0",
@@ -881,7 +881,7 @@
         "tests/security/security_suite.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 1.291,
+      "duration_seconds": 1.28,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\security-suite.log",
       "log_sha256": "8653b2b138912cdd9bfb38bc27ac8837f73c1ed062e8def8789b2ef060f8d41b",
@@ -896,14 +896,14 @@
         "tests/security/fuzz_v2.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 10.636,
+      "duration_seconds": 10.336,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\security-fuzz.log",
       "log_sha256": "905f404418c222a611444267fd01278d4d739fa4adaf09d22396a44759c3361c",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\fuzz.json",
-          "sha256": "6d0d034e23e00808d7a460d4d412a0a4907103d18d55a52a507c039cacae5d91",
+          "sha256": "a50c939820762ae157f78a9376436b2d887719afa72f855b0f53a4d83ceae9fa",
           "bytes": 915
         }
       ],
@@ -917,15 +917,15 @@
         "tests/docs/check_docs.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 30.271,
+      "duration_seconds": 28.222,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\docs-check.log",
       "log_sha256": "50e1155c36e8ed14be657cbdc78308c1599d5d6ae135ccaaf11850c58048cb20",
       "artifacts": [
         {
           "path": "artifacts\\benchmarks\\final_v2\\raw\\docs_check.json",
-          "sha256": "d7ecccf5d0d4c15ab64902a2d897e6b0357e3fb6e44f3ce2de664d5134efe1a3",
-          "bytes": 105301
+          "sha256": "69159a2e7d9e47ed0d042312f4bff93e6b22740219f6b55c653504ac792f9385",
+          "bytes": 103385
         }
       ],
       "missing_artifacts": [],
@@ -941,7 +941,7 @@
         "--check"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.867,
+      "duration_seconds": 0.915,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-fmt.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -957,10 +957,10 @@
         "--workspace"
       ],
       "exit_code": 0,
-      "duration_seconds": 363.87,
+      "duration_seconds": 411.046,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-workspace-tests.log",
-      "log_sha256": "dccb8ee97d44ef7df21be6d0686df1bff0b7481036608dec4ef4a4778f499a95",
+      "log_sha256": "222a4de9efc6684b939fb9cd5949a10a320e70f6c48aa7eef805f50b34a9befc",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -979,10 +979,10 @@
         "warnings"
       ],
       "exit_code": 0,
-      "duration_seconds": 9.662,
+      "duration_seconds": 0.399,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-clippy.log",
-      "log_sha256": "6cbde3bf9cf1ef0f409595133c09f162a71049dd83dfcc46957ab45c4d805072",
+      "log_sha256": "f591e097f22f91dd5c31fbbf7e587d80c0a4e0ed594f9c9012a544f38c52d926",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -996,10 +996,10 @@
         "qrt-python"
       ],
       "exit_code": 0,
-      "duration_seconds": 3.081,
+      "duration_seconds": 0.198,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-python-check.log",
-      "log_sha256": "15b56f7c2f14eec6f67a985765465e13035e7c351b54c69d879f4325c3179f9f",
+      "log_sha256": "f0788aa36d1c86b6ccdfb7f4042a5574102d82061c046422a2d42e008a1e4710",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -1014,10 +1014,10 @@
         "--no-default-features"
       ],
       "exit_code": 0,
-      "duration_seconds": 3.173,
+      "duration_seconds": 2.841,
       "error": null,
       "log": "artifacts\\benchmarks\\final_v2\\logs\\quality-no-default-features.log",
-      "log_sha256": "b5fd8d3586a43c1ff0e4ffe49e08005da5d836969ae9163c2167c7701d1e867a",
+      "log_sha256": "3e1ac3a93765068da4951e3216ed5371ca413da84e3649a7a81ce5c20d86bc22",
       "artifacts": [],
       "missing_artifacts": [],
       "status": "PASS"
@@ -1064,9 +1064,12 @@
       "id": "cudaq-local-target",
       "ok": true,
       "detail": {
-        "status": "SKIPPED_ENV",
-        "skipped_env": true,
-        "reason": "CUDA-Q bridge is not configured; optional external-engine measurement was not claimed."
+        "status": "PASS",
+        "targets": [
+          "nvidia",
+          "qpp-cpu"
+        ],
+        "bridge": "wsl2"
       }
     },
     {
@@ -1105,12 +1108,12 @@
         },
         "hits": 423,
         "planner_20_plans": {
-          "after_p50_seconds": 0.00066115,
-          "after_p95_seconds": 0.0015492,
-          "before_p50_seconds": 0.00354115,
-          "before_p95_seconds": 0.0045793,
+          "after_p50_seconds": 0.00069265,
+          "after_p95_seconds": 0.0020937,
+          "before_p50_seconds": 0.0022888500000000003,
+          "before_p95_seconds": 0.0026837,
           "name": "planner_20_plans",
-          "p50_reduction": 0.813295115993392,
+          "p50_reduction": 0.6973807807414204,
           "regression_gt_10pct": false
         }
       }
@@ -1149,8 +1152,8 @@
           500,
           1000
         ],
-        "median_ms_1000q": 528.5135,
-        "peak_rss_1000q": 5410816,
+        "median_ms_1000q": 516.1124,
+        "peak_rss_1000q": 5419008,
         "rss_limit": 67108864,
         "latency_limit_ms": 1500.0
       }
@@ -1252,7 +1255,7 @@
       "ok": true,
       "detail": {
         "failures": [],
-        "duration_seconds": 30.17
+        "duration_seconds": 28.12
       }
     },
     {
@@ -1281,276 +1284,267 @@
       {
         "name": "statevector_prepare_4q",
         "historical_median_seconds": 6.8e-06,
-        "current_median_seconds": 1.205e-05,
-        "ratio": 1.7720588235294117,
-        "classification": "regression",
+        "current_median_seconds": 7.05e-06,
+        "ratio": 1.036764705882353,
+        "classification": "stable",
         "historical_p95_seconds": 8.5e-06,
-        "current_p95_seconds": 1.83e-05
+        "current_p95_seconds": 1.13e-05
       },
       {
         "name": "statevector_sample_4q",
         "historical_median_seconds": 2.6e-05,
-        "current_median_seconds": 3.85e-05,
-        "ratio": 1.4807692307692308,
-        "classification": "regression",
+        "current_median_seconds": 2.34e-05,
+        "ratio": 0.9,
+        "classification": "stable",
         "historical_p95_seconds": 3.73e-05,
-        "current_p95_seconds": 5.07e-05
+        "current_p95_seconds": 3.31e-05
       },
       {
         "name": "statevector_prepare_8q",
         "historical_median_seconds": 6.63e-05,
-        "current_median_seconds": 7.28e-05,
-        "ratio": 1.0980392156862744,
-        "classification": "stable",
+        "current_median_seconds": 4.1599999999999995e-05,
+        "ratio": 0.6274509803921567,
+        "classification": "improvement",
         "historical_p95_seconds": 7.49e-05,
-        "current_p95_seconds": 7.29e-05
+        "current_p95_seconds": 4.2e-05
       },
       {
         "name": "statevector_sample_8q",
         "historical_median_seconds": 0.0001239,
-        "current_median_seconds": 9.42e-05,
-        "ratio": 0.7602905569007263,
+        "current_median_seconds": 0.0001079,
+        "ratio": 0.8708635996771589,
         "classification": "improvement",
         "historical_p95_seconds": 0.0001643,
-        "current_p95_seconds": 0.0001081
+        "current_p95_seconds": 0.0001272
       },
       {
         "name": "statevector_prepare_12q",
         "historical_median_seconds": 0.0014369,
-        "current_median_seconds": 0.00075635,
-        "ratio": 0.5263762265989282,
+        "current_median_seconds": 0.0007784000000000001,
+        "ratio": 0.5417217621268008,
         "classification": "improvement",
         "historical_p95_seconds": 0.0018976,
-        "current_p95_seconds": 0.0007607
+        "current_p95_seconds": 0.0007916
       },
       {
         "name": "statevector_sample_12q",
         "historical_median_seconds": 0.0022633,
-        "current_median_seconds": 0.0017021,
-        "ratio": 0.7520434763398577,
+        "current_median_seconds": 0.0016845,
+        "ratio": 0.744267220430345,
         "classification": "improvement",
         "historical_p95_seconds": 0.0022793,
-        "current_p95_seconds": 0.0032319
+        "current_p95_seconds": 0.0018231
       },
       {
         "name": "statevector_prepare_16q",
         "historical_median_seconds": 0.0166613,
-        "current_median_seconds": 0.0079726,
-        "ratio": 0.47851008024583913,
+        "current_median_seconds": 0.0080202,
+        "ratio": 0.48136700017405604,
         "classification": "improvement",
         "historical_p95_seconds": 0.0180832,
-        "current_p95_seconds": 0.0081806
+        "current_p95_seconds": 0.0082157
       },
       {
         "name": "statevector_sample_16q",
         "historical_median_seconds": 0.0189213,
-        "current_median_seconds": 0.0102692,
-        "ratio": 0.5427322646964003,
+        "current_median_seconds": 0.0100475,
+        "ratio": 0.5310153107873138,
         "classification": "improvement",
         "historical_p95_seconds": 0.0211424,
-        "current_p95_seconds": 0.0118688
+        "current_p95_seconds": 0.0114867
       },
       {
         "name": "stabilizer_ghz_16q",
         "historical_median_seconds": 0.0003429,
-        "current_median_seconds": 3.08e-05,
-        "ratio": 0.08982210557013708,
+        "current_median_seconds": 3.1e-05,
+        "ratio": 0.09040536599591718,
         "classification": "improvement",
         "historical_p95_seconds": 0.0003505,
-        "current_p95_seconds": 3.33e-05
+        "current_p95_seconds": 3.22e-05
       },
       {
         "name": "stabilizer_ghz_32q",
         "historical_median_seconds": 0.001644,
-        "current_median_seconds": 9.03e-05,
-        "ratio": 0.054927007299270074,
+        "current_median_seconds": 8.94e-05,
+        "ratio": 0.05437956204379562,
         "classification": "improvement",
         "historical_p95_seconds": 0.0019721,
-        "current_p95_seconds": 9.5e-05
+        "current_p95_seconds": 8.96e-05
       },
       {
         "name": "stabilizer_ghz_64q",
         "historical_median_seconds": 0.0090523,
-        "current_median_seconds": 0.0002962,
-        "ratio": 0.03272096594235719,
+        "current_median_seconds": 0.0003095,
+        "ratio": 0.0341902058040498,
         "classification": "improvement",
         "historical_p95_seconds": 0.0109976,
-        "current_p95_seconds": 0.0003021
+        "current_p95_seconds": 0.0003156
       },
       {
         "name": "stabilizer_ghz_100q",
         "historical_median_seconds": 0.0376271,
-        "current_median_seconds": 0.0008495,
-        "ratio": 0.02257681298851094,
+        "current_median_seconds": 0.000851,
+        "ratio": 0.02261667787312868,
         "classification": "improvement",
         "historical_p95_seconds": 0.0422402,
-        "current_p95_seconds": 0.0008925
+        "current_p95_seconds": 0.000861
       },
       {
         "name": "end_to_end_bell_run",
         "historical_median_seconds": 0.0002416,
-        "current_median_seconds": 0.00028325,
-        "ratio": 1.1723923841059603,
+        "current_median_seconds": 0.00030345000000000003,
+        "ratio": 1.2560016556291393,
         "classification": "regression",
         "historical_p95_seconds": 0.0002806,
-        "current_p95_seconds": 0.0003713
+        "current_p95_seconds": 0.00045
       },
       {
         "name": "planner_20_plans",
         "historical_median_seconds": 0.0002591,
-        "current_median_seconds": 0.0006818,
-        "ratio": 2.6314164415283674,
+        "current_median_seconds": 0.0007046,
+        "ratio": 2.7194133539174064,
         "classification": "regression",
         "historical_p95_seconds": 0.0002595,
-        "current_p95_seconds": 0.0006845
+        "current_p95_seconds": 0.0009293
       },
       {
         "name": "adaptive_expectation_z",
         "historical_median_seconds": 0.00014635,
-        "current_median_seconds": 0.0003482,
-        "ratio": 2.3792278783737615,
+        "current_median_seconds": 0.00021395000000000002,
+        "ratio": 1.4619063887939872,
         "classification": "regression",
         "historical_p95_seconds": 0.0002325,
-        "current_p95_seconds": 0.0004906
+        "current_p95_seconds": 0.000378
       }
     ],
     "regressions": [
       {
-        "name": "statevector_prepare_4q",
-        "historical_median_seconds": 6.8e-06,
-        "current_median_seconds": 1.205e-05,
-        "ratio": 1.7720588235294117,
-        "classification": "regression",
-        "historical_p95_seconds": 8.5e-06,
-        "current_p95_seconds": 1.83e-05
-      },
-      {
-        "name": "statevector_sample_4q",
-        "historical_median_seconds": 2.6e-05,
-        "current_median_seconds": 3.85e-05,
-        "ratio": 1.4807692307692308,
-        "classification": "regression",
-        "historical_p95_seconds": 3.73e-05,
-        "current_p95_seconds": 5.07e-05
-      },
-      {
         "name": "end_to_end_bell_run",
         "historical_median_seconds": 0.0002416,
-        "current_median_seconds": 0.00028325,
-        "ratio": 1.1723923841059603,
+        "current_median_seconds": 0.00030345000000000003,
+        "ratio": 1.2560016556291393,
         "classification": "regression",
         "historical_p95_seconds": 0.0002806,
-        "current_p95_seconds": 0.0003713
+        "current_p95_seconds": 0.00045
       },
       {
         "name": "planner_20_plans",
         "historical_median_seconds": 0.0002591,
-        "current_median_seconds": 0.0006818,
-        "ratio": 2.6314164415283674,
+        "current_median_seconds": 0.0007046,
+        "ratio": 2.7194133539174064,
         "classification": "regression",
         "historical_p95_seconds": 0.0002595,
-        "current_p95_seconds": 0.0006845
+        "current_p95_seconds": 0.0009293
       },
       {
         "name": "adaptive_expectation_z",
         "historical_median_seconds": 0.00014635,
-        "current_median_seconds": 0.0003482,
-        "ratio": 2.3792278783737615,
+        "current_median_seconds": 0.00021395000000000002,
+        "ratio": 1.4619063887939872,
         "classification": "regression",
         "historical_p95_seconds": 0.0002325,
-        "current_p95_seconds": 0.0004906
+        "current_p95_seconds": 0.000378
       }
     ],
     "improvements": [
       {
+        "name": "statevector_prepare_8q",
+        "historical_median_seconds": 6.63e-05,
+        "current_median_seconds": 4.1599999999999995e-05,
+        "ratio": 0.6274509803921567,
+        "classification": "improvement",
+        "historical_p95_seconds": 7.49e-05,
+        "current_p95_seconds": 4.2e-05
+      },
+      {
         "name": "statevector_sample_8q",
         "historical_median_seconds": 0.0001239,
-        "current_median_seconds": 9.42e-05,
-        "ratio": 0.7602905569007263,
+        "current_median_seconds": 0.0001079,
+        "ratio": 0.8708635996771589,
         "classification": "improvement",
         "historical_p95_seconds": 0.0001643,
-        "current_p95_seconds": 0.0001081
+        "current_p95_seconds": 0.0001272
       },
       {
         "name": "statevector_prepare_12q",
         "historical_median_seconds": 0.0014369,
-        "current_median_seconds": 0.00075635,
-        "ratio": 0.5263762265989282,
+        "current_median_seconds": 0.0007784000000000001,
+        "ratio": 0.5417217621268008,
         "classification": "improvement",
         "historical_p95_seconds": 0.0018976,
-        "current_p95_seconds": 0.0007607
+        "current_p95_seconds": 0.0007916
       },
       {
         "name": "statevector_sample_12q",
         "historical_median_seconds": 0.0022633,
-        "current_median_seconds": 0.0017021,
-        "ratio": 0.7520434763398577,
+        "current_median_seconds": 0.0016845,
+        "ratio": 0.744267220430345,
         "classification": "improvement",
         "historical_p95_seconds": 0.0022793,
-        "current_p95_seconds": 0.0032319
+        "current_p95_seconds": 0.0018231
       },
       {
         "name": "statevector_prepare_16q",
         "historical_median_seconds": 0.0166613,
-        "current_median_seconds": 0.0079726,
-        "ratio": 0.47851008024583913,
+        "current_median_seconds": 0.0080202,
+        "ratio": 0.48136700017405604,
         "classification": "improvement",
         "historical_p95_seconds": 0.0180832,
-        "current_p95_seconds": 0.0081806
+        "current_p95_seconds": 0.0082157
       },
       {
         "name": "statevector_sample_16q",
         "historical_median_seconds": 0.0189213,
-        "current_median_seconds": 0.0102692,
-        "ratio": 0.5427322646964003,
+        "current_median_seconds": 0.0100475,
+        "ratio": 0.5310153107873138,
         "classification": "improvement",
         "historical_p95_seconds": 0.0211424,
-        "current_p95_seconds": 0.0118688
+        "current_p95_seconds": 0.0114867
       },
       {
         "name": "stabilizer_ghz_16q",
         "historical_median_seconds": 0.0003429,
-        "current_median_seconds": 3.08e-05,
-        "ratio": 0.08982210557013708,
+        "current_median_seconds": 3.1e-05,
+        "ratio": 0.09040536599591718,
         "classification": "improvement",
         "historical_p95_seconds": 0.0003505,
-        "current_p95_seconds": 3.33e-05
+        "current_p95_seconds": 3.22e-05
       },
       {
         "name": "stabilizer_ghz_32q",
         "historical_median_seconds": 0.001644,
-        "current_median_seconds": 9.03e-05,
-        "ratio": 0.054927007299270074,
+        "current_median_seconds": 8.94e-05,
+        "ratio": 0.05437956204379562,
         "classification": "improvement",
         "historical_p95_seconds": 0.0019721,
-        "current_p95_seconds": 9.5e-05
+        "current_p95_seconds": 8.96e-05
       },
       {
         "name": "stabilizer_ghz_64q",
         "historical_median_seconds": 0.0090523,
-        "current_median_seconds": 0.0002962,
-        "ratio": 0.03272096594235719,
+        "current_median_seconds": 0.0003095,
+        "ratio": 0.0341902058040498,
         "classification": "improvement",
         "historical_p95_seconds": 0.0109976,
-        "current_p95_seconds": 0.0003021
+        "current_p95_seconds": 0.0003156
       },
       {
         "name": "stabilizer_ghz_100q",
         "historical_median_seconds": 0.0376271,
-        "current_median_seconds": 0.0008495,
-        "ratio": 0.02257681298851094,
+        "current_median_seconds": 0.000851,
+        "ratio": 0.02261667787312868,
         "classification": "improvement",
         "historical_p95_seconds": 0.0422402,
-        "current_p95_seconds": 0.0008925
+        "current_p95_seconds": 0.000861
       }
     ],
     "threshold_ratio": 1.1,
     "note": "Same benchmark harness and host family, but different commits, binaries and uncontrolled thermal state; lagged comparison is descriptive."
   },
   "negative_findings": [
-    "QRT release CLI is slower than in-process Qiskit Aer on 8q (2.35x), 12q (1.76x), 16q (3.04x), 20q (5.20x); timing scopes differ (CLI startup included).",
-    "QRT stabilizer sampling is slower than in-process Stim on 16q (732.6x), 32q (634.2x), 64q (791.9x), 100q (668.2x); this is retained as negative evidence and no Stim-parity claim is made.",
-    "The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.16x); bridge startup/transfer dominates small circuits.",
+    "QRT release CLI is slower than in-process Qiskit Aer on 8q (2.66x), 12q (1.60x), 16q (3.11x), 20q (6.59x); timing scopes differ (CLI startup included).",
+    "QRT stabilizer sampling is slower than in-process Stim on 16q (773.7x), 32q (347.4x), 64q (583.3x), 100q (409.9x); this is retained as negative evidence and no Stim-parity claim is made.",
+    "The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.17x); bridge startup/transfer dominates small circuits.",
     "Adaptive cost-model holdout interval coverage is 0.9090909090909091; below nominal 0.95, so it is a relative local estimator, not a hard guarantee.",
     "Variance-aware adaptive allocation remains feature-flagged because the measured held-out improvement did not meet the predeclared >=10% promotion gate.",
     "Online bandit evidence is synthetic offline replay only; the path remains disabled by default."

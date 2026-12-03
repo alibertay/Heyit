@@ -1,0 +1,156 @@
+{
+  "all_21_journeys": true,
+  "generated_utc": "2026-12-03T08:45:18Z",
+  "modes": {
+    "adaptive": {
+      "cli": {
+        "distinct_targets": 4,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "adaptive"
+      },
+      "http": {
+        "distinct_targets": 4,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "adaptive"
+      },
+      "sdk": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "adaptive"
+      }
+    },
+    "failover": {
+      "cli": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "failover"
+      },
+      "http": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "failover"
+      },
+      "sdk": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "failover"
+      }
+    },
+    "hybrid": {
+      "cli": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "hybrid"
+      },
+      "http": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "hybrid"
+      },
+      "sdk": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "hybrid"
+      }
+    },
+    "noise_aware_split": {
+      "cli": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "explicit_mixture"
+      },
+      "http": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "explicit_mixture"
+      },
+      "sdk": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "explicit_mixture"
+      }
+    },
+    "redundant_validation": {
+      "cli": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "redundant_validation"
+      },
+      "http": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "redundant_validation"
+      },
+      "sdk": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "redundant_validation"
+      }
+    },
+    "single": {
+      "cli": {
+        "distinct_targets": 0,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "counts"
+      },
+      "http": {
+        "distinct_targets": 0,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "counts"
+      },
+      "sdk": {
+        "distinct_targets": 1,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "single"
+      }
+    },
+    "split": {
+      "cli": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "equivalent_counts"
+      },
+      "http": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "equivalent_counts"
+      },
+      "sdk": {
+        "distinct_targets": 2,
+        "evidence": "artifacts/reports/hr2_public_surfaces.json",
+        "ok": true,
+        "outcome_kind": "equivalent_counts"
+      }
+    }
+  },
+  "note": "Each cell is a real local journey through the common runtime; no live provider/QPU was used.",
+  "public_lifecycle": {
+    "errors": [],
+    "journeys": 21,
+    "ok": true,
+    "schema": "qrt-hr3-public-lifecycle/1",
+    "scope": "local engines only; no live provider call; HR2 21-journey suite rerun on current source",
+    "surface_artifact": "artifacts\\reports\\hr2_public_surfaces.json"
+  },
+  "schema": "qrt-hr3-mode-matrix/1"
+}

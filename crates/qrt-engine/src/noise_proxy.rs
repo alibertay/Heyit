@@ -303,7 +303,7 @@ fn run_counts(
          Independent shots per term, joint Hoeffding composition over {} terms; identity terms are exact.",
         options.noise_model, options.parameter, terms
     );
-    let expectation = Expectation::sampled(
+    let mut expectation = Expectation::sampled(
         estimate_sum,
         interval,
         method,
@@ -311,6 +311,16 @@ fn run_counts(
         terms,
         assumptions,
     )?;
+    if weight_bound.is_finite() && weight_bound > 0.0 {
+        expectation = expectation.with_observable_range(
+            [-weight_bound, weight_bound],
+            observable
+                .terms
+                .iter()
+                .map(|term| term.coefficient)
+                .collect(),
+        )?;
+    }
     Ok(NoiseProxyEstimate {
         expectation,
         backend: backend_id.to_string(),

@@ -182,6 +182,15 @@ pub struct CandidateFeatures {
     pub expected_abs_error: Option<f64>,
     pub upper_abs_error: Option<f64>,
     pub quality_confidence: Option<f64>,
+    /// Declared numerical/roundoff tolerance, separate from sampling.
+    #[serde(default)]
+    pub numerical_error: Option<f64>,
+    /// True only when a proven bound (not an empirical tolerance) supports the
+    /// upper error. No current local/provider method makes this claim.
+    #[serde(default)]
+    pub hard_bound: bool,
+    #[serde(default)]
+    pub evidence_provenance: String,
     pub evidence_class: EvidenceClass,
     pub evidence_source: String,
     pub notes: Vec<String>,
@@ -464,33 +473,43 @@ impl BackendCapabilities {
             .first()
             .copied()
             .unwrap_or(BackendMethod::ReferenceStateVector);
-        let (exact, expected, upper, confidence, notes) = match method {
+        let (exact, expected, upper, confidence, numerical, notes) = match method {
             BackendMethod::ReferenceStateVector | BackendMethod::OptimizedStateVector => (
                 true,
-                Some(0.0),
-                Some(0.0),
-                Some(0.999_999),
-                vec!["exact local state-vector arithmetic; f64 reference".to_string()],
+                Some(1e-12),
+                Some(1e-12),
+                Some(0.95),
+                Some(1e-12),
+                vec![
+                    "exact local state-vector algorithm; declared f64 numerical tolerance".to_string(),
+                    "the numerical tolerance is not a proven hard upper bound".to_string(),
+                ],
             ),
             BackendMethod::Stabilizer => (
                 true,
-                Some(0.0),
-                Some(0.0),
-                Some(0.999_999),
-                vec!["exact Clifford stabilizer sampling for eligible circuits".to_string()],
+                Some(1e-15),
+                Some(1e-15),
+                Some(0.95),
+                Some(1e-15),
+                vec![
+                    "exact Clifford stabilizer sampling for eligible circuits".to_string(),
+                    "declared numerical tolerance only; not a proven bound".to_string(),
+                ],
             ),
             BackendMethod::CudaStateVector => (
                 true,
-                Some(1e-13),
                 Some(1e-12),
+                Some(1e-11),
                 Some(0.95),
+                Some(1e-11),
                 vec![
-                    "measured local GPU f64 parity; finite-precision bound only".to_string(),
+                    "measured local GPU f64 parity; declared finite-precision tolerance".to_string(),
                     "not a hardware fidelity claim".to_string(),
                 ],
             ),
             BackendMethod::AerMps => (
                 false,
+                None,
                 None,
                 None,
                 None,
@@ -503,9 +522,10 @@ impl BackendCapabilities {
                 true,
                 Some(1e-12),
                 Some(1e-11),
-                Some(0.999),
+                Some(0.95),
+                Some(1e-11),
                 vec![
-                    "pinned Qiskit Aer statevector method; f64 numerical precision".to_string(),
+                    "pinned Qiskit Aer statevector method; declared f64 numerical tolerance".to_string(),
                     "local simulator; not a hardware fidelity claim".to_string(),
                 ],
             ),
@@ -513,7 +533,8 @@ impl BackendCapabilities {
                 true,
                 Some(1e-12),
                 Some(1e-11),
-                Some(0.999),
+                Some(0.95),
+                Some(1e-11),
                 vec![
                     "optional CUDA-Q local target through an isolated WSL2/Linux bridge; fp64 option".to_string(),
                     "local simulator; not a hardware-QPU or provider fidelity claim".to_string(),
@@ -524,8 +545,10 @@ impl BackendCapabilities {
                 None,
                 None,
                 None,
+                None,
                 vec![
-                    "explicit simulated noise model; not calibrated hardware".to_string(),
+                    "explicit simulated noise model; not calibrated hardware and not a bias bound"
+                        .to_string(),
                 ],
             ),
             BackendMethod::ProviderStateVector => (
@@ -533,12 +556,15 @@ impl BackendCapabilities {
                 None,
                 None,
                 None,
+                None,
                 vec![
-                    "provider device quality requires live calibration; fixture metadata is not live".to_string(),
+                    "provider device quality requires live calibration; fixture metadata is not live"
+                        .to_string(),
                 ],
             ),
             BackendMethod::MockStateVector => (
                 false,
+                None,
                 None,
                 None,
                 None,
@@ -563,6 +589,10 @@ impl BackendCapabilities {
             expected_abs_error: expected,
             upper_abs_error: upper,
             quality_confidence: confidence,
+            numerical_error: numerical,
+            hard_bound: false,
+            evidence_provenance: "declared numerical tolerance, not a proven hard bound"
+                .to_string(),
             evidence_class: self.evidence_class,
             evidence_source: self.snapshot_source.clone(),
             notes,
@@ -882,7 +912,9 @@ mod tests {
         let statevector = BackendCapabilities::local_statevector(100, &limits, true);
         let features = statevector.candidate_features(&analysis);
         assert!(features.exact);
-        assert_eq!(features.upper_abs_error, Some(0.0));
+        assert_eq!(features.upper_abs_error, Some(1e-12));
+        assert_eq!(features.numerical_error, Some(1e-12));
+        assert!(!features.hard_bound);
         assert_eq!(features.method, BackendMethod::OptimizedStateVector);
         let mut noise = BackendCapabilities::mock_with_id("noise", 100, 0, 0.0, 8, 1000);
         noise.methods = vec![BackendMethod::AerNoise];

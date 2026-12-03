@@ -1,6 +1,6 @@
 {
   "cudaq": "verified local WSL2 simulation qpp-cpu/nvidia; not QPU",
-  "generated_utc": "2026-12-01T21:21:09Z",
+  "generated_utc": "2026-12-02T16:20:29Z",
   "learning": "implemented, disabled by default, explicit promotion gate",
   "modes": {
     "adaptive": {

@@ -682,9 +682,19 @@ impl QrtRuntime {
         let now = self.clock.now_unix();
         let mut effective = request.clone();
         effective.seed = Some(graph.parent_seed);
-        let cost = graph
+        let node_costs = graph
             .quantum_nodes()
-            .filter_map(|node| node.estimated_cost_microusd)
+            .map(|node| node.estimated_cost_microusd)
+            .collect::<Vec<_>>();
+        if node_costs.iter().any(Option::is_none) {
+            return Err(RuntimeError::budget(
+                "graph contains a child with unknown billable cost; durable admission is refused",
+            )
+            .with_detail("code", "UNKNOWN_GRAPH_COST"));
+        }
+        let cost = node_costs
+            .into_iter()
+            .flatten()
             .try_fold(0u64, |total, cost| total.checked_add(cost))
             .ok_or_else(|| RuntimeError::budget("graph estimated cost overflows u64"))?;
         let tenant = effective

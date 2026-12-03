@@ -14,12 +14,12 @@
     "notes": [
       "method=cuda-statevector",
       "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
-      "GPU worker pid=21272",
-      "GPU worker context_id=21272:NVIDIA GeForce RTX 4060 Laptop GPU:1796136353688715900",
+      "GPU worker pid=33100",
+      "GPU worker context_id=33100:NVIDIA GeForce RTX 4060 Laptop GPU:1796287949800599300",
       "GPU worker persistent=true",
-      "GPU metadata={\"clock_rate_khz\":2250000,\"compute_capability\":\"8.9\",\"context_id\":\"21272:NVIDIA GeForce RTX 4060 Laptop GPU:1796136353688715900\",\"context_init_count\":1,\"context_init_seconds\":0.03259669995168224,\"cupy_version\":\"14.2.0\",\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\",\"device_index\":0,\"driver_version\":13030,\"free_memory_bytes\":7446986752,\"gates\":2,\"multiprocessors\":24,\"numpy_version\":\"2.5.5\",\"pid\":21272,\"qubits\":2,\"runtime_version\":13020,\"timings\":{\"context_init_seconds\":0.03259669995168224,\"cupy_import_seconds\":0.4920467999763787,\"d2h_bytes\":32,\"d2h_seconds\":0.0009923999896273017,\"device_free_after_bytes\":7446986752,\"device_free_before_bytes\":7446986752,\"device_memory_used_bytes\":0,\"device_total_memory_bytes\":8585216000,\"gates\":2,\"h2d_bytes\":64,\"h2d_seconds\":0.0004597000079229474,\"host_allocation_seconds\":0.000014299992471933365,\"kernel_cuda_event_seconds\":0.26586874389648435,\"kernel_wall_seconds\":0.26594810001552105,\"memory_pool_total_bytes\":7168,\"memory_pool_used_bytes\":512,\"module_import_seconds\":0.49204819998703897,\"parse_qasm_seconds\":0.0005368999554775655,\"qasm_parser\":\"fast\",\"qiskit_import_seconds\":0.0,\"qiskit_imported\":false,\"qubits\":2,\"run_total_seconds\":0.268255400005728,\"sampling_seconds\":0.00024670001585036516,\"state_bytes\":64},\"total_memory_bytes\":8585216000}",
+      "GPU metadata={\"clock_rate_khz\":2250000,\"compute_capability\":\"8.9\",\"context_id\":\"33100:NVIDIA GeForce RTX 4060 Laptop GPU:1796287949800599300\",\"context_init_count\":1,\"context_init_seconds\":0.03648999996948987,\"cupy_version\":\"14.2.0\",\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\",\"device_index\":0,\"driver_version\":13030,\"free_memory_bytes\":7446986752,\"gates\":2,\"multiprocessors\":24,\"numpy_version\":\"2.5.5\",\"pid\":33100,\"qubits\":2,\"runtime_version\":13020,\"timings\":{\"context_init_seconds\":0.03648999996948987,\"cupy_import_seconds\":0.4875938999466598,\"d2h_bytes\":32,\"d2h_seconds\":0.0010021000634878874,\"device_free_after_bytes\":7446986752,\"device_free_before_bytes\":7446986752,\"device_memory_used_bytes\":0,\"device_total_memory_bytes\":8585216000,\"gates\":2,\"h2d_bytes\":64,\"h2d_seconds\":0.0007579000666737556,\"host_allocation_seconds\":0.00001610000617802143,\"kernel_cuda_event_seconds\":0.2889093322753906,\"kernel_wall_seconds\":0.28892090008594096,\"memory_pool_total_bytes\":7168,\"memory_pool_used_bytes\":512,\"module_import_seconds\":0.487595499958843,\"parse_qasm_seconds\":0.0006444000173360109,\"qasm_parser\":\"fast\",\"qiskit_import_seconds\":0.0,\"qiskit_imported\":false,\"qubits\":2,\"run_total_seconds\":0.29176029993686825,\"sampling_seconds\":0.00033920002169907093,\"state_bytes\":64},\"total_memory_bytes\":8585216000}",
       "real CuPy/CUDA execution through a persistent worker; no CPU fallback",
-      "GPU stage timings={\"context_init_seconds\":0.03259669995168224,\"cupy_import_seconds\":0.4920467999763787,\"d2h_bytes\":32,\"d2h_seconds\":0.0009923999896273017,\"device_free_after_bytes\":7446986752,\"device_free_before_bytes\":7446986752,\"device_memory_used_bytes\":0,\"device_total_memory_bytes\":8585216000,\"gates\":2,\"h2d_bytes\":64,\"h2d_seconds\":0.0004597000079229474,\"host_allocation_seconds\":0.000014299992471933365,\"kernel_cuda_event_seconds\":0.26586874389648435,\"kernel_wall_seconds\":0.26594810001552105,\"memory_pool_total_bytes\":7168,\"memory_pool_used_bytes\":512,\"module_import_seconds\":0.49204819998703897,\"parse_qasm_seconds\":0.0005368999554775655,\"qasm_parser\":\"fast\",\"qiskit_import_seconds\":0.0,\"qiskit_imported\":false,\"qubits\":2,\"run_total_seconds\":0.268255400005728,\"sampling_seconds\":0.00024670001585036516,\"state_bytes\":64}"
+      "GPU stage timings={\"context_init_seconds\":0.03648999996948987,\"cupy_import_seconds\":0.4875938999466598,\"d2h_bytes\":32,\"d2h_seconds\":0.0010021000634878874,\"device_free_after_bytes\":7446986752,\"device_free_before_bytes\":7446986752,\"device_memory_used_bytes\":0,\"device_total_memory_bytes\":8585216000,\"gates\":2,\"h2d_bytes\":64,\"h2d_seconds\":0.0007579000666737556,\"host_allocation_seconds\":0.00001610000617802143,\"kernel_cuda_event_seconds\":0.2889093322753906,\"kernel_wall_seconds\":0.28892090008594096,\"memory_pool_total_bytes\":7168,\"memory_pool_used_bytes\":512,\"module_import_seconds\":0.487595499958843,\"parse_qasm_seconds\":0.0006444000173360109,\"qasm_parser\":\"fast\",\"qiskit_import_seconds\":0.0,\"qiskit_imported\":false,\"qubits\":2,\"run_total_seconds\":0.29176029993686825,\"sampling_seconds\":0.00033920002169907093,\"state_bytes\":64}"
     ],
     "correlated": true
   },
@@ -54,27 +54,27 @@
   "benchmark": [
     {
       "qubits": 8,
-      "cpu_median_seconds": 0.013175599975511432,
-      "gpu_median_seconds": 1.1061553999898024,
-      "measured_gpu_speedup": 0.011911165443510828
+      "cpu_median_seconds": 0.012355499900877476,
+      "gpu_median_seconds": 1.1958483000053093,
+      "measured_gpu_speedup": 0.010331996040653836
     },
     {
       "qubits": 12,
-      "cpu_median_seconds": 0.013612400041893125,
-      "gpu_median_seconds": 1.1732146000140347,
-      "measured_gpu_speedup": 0.011602651417507322
+      "cpu_median_seconds": 0.014932800084352493,
+      "gpu_median_seconds": 1.2512236000038683,
+      "measured_gpu_speedup": 0.01193455756773316
     },
     {
       "qubits": 16,
-      "cpu_median_seconds": 0.02144939999561757,
-      "gpu_median_seconds": 1.1458773999474943,
-      "measured_gpu_speedup": 0.018718756471329666
+      "cpu_median_seconds": 0.021065699984319508,
+      "gpu_median_seconds": 1.18650189996697,
+      "measured_gpu_speedup": 0.017754459546087484
     },
     {
       "qubits": 20,
-      "cpu_median_seconds": 0.1908392999903299,
-      "gpu_median_seconds": 1.222749800013844,
-      "measured_gpu_speedup": 0.15607387544710227
+      "cpu_median_seconds": 0.2240246000001207,
+      "gpu_median_seconds": 1.3113119000336155,
+      "measured_gpu_speedup": 0.17084005719339374
     }
   ]
 }

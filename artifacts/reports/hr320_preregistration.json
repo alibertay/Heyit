@@ -1,0 +1,33 @@
+{
+  "artifact_policy": "Do not change the declared families, seeds, confidence or acceptance after observing the run.",
+  "confidence": 0.95,
+  "families": [
+    "graph_fixed_parity",
+    "graph_fixed_parity_boundary_low_count",
+    "graph_indicator_probability",
+    "graph_weighted_pauli",
+    "graph_fixed_mixture_unequal_shots",
+    "graph_bounded_bias",
+    "graph_adaptive_stopped",
+    "graph_adaptive_early_stop",
+    "graph_redundant_simultaneous"
+  ],
+  "hypotheses": [
+    "The production fixed-N Hoeffding/union intervals cover the declared bounded truth with at least nominal long-run frequency under independent synthetic streams.",
+    "The adaptive graph alpha-spending path covers the declared truth under repeated looks.",
+    "The redundant graph simultaneous pairwise interval family covers all zero differences for equivalent independent targets."
+  ],
+  "inference_notes": [
+    "Fixed-N parity uses sqrt(2*log(2/alpha)/n).",
+    "Indicator uses sqrt(log(2/alpha)/(2*n)).",
+    "Stratified/weighted terms use a Bonferroni union across independent strata.",
+    "Repeated adaptive looks use the p-series alpha-spending schedule.",
+    "The redundant family requires all pairwise difference intervals to cover zero, not merely a failure to reject."
+  ],
+  "registered_utc": "2026-12-03T08:50:02Z",
+  "replications_per_family": 2000,
+  "schema": "qrt-hr320-preregistration/1",
+  "seed_domain": "0x5152544832 deterministic LCG streams; no post-run seed tuning",
+  "success_criteria": "Wilson 95% lower bound >= 0.92 for every family; theoretical Hoeffding/union/alpha-spending bounds remain primary",
+  "synthetic_declaration": "The Bernoulli streams and mock bit-flip graph targets are synthetic controlled streams, not hardware measurements."
+}

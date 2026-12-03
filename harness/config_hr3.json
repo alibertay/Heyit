@@ -1,0 +1,87 @@
+{
+  "command_timeout_seconds": 3600,
+  "profiles": {
+    "hr3-quick": {
+      "groups": {
+        "quick": [
+          ["python", "tests/hr3/hr3_audit.py"],
+          ["python", "harness/tests_hr3/test_harness_hr3.py"],
+          ["python", "tests/hr3/validate_inherited_crosswalk.py"],
+          ["cargo", "test", "-p", "qrt-core", "inference"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_contract"]
+        ]
+      }
+    },
+    "hr3-optimizer": {
+      "groups": {
+        "optimizer": [
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_optimizer"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_admission"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_materialize"]
+        ]
+      }
+    },
+    "hr3-science": {
+      "groups": {
+        "science": [
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_quality"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_science"]
+        ]
+      }
+    },
+    "hr3-lifecycle": {
+      "groups": {
+        "lifecycle": [
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr3_lifecycle"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr2_durable"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr2_parallel"]
+        ]
+      }
+    },
+    "hr3-provider-offline": {
+      "groups": {
+        "provider": [
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr2_discovery"],
+          ["cargo", "test", "-p", "qrt-engine", "--test", "hr2_provider_children"],
+          ["python", "tests/hr3/test_public_lifecycle.py", "--provider"]
+        ]
+      }
+    },
+    "hr3-public": {
+      "groups": {
+        "public": [
+          ["python", "tests/hr2/test_public_surfaces.py", "--surface", "all"],
+          ["python", "tests/hr3/test_public_lifecycle.py"]
+        ]
+      }
+    },
+    "hr3-release": {
+      "include_profiles": [
+        "hr3-quick",
+        "hr3-optimizer",
+        "hr3-science",
+        "hr3-lifecycle",
+        "hr3-provider-offline",
+        "hr3-public"
+      ],
+      "groups": {
+        "final": [
+          ["cargo", "fmt", "--all", "--", "--check"],
+          ["cargo", "test", "--workspace"],
+          ["cargo", "clippy", "--workspace", "--exclude", "qrt-python", "--all-targets", "--", "-D", "warnings"],
+          ["cargo", "check", "-p", "qrt-python"],
+          ["python", "harness/run.py", "validate-ledger", "--ledger", "hr3"],
+          ["python", "harness/run.py", "report", "--ledger", "hr3"],
+          ["python", "tests/hr3/hr319_scientific_oracle.py"],
+          ["python", "tests/hr3/hr320_coverage.py"],
+          ["python", "tests/hr3/hr321_benchmark.py"],
+          ["python", "tests/hr3/hr322_verification.py"],
+          ["python", "tests/hr3/hr323_review.py"]
+        ]
+      },
+      "mandatory_ledger_hr3": false,
+      "timeout_seconds": 7200
+    }
+  },
+  "schema_version": 1
+}

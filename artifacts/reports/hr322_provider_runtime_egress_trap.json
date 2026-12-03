@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "suite": "provider-runtime-egress-trap",
+  "checks": [
+    "ibm-quantum-submit-zero-network",
+    "ibm-quantum-reconcile-zero-network",
+    "ibm-quantum-result-zero-network",
+    "ibm-quantum-cancel-zero-network",
+    "aws-braket-submit-zero-network",
+    "aws-braket-reconcile-zero-network",
+    "aws-braket-result-zero-network",
+    "aws-braket-cancel-zero-network"
+  ],
+  "blocked_network_attempts": 0,
+  "credential_values_emitted": false,
+  "live_calls_made": false,
+  "transport": "intercepted_offline",
+  "python": "3.13.1"
+}

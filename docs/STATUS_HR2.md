@@ -1,6 +1,6 @@
 # HR2 Completion Status
 
-Generated (UTC): 2026-12-01T21:21:09Z
+Generated (UTC): 2026-12-02T16:20:29Z
 
 Derived from `harness/tasks_hr2.json`; SR rows from
 `harness/sr_crosswalk_hr2.json`. DONE means the registered checks

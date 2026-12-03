@@ -1,6 +1,6 @@
 {
   "schema": "qrt-research/hr24-qea-evidence/1",
-  "generated_utc": "2026-11-30T18:36:37Z",
+  "generated_utc": "2026-12-03T07:55:25Z",
   "checks": {
     "cpu_run": true,
     "cpu_qea": true,
@@ -17,29 +17,29 @@
       "command": "cargo test -p qrt-engine qea::tests",
       "exit_code": 0,
       "status": "pass",
-      "stdout_tail": "\nrunning 5 tests\ntest qea::tests::model_provenance_refuses_synthetic_stale_and_ood ... ok\ntest qea::tests::unknown_and_partial_are_preserved_not_zeroed ... ok\ntest qea::tests::intercepted_provider_and_counterfactual_labels_are_distinct ... ok\ntest qea::tests::retention_export_replay_and_cross_tenant_are_bounded ... ok\ntest qea::tests::qea_reconciles_with_job_and_budget_ledger ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 208 filtered out; finished in 0.03s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-dd27270e6650ebc5.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-2f898679910bddd3.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-d5eb6a1d97b41eed.exe)\n"
+      "stdout_tail": " 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "alibration.rs (target\\debug\\deps\\hr2_calibration-1d3a7993d5236cfd.exe)\n     Running tests\\hr2_compile.rs (target\\debug\\deps\\hr2_compile-6457c02769622675.exe)\n     Running tests\\hr2_discovery.rs (target\\debug\\deps\\hr2_discovery-699a6fd1cb027387.exe)\n     Running tests\\hr2_durable.rs (target\\debug\\deps\\hr2_durable-ece7641b42eff9f2.exe)\n     Running tests\\hr2_graph.rs (target\\debug\\deps\\hr2_graph-552c194a51dc4c22.exe)\n     Running tests\\hr2_learning.rs (target\\debug\\deps\\hr2_learning-2177c44fac569636.exe)\n     Running tests\\hr2_parallel.rs (target\\debug\\deps\\hr2_parallel-cef8df7ff2b255e9.exe)\n     Running tests\\hr2_planner.rs (target\\debug\\deps\\hr2_planner-ab3228811e02dcca.exe)\n     Running tests\\hr2_provider_children.rs (target\\debug\\deps\\hr2_provider_children-51f61006aab5ce5c.exe)\n     Running tests\\hr2_quality.rs (target\\debug\\deps\\hr2_quality-b52ed29c93357c08.exe)\n     Running tests\\hr2_statistics.rs (target\\debug\\deps\\hr2_statistics-df7cea0ce9e7537d.exe)\n     Running tests\\hr319_graph_oracle.rs (target\\debug\\deps\\hr319_graph_oracle-daab10cd06a72735.exe)\n     Running tests\\hr320_graph_coverage.rs (target\\debug\\deps\\hr320_graph_coverage-2156c02e13d1c0ac.exe)\n     Running tests\\hr3_admission.rs (target\\debug\\deps\\hr3_admission-79f0c39196b185b1.exe)\n     Running tests\\hr3_contract.rs (target\\debug\\deps\\hr3_contract-06ceb10e741c5c2f.exe)\n     Running tests\\hr3_lifecycle.rs (target\\debug\\deps\\hr3_lifecycle-acddec29352606d4.exe)\n     Running tests\\hr3_materialize.rs (target\\debug\\deps\\hr3_materialize-ded3d0182ae73f45.exe)\n     Running tests\\hr3_optimizer.rs (target\\debug\\deps\\hr3_optimizer-1fbcf112bccb033d.exe)\n     Running tests\\hr3_quality.rs (target\\debug\\deps\\hr3_quality-75f950ef9d5bf75d.exe)\n     Running tests\\hr3_science.rs (target\\debug\\deps\\hr3_science-6f6c495af3dc2564.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-b9a33e1e2d14c9cd.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-44a96e908cede058.exe)\n"
     }
   ],
   "details": {
     "cpu_run": {
-      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\jobs.sqlite run <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\bell.qasm --shots 64 --seed 7",
+      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-jw5p71e3\\jobs.sqlite run <repo>\\artifacts\\tmp\\hr24-qea-jw5p71e3\\bell.qasm --shots 64 --seed 7",
       "exit_code": 0,
       "status": "pass",
       "stderr_tail": ""
     },
     "cpu_qea_command": {
-      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\jobs.sqlite qea job-3a82b22733c14433 --tenant tenant-a",
+      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-jw5p71e3\\jobs.sqlite qea job-08a5fabcb5a30619 --tenant tenant-a",
       "exit_code": 0,
       "status": "pass",
       "stderr_tail": ""
     },
     "cpu_qea": {
-      "job_id": "job-3a82b22733c14433",
+      "job_id": "job-08a5fabcb5a30619",
       "evidence": "actual_local",
       "backend": "local-statevector",
-      "rejected_alternatives": 5,
-      "record_hash": "100c7022ae486200649b1ea98afd9aed9067244d06477291c8d0bb2aaeda6d63",
+      "rejected_alternatives": 6,
+      "record_hash": "f720de938bdaedfa5c277b4253187c2868799dd17b2e1e79a74397ebe4ed4ea0",
       "reconciled": {
         "actual_matches_ledger": true,
         "issues": [],
@@ -51,16 +51,16 @@
       "contains_secrets": false
     },
     "gpu_run": {
-      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\gpu.sqlite run <repo>\\artifacts\\tmp\\hr24-qea-hkcny2s_\\bell.qasm --shots 32 --seed 11 --backend local-gpu-statevector",
+      "command": "qrt --store <repo>\\artifacts\\tmp\\hr24-qea-jw5p71e3\\gpu.sqlite run <repo>\\artifacts\\tmp\\hr24-qea-jw5p71e3\\bell.qasm --shots 32 --seed 11 --backend local-gpu-statevector",
       "exit_code": 0,
       "status": "pass",
       "stderr_tail": ""
     },
     "gpu_qea": {
-      "job_id": "job-48ba3a151968dd89",
+      "job_id": "job-f210455e5d91c6d0",
       "evidence": "actual_local",
       "backend": "local-gpu-statevector",
-      "record_hash": "edd9b04f230c6d88c5e91a935a84afa69d3f4fdaf070455631c039dab769e8d4"
+      "record_hash": "bfa10def1e57cbc94217dd2a819200c3d40721e829f5f37277da8784afbdcc2c"
     },
     "provider_runtime_intercepted": {
       "checks": [
@@ -85,7 +85,7 @@
     "training_gate": "synthetic/replay evidence is refused unless explicitly research-only"
   },
   "source_hashes": {
-    "crates/qrt-engine/src/qea.rs": "396ac43b4cf0f0fe5fd3779bcc4af772842b7b5898281f1d9643021f918d4292",
-    "crates/qrt-engine/src/runtime.rs": "6a149f154028b04b33129eda77a0dd56652e7797c660c7516e41545d70d8fbff"
+    "crates/qrt-engine/src/qea.rs": "334c86e02ba450fc0c6dde108cd8000957b7830ddd9c0495ff95aeb97b625882",
+    "crates/qrt-engine/src/runtime.rs": "df83b2d652c9199b558922c4ad662ae31fa7d042d8e78789ca547358e6ab75d4"
   }
 }

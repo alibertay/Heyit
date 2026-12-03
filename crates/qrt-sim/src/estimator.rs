@@ -172,7 +172,8 @@ pub fn estimate_adaptive(
             "Independent shots under a single declared execution distribution; union bound over {} prespecified looks; bounded weighted Pauli outcomes in [-{weight_bound}, {weight_bound}].",
             records.len()
         ),
-    )?;
+    )?
+    .with_observable_range([-weight_bound, weight_bound], weights.to_vec())?;
     Ok(AdaptiveReport {
         expectation,
         target_met,

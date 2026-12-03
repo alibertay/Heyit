@@ -4,7 +4,7 @@
       "Inventory source and ledgers; reproduce G1-G9 with bounded public evidence.",
       "Record current smoke results and unchanged legacy paths."
     ],
-    "attempts": 3,
+    "attempts": 14,
     "blockers": [],
     "checks": [
       [
@@ -16,23 +16,24 @@
     "evidence": [
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_audit.py",
-        "duration_ms": 11174,
+        "duration_ms": 7744,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T080926Z-hr2-task-HR201-4bebe0ac\\evidence.json",
-        "evidence_sha256": "584775dafe1f29a09179d8c39ab9b2f0c42319eb241dc3c9abd82d7ca01db688",
+        "evidence_file": "artifacts\\runs\\20261203T100139Z-hr2-task-HR201-bf3b4616\\evidence.json",
+        "evidence_sha256": "f20636bf1cf8a69ad2eb5a3c2261a8ce581e7cae596f4b872daf1465471e484d",
         "exit_code": 0,
         "log_sha256": "d440c8e8b6250354900413e1a83d65c48b202a3bdff485bbf0d05b461f89391b",
-        "run_id": "20261201T080926Z-hr2-task-HR201-4bebe0ac",
-        "source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-        "started_utc": "2026-12-01T08:09:26Z",
+        "run_id": "20261203T100139Z-hr2-task-HR201-bf3b4616",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:01:39Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T080926Z-hr2-task-HR201-4bebe0ac\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T080926Z-hr2-task-HR201-4bebe0ac\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100139Z-hr2-task-HR201-bf3b4616\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100139Z-hr2-task-HR201-bf3b4616\\stdout.log"
       }
     ],
     "id": "HR201",
@@ -40,8 +41,8 @@
       "tests/hr2/hr2_audit.py",
       "artifacts/reports/hr2_audit.json"
     ],
-    "last_source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR01"
     ],
@@ -59,7 +60,7 @@
       "Extract Appendix A verbatim; create 40 HR2 rows and 58 SR crosswalk rows.",
       "Harness self-tests reject missing/duplicate/cyclic/fake evidence."
     ],
-    "attempts": 3,
+    "attempts": 13,
     "blockers": [],
     "checks": [
       [
@@ -77,43 +78,45 @@
     "evidence": [
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/tests_hr2/test_harness_hr2.py",
-        "duration_ms": 187,
+        "duration_ms": 203,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T080939Z-hr2-task-HR202-e4165654\\evidence.json",
-        "evidence_sha256": "0656afaef4f9864b370fec949a4e81a73c341720cdc7803f49b6e38ec579467d",
+        "evidence_file": "artifacts\\runs\\20261203T100148Z-hr2-task-HR202-9be73e40\\evidence.json",
+        "evidence_sha256": "1f6ce5deae921f24d51170d84108031570c636c00334d9f7a7b94a56017251b0",
         "exit_code": 0,
-        "log_sha256": "9386283f6c60351a69a2e8998240e59066bbe0601245c604aa0ebe785073522e",
-        "run_id": "20261201T080939Z-hr2-task-HR202-e4165654",
-        "source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-        "started_utc": "2026-12-01T08:09:39Z",
+        "log_sha256": "d4cb18e55935b027515f88f27ef8d901ee3a1c42166246ccc9639901895c2acb",
+        "run_id": "20261203T100148Z-hr2-task-HR202-9be73e40",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:01:48Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T080939Z-hr2-task-HR202-e4165654\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T080939Z-hr2-task-HR202-e4165654\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100148Z-hr2-task-HR202-9be73e40\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100148Z-hr2-task-HR202-9be73e40\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/validate_crosswalk.py",
-        "duration_ms": 116,
+        "duration_ms": 152,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T080939Z-hr2-task-HR202-e4165654\\evidence.json",
-        "evidence_sha256": "0656afaef4f9864b370fec949a4e81a73c341720cdc7803f49b6e38ec579467d",
+        "evidence_file": "artifacts\\runs\\20261203T100148Z-hr2-task-HR202-9be73e40\\evidence.json",
+        "evidence_sha256": "1f6ce5deae921f24d51170d84108031570c636c00334d9f7a7b94a56017251b0",
         "exit_code": 0,
-        "log_sha256": "e2a4624e1cb0d34b77e975296358f42caab2c218355b5d1b1f6da7d646332115",
-        "run_id": "20261201T080939Z-hr2-task-HR202-e4165654",
-        "source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-        "started_utc": "2026-12-01T08:09:39Z",
+        "log_sha256": "661dd57b3cc0002f595e85444c8693c2f1f3f8772fa2e57066f5f4a47c02d808",
+        "run_id": "20261203T100148Z-hr2-task-HR202-9be73e40",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:01:48Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T080939Z-hr2-task-HR202-e4165654\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T080939Z-hr2-task-HR202-e4165654\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100148Z-hr2-task-HR202-9be73e40\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100148Z-hr2-task-HR202-9be73e40\\stdout.log"
       }
     ],
     "id": "HR202",
@@ -123,8 +126,8 @@
       "harness/sr_crosswalk_hr2.json",
       "harness/tests_hr2/test_harness_hr2.py"
     ],
-    "last_source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR02"
     ],
@@ -142,7 +145,7 @@
       "Versioned execution graph schema with target identity, child attempts, shots and aggregation contract.",
       "Golden round-trip, tamper and invalid-version rejection."
     ],
-    "attempts": 2,
+    "attempts": 12,
     "blockers": [],
     "checks": [
       [
@@ -160,23 +163,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_graph",
-        "duration_ms": 308,
+        "duration_ms": 184,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T080940Z-hr2-task-HR203-94d5b9e3\\evidence.json",
-        "evidence_sha256": "27eaef3e06a3e7e881aa67108dfb25658a300fadeff4b50e56d306ceec379b6d",
+        "evidence_file": "artifacts\\runs\\20261203T100150Z-hr2-task-HR203-c343a8ee\\evidence.json",
+        "evidence_sha256": "4003588f258e2226493c7a35739470f08613879911483778fedc3d46d3e039cd",
         "exit_code": 0,
-        "log_sha256": "9ad2e6dbd7980e5fdffde4aa4d32d373188632ad07aced330626a608b2e543d3",
-        "run_id": "20261201T080940Z-hr2-task-HR203-94d5b9e3",
-        "source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-        "started_utc": "2026-12-01T08:09:40Z",
+        "log_sha256": "6f295d048e29db84371990b941e0d88f2afce5373b154ebe957dfa83b8efc376",
+        "run_id": "20261203T100150Z-hr2-task-HR203-c343a8ee",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:01:50Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T080940Z-hr2-task-HR203-94d5b9e3\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T080940Z-hr2-task-HR203-94d5b9e3\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100150Z-hr2-task-HR203-c343a8ee\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100150Z-hr2-task-HR203-c343a8ee\\stdout.log"
       }
     ],
     "id": "HR203",
@@ -185,8 +189,8 @@
       "crates/qrt-engine/src/request.rs",
       "crates/qrt-engine/tests/hr2_graph.rs"
     ],
-    "last_source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR03",
       "SR04",
@@ -206,7 +210,7 @@
       "CLI, SDK and HTTP route non-single allocation to the common graph authority; legacy split remains a wrapper.",
       "Legacy SINGLE tests and graph validation pass."
     ],
-    "attempts": 2,
+    "attempts": 12,
     "blockers": [],
     "checks": [
       [
@@ -225,23 +229,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_graph single_counts_graph_is_equivalent_and_keeps_legacy_selection",
-        "duration_ms": 154,
+        "duration_ms": 141,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T080942Z-hr2-task-HR204-165fc36c\\evidence.json",
-        "evidence_sha256": "ec1e9151ffb8d5af211922cfedecda0af2977d77c627bc4b68c19f47ab2a1928",
+        "evidence_file": "artifacts\\runs\\20261203T100152Z-hr2-task-HR204-2bc3855e\\evidence.json",
+        "evidence_sha256": "54a91bcb4ed84705816093406d94e66945e54efc7a11effd97628877fa8736bd",
         "exit_code": 0,
-        "log_sha256": "5dee6ca2d6b498cc73b0335e281e0642b9e7f694db7d441b70ef4b09218ff25e",
-        "run_id": "20261201T080942Z-hr2-task-HR204-165fc36c",
-        "source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-        "started_utc": "2026-12-01T08:09:42Z",
+        "log_sha256": "3461bb9f56dddc551389e45a034bdd7fbcde0432d24fb59586f3109f2958b09a",
+        "run_id": "20261203T100152Z-hr2-task-HR204-2bc3855e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:01:52Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T080942Z-hr2-task-HR204-165fc36c\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T080942Z-hr2-task-HR204-165fc36c\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100152Z-hr2-task-HR204-2bc3855e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100152Z-hr2-task-HR204-2bc3855e\\stdout.log"
       }
     ],
     "id": "HR204",
@@ -251,8 +256,8 @@
       "crates/qrt-cli/src/server.rs",
       "crates/qrt-python/src/python.rs"
     ],
-    "last_source_fingerprint": "c68a53b13a6a75da2dfa525448b0bed68b21ee030987cdffad7f541a87ba69e1",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR06",
       "SR20"
@@ -270,7 +275,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -288,23 +293,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_discovery",
-        "duration_ms": 22946,
+        "duration_ms": 20401,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T091845Z-hr2-task-HR205-3a7e3ffb\\evidence.json",
-        "evidence_sha256": "6ba7a271771eeb4d1b185be3858bb7f81e72ae24b8316927ce61eed67699302e",
+        "evidence_file": "artifacts\\runs\\20261203T100153Z-hr2-task-HR205-c0ba5b0d\\evidence.json",
+        "evidence_sha256": "5950b66219753abeab5daca20466e7d786bf379c75728d4d084270f4ec5f5340",
         "exit_code": 0,
-        "log_sha256": "ad7078a3aece9103f3718a49421d3b19f2277f4d8cd0b015fc225cba76f6c113",
-        "run_id": "20261201T091845Z-hr2-task-HR205-3a7e3ffb",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:18:45Z",
+        "log_sha256": "f65888f855745f45769a064570d559337122915de09cc79070a3788a21b85b36",
+        "run_id": "20261203T100153Z-hr2-task-HR205-c0ba5b0d",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:01:53Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T091845Z-hr2-task-HR205-3a7e3ffb\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T091845Z-hr2-task-HR205-3a7e3ffb\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100153Z-hr2-task-HR205-c0ba5b0d\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100153Z-hr2-task-HR205-c0ba5b0d\\stdout.log"
       }
     ],
     "id": "HR205",
@@ -314,8 +320,8 @@
       "crates/qrt-engine/src/runtime.rs",
       "crates/qrt-engine/tests/hr2_discovery.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR07"
     ],
@@ -332,7 +338,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -351,23 +357,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_discovery intercepted_sdk_discovery",
-        "duration_ms": 18562,
+        "duration_ms": 17139,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T091910Z-hr2-task-HR206-4fbd96a0\\evidence.json",
-        "evidence_sha256": "7b822b1eff1cdaca2cccb4661694dd6d2618dec9d31b66718826be97ca8d0634",
+        "evidence_file": "artifacts\\runs\\20261203T100215Z-hr2-task-HR206-658da120\\evidence.json",
+        "evidence_sha256": "f7183b01d9ba2d68263faedbbe54e7e442a7d910dd0e90b64116181fd3f78dd6",
         "exit_code": 0,
-        "log_sha256": "ecb48c21971fc0a5671e9aed46cc81727f89669766a07036247546e21db84ecd",
-        "run_id": "20261201T091910Z-hr2-task-HR206-4fbd96a0",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:19:10Z",
+        "log_sha256": "8d981b5c2d1cbf740674565bc65bea79dfe8f0a2f543226e8cba5f08241a5873",
+        "run_id": "20261203T100215Z-hr2-task-HR206-658da120",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:02:15Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T091910Z-hr2-task-HR206-4fbd96a0\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T091910Z-hr2-task-HR206-4fbd96a0\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100215Z-hr2-task-HR206-658da120\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100215Z-hr2-task-HR206-658da120\\stdout.log"
       }
     ],
     "id": "HR206",
@@ -379,8 +386,8 @@
       "tests/providers/intercept_bridge.py",
       "crates/qrt-engine/tests/hr2_discovery.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR06"
     ],
@@ -397,7 +404,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -416,23 +423,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_discovery intercepted_sdk_discovery",
-        "duration_ms": 18679,
+        "duration_ms": 17196,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T091929Z-hr2-task-HR207-4df77623\\evidence.json",
-        "evidence_sha256": "0aa65493ba9161cbee3332cfacf0a3b254cf4e0f3683c8dec5b53e3ba5622e82",
+        "evidence_file": "artifacts\\runs\\20261203T100234Z-hr2-task-HR207-4e3ee620\\evidence.json",
+        "evidence_sha256": "5bac6d44d81a38e7f48992c2b227c5d8d1835e537347bfd43a22f569d4c85f7d",
         "exit_code": 0,
-        "log_sha256": "93c3ba62e8429fe9875fc14ff7f8eb888a1155abfd08ee21db92bb08f5b47368",
-        "run_id": "20261201T091929Z-hr2-task-HR207-4df77623",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:19:29Z",
+        "log_sha256": "fa48af9ef84e4587896b6decda3626623cfd5c4f8ec93eef10c3c29e8cc7b7d5",
+        "run_id": "20261203T100234Z-hr2-task-HR207-4e3ee620",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:02:34Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T091929Z-hr2-task-HR207-4df77623\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T091929Z-hr2-task-HR207-4df77623\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100234Z-hr2-task-HR207-4e3ee620\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100234Z-hr2-task-HR207-4e3ee620\\stdout.log"
       }
     ],
     "id": "HR207",
@@ -444,8 +452,8 @@
       "tests/providers/intercept_bridge.py",
       "crates/qrt-engine/tests/hr2_discovery.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR06"
     ],
@@ -462,7 +470,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -482,23 +490,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_discovery intercepted_sdk_discovery",
-        "duration_ms": 18412,
+        "duration_ms": 16775,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T091950Z-hr2-task-HR208-45b0822e\\evidence.json",
-        "evidence_sha256": "524240f00b699e897aa6867121b70c31eb3741a2791fd98003faae0c89414fa5",
+        "evidence_file": "artifacts\\runs\\20261203T100253Z-hr2-task-HR208-3994af1f\\evidence.json",
+        "evidence_sha256": "0684e38a6fd3b9d7820c7a2fbc8927f6fd1876a2a0d003aab6e48876b577b5b7",
         "exit_code": 0,
-        "log_sha256": "e2e551c0e823ce2a6947ac0b6210364bf4102c796c1ea88b439c313c859a6fbc",
-        "run_id": "20261201T091950Z-hr2-task-HR208-45b0822e",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:19:50Z",
+        "log_sha256": "dd98dd19508140736699024531dd9fea98664e23128a185d24d28a6f910f182d",
+        "run_id": "20261203T100253Z-hr2-task-HR208-3994af1f",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:02:53Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T091950Z-hr2-task-HR208-45b0822e\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T091950Z-hr2-task-HR208-45b0822e\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100253Z-hr2-task-HR208-3994af1f\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100253Z-hr2-task-HR208-3994af1f\\stdout.log"
       }
     ],
     "id": "HR208",
@@ -508,8 +517,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_discovery.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR06"
     ],
@@ -526,7 +535,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -544,23 +553,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_auto_engines",
-        "duration_ms": 2867,
+        "duration_ms": 1501,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092014Z-hr2-task-HR209-c1d37641\\evidence.json",
-        "evidence_sha256": "346e62e96b5d653352ba8c0196150231173f6c2471d2f152f00d80566255847c",
+        "evidence_file": "artifacts\\runs\\20261203T100311Z-hr2-task-HR209-9d6ea8d5\\evidence.json",
+        "evidence_sha256": "b8f9bc056c98a6953887f7c9dbacf305fb2a568142861e47442767c87c6dd8e5",
         "exit_code": 0,
-        "log_sha256": "a79dc2fa692f94cac53f35df638cad92742da02cc5d2acf4e7dc267cccbd75bd",
-        "run_id": "20261201T092014Z-hr2-task-HR209-c1d37641",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:14Z",
+        "log_sha256": "495429dd46ce01ec5b82908aeafb9da76ed0a42ad9f7f1a02a8a4d8c55d85c58",
+        "run_id": "20261203T100311Z-hr2-task-HR209-9d6ea8d5",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:11Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092014Z-hr2-task-HR209-c1d37641\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092014Z-hr2-task-HR209-c1d37641\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100311Z-hr2-task-HR209-9d6ea8d5\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100311Z-hr2-task-HR209-9d6ea8d5\\stdout.log"
       }
     ],
     "id": "HR209",
@@ -573,8 +583,8 @@
       "crates/qrt-python/src/python.rs",
       "crates/qrt-engine/tests/hr2_auto_engines.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR13",
       "SR14"
@@ -592,7 +602,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -611,23 +621,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_compile",
-        "duration_ms": 1648,
+        "duration_ms": 170,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092018Z-hr2-task-HR210-d79466a1\\evidence.json",
-        "evidence_sha256": "b0af1f6aed655ddc7a96f994fdba5890462d4a4be19b2ea0e95721d0f4a0dc05",
+        "evidence_file": "artifacts\\runs\\20261203T100314Z-hr2-task-HR210-af0e88f0\\evidence.json",
+        "evidence_sha256": "bc00fb286083c52aadb4b193a2e565584786178e96e300fb857604810e588bc0",
         "exit_code": 0,
-        "log_sha256": "2e230499d75d1686a52545070f86aa968a4e3eb8e76392afca9f9e8e84158d08",
-        "run_id": "20261201T092018Z-hr2-task-HR210-d79466a1",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:18Z",
+        "log_sha256": "15894b665f3293e9cf63166d8c886566391c85f24125f015d11151892abba1a6",
+        "run_id": "20261203T100314Z-hr2-task-HR210-af0e88f0",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:14Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092018Z-hr2-task-HR210-d79466a1\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092018Z-hr2-task-HR210-d79466a1\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100314Z-hr2-task-HR210-af0e88f0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100314Z-hr2-task-HR210-af0e88f0\\stdout.log"
       }
     ],
     "id": "HR210",
@@ -637,8 +648,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_compile.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR08"
     ],
@@ -655,7 +666,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -673,23 +684,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_quality",
-        "duration_ms": 1408,
+        "duration_ms": 151,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092021Z-hr2-task-HR211-2cf2b648\\evidence.json",
-        "evidence_sha256": "e68bfd89bf239c95c56295b58b453d0cb219036f92835de7f7b8381b7ccb00c8",
+        "evidence_file": "artifacts\\runs\\20261203T100316Z-hr2-task-HR211-8588bf92\\evidence.json",
+        "evidence_sha256": "cbe3aeea945253ac752527bf04cb709c26449eb88ab6e332ed67cd2cd9788ca0",
         "exit_code": 0,
-        "log_sha256": "58ee0bd2f8dde876083f76880a1faf607a36e89e07e83ce7660cc03209166b05",
-        "run_id": "20261201T092021Z-hr2-task-HR211-2cf2b648",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:21Z",
+        "log_sha256": "c6d1533c8d3774bf458dfea85acf956f2e36acecd9b50c63cce8ce3f17fd1942",
+        "run_id": "20261203T100316Z-hr2-task-HR211-8588bf92",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:16Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092021Z-hr2-task-HR211-2cf2b648\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092021Z-hr2-task-HR211-2cf2b648\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100316Z-hr2-task-HR211-8588bf92\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100316Z-hr2-task-HR211-8588bf92\\stdout.log"
       }
     ],
     "id": "HR211",
@@ -698,8 +710,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_quality.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR11"
     ],
@@ -716,7 +728,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -736,23 +748,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_calibration",
-        "duration_ms": 1540,
+        "duration_ms": 175,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092023Z-hr2-task-HR212-637e7faa\\evidence.json",
-        "evidence_sha256": "21a1557b7db583ac4f8791961de8213758e6677acd5980a2656519f4ef85da6c",
+        "evidence_file": "artifacts\\runs\\20261203T100318Z-hr2-task-HR212-b61a2711\\evidence.json",
+        "evidence_sha256": "98dd9801653e2d8ace1cfb7799a92f0bcdfd9ee84e71759a47bf92eaf0695cb3",
         "exit_code": 0,
-        "log_sha256": "e38a7a0654ed160da864cd177457238d7fbb161998387efb7b5161befc84eea0",
-        "run_id": "20261201T092023Z-hr2-task-HR212-637e7faa",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:23Z",
+        "log_sha256": "9220ebdd4359b9d086bd87a770bbe0fa15218f378de962fa552ae1054f3aa81e",
+        "run_id": "20261203T100318Z-hr2-task-HR212-b61a2711",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:18Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092023Z-hr2-task-HR212-637e7faa\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092023Z-hr2-task-HR212-637e7faa\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100318Z-hr2-task-HR212-b61a2711\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100318Z-hr2-task-HR212-b61a2711\\stdout.log"
       }
     ],
     "id": "HR212",
@@ -761,8 +774,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_calibration.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR09",
       "SR10",
@@ -781,7 +794,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -809,16 +822,17 @@
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092026Z-hr2-task-HR213-84f2520d\\evidence.json",
-        "evidence_sha256": "459165afb956da5a32aa79558565ac97873915dcbd0e0edfbd4495964fa52ed5",
+        "evidence_file": "artifacts\\runs\\20261203T100319Z-hr2-task-HR213-e770edad\\evidence.json",
+        "evidence_sha256": "e5ee7a96321059adcbd6985334b6c589e329c215d114f00575d7324a0f78c888",
         "exit_code": 0,
-        "log_sha256": "c304ea8473af15e07f1295212d344d52e62fd1f594149e9fcd07c6ebe1bf3e50",
-        "run_id": "20261201T092026Z-hr2-task-HR213-84f2520d",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:26Z",
+        "log_sha256": "e8b6230314d027f4695c4e39197ddaa72a706d0f1c53bf0682d02ade9724d01a",
+        "run_id": "20261203T100319Z-hr2-task-HR213-e770edad",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:19Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092026Z-hr2-task-HR213-84f2520d\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092026Z-hr2-task-HR213-84f2520d\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100319Z-hr2-task-HR213-e770edad\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100319Z-hr2-task-HR213-e770edad\\stdout.log"
       }
     ],
     "id": "HR213",
@@ -827,8 +841,8 @@
       "crates/qrt-engine/src/request.rs",
       "crates/qrt-engine/tests/hr2_planner.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR15",
       "SR16",
@@ -848,7 +862,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -867,23 +881,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_planner hundred_thousand",
-        "duration_ms": 869,
+        "duration_ms": 191,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092028Z-hr2-task-HR214-ead333bb\\evidence.json",
-        "evidence_sha256": "bf9e3d93176283db140dbbd4050089685ee88902e18c6a8552dd6d21ee52e513",
+        "evidence_file": "artifacts\\runs\\20261203T100321Z-hr2-task-HR214-b0979777\\evidence.json",
+        "evidence_sha256": "0bbd44189c7ea46103c53fc01c6acca7fb4e51a11ffc6659298247b90d48c30f",
         "exit_code": 0,
-        "log_sha256": "fca6a568de37cc48a9a9978c1148d3cc9fe1ea250c69d743f92989d45c7b9ac8",
-        "run_id": "20261201T092028Z-hr2-task-HR214-ead333bb",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:28Z",
+        "log_sha256": "cc46d9a140c1d6ed71ff6fbbc5b16d66189e7867951f6656e5085385ac031b4d",
+        "run_id": "20261203T100321Z-hr2-task-HR214-b0979777",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:21Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092028Z-hr2-task-HR214-ead333bb\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092028Z-hr2-task-HR214-ead333bb\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100321Z-hr2-task-HR214-b0979777\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100321Z-hr2-task-HR214-b0979777\\stdout.log"
       }
     ],
     "id": "HR214",
@@ -892,8 +907,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_planner.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR23",
       "SR30"
@@ -911,7 +926,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -930,23 +945,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_planner hundred_thousand",
-        "duration_ms": 880,
+        "duration_ms": 190,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092030Z-hr2-task-HR215-35c74bf3\\evidence.json",
-        "evidence_sha256": "b2ede4ee46818ca63b5a4d25f687a8c4276743d846ed13c99ac246da2e583dda",
+        "evidence_file": "artifacts\\runs\\20261203T100323Z-hr2-task-HR215-858e0f16\\evidence.json",
+        "evidence_sha256": "00fbec5b5397cd1cbbbba34c835781f26836381d136d919cb9b5f2feefb1f5a6",
         "exit_code": 0,
-        "log_sha256": "a25148b01a49a288e954c6f1a45dbda4f2ec0b2196d3caf7c0148cb1124b48d2",
-        "run_id": "20261201T092030Z-hr2-task-HR215-35c74bf3",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:30Z",
+        "log_sha256": "cc46d9a140c1d6ed71ff6fbbc5b16d66189e7867951f6656e5085385ac031b4d",
+        "run_id": "20261203T100323Z-hr2-task-HR215-858e0f16",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:23Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092030Z-hr2-task-HR215-35c74bf3\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092030Z-hr2-task-HR215-35c74bf3\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100323Z-hr2-task-HR215-858e0f16\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100323Z-hr2-task-HR215-858e0f16\\stdout.log"
       }
     ],
     "id": "HR215",
@@ -954,8 +970,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_planner.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR22"
     ],
@@ -972,7 +988,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -999,43 +1015,45 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine aggregation::tests::bell_mixture_reproduces_analytic_invalid_probability",
-        "duration_ms": 19827,
+        "duration_ms": 587,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\evidence.json",
-        "evidence_sha256": "ec3a2fcb76ba839aa03c34ca68ac6cf00459d5a59f898174f7a339093bef0073",
+        "evidence_file": "artifacts\\runs\\20261203T100324Z-hr2-task-HR216-434853a3\\evidence.json",
+        "evidence_sha256": "409704c372fc02d87784f9f5a4378cad984f7107886c9e9a036a151b7562c000",
         "exit_code": 0,
-        "log_sha256": "a2731d04a8874ccfaadc8754a30a1890b8ac0c322aebf083a79705aefb73e327",
-        "run_id": "20261201T092032Z-hr2-task-HR216-12ee52e1",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:32Z",
+        "log_sha256": "c18e4ddc5b083c57204805df685bb76359b2e13cfb686416e136e5afcc71b9da",
+        "run_id": "20261203T100324Z-hr2-task-HR216-434853a3",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:24Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100324Z-hr2-task-HR216-434853a3\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100324Z-hr2-task-HR216-434853a3\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test hr2_graph noise_aware_split",
-        "duration_ms": 161,
+        "duration_ms": 158,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\evidence.json",
-        "evidence_sha256": "ec3a2fcb76ba839aa03c34ca68ac6cf00459d5a59f898174f7a339093bef0073",
+        "evidence_file": "artifacts\\runs\\20261203T100324Z-hr2-task-HR216-434853a3\\evidence.json",
+        "evidence_sha256": "409704c372fc02d87784f9f5a4378cad984f7107886c9e9a036a151b7562c000",
         "exit_code": 0,
-        "log_sha256": "b8ce6613c3ab27f78096a7f997f3075651476fdbb149caf196dbaae2e8ca797b",
-        "run_id": "20261201T092032Z-hr2-task-HR216-12ee52e1",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:52Z",
+        "log_sha256": "f08e9d6933c32896df4bc40a96c9015dda3f285d04b1586d7122912b17a9c761",
+        "run_id": "20261203T100324Z-hr2-task-HR216-434853a3",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:25Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092032Z-hr2-task-HR216-12ee52e1\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100324Z-hr2-task-HR216-434853a3\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100324Z-hr2-task-HR216-434853a3\\stdout.log"
       }
     ],
     "id": "HR216",
@@ -1044,8 +1062,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_graph.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR24",
       "SR25"
@@ -1063,7 +1081,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1092,43 +1110,45 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_planner manual_single_target",
-        "duration_ms": 135,
+        "duration_ms": 142,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\evidence.json",
-        "evidence_sha256": "9dc4ed8ffe389fd4045ec44d7a1c4b687e87031aa897328b1940306d2bb13a0a",
+        "evidence_file": "artifacts\\runs\\20261203T100327Z-hr2-task-HR217-650dc5f7\\evidence.json",
+        "evidence_sha256": "59336bbec147b2df22b52d38f3545d4c153d56cea04791822f7b6291902ec70e",
         "exit_code": 0,
-        "log_sha256": "f961c003c0d4b3ab0d59a8b48385dd7baedad94f946dcbf31aa9154575281c37",
-        "run_id": "20261201T092054Z-hr2-task-HR217-6f2ce5c9",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:54Z",
+        "log_sha256": "5582bb839f39de76c06c5777a3d1f020f908cbcd3c81d7b9ffbffcca7ec6bb54",
+        "run_id": "20261203T100327Z-hr2-task-HR217-650dc5f7",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:27Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100327Z-hr2-task-HR217-650dc5f7\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100327Z-hr2-task-HR217-650dc5f7\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test hr2_graph graph_contract_roundtrip",
-        "duration_ms": 144,
+        "duration_ms": 143,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\evidence.json",
-        "evidence_sha256": "9dc4ed8ffe389fd4045ec44d7a1c4b687e87031aa897328b1940306d2bb13a0a",
+        "evidence_file": "artifacts\\runs\\20261203T100327Z-hr2-task-HR217-650dc5f7\\evidence.json",
+        "evidence_sha256": "59336bbec147b2df22b52d38f3545d4c153d56cea04791822f7b6291902ec70e",
         "exit_code": 0,
-        "log_sha256": "6d4cd186ee83f275324059eb9c82d71684ba717877ec48e58023a9301c234a69",
-        "run_id": "20261201T092054Z-hr2-task-HR217-6f2ce5c9",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:20:54Z",
+        "log_sha256": "70244b5e850be28715a2a0da6e25d90540a25f8529722e4a88d01e3f1e4f361c",
+        "run_id": "20261203T100327Z-hr2-task-HR217-650dc5f7",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:27Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092054Z-hr2-task-HR217-6f2ce5c9\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100327Z-hr2-task-HR217-650dc5f7\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100327Z-hr2-task-HR217-650dc5f7\\stdout.log"
       }
     ],
     "id": "HR217",
@@ -1137,8 +1157,8 @@
       "crates/qrt-engine/src/planner.rs",
       "crates/qrt-engine/tests/hr2_planner.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR05",
       "SR18",
@@ -1157,7 +1177,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1177,23 +1197,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_durable submit_persists",
-        "duration_ms": 182,
+        "duration_ms": 169,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092100Z-hr2-task-HR218-c9195970\\evidence.json",
-        "evidence_sha256": "43aacdf1f6ef3ca8532629f0900ccb8b2ee8eff79ce086a9a6e06fb602e3c456",
+        "evidence_file": "artifacts\\runs\\20261203T100329Z-hr2-task-HR218-750b5a8e\\evidence.json",
+        "evidence_sha256": "b64d078d56eda09784db8204165a64a392177c67d14895e843cc8c3d5f378640",
         "exit_code": 0,
-        "log_sha256": "fd8b8993c2cb1f0bf56de67bbcbe823d0a6f1686cfa26c580da21632a1189def",
-        "run_id": "20261201T092100Z-hr2-task-HR218-c9195970",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:21:00Z",
+        "log_sha256": "49c15ec659de133dabaef66876ba4b104f1a43b91ebed22c18943f94d9f2c83a",
+        "run_id": "20261203T100329Z-hr2-task-HR218-750b5a8e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:29Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092100Z-hr2-task-HR218-c9195970\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092100Z-hr2-task-HR218-c9195970\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100329Z-hr2-task-HR218-750b5a8e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100329Z-hr2-task-HR218-750b5a8e\\stdout.log"
       }
     ],
     "id": "HR218",
@@ -1203,8 +1224,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_durable.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR31"
     ],
@@ -1221,7 +1242,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1241,23 +1262,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_durable atomic_aggregate",
-        "duration_ms": 159,
+        "duration_ms": 155,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092101Z-hr2-task-HR219-32d220cc\\evidence.json",
-        "evidence_sha256": "ebf2bf022057bf235a592f2eed961195dda703ef2e567160ecb60736d2900b5e",
+        "evidence_file": "artifacts\\runs\\20261203T100330Z-hr2-task-HR219-3554b1dc\\evidence.json",
+        "evidence_sha256": "b7f6c03d96155cf57bd42062427f0dde247e35804a859a397f12cef242e70f69",
         "exit_code": 0,
-        "log_sha256": "606563ad35783fc88880b8effcd8560b79568c99360a4097067a9427ac754212",
-        "run_id": "20261201T092101Z-hr2-task-HR219-32d220cc",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:21:01Z",
+        "log_sha256": "27601dc1185943ec31381796d1b00e6560fb2e32a042a3ff2959c3728ff59b45",
+        "run_id": "20261203T100330Z-hr2-task-HR219-3554b1dc",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:30Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092101Z-hr2-task-HR219-32d220cc\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092101Z-hr2-task-HR219-32d220cc\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100330Z-hr2-task-HR219-3554b1dc\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100330Z-hr2-task-HR219-3554b1dc\\stdout.log"
       }
     ],
     "id": "HR219",
@@ -1266,8 +1288,8 @@
       "crates/qrt-engine/src/runtime.rs",
       "crates/qrt-engine/tests/hr2_durable.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR32"
     ],
@@ -1284,7 +1306,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1303,23 +1325,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_parallel",
-        "duration_ms": 1180,
+        "duration_ms": 1173,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092102Z-hr2-task-HR220-9f1d9fd0\\evidence.json",
-        "evidence_sha256": "ce1f5d7f5c110f32f6b3389c54a0f1103ad5cdf1ad0270cb7d7a009bf75d086a",
+        "evidence_file": "artifacts\\runs\\20261203T100332Z-hr2-task-HR220-244a062f\\evidence.json",
+        "evidence_sha256": "894db529d53903fc2acf58fb2119ca954e1cdd3813082bcbe615eee0659a5b82",
         "exit_code": 0,
-        "log_sha256": "a1b87401c67696a4065953da94e177e347d9968a7dd62e60fa53d747dcb7e4fc",
-        "run_id": "20261201T092102Z-hr2-task-HR220-9f1d9fd0",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:21:02Z",
+        "log_sha256": "6a3d45cce5aa68ade4bca8e597ed02973c574ba686b7b08d66cf386d490e30c1",
+        "run_id": "20261203T100332Z-hr2-task-HR220-244a062f",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:32Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092102Z-hr2-task-HR220-9f1d9fd0\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092102Z-hr2-task-HR220-9f1d9fd0\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100332Z-hr2-task-HR220-244a062f\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100332Z-hr2-task-HR220-244a062f\\stdout.log"
       }
     ],
     "id": "HR220",
@@ -1328,8 +1351,8 @@
       "crates/qrt-engine/tests/hr2_parallel.rs",
       "crates/qrt-distributed/tests/topology.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR33"
     ],
@@ -1346,7 +1369,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1366,23 +1389,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_provider_children",
-        "duration_ms": 101028,
+        "duration_ms": 94066,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092105Z-hr2-task-HR221-cd6db6df\\evidence.json",
-        "evidence_sha256": "afc0daaaeb62695f39cedd5e846db6a7b7a17a36ab36f74103c45f09204e505a",
+        "evidence_file": "artifacts\\runs\\20261203T100335Z-hr2-task-HR221-d99de42e\\evidence.json",
+        "evidence_sha256": "9e2a500a1003ae923b9d508adf2ebdfeca07f3bcc095c28d59e926e11559964b",
         "exit_code": 0,
-        "log_sha256": "1e567e2de59586c2ee3b2eebada454bd4929958ad9bc6acd9c0c359000f509ed",
-        "run_id": "20261201T092105Z-hr2-task-HR221-cd6db6df",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:21:05Z",
+        "log_sha256": "7ea5c04f26b68add9e300ee741502c8009dba0138d514d5e7ad49cad13c2dd5e",
+        "run_id": "20261203T100335Z-hr2-task-HR221-d99de42e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:03:35Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092105Z-hr2-task-HR221-cd6db6df\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092105Z-hr2-task-HR221-cd6db6df\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100335Z-hr2-task-HR221-d99de42e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100335Z-hr2-task-HR221-d99de42e\\stdout.log"
       }
     ],
     "id": "HR221",
@@ -1392,8 +1416,8 @@
       "crates/qrt-engine/src/providers.rs",
       "crates/qrt-engine/tests/hr2_provider_children.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR35"
     ],
@@ -1410,7 +1434,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1438,43 +1462,45 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine aggregation::tests::weighted_observable_uses_target_not_observed_weights_and_reports_bias",
-        "duration_ms": 270,
+        "duration_ms": 571,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\evidence.json",
-        "evidence_sha256": "e29518fd8f32032ae026fa8c0f5516085ce822f4798e32b97e23792652930346",
+        "evidence_file": "artifacts\\runs\\20261203T100510Z-hr2-task-HR222-9d377787\\evidence.json",
+        "evidence_sha256": "8ab08921cc068d5cfe8c745943cabab18991a828a660a55726012189f35a6067",
         "exit_code": 0,
-        "log_sha256": "6178cca59cebb4c90488b139213e3fdb6cfe7bb6d735f6d8c6cff0d1cf5b7c96",
-        "run_id": "20261201T092247Z-hr2-task-HR222-2c8d5831",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:22:47Z",
+        "log_sha256": "e506a3a0d4d7aa47ee26b4bbbe1d9268e6a6b4f75c0fb20aaacdce8d2019b550",
+        "run_id": "20261203T100510Z-hr2-task-HR222-9d377787",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:10Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100510Z-hr2-task-HR222-9d377787\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100510Z-hr2-task-HR222-9d377787\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test hr2_graph noise_aware_split",
-        "duration_ms": 144,
+        "duration_ms": 152,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\evidence.json",
-        "evidence_sha256": "e29518fd8f32032ae026fa8c0f5516085ce822f4798e32b97e23792652930346",
+        "evidence_file": "artifacts\\runs\\20261203T100510Z-hr2-task-HR222-9d377787\\evidence.json",
+        "evidence_sha256": "8ab08921cc068d5cfe8c745943cabab18991a828a660a55726012189f35a6067",
         "exit_code": 0,
-        "log_sha256": "cb53c4b563f3b0651c9dd64e008b1a0e2ee5d7a287a6161e464647e6772df470",
-        "run_id": "20261201T092247Z-hr2-task-HR222-2c8d5831",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:22:48Z",
+        "log_sha256": "8bba1b4970d0e7fa50bcfbbaca95fed553074bc5a47c41702cf28277e4ad410e",
+        "run_id": "20261203T100510Z-hr2-task-HR222-9d377787",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:11Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092247Z-hr2-task-HR222-2c8d5831\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100510Z-hr2-task-HR222-9d377787\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100510Z-hr2-task-HR222-9d377787\\stdout.log"
       }
     ],
     "id": "HR222",
@@ -1484,8 +1510,8 @@
       "crates/qrt-engine/tests/hr2_graph.rs",
       "crates/qrt-engine/tests/hr2_provider_children.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR26"
     ],
@@ -1502,7 +1528,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1523,23 +1549,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_durable queued_and_partially",
-        "duration_ms": 218,
+        "duration_ms": 212,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092249Z-hr2-task-HR223-5c0eed17\\evidence.json",
-        "evidence_sha256": "e479bf526c563484fe3a64683b24f2f3217a5a4b9df198b5dd29780b53c913b7",
+        "evidence_file": "artifacts\\runs\\20261203T100513Z-hr2-task-HR223-1eefbca1\\evidence.json",
+        "evidence_sha256": "45d4aab9b580e8691330de84bb7429d9a8ffd68d0d8225eafaaadeab689ac678",
         "exit_code": 0,
-        "log_sha256": "def962bcbd354cd849b55ea876dfe0c7f94762132ec7b8fc436320dfc3a0744a",
-        "run_id": "20261201T092249Z-hr2-task-HR223-5c0eed17",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:22:49Z",
+        "log_sha256": "ff1685fac275ef260a7c4f57f3cccf301ef8b39556e40ab472439ea40145dc47",
+        "run_id": "20261203T100513Z-hr2-task-HR223-1eefbca1",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:13Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092249Z-hr2-task-HR223-5c0eed17\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092249Z-hr2-task-HR223-5c0eed17\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100513Z-hr2-task-HR223-1eefbca1\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100513Z-hr2-task-HR223-1eefbca1\\stdout.log"
       }
     ],
     "id": "HR223",
@@ -1549,8 +1576,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_durable.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR19",
       "SR34",
@@ -1569,7 +1596,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1589,23 +1616,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_durable submit_persists",
-        "duration_ms": 179,
+        "duration_ms": 172,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092251Z-hr2-task-HR224-9ce7299d\\evidence.json",
-        "evidence_sha256": "a74e357a7210432b5fc3f06d7045b97df9f751986896946fd1396173a98f8d4a",
+        "evidence_file": "artifacts\\runs\\20261203T100514Z-hr2-task-HR224-2f323b63\\evidence.json",
+        "evidence_sha256": "aebaca75827726f441eaf545f3114a5752ae2cd6945e1646d2b8c002e94652a5",
         "exit_code": 0,
-        "log_sha256": "fd8b8993c2cb1f0bf56de67bbcbe823d0a6f1686cfa26c580da21632a1189def",
-        "run_id": "20261201T092251Z-hr2-task-HR224-9ce7299d",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:22:51Z",
+        "log_sha256": "49c15ec659de133dabaef66876ba4b104f1a43b91ebed22c18943f94d9f2c83a",
+        "run_id": "20261203T100514Z-hr2-task-HR224-2f323b63",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:14Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092251Z-hr2-task-HR224-9ce7299d\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092251Z-hr2-task-HR224-9ce7299d\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100514Z-hr2-task-HR224-2f323b63\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100514Z-hr2-task-HR224-2f323b63\\stdout.log"
       }
     ],
     "id": "HR224",
@@ -1614,8 +1642,8 @@
       "crates/qrt-engine/src/execution_graph.rs",
       "crates/qrt-engine/tests/hr2_durable.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR41",
       "SR42"
@@ -1633,7 +1661,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1650,23 +1678,24 @@
     "evidence": [
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
-        "duration_ms": 30097,
+        "duration_ms": 28741,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092252Z-hr2-task-HR225-1e925450\\evidence.json",
-        "evidence_sha256": "24edf638a3eb0292f466c97b6892400b04ed2004a85dc318d8f40bf9a9817aa3",
+        "evidence_file": "artifacts\\runs\\20261203T100516Z-hr2-task-HR225-93e6248e\\evidence.json",
+        "evidence_sha256": "7facff3d4f9a8aa37d1439918c436897ffc43ab67582609119dbb30215580f58",
         "exit_code": 0,
         "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
-        "run_id": "20261201T092252Z-hr2-task-HR225-1e925450",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:22:52Z",
+        "run_id": "20261203T100516Z-hr2-task-HR225-93e6248e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:16Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092252Z-hr2-task-HR225-1e925450\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092252Z-hr2-task-HR225-1e925450\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100516Z-hr2-task-HR225-93e6248e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100516Z-hr2-task-HR225-93e6248e\\stdout.log"
       }
     ],
     "id": "HR225",
@@ -1676,8 +1705,8 @@
       "tests/hr2/test_public_surfaces.py",
       "crates/qrt-engine/tests/hr2_graph.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR17",
       "SR21",
@@ -1696,7 +1725,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1711,23 +1740,24 @@
     "evidence": [
       {
         "command": ".venv-tools/Scripts/python.exe tests/hr2/hr2_science_oracle.py",
-        "duration_ms": 8145,
+        "duration_ms": 7180,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092324Z-hr2-task-HR226-57ac5be6\\evidence.json",
-        "evidence_sha256": "dacee6d27b04aa52bfa32f44047d8fd4565a4787c928293a1aa709a3961d5851",
+        "evidence_file": "artifacts\\runs\\20261203T100546Z-hr2-task-HR226-ac60d6bb\\evidence.json",
+        "evidence_sha256": "dd819d227e8114772e1cd93e8440fcfc831bd95a09f6646726daaa7621034ca8",
         "exit_code": 0,
-        "log_sha256": "ec7674d6bba10320736140bf13fb70a22be25e5630de3d376e16ec8dba2aad4e",
-        "run_id": "20261201T092324Z-hr2-task-HR226-57ac5be6",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:23:24Z",
+        "log_sha256": "caec86a0f97e6013a1fdc493f4d9de270ce1e9836d0e60dba51f000bf46b7267",
+        "run_id": "20261203T100546Z-hr2-task-HR226-ac60d6bb",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:46Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092324Z-hr2-task-HR226-57ac5be6\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092324Z-hr2-task-HR226-57ac5be6\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100546Z-hr2-task-HR226-ac60d6bb\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100546Z-hr2-task-HR226-ac60d6bb\\stdout.log"
       }
     ],
     "id": "HR226",
@@ -1737,8 +1767,8 @@
       "tests/hr2/hr2_science_oracle.py",
       "crates/qrt-engine/tests/hr2_graph.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR28"
     ],
@@ -1755,7 +1785,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1784,43 +1814,45 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_provider_children ibm_and_braket",
-        "duration_ms": 31120,
+        "duration_ms": 28981,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\evidence.json",
-        "evidence_sha256": "8e3226974e7edfeea753bf2a99870f51387640d4933fd2d629c95a5db8e22216",
+        "evidence_file": "artifacts\\runs\\20261203T100555Z-hr2-task-HR227-5d7bace9\\evidence.json",
+        "evidence_sha256": "d1ff51d7069a48c492f0b00ccd4c40aae03c5d68ac0e62b82418117cd03c10cf",
         "exit_code": 0,
-        "log_sha256": "be8deb45e77863100fffe24e67d554a8390bf24abc827e7b07af9b25a3c7cf51",
-        "run_id": "20261201T092337Z-hr2-task-HR227-4d6a92f6",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:23:37Z",
+        "log_sha256": "26e13602097767dbc114dfcf8a00d2b91bbc27afd9ab1f8546228081c7640c43",
+        "run_id": "20261203T100555Z-hr2-task-HR227-5d7bace9",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:05:55Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100555Z-hr2-task-HR227-5d7bace9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100555Z-hr2-task-HR227-5d7bace9\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test hr2_graph redundant_validation",
-        "duration_ms": 152,
+        "duration_ms": 160,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\evidence.json",
-        "evidence_sha256": "8e3226974e7edfeea753bf2a99870f51387640d4933fd2d629c95a5db8e22216",
+        "evidence_file": "artifacts\\runs\\20261203T100555Z-hr2-task-HR227-5d7bace9\\evidence.json",
+        "evidence_sha256": "d1ff51d7069a48c492f0b00ccd4c40aae03c5d68ac0e62b82418117cd03c10cf",
         "exit_code": 0,
-        "log_sha256": "aedc9e758b20a14ab5c1d59aa988b12cabdb1b60b1bb10883317adc0bd3abb7a",
-        "run_id": "20261201T092337Z-hr2-task-HR227-4d6a92f6",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:24:08Z",
+        "log_sha256": "e8716871b1a60de7f144f6e78b06366822e4f27ba5b79eb2aac64dd64018ea23",
+        "run_id": "20261203T100555Z-hr2-task-HR227-5d7bace9",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:06:24Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092337Z-hr2-task-HR227-4d6a92f6\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100555Z-hr2-task-HR227-5d7bace9\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100555Z-hr2-task-HR227-5d7bace9\\stdout.log"
       }
     ],
     "id": "HR227",
@@ -1829,8 +1861,8 @@
       "crates/qrt-engine/tests/hr2_graph.rs",
       "crates/qrt-engine/tests/hr2_provider_children.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR27"
     ],
@@ -1847,7 +1879,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1868,23 +1900,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_graph adaptive_executes",
-        "duration_ms": 147,
+        "duration_ms": 149,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092410Z-hr2-task-HR228-4e73fdfd\\evidence.json",
-        "evidence_sha256": "c0e4e86d67e139f58c4868c2b59618f511d9b87f5778abac213b73088cb00de1",
+        "evidence_file": "artifacts\\runs\\20261203T100626Z-hr2-task-HR228-9a1ccaaf\\evidence.json",
+        "evidence_sha256": "416fff46684ef9bed011e185bfe13bc373be26405085b9e64a0bf8b9344e444a",
         "exit_code": 0,
-        "log_sha256": "f8f2f3552f0bfa228366f028237fc552481a383d2e47b30e61f48efa44766abd",
-        "run_id": "20261201T092410Z-hr2-task-HR228-4e73fdfd",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:24:10Z",
+        "log_sha256": "c3100f34a901d1654658984973537d008ce3683eff30f0fcb94fba3eedcf1575",
+        "run_id": "20261203T100626Z-hr2-task-HR228-9a1ccaaf",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:06:26Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092410Z-hr2-task-HR228-4e73fdfd\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092410Z-hr2-task-HR228-4e73fdfd\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100626Z-hr2-task-HR228-9a1ccaaf\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100626Z-hr2-task-HR228-9a1ccaaf\\stdout.log"
       }
     ],
     "id": "HR228",
@@ -1893,8 +1926,8 @@
       "crates/qrt-engine/src/request.rs",
       "crates/qrt-engine/tests/hr2_graph.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR38",
       "SR39",
@@ -1913,7 +1946,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -1933,23 +1966,24 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_graph hybrid_checkpoint",
-        "duration_ms": 141,
+        "duration_ms": 145,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092411Z-hr2-task-HR229-aad29f0e\\evidence.json",
-        "evidence_sha256": "6105306ac7114e4d93bfb67ac7488fee5611c77ae02c3a644050bd28eeee48dc",
+        "evidence_file": "artifacts\\runs\\20261203T100628Z-hr2-task-HR229-c7814fd8\\evidence.json",
+        "evidence_sha256": "9a7fae3f690c62b4032c402b8f78aedf230b716cb2ab78e8d41e2035bda5db7d",
         "exit_code": 0,
-        "log_sha256": "49d57699679d71612e750faeac47ee564de905350dec46413a34c1a9e89b49df",
-        "run_id": "20261201T092411Z-hr2-task-HR229-aad29f0e",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:24:11Z",
+        "log_sha256": "a579f6b5fc9f5f53b6ed77d0305dc0622d3c60341f11325777913b336a9c1c00",
+        "run_id": "20261203T100628Z-hr2-task-HR229-c7814fd8",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:06:28Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092411Z-hr2-task-HR229-aad29f0e\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092411Z-hr2-task-HR229-aad29f0e\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100628Z-hr2-task-HR229-c7814fd8\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100628Z-hr2-task-HR229-c7814fd8\\stdout.log"
       }
     ],
     "id": "HR229",
@@ -1958,8 +1992,8 @@
       "crates/qrt-engine/src/request.rs",
       "crates/qrt-engine/tests/hr2_graph.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR29"
     ],
@@ -1976,7 +2010,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -2005,43 +2039,45 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_graph failover_uses_real_alternate",
-        "duration_ms": 138,
+        "duration_ms": 155,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\evidence.json",
-        "evidence_sha256": "294b7a34dc0c92f485bf7dd6be1f61792c484987cc17af21c4f78daa8fa53144",
+        "evidence_file": "artifacts\\runs\\20261203T100629Z-hr2-task-HR230-301f2b08\\evidence.json",
+        "evidence_sha256": "3ffbd076ecd0cd73d185f5b11aacb9881796306f687c3f17f7bc325d474cf0cc",
         "exit_code": 0,
-        "log_sha256": "bdfcc63898d6da3c1f8f5d1f6ee23a05320eb5aec52c7cee57a45fd7d2e97503",
-        "run_id": "20261201T092413Z-hr2-task-HR230-a13d9f87",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:24:13Z",
+        "log_sha256": "cf293dbda440a49b7ede12b9cc16cede6d3234152899021718db157a3d2cf2c3",
+        "run_id": "20261203T100629Z-hr2-task-HR230-301f2b08",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:06:29Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100629Z-hr2-task-HR230-301f2b08\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100629Z-hr2-task-HR230-301f2b08\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test hr2_provider_children provider_primary_failure",
-        "duration_ms": 39331,
+        "duration_ms": 37466,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\evidence.json",
-        "evidence_sha256": "294b7a34dc0c92f485bf7dd6be1f61792c484987cc17af21c4f78daa8fa53144",
+        "evidence_file": "artifacts\\runs\\20261203T100629Z-hr2-task-HR230-301f2b08\\evidence.json",
+        "evidence_sha256": "3ffbd076ecd0cd73d185f5b11aacb9881796306f687c3f17f7bc325d474cf0cc",
         "exit_code": 0,
-        "log_sha256": "c774478366cd47bc27d3977736cad087b6d9440695a0876fbc75742cecf05aff",
-        "run_id": "20261201T092413Z-hr2-task-HR230-a13d9f87",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:24:13Z",
+        "log_sha256": "46db9b751c7cd7cb32b71263303f484e4acd62b7f825664fd9ac491a5db43040",
+        "run_id": "20261203T100629Z-hr2-task-HR230-301f2b08",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:06:29Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092413Z-hr2-task-HR230-a13d9f87\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100629Z-hr2-task-HR230-301f2b08\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100629Z-hr2-task-HR230-301f2b08\\stdout.log"
       }
     ],
     "id": "HR230",
@@ -2051,8 +2087,8 @@
       "crates/qrt-engine/tests/hr2_graph.rs",
       "crates/qrt-engine/tests/hr2_provider_children.rs"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR34"
     ],
@@ -2069,7 +2105,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -2089,23 +2125,24 @@
     "evidence": [
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
-        "duration_ms": 29971,
+        "duration_ms": 25420,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092454Z-hr2-task-HR231-b7296a58\\evidence.json",
-        "evidence_sha256": "4376c0658c01c4c1f30ae8f0a200f113a996837be5ab3ad309a1029f64d53146",
+        "evidence_file": "artifacts\\runs\\20261203T100708Z-hr2-task-HR231-76c2d9f4\\evidence.json",
+        "evidence_sha256": "a74e4af24985c200c066735e0f3aac04396ae77fb3c4242f1a21b338c22339aa",
         "exit_code": 0,
         "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
-        "run_id": "20261201T092454Z-hr2-task-HR231-b7296a58",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:24:54Z",
+        "run_id": "20261203T100708Z-hr2-task-HR231-76c2d9f4",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:07:08Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092454Z-hr2-task-HR231-b7296a58\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092454Z-hr2-task-HR231-b7296a58\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100708Z-hr2-task-HR231-76c2d9f4\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100708Z-hr2-task-HR231-76c2d9f4\\stdout.log"
       }
     ],
     "id": "HR231",
@@ -2115,8 +2152,8 @@
       "crates/qrt-python/src/python.rs",
       "tests/hr2/test_public_surfaces.py"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR20",
       "SR53"
@@ -2134,7 +2171,7 @@
     "acceptance": [
       "Implement the task obligation with production integration and a named acceptance test on current source."
     ],
-    "attempts": 1,
+    "attempts": 11,
     "blockers": [],
     "checks": [
       [
@@ -2150,23 +2187,24 @@
     "evidence": [
       {
         "command": ".venv-tools/Scripts/python.exe tests/hr2/hr2_science_oracle.py",
-        "duration_ms": 7640,
+        "duration_ms": 7273,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T092525Z-hr2-task-HR232-e2c2085f\\evidence.json",
-        "evidence_sha256": "1895a0b27e7053327a5e0d3a8372b9b48c0a256af0aee5e1fe99ca3651606355",
+        "evidence_file": "artifacts\\runs\\20261203T100735Z-hr2-task-HR232-5ab9aff4\\evidence.json",
+        "evidence_sha256": "ad36bb4c3d5d1f0d944ae6dab844b304a82d522fdfbbf9c50a66472947a9f12f",
         "exit_code": 0,
-        "log_sha256": "dc6657ea8c76546ab5b79d6d5da5f9db008d4f13b656ee284a1687b669000592",
-        "run_id": "20261201T092525Z-hr2-task-HR232-e2c2085f",
-        "source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-        "started_utc": "2026-12-01T09:25:25Z",
+        "log_sha256": "a0d2d806170c512b6f6c1d68101da76496b2bbcf0b1a64b439b01a89ff3f969c",
+        "run_id": "20261203T100735Z-hr2-task-HR232-5ab9aff4",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:07:35Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T092525Z-hr2-task-HR232-e2c2085f\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T092525Z-hr2-task-HR232-e2c2085f\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100735Z-hr2-task-HR232-5ab9aff4\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100735Z-hr2-task-HR232-5ab9aff4\\stdout.log"
       }
     ],
     "id": "HR232",
@@ -2176,8 +2214,8 @@
       "crates/qrt-sim/src/statevector.rs",
       "artifacts/reports/hr2_science_oracle.json"
     ],
-    "last_source_fingerprint": "cc9fc3d30a36b8c203c8f69b8b2f2e626286af5fb5a7a5faa82cba39d0a65c90",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR38",
       "SR46"
@@ -2195,7 +2233,7 @@
     "acceptance": [
       "Actual local QEA observations train versioned models with time-ordered validation/holdout, OOD/drift, shadow/promote/rollback/kill and a deterministic safety filter; promoted inference is used in a real planning path when enabled; no paid exploration."
     ],
-    "attempts": 3,
+    "attempts": 13,
     "blockers": [],
     "checks": [
       [
@@ -2223,43 +2261,45 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_learning",
-        "duration_ms": 1202,
+        "duration_ms": 333,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T162123Z-hr2-task-HR233-e7249161\\evidence.json",
-        "evidence_sha256": "0b8ab72e225805c924cf91497a07c844455822aa0621389d023fb606d8f3477d",
+        "evidence_file": "artifacts\\runs\\20261203T100744Z-hr2-task-HR233-4c78d8ae\\evidence.json",
+        "evidence_sha256": "ed70543642f07e04e4798783f1f90e8cfdb34210dec4f7de4a4f210ed7cdd9f8",
         "exit_code": 0,
-        "log_sha256": "c5f4f3ad9fa3533c8006373046294babeb8fb3fc2702e204803c24f3c21543a3",
-        "run_id": "20261201T162123Z-hr2-task-HR233-e7249161",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:21:23Z",
+        "log_sha256": "dfc1d719ec258c64a84b86668c8ca914b6b24f7dfe175762ecd7180c757bddff",
+        "run_id": "20261203T100744Z-hr2-task-HR233-4c78d8ae",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:07:44Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T162123Z-hr2-task-HR233-e7249161\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T162123Z-hr2-task-HR233-e7249161\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100744Z-hr2-task-HR233-4c78d8ae\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100744Z-hr2-task-HR233-4c78d8ae\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --lib learning::tests",
-        "duration_ms": 1173,
+        "duration_ms": 141,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T162123Z-hr2-task-HR233-e7249161\\evidence.json",
-        "evidence_sha256": "0b8ab72e225805c924cf91497a07c844455822aa0621389d023fb606d8f3477d",
+        "evidence_file": "artifacts\\runs\\20261203T100744Z-hr2-task-HR233-4c78d8ae\\evidence.json",
+        "evidence_sha256": "ed70543642f07e04e4798783f1f90e8cfdb34210dec4f7de4a4f210ed7cdd9f8",
         "exit_code": 0,
-        "log_sha256": "404e7198cc26386e637a78e7f2c19b634cf8ee88a6220e9cd5253d303c135e92",
-        "run_id": "20261201T162123Z-hr2-task-HR233-e7249161",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:21:25Z",
+        "log_sha256": "9a43161bd180a766c765a8d4a05d5451ba0e71642c6d35b50cc655a0b1648956",
+        "run_id": "20261203T100744Z-hr2-task-HR233-4c78d8ae",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:07:45Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T162123Z-hr2-task-HR233-e7249161\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T162123Z-hr2-task-HR233-e7249161\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100744Z-hr2-task-HR233-4c78d8ae\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100744Z-hr2-task-HR233-4c78d8ae\\stdout.log"
       }
     ],
     "id": "HR233",
@@ -2269,8 +2309,8 @@
       "crates/qrt-engine/src/runtime.rs",
       "crates/qrt-engine/tests/hr2_learning.rs"
     ],
-    "last_source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR12",
       "SR42",
@@ -2291,7 +2331,7 @@
     "acceptance": [
       "Bounded current-tree benchmark with >=1000 planner scenarios, frozen all-mode E2E, actual CPU/GPU/Aer where configured, TLS and intercepted provider transport, p50/p95 and sampled memory, with explicit full-E05 limitation."
     ],
-    "attempts": 3,
+    "attempts": 13,
     "blockers": [],
     "checks": [
       [
@@ -2320,36 +2360,38 @@
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T161515Z-hr2-task-HR234-5a312577\\evidence.json",
-        "evidence_sha256": "cf4cc176dca73a6b9257e227471d46e723cf5d5188e85fc69c35cdfd86a87c63",
+        "evidence_file": "artifacts\\runs\\20261203T100746Z-hr2-task-HR234-26a85ecd\\evidence.json",
+        "evidence_sha256": "002319db15e23edff2bbcd4c284d36d6d024bfbd8dcffb7a8e8db8d291103f3f",
         "exit_code": 0,
-        "log_sha256": "c002af5fa79f68d69a2b5cdb95ea4b752d8b259920c251c41861db398633558d",
-        "run_id": "20261201T161515Z-hr2-task-HR234-5a312577",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:15:15Z",
+        "log_sha256": "8b53d6e3f17bd917611b19c81dd21bfb4c04eee507e9cda289f6f2ac9c6b07b9",
+        "run_id": "20261203T100746Z-hr2-task-HR234-26a85ecd",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:07:46Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T161515Z-hr2-task-HR234-5a312577\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T161515Z-hr2-task-HR234-5a312577\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100746Z-hr2-task-HR234-26a85ecd\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100746Z-hr2-task-HR234-26a85ecd\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_benchmark.py",
-        "duration_ms": 273413,
+        "duration_ms": 230911,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T161515Z-hr2-task-HR234-5a312577\\evidence.json",
-        "evidence_sha256": "cf4cc176dca73a6b9257e227471d46e723cf5d5188e85fc69c35cdfd86a87c63",
+        "evidence_file": "artifacts\\runs\\20261203T100746Z-hr2-task-HR234-26a85ecd\\evidence.json",
+        "evidence_sha256": "002319db15e23edff2bbcd4c284d36d6d024bfbd8dcffb7a8e8db8d291103f3f",
         "exit_code": 0,
-        "log_sha256": "ac72c205e1692fb224499634f64cf44ef34ccb48acea3a82f822151057f22c6a",
-        "run_id": "20261201T161515Z-hr2-task-HR234-5a312577",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:15:15Z",
+        "log_sha256": "41f9f8b38bf880c26d8e316b824573c696daa32544d9180de5da2a7327140382",
+        "run_id": "20261203T100746Z-hr2-task-HR234-26a85ecd",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:07:46Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T161515Z-hr2-task-HR234-5a312577\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T161515Z-hr2-task-HR234-5a312577\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T100746Z-hr2-task-HR234-26a85ecd\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T100746Z-hr2-task-HR234-26a85ecd\\stdout.log"
       }
     ],
     "id": "HR234",
@@ -2357,8 +2399,8 @@
       "tests/hr2/hr2_benchmark.py",
       "tests/bench/hr27_planner_scenarios.py"
     ],
-    "last_source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR47",
       "SR48",
@@ -2378,7 +2420,7 @@
     "acceptance": [
       "Preregistered bounded Monte Carlo coverage for fixed, adaptive, weighted-observable and fixed-mixture estimators with actual counts and Wilson intervals; no universal guarantee."
     ],
-    "attempts": 3,
+    "attempts": 13,
     "blockers": [],
     "checks": [
       [
@@ -2398,31 +2440,32 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine --test hr2_statistics",
-        "duration_ms": 4296,
+        "duration_ms": 3898,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T162127Z-hr2-task-HR235-9ef35972\\evidence.json",
-        "evidence_sha256": "a10f0201fa2b4c1cb172f66fc0508ce8c1744e1b0d481bfce04e947ededc963b",
+        "evidence_file": "artifacts\\runs\\20261203T101139Z-hr2-task-HR235-f8546bce\\evidence.json",
+        "evidence_sha256": "a98a34fded80dae1532dac0df46e914dda0ce53efc6427b1210dd0e613508e8b",
         "exit_code": 0,
-        "log_sha256": "4dc54a1f3e81bd692c3670f47794a1872b0242e676501bae8d2e2cf7bcb873c7",
-        "run_id": "20261201T162127Z-hr2-task-HR235-9ef35972",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:21:27Z",
+        "log_sha256": "8d22d1fc83a22a17955c7de7895205f038def2489be7e9e8d39c8024c5cebe06",
+        "run_id": "20261203T101139Z-hr2-task-HR235-f8546bce",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:11:39Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T162127Z-hr2-task-HR235-9ef35972\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T162127Z-hr2-task-HR235-9ef35972\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T101139Z-hr2-task-HR235-f8546bce\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T101139Z-hr2-task-HR235-f8546bce\\stdout.log"
       }
     ],
     "id": "HR235",
     "implementation_files": [
       "crates/qrt-engine/tests/hr2_statistics.rs"
     ],
-    "last_source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR50",
       "SR51",
@@ -2555,7 +2598,7 @@
     "acceptance": [
       "Owner poem remains first; README/policy/API/architecture/limits/commands/matrix truth updated; exact seven-mode and automatic multi-target commands; links, stale status and curated evidence sanitization checked."
     ],
-    "attempts": 2,
+    "attempts": 12,
     "blockers": [],
     "checks": [
       [
@@ -2581,63 +2624,66 @@
     "evidence": [
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_docs_truth.py",
-        "duration_ms": 230,
+        "duration_ms": 161,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\evidence.json",
-        "evidence_sha256": "ee3e08dde641dc832f2b2f9212d065f30381a6feb67748ca9333aa52b878f309",
+        "evidence_file": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\evidence.json",
+        "evidence_sha256": "40679609a44ef261d67df974f06e590284b48cff75086c76f7359f844065ac4e",
         "exit_code": 0,
         "log_sha256": "fd869948954a8bbf1fc73d898641acace2fdf19b22a821b5277cb156afadcd2c",
-        "run_id": "20261201T162420Z-hr2-task-HR238-ef4c4723",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:24:20Z",
+        "run_id": "20261203T101144Z-hr2-task-HR238-e60f019e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:11:44Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/docs/check_docs.py",
-        "duration_ms": 31737,
+        "duration_ms": 26849,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\evidence.json",
-        "evidence_sha256": "ee3e08dde641dc832f2b2f9212d065f30381a6feb67748ca9333aa52b878f309",
+        "evidence_file": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\evidence.json",
+        "evidence_sha256": "40679609a44ef261d67df974f06e590284b48cff75086c76f7359f844065ac4e",
         "exit_code": 0,
-        "log_sha256": "e710a841cd83dd76881f588f60aee2de14027b0982daeeb5a63f7a73d005f3cd",
-        "run_id": "20261201T162420Z-hr2-task-HR238-ef4c4723",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:24:20Z",
+        "log_sha256": "e0c986075b790d952a080c55ac5d1e6e00645c8dbd9f150d949c9bd6038047d2",
+        "run_id": "20261203T101144Z-hr2-task-HR238-e60f019e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:11:44Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
-        "duration_ms": 29474,
+        "duration_ms": 25291,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\evidence.json",
-        "evidence_sha256": "ee3e08dde641dc832f2b2f9212d065f30381a6feb67748ca9333aa52b878f309",
+        "evidence_file": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\evidence.json",
+        "evidence_sha256": "40679609a44ef261d67df974f06e590284b48cff75086c76f7359f844065ac4e",
         "exit_code": 0,
         "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
-        "run_id": "20261201T162420Z-hr2-task-HR238-ef4c4723",
-        "source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-        "started_utc": "2026-12-01T16:24:52Z",
+        "run_id": "20261203T101144Z-hr2-task-HR238-e60f019e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T10:12:11Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261201T162420Z-hr2-task-HR238-ef4c4723\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T101144Z-hr2-task-HR238-e60f019e\\stdout.log"
       }
     ],
     "id": "HR238",
@@ -2652,8 +2698,8 @@
       "docs/SDK.md",
       "tests/hr2/hr2_docs_truth.py"
     ],
-    "last_source_fingerprint": "2129026432f7d92953d0f31152ede650dd5da3555034904a4d15309371651e6e",
-    "last_tested_tree": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mapped_legacy_ids": [
       "SR53",
       "SR54",

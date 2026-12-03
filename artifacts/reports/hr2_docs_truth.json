@@ -1,6 +1,6 @@
 {
   "curated_evidence_glob": "artifacts/reports/hr2_*.json",
-  "generated_utc": "2026-12-01T21:20:00Z",
+  "generated_utc": "2026-12-03T10:11:44Z",
   "limitations": [
     "Link checking is file-existence only; it does not validate external URLs.",
     "Command truth is exercised separately by tests/docs/check_docs.py.",

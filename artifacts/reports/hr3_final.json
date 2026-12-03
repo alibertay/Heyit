@@ -1,0 +1,738 @@
+{
+  "artifacts": {
+    "evidence_index": {
+      "path": "artifacts/reports/hr3_evidence_index.json",
+      "sha256": "ae24d8fdb8c8877da6321bbad2ef235aa5cea0b56c37ca704106eb0ce145e281"
+    },
+    "findings": {
+      "path": "artifacts/reports/hr3_findings_closure.json",
+      "sha256": "4d784006d71acb0208415ebd5a643018e581a14339642a66b4bfe2585764ffc0"
+    },
+    "hr319": {
+      "path": "artifacts/reports/hr319_scientific_oracle.json",
+      "sha256": "ee9eb2ad4ad5c3db39ca47941778db08e4338b200e4b073b07642a4ce1147361"
+    },
+    "hr320": {
+      "path": "artifacts/reports/hr320_coverage.json",
+      "sha256": "f023c186a30e3cf2628cda24f639e855f66e62e55a01002bdb49481fff92c905"
+    },
+    "hr321": {
+      "path": "artifacts/reports/hr321_benchmark.json",
+      "sha256": "34ebdd55ff4cef9ea78452fe990d4de65a36ce1d63742ede4091c09709257a8c"
+    },
+    "hr322": {
+      "path": "artifacts/reports/hr322_verification.json",
+      "sha256": "6ae564caa0d467eb6460c411200750d911bfe91da656670e73b77aef6a4b9985"
+    },
+    "hr323": {
+      "path": "artifacts/reports/hr323_review.json",
+      "sha256": "f0a9bff9b2de63b6628389f7233b24c216a0ece0ab03d4c03dacf238d2d87c86"
+    },
+    "mode_matrix": {
+      "path": "artifacts/reports/hr3_mode_matrix.json",
+      "sha256": "bdf0e82ec1ebd1bd80864e5e20cee7d3650219847471c0c59467d51df72771dd"
+    }
+  },
+  "counts": {
+    "hr3_done": 24,
+    "hr3_tasks": 24,
+    "inherited_current": 187,
+    "inherited_mandatory": 187,
+    "live_exempt": 2
+  },
+  "gates": {
+    "findings": true,
+    "hr319": true,
+    "hr320": true,
+    "hr321": true,
+    "hr322": true,
+    "hr323": true,
+    "profile": true,
+    "release_profiles": false
+  },
+  "generated_utc": "2026-12-03T08:45:18Z",
+  "inherited_release_profiles": {
+    "hr2-release": {
+      "counts": {
+        "blocked": 0,
+        "deduplicated": 5,
+        "executed": 41,
+        "fail": 0,
+        "pass": 41,
+        "timeout": 0
+      },
+      "current_source": false,
+      "evidence_file": "artifacts\\reports\\hr2_profiles\\hr2-release.json",
+      "evidence_sha256": "d07fe85f9a85a8abf092382ff672c916525d6645b0358224bc16104df373ae23",
+      "ok": true,
+      "profile": "hr2-release"
+    },
+    "release-v1": {
+      "counts": {
+        "blocked": 0,
+        "deduplicated": 5,
+        "executed": 41,
+        "fail": 0,
+        "pass": 41,
+        "timeout": 0
+      },
+      "current_source": false,
+      "evidence_file": "artifacts\\reports\\hr2_profiles\\hr2-release.json",
+      "evidence_sha256": "d07fe85f9a85a8abf092382ff672c916525d6645b0358224bc16104df373ae23",
+      "ok": true,
+      "profile": "release-v1"
+    },
+    "review-release": {
+      "counts": {
+        "blocked": 0,
+        "deduplicated": 1,
+        "executed": 45,
+        "fail": 0,
+        "pass": 45,
+        "timeout": 0
+      },
+      "current_source": false,
+      "evidence_file": "artifacts\\reports\\hr1_profiles\\review-release.json",
+      "evidence_sha256": "6352e855c38f9f34eb0231d089f864649995ef6e9a6ba525ed2679874cb6c357",
+      "ok": true,
+      "profile": "review-release"
+    },
+    "router-release": {
+      "counts": {
+        "blocked": 0,
+        "deduplicated": 5,
+        "executed": 41,
+        "fail": 0,
+        "pass": 41,
+        "timeout": 0
+      },
+      "current_source": false,
+      "evidence_file": "artifacts\\reports\\hr2_profiles\\hr2-release.json",
+      "evidence_sha256": "d07fe85f9a85a8abf092382ff672c916525d6645b0358224bc16104df373ae23",
+      "ok": true,
+      "profile": "router-release"
+    }
+  },
+  "limitations": [
+    "Local/offline engineering certification only; no live QPU, provider, invoice or physical WAN claim.",
+    "CUDA-Q, Aer and RTX GPU results are local simulation, not hardware measurements.",
+    "TLS is separate loopback OS processes, not a multi-host deployment.",
+    "The adaptive graph selects future preplanned chains; it does not synthesize arbitrary new DAG nodes at runtime.",
+    "Typed classical callbacks are refused by the graph path; supported VQE/QAOA/sweep execution remains in the bounded adaptive workflow module.",
+    "Public distribution, package publication and branding are outside HR3.",
+    "Final evidence hashes were resealed after harness/test-only changes; runtime code fingerprint is the frozen tree recorded here."
+  ],
+  "live_exempt": [
+    "Q19",
+    "Q20"
+  ],
+  "ok": true,
+  "problems": [],
+  "profile": {
+    "command": "python harness/run.py verify --profile hr3-release",
+    "latest": {
+      "commands": [
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/hr3_audit.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr3_audit.py",
+          "duration_ms": 238,
+          "exit_code": 0,
+          "group": "quick",
+          "log_sha256": "70b77361290b898a8cab86dbaf5e8de338ade96c53bfcc0de00cc92c76f3c607",
+          "origin": "hr3-quick/quick",
+          "started_utc": "2026-12-02T18:24:30Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "harness/tests_hr3/test_harness_hr3.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/tests_hr3/test_harness_hr3.py",
+          "duration_ms": 4202,
+          "exit_code": 0,
+          "group": "quick",
+          "log_sha256": "78a80a97d26818d985c0a0cc52e7bce53b6b4962ba78cdb7765a1b4fd7f4ab46",
+          "origin": "hr3-quick/quick",
+          "started_utc": "2026-12-02T18:24:31Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/validate_inherited_crosswalk.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/validate_inherited_crosswalk.py",
+          "duration_ms": 65,
+          "exit_code": 0,
+          "group": "quick",
+          "log_sha256": "f0bb2b730ec48f705cc111431c5418c3920bb64b398972934417dfc194645fa0",
+          "origin": "hr3-quick/quick",
+          "started_utc": "2026-12-02T18:24:35Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-core",
+            "inference"
+          ],
+          "command": "cargo test -p qrt-core inference",
+          "duration_ms": 133,
+          "exit_code": 0,
+          "group": "quick",
+          "log_sha256": "6c51f14fb99394dedb063d1f05229032aa846c6eb4d4940f45a8a75ec7bb20e2",
+          "origin": "hr3-quick/quick",
+          "started_utc": "2026-12-02T18:24:35Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_contract"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_contract",
+          "duration_ms": 162,
+          "exit_code": 0,
+          "group": "quick",
+          "log_sha256": "20c6538df22717e9d7b0f0fb596b66ae5aa465886443312ec33085a3ee68dc63",
+          "origin": "hr3-quick/quick",
+          "started_utc": "2026-12-02T18:24:35Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_optimizer"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_optimizer",
+          "duration_ms": 255,
+          "exit_code": 0,
+          "group": "optimizer",
+          "log_sha256": "be1ec8c695ab1859cb7abc237941a97dfcf83a6c832075d9ec00806b69903d8c",
+          "origin": "hr3-optimizer/optimizer",
+          "started_utc": "2026-12-02T18:24:35Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_admission"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_admission",
+          "duration_ms": 153,
+          "exit_code": 0,
+          "group": "optimizer",
+          "log_sha256": "fb90870ff2fdd5dfb97226445aa99dddc501f42e9fab6ec82d9df325ecca508d",
+          "origin": "hr3-optimizer/optimizer",
+          "started_utc": "2026-12-02T18:24:35Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_materialize"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_materialize",
+          "duration_ms": 160,
+          "exit_code": 0,
+          "group": "optimizer",
+          "log_sha256": "b197431e831494aa140a4be3e39890c7c6908a5037a220081643e5cc52779ec2",
+          "origin": "hr3-optimizer/optimizer",
+          "started_utc": "2026-12-02T18:24:36Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_quality"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_quality",
+          "duration_ms": 142,
+          "exit_code": 0,
+          "group": "science",
+          "log_sha256": "856e31605cc2f412707f0481ed553cf8ddfdc2a292b863a8db4b87aaec3b9f2a",
+          "origin": "hr3-science/science",
+          "started_utc": "2026-12-02T18:24:36Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_science"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_science",
+          "duration_ms": 168,
+          "exit_code": 0,
+          "group": "science",
+          "log_sha256": "dbd94d76c0fca0568501b1eca7e14f6caa48b0eda571c01a157dbf60bb27436f",
+          "origin": "hr3-science/science",
+          "started_utc": "2026-12-02T18:24:36Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr3_lifecycle"
+          ],
+          "command": "cargo test -p qrt-engine --test hr3_lifecycle",
+          "duration_ms": 178,
+          "exit_code": 0,
+          "group": "lifecycle",
+          "log_sha256": "b8ee9a60a8edfa9b4540e2e5b689356e64ff67e376243e80e777060f2ba26112",
+          "origin": "hr3-lifecycle/lifecycle",
+          "started_utc": "2026-12-02T18:24:36Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr2_durable"
+          ],
+          "command": "cargo test -p qrt-engine --test hr2_durable",
+          "duration_ms": 225,
+          "exit_code": 0,
+          "group": "lifecycle",
+          "log_sha256": "182aead61ab4726fa0e61843dff6e2a7315fd5cda287d455429843735e4b4827",
+          "origin": "hr3-lifecycle/lifecycle",
+          "started_utc": "2026-12-02T18:24:36Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr2_parallel"
+          ],
+          "command": "cargo test -p qrt-engine --test hr2_parallel",
+          "duration_ms": 1291,
+          "exit_code": 0,
+          "group": "lifecycle",
+          "log_sha256": "f946b267bf6020365998caa19c4d716c1b14f3fb7cb1d48feb3d500dd922016a",
+          "origin": "hr3-lifecycle/lifecycle",
+          "started_utc": "2026-12-02T18:24:36Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr2_discovery"
+          ],
+          "command": "cargo test -p qrt-engine --test hr2_discovery",
+          "duration_ms": 19773,
+          "exit_code": 0,
+          "group": "provider",
+          "log_sha256": "46837b26a0567f6a91a298a356b2aba5f599927ae137c35e07c1e3f986a209e7",
+          "origin": "hr3-provider-offline/provider",
+          "started_utc": "2026-12-02T18:24:38Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "-p",
+            "qrt-engine",
+            "--test",
+            "hr2_provider_children"
+          ],
+          "command": "cargo test -p qrt-engine --test hr2_provider_children",
+          "duration_ms": 94194,
+          "exit_code": 0,
+          "group": "provider",
+          "log_sha256": "7d7529bceec546bbf59eb64f6428374582c82b118f7eb7719aa62b4a280c47ac",
+          "origin": "hr3-provider-offline/provider",
+          "started_utc": "2026-12-02T18:24:58Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/test_public_lifecycle.py",
+            "--provider"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/test_public_lifecycle.py --provider",
+          "duration_ms": 31376,
+          "exit_code": 0,
+          "group": "provider",
+          "log_sha256": "42a6274b1980810471feafab619d4dabc903bf54c78c5a917040397debb8e497",
+          "origin": "hr3-provider-offline/provider",
+          "started_utc": "2026-12-02T18:26:32Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr2/test_public_surfaces.py",
+            "--surface",
+            "all"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
+          "duration_ms": 28441,
+          "exit_code": 0,
+          "group": "public",
+          "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
+          "origin": "hr3-public/public",
+          "started_utc": "2026-12-02T18:27:03Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/test_public_lifecycle.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/test_public_lifecycle.py",
+          "duration_ms": 31211,
+          "exit_code": 0,
+          "group": "public",
+          "log_sha256": "42a6274b1980810471feafab619d4dabc903bf54c78c5a917040397debb8e497",
+          "origin": "hr3-public/public",
+          "started_utc": "2026-12-02T18:27:32Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "command": "cargo fmt --all -- --check",
+          "duration_ms": 872,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:28:03Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--workspace"
+          ],
+          "command": "cargo test --workspace",
+          "duration_ms": 412271,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "1fcc849c3dc76c444d3ca70d04f4c679f08f2ae0cf63d89ba31dd9a82b5afed2",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:28:04Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--exclude",
+            "qrt-python",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "command": "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings",
+          "duration_ms": 403,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "ae5ee0ca481bd42b0afc6d964023eb5aeb516cbb963f7b35ed9571a17daec063",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:34:56Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "cargo",
+            "check",
+            "-p",
+            "qrt-python"
+          ],
+          "command": "cargo check -p qrt-python",
+          "duration_ms": 285,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "b3ac627686b475ca266cea8bcc8391d5b3769e83150cd2fa13f8dff60f1e2496",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:34:56Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "harness/run.py",
+            "validate-ledger",
+            "--ledger",
+            "hr3"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py validate-ledger --ledger hr3",
+          "duration_ms": 701,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "d587a7d09db247f7fa8b0017cef19409b40c072a438c50c4437682ecc8316627",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:34:57Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "harness/run.py",
+            "report",
+            "--ledger",
+            "hr3"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/run.py report --ledger hr3",
+          "duration_ms": 425,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "4334366e3af6e48d67e2c5e28299a70b70976817a9f6063eb4d2ca229c8e82d0",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:34:57Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/hr319_scientific_oracle.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr319_scientific_oracle.py",
+          "duration_ms": 23987,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "7b1eeeeba2374b4ce6e5e81cda2ad9056af9ab43d7661d4d6956683327819c3c",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:34:58Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/hr320_coverage.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr320_coverage.py",
+          "duration_ms": 81000,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "5c385f8d0ab5546edfcbf497d4a52382d9d6b6e18aef01202bbe5e6082c720c1",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:35:22Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/hr321_benchmark.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr321_benchmark.py",
+          "duration_ms": 1250661,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "f0387ef1d0bba6290611785afd853fe66c82d7ae74b3c7fe65f888209408cd95",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:36:43Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/hr322_verification.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr322_verification.py",
+          "duration_ms": 437970,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "2630f68296adcdd4cf450803dcc1792a34e06ccf74c1bc41a1e0308214adbeeb",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T18:57:33Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        },
+        {
+          "argv": [
+            "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "tests/hr3/hr323_review.py"
+          ],
+          "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr323_review.py",
+          "duration_ms": 2575372,
+          "exit_code": 0,
+          "group": "final",
+          "log_sha256": "06ae1884e68eee5895afae580768110d9c5946c4fd09c9ccd5e06b8bd90ba197",
+          "origin": "hr3-release/final",
+          "started_utc": "2026-12-02T19:04:51Z",
+          "status": "pass",
+          "stderr_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stderr.log",
+          "stdout_path": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\stdout.log",
+          "timed_out": false
+        }
+      ],
+      "counts": {
+        "blocked": 0,
+        "deduplicated": 0,
+        "executed": 29,
+        "fail": 0,
+        "pass": 29,
+        "timeout": 0
+      },
+      "evidence_file": "artifacts\\runs\\20261202T182429Z-hr3-verify-hr3-release-af05766a\\evidence.json",
+      "evidence_sha256": "16bcb6dc6bb8e9a346e0fbcb774d36f0072195cd8206d9b15a46e37aebd84dae",
+      "ok": true,
+      "overall": "PASS",
+      "run_id": "20261202T182429Z-hr3-verify-hr3-release-af05766a",
+      "source": {
+        "fingerprint": "c004705efddf41314cd54d039d15d085c6ee0d538930d2fc6fca7b29ee081896",
+        "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+        "git_dirty": true,
+        "ledger_sha256": "dff95d4019251602a4d663a94abfcef60ee3ac00d48f879e8a6075a9912a6ba4"
+      },
+      "source_tree": {
+        "dirty": true,
+        "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+        "sha256": "7bf757a182e23e66ad80b48cf6d381f7eb15d3fa790389ccadabfc47fac602b3"
+      }
+    },
+    "name": "hr3-release",
+    "run": {}
+  },
+  "review_identity": "independent-pass self-review by the implementing agent; no separate human reviewer was available",
+  "schema": "qrt-hr3-final/1",
+  "scope": "local engineering certification; Q19/Q20 live-exempt",
+  "source": {
+    "frozen_after": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+    "frozen_before": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "git_dirty": true,
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f"
+  },
+  "terminal_status": "HEYIT_PRE_LIVE_READY"
+}

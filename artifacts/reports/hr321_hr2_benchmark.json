@@ -1,0 +1,349 @@
+{
+  "cudaq": {
+    "available": false,
+    "configured": false,
+    "reason": "CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
+    "status": "skipped_not_configured"
+  },
+  "elapsed_seconds": 246.34872569993604,
+  "engines": [
+    {
+      "backend": "local-statevector",
+      "engine": "cpu",
+      "errors": [],
+      "observed_backend": "local-statevector",
+      "ok": true,
+      "p50_seconds": 0.025989699992351234,
+      "p95_seconds": 0.028559700003825128,
+      "peak_sampled_bytes": 11235328,
+      "reps": 5,
+      "shots": 4000
+    },
+    {
+      "backend": "local-gpu-statevector",
+      "engine": "gpu",
+      "errors": [],
+      "observed_backend": "local-gpu-statevector",
+      "ok": true,
+      "p50_seconds": 1.0536624999949709,
+      "p95_seconds": 1.069354600040242,
+      "peak_sampled_bytes": 11661312,
+      "reps": 5,
+      "shots": 4000
+    },
+    {
+      "backend": "local-aer-statevector",
+      "engine": "aer",
+      "errors": [],
+      "observed_backend": "local-aer-statevector",
+      "ok": true,
+      "p50_seconds": 1.4205125999869779,
+      "p95_seconds": 1.4413106000283733,
+      "peak_sampled_bytes": 11493376,
+      "reps": 5,
+      "shots": 2000
+    }
+  ],
+  "environment": {
+    "compiler_version": "qrt-compiler-0.1.0",
+    "python": "3.13.1",
+    "runtime_version": "0.1.0",
+    "rust_version": "unknown",
+    "tools_python_packages": "2.6.2 0.18.4 2.5.5"
+  },
+  "failures": [],
+  "generated_utc": "2026-12-03T09:10:45Z",
+  "limitations": [
+    "CUDA-Q is not configured on this host; its block is skipped, not passed.",
+    "Provider paths use intercepted pinned SDK transport only; no live network, credential, paid job or QPU was used.",
+    "TLS topology is loopback multi-process, not a physical multi-host deployment.",
+    "The full inherited E05 suite was not rerun; see scope.full_e05_limitation.",
+    "Peak memory is sampled from the child process, so very short runs may under-sample the true peak."
+  ],
+  "modes": {
+    "failures": [],
+    "rows": {
+      "adaptive": {
+        "cold": {
+          "distinct_targets": 4,
+          "graph_hash": "ceff665113e13b23cc185e4a7f3eda2d0c3ef81227e5c7b04ffe6c3733fb012f",
+          "nodes": 17,
+          "ok": true,
+          "outcome_kind": "adaptive",
+          "peak_sampled_bytes": 16068608,
+          "seconds": 2.4548851000145078,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 3.8061829999787733,
+          "min_seconds": 2.4299738999689,
+          "p50_seconds": 3.118819750030525,
+          "p95_seconds": 3.8061829999787733,
+          "peak_sampled_bytes": 16244736,
+          "reps": 4
+        }
+      },
+      "failover": {
+        "cold": {
+          "distinct_targets": 1,
+          "graph_hash": "5a326d37dbca3fb97879af87c5deaa0a1853e130935654ed3b1e158a95343ef9",
+          "nodes": 1,
+          "ok": true,
+          "outcome_kind": "failover",
+          "peak_sampled_bytes": 14991360,
+          "seconds": 1.4155694999499246,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 1.4554063000250608,
+          "min_seconds": 1.3223061000462621,
+          "p50_seconds": 1.3868447000277229,
+          "p95_seconds": 1.4554063000250608,
+          "peak_sampled_bytes": 15122432,
+          "reps": 4
+        }
+      },
+      "hybrid": {
+        "cold": {
+          "distinct_targets": 1,
+          "graph_hash": "a21eacac12b54bc591412ffefbf7bb3a2ac6185f5a8da5951c4857a0b3e80f7e",
+          "nodes": 2,
+          "ok": true,
+          "outcome_kind": "hybrid",
+          "peak_sampled_bytes": 15196160,
+          "seconds": 1.3779805999947712,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 1.441272999974899,
+          "min_seconds": 1.400605499977246,
+          "p50_seconds": 1.4103874000138603,
+          "p95_seconds": 1.441272999974899,
+          "peak_sampled_bytes": 15142912,
+          "reps": 4
+        }
+      },
+      "noise_aware_split": {
+        "cold": {
+          "distinct_targets": 2,
+          "graph_hash": "72446b8cae0ff5de944d37b747c64dd14c7a8d16a70c1d5b62f622eefc4d03ac",
+          "nodes": 2,
+          "ok": true,
+          "outcome_kind": "explicit_mixture",
+          "peak_sampled_bytes": 15486976,
+          "seconds": 1.462220299988985,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 1.464728599996306,
+          "min_seconds": 1.4032064999919385,
+          "p50_seconds": 1.4115556000033394,
+          "p95_seconds": 1.464728599996306,
+          "peak_sampled_bytes": 15581184,
+          "reps": 4
+        }
+      },
+      "redundant_validation": {
+        "cold": {
+          "distinct_targets": 2,
+          "graph_hash": "aab183c2a74a9a7b8b880f60330dce538aa99a39ceee9978449982282ce0c777",
+          "nodes": 2,
+          "ok": true,
+          "outcome_kind": "redundant_validation",
+          "peak_sampled_bytes": 15409152,
+          "seconds": 1.3996645000297576,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 1.4507140000350773,
+          "min_seconds": 1.3961781000252813,
+          "p50_seconds": 1.4144752499414608,
+          "p95_seconds": 1.4507140000350773,
+          "peak_sampled_bytes": 15433728,
+          "reps": 4
+        }
+      },
+      "single": {
+        "cold": {
+          "distinct_targets": 0,
+          "graph_hash": null,
+          "nodes": 0,
+          "ok": true,
+          "outcome_kind": "counts",
+          "peak_sampled_bytes": 14618624,
+          "seconds": 0.03865889995358884,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 0.03492749994620681,
+          "min_seconds": 0.032942599966190755,
+          "p50_seconds": 0.03471949999220669,
+          "p95_seconds": 0.03492749994620681,
+          "peak_sampled_bytes": 14626816,
+          "reps": 4
+        }
+      },
+      "split": {
+        "cold": {
+          "distinct_targets": 2,
+          "graph_hash": "cef323d9b036171fbc67fc7c348b98ed091de25ce1c2fac507c4f9b83d8dc36b",
+          "nodes": 2,
+          "ok": true,
+          "outcome_kind": "equivalent_counts",
+          "peak_sampled_bytes": 15044608,
+          "seconds": 0.04717459995299578,
+          "stderr_tail": ""
+        },
+        "warm": {
+          "max_seconds": 0.04850199993234128,
+          "min_seconds": 0.04340940003748983,
+          "p50_seconds": 0.04365120001602918,
+          "p95_seconds": 0.04850199993234128,
+          "peak_sampled_bytes": 15216640,
+          "reps": 4
+        }
+      }
+    }
+  },
+  "planner": {
+    "categories": {
+      "exact-oracle": 150,
+      "fault": 30,
+      "feasible": 700,
+      "infeasible": 80,
+      "stale-drift": 40
+    },
+    "command": [
+      "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "tests/bench/hr27_planner_scenarios.py"
+    ],
+    "elapsed_seconds": 145.65507580002304,
+    "evidence_sha256": "21e6853515b49f574e13f825622b0bee9c0aaa789a5bd2f730d3ef105bf995bb",
+    "exit_code": 0,
+    "failure_count": 0,
+    "ok": true,
+    "scenario_count": 1000,
+    "status": "PASS",
+    "stderr_tail": ""
+  },
+  "provider_intercept": {
+    "command": [
+      "<repo>\\.venv-tools\\Scripts\\python.exe",
+      "tests/providers/provider_offline_tests.py"
+    ],
+    "evidence_sha256": "6a8329f90b19c175934488bb278b64b889d6211399298ab8704c689537422ad1",
+    "exit_code": 0,
+    "ok": true,
+    "seconds": 33.034467500052415,
+    "skip_count": 1,
+    "status": true,
+    "stderr_tail": "",
+    "tests_run": 39
+  },
+  "schema": "qrt-hr2-benchmark/1",
+  "scope": {
+    "descriptive_warning": "p95 with 4-5 samples is descriptive only.",
+    "full_e05_limitation": "The inherited E05 full suite was not rerun as a single aggregate; this bounded run executes the 1,000-case planner suite, all-mode E2E, CPU/GPU/Aer, TLS and intercepted provider bridge on the current tree. No old benchmark PASS is substituted.",
+    "full_inherited_e05_rerun": false,
+    "kind": "bounded-curated-current-tree",
+    "mode_reps": 4,
+    "mode_shots": 1000,
+    "mode_warmups": 1,
+    "seeds": [
+      20261201
+    ]
+  },
+  "status": "PASS",
+  "tls": {
+    "checks": [
+      {
+        "duration_ms": 2966.24,
+        "name": "build",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "workers": 2
+        },
+        "duration_ms": 959.01,
+        "name": "certgen",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "health_port": 54418,
+          "port": 54417
+        },
+        "duration_ms": 56.78,
+        "name": "coordinator_start",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "pids": [
+            17396,
+            33216
+          ]
+        },
+        "duration_ms": 110.92,
+        "name": "two_worker_processes_online",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "counts": {
+            "00": 103,
+            "11": 97
+          }
+        },
+        "duration_ms": 68.54,
+        "name": "python_tls_submit_idempotent",
+        "status": "PASS"
+      },
+      {
+        "duration_ms": 51.99,
+        "name": "health_readiness_metrics",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "victim_pid": 17396
+        },
+        "duration_ms": 482.75,
+        "name": "worker_kill_and_supervisor_restart",
+        "status": "PASS"
+      },
+      {
+        "duration_ms": 59.79,
+        "name": "plaintext_untrusted_expired_rejected",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "log_files": 4
+        },
+        "duration_ms": 31.24,
+        "name": "log_and_metrics_redaction",
+        "status": "PASS"
+      },
+      {
+        "detail": {
+          "terminal": 2
+        },
+        "duration_ms": 949.79,
+        "name": "backup_restore_roundtrip",
+        "status": "PASS"
+      }
+    ],
+    "command": [
+      "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "tests/distributed/tls_topology.py"
+    ],
+    "evidence_sha256": "ca2b2e7c249140bc6714551884a513b963269ee4b79cc4f2e6453abe1adc17cb",
+    "exit_code": 0,
+    "ok": true,
+    "seconds": 10.331765900016762,
+    "status": "PASS",
+    "stderr_tail": ""
+  }
+}

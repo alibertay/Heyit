@@ -6,10 +6,10 @@
       "passed": 1000
     },
     "cudaq_parity": {
-      "attempted": 2,
+      "attempted": 0,
       "failures": [],
-      "passed": 2,
-      "skipped": 3
+      "passed": 0,
+      "skipped": 5
     },
     "dynamic_200": {
       "attempted": 200,
@@ -33,7 +33,7 @@
       "passed": 2000
     }
   },
-  "elapsed_seconds": 9.311,
+  "elapsed_seconds": 6.874,
   "environment": {
     "numpy": "2.5.5",
     "python": "3.13.1",

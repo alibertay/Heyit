@@ -550,6 +550,34 @@ pub struct HybridStageSpec {
     pub shots: Option<u64>,
     #[serde(default)]
     pub label: String,
+    /// Bounded typed classical operation. The execution-graph workflow path
+    /// refuses arbitrary callbacks; supported VQE/QAOA optimizers are provided
+    /// by the typed adaptive workflow module.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub classical: Option<ClassicalStageSpec>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+pub enum ClassicalStageSpec {
+    ParameterUpdate {
+        parameter: String,
+        source: String,
+        scale: f64,
+        offset: f64,
+    },
+    PauliExpectation {
+        qubits: Vec<usize>,
+    },
+}
+
+impl ClassicalStageSpec {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::ParameterUpdate { .. } => "parameter_update",
+            Self::PauliExpectation { .. } => "pauli_expectation",
+        }
+    }
 }
 
 /// Mode-specific graph policy. All fields are optional and default to the
@@ -710,18 +738,21 @@ impl GraphOptions {
             let mut deps = BTreeMap::new();
             for dep in &stage.depends_on {
                 if dep == &stage.id {
-                    return Err(RuntimeError::invalid(
-                        "hybrid stage cannot depend on itself",
-                    ));
+                    return Err(
+                        RuntimeError::invalid("hybrid stage cannot depend on itself")
+                            .with_detail("code", "SELF_STAGE_DEPENDENCY"),
+                    );
                 }
                 if !seen.contains_key(dep) {
                     return Err(RuntimeError::invalid(format!(
                         "hybrid stage {} depends on missing stage {dep}",
                         stage.id
-                    )));
+                    ))
+                    .with_detail("code", "MISSING_STAGE_DEPENDENCY"));
                 }
                 if deps.insert(*dep, ()).is_some() {
-                    return Err(RuntimeError::invalid("duplicate hybrid dependency"));
+                    return Err(RuntimeError::invalid("duplicate hybrid dependency")
+                        .with_detail("code", "DUPLICATE_STAGE_DEPENDENCY"));
                 }
             }
         }

@@ -1,0 +1,451 @@
+{
+  "baseline_commands": [
+    "cargo test -p qrt-engine --test hr2_graph",
+    "cargo test -p qrt-engine --test hr2_durable",
+    "cargo test -p qrt-core inference",
+    "cargo test -p qrt-engine --test hr3_contract",
+    "cargo test -p qrt-engine --test hr3_quality",
+    "cargo test -p qrt-engine --test hr3_optimizer",
+    "cargo test -p qrt-engine --test hr3_admission",
+    "cargo test -p qrt-engine --test hr3_materialize",
+    "cargo test -p qrt-engine --test hr3_science",
+    "cargo test -p qrt-engine --test hr3_lifecycle"
+  ],
+  "environment": {
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "git_status_porcelain": "M .harness/checkpoint_hr1.json\n M .harness/checkpoint_hr2.json\n M .harness/state_hr1.json\n M .harness/state_hr2.json\n M .harness/state_v2.json\n M artifacts/benchmarks/final_v2/historical/manifest.json\n M artifacts/benchmarks/final_v2/logs/adaptive-cost-traces.log\n M artifacts/benchmarks/final_v2/logs/adaptive-research.log\n M artifacts/benchmarks/final_v2/logs/build-debug-cli.log\n M artifacts/benchmarks/final_v2/logs/build-debug-examples.log\n M artifacts/benchmarks/final_v2/logs/build-debug-qrtd.log\n M artifacts/benchmarks/final_v2/logs/build-release-examples.log\n M artifacts/benchmarks/final_v2/logs/build-release-qrtd.log\n M artifacts/benchmarks/final_v2/logs/cli-full-suite.log\n M artifacts/benchmarks/final_v2/logs/competitive-cpu.log\n M artifacts/benchmarks/final_v2/logs/cpu-dispatch.log\n M artifacts/benchmarks/final_v2/logs/cpu-scaling.log\n M artifacts/benchmarks/final_v2/logs/cudaq-optional.log\n M artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log\n M artifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log\n M artifacts/benchmarks/final_v2/logs/distributed-tls.log\n M artifacts/benchmarks/final_v2/logs/docs-check.log\n M artifacts/benchmarks/final_v2/logs/gpu.log\n M artifacts/benchmarks/final_v2/logs/oracle-full.log\n M artifacts/benchmarks/final_v2/logs/planner-cache.log\n M artifacts/benchmarks/final_v2/logs/providers-offline.log\n M artifacts/benchmarks/final_v2/logs/quality-clippy.log\n M artifacts/benchmarks/final_v2/logs/quality-no-default-features.log\n M artifacts/benchmarks/final_v2/logs/quality-python-check.log\n M artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log\n M artifacts/benchmarks/final_v2/logs/stabilizer.log\n M artifacts/benchmarks/final_v2/raw/adaptive_cost_traces.json\n M artifacts/benchmarks/final_v2/raw/adaptive_research_summary.json\n M artifacts/benchmarks/final_v2/raw/cli_backends.json\n M artifacts/benchmarks/final_v2/raw/cli_doctor.json\n M artifacts/benchmarks/final_v2/raw/cli_features.json\n M artifacts/benchmarks",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1"
+  },
+  "findings": [
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/allocation.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_optimizer"
+        ]
+      ],
+      "evidence": [
+        "graph_allocation_objective maps MinCost/MaxPerformance/MaxAccuracy/Balanced/Custom",
+        "AllocationObjective has distinct MinCost, MinPerformance, MaxAccuracy, Balanced, Custom",
+        "objective_semantics is recorded in AllocationSolution"
+      ],
+      "id": "F01",
+      "note": "Graph split no longer aliases every non-cost objective to MinMakespan.",
+      "status": "FIXED",
+      "title": "Objective collapse in graph solver"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_materialize"
+        ]
+      ],
+      "evidence": [
+        "SPLIT_SINGLE_FEASIBLE disclosure present",
+        "solver allocation is materialized once and independently quoted",
+        "explicit minimum >1 is enforced by AllocationRequest.min_distinct_targets"
+      ],
+      "id": "F02",
+      "note": "The split graph path no longer dispatches an unchecked equal-share fallback.",
+      "status": "FIXED",
+      "title": "Equal-share fallback and duplicate solver call"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/runtime.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_admission"
+        ]
+      ],
+      "evidence": [
+        "split/noise/redundant/adaptive/hybrid/failover nodes are repriced per actual shots",
+        "submit_graph refuses UNKNOWN_GRAPH_COST",
+        "per-slice cost is checked against the solver quote"
+      ],
+      "id": "F03",
+      "note": "Child estimates are derived from the actual slice quote snapshot.",
+      "status": "FIXED",
+      "title": "Copied probe cost instead of actual slice quote"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/allocation.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_science",
+          "noise_aware"
+        ]
+      ],
+      "evidence": [
+        "MinVariance optimizes shots with fixed target weights",
+        "automatic separate-strata mode exists with no mixture estimand",
+        "positive fixed weights cannot disappear without a typed refusal"
+      ],
+      "id": "F04",
+      "note": "Fixed weights are immutable; observed shot shares are decision variables.",
+      "status": "FIXED",
+      "title": "Noise-aware path required weights and apportioned by them"
+    },
+    {
+      "anchors": [
+        "crates/qrt-core/src/inference.rs",
+        "crates/qrt-engine/src/execution_graph.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-core",
+          "inference"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_science",
+          "graph_statistics"
+        ]
+      ],
+      "evidence": [
+        "parity_half_width uses range 2 and the 1/(sqrt(2n)) factor",
+        "graph redundant/adaptive paths call qrt_core::inference",
+        "difference_verdict is three-way"
+      ],
+      "id": "F05",
+      "note": "Analytical n=1000 alpha=.05 parity ~0.08589388 and indicator ~0.04294694 are asserted.",
+      "status": "FIXED",
+      "title": "Incorrect parity Hoeffding factor in graph/redundant paths"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_science",
+          "adaptive_pilot"
+        ]
+      ],
+      "evidence": [
+        "adaptive graph preplans pilot candidates and production chains",
+        "execution selects a future production target after pilot outcomes",
+        "unselected chains are marked skipped_adaptive and never dispatched",
+        "AdaptiveGraphReport records selected_target, plan_revision=2 and alpha_spent"
+      ],
+      "id": "F06",
+      "note": "This is a bounded future-only selection from preplanned alternatives, not an unbounded dynamic DAG rewrite.",
+      "status": "FIXED_BOUNDED",
+      "title": "Pilot frozen before production"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/quality.rs",
+        "crates/qrt-engine/src/capabilities.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_quality"
+        ]
+      ],
+      "evidence": [
+        "hard_bound is false unless a proven provenance note exists",
+        "declared numerical tolerance is separated from sampling",
+        "counts use indicator width; weighted Pauli uses declared range/coefficients"
+      ],
+      "id": "F07",
+      "note": "Local f64 is no longer reported as a mathematically hard zero-error guarantee.",
+      "status": "FIXED",
+      "title": "Quality evidence mislabeled exact f64 as hard zero"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs",
+        "crates/qrt-engine/src/request.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_science",
+          "hybrid_stages"
+        ]
+      ],
+      "evidence": [
+        "ordered_hybrid_stages rejects duplicate/missing/cycle edges",
+        "each stage binds and compiles against its own stage circuit",
+        "classical callback execution is a typed refusal, not arbitrary code"
+      ],
+      "id": "F08",
+      "note": "Typed quantum stages and exact DAG edges are fixed; the graph workflow path refuses classical callbacks and points to the bounded adaptive workflow module.",
+      "status": "FIXED_BOUNDED",
+      "title": "Hybrid stages compiled against one bound circuit and filter_map edges"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/runtime.rs",
+        "crates/qrt-engine/src/store.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_durable"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_lifecycle"
+        ]
+      ],
+      "evidence": [
+        "existing HR2 durable tests cover queued/partial resume and QEA reconciliation",
+        "HR3 cancellation before dispatch returns a typed cancelled outcome"
+      ],
+      "id": "F09",
+      "note": "No new provider live call is made. Ambiguous provider reconciliation remains covered by the existing offline provider suite.",
+      "status": "CARRIED_VERIFIED",
+      "title": "Durability/restart ambiguity"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/providers.rs",
+        "crates/qrt-engine/src/device_registry.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_discovery"
+        ],
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr2_provider_children"
+        ]
+      ],
+      "evidence": [
+        "existing HR2 intercepted IBM/Braket discovery and provider-child tests remain the current evidence",
+        "no live network or credentials are used"
+      ],
+      "id": "F10",
+      "note": "Unchanged production provider paths are re-run in the HR3 provider profile; Q19/Q20 remain exempt.",
+      "status": "CARRIED_VERIFIED",
+      "title": "Provider cost/quality/target mapping"
+    },
+    {
+      "anchors": [
+        "crates/qrt-engine/src/execution_graph.rs"
+      ],
+      "commands": [
+        [
+          "cargo",
+          "test",
+          "-p",
+          "qrt-engine",
+          "--test",
+          "hr3_science",
+          "unavailable_unused"
+        ]
+      ],
+      "evidence": [
+        "fallback targets are skipped on missing/unavailable/stale before dispatch",
+        "QEA actual cost is unknown rather than zero when a successful child lacks actual cost"
+      ],
+      "id": "F11",
+      "note": "A valid primary is not blocked by an unavailable unused alternative.",
+      "status": "FIXED",
+      "title": "Revalidation blocks unused failover alternatives"
+    },
+    {
+      "anchors": [
+        "artifacts/reports/hr319_scientific_oracle.json",
+        "artifacts/reports/hr320_coverage.json",
+        "artifacts/reports/hr321_benchmark.json",
+        "artifacts/reports/hr322_verification.json",
+        "artifacts/reports/hr323_review.json"
+      ],
+      "commands": [
+        [
+          "python",
+          "harness/run.py",
+          "validate-ledger",
+          "--ledger",
+          "hr3"
+        ]
+      ],
+      "evidence": [
+        "HR319-HR323 fresh current-source oracle/coverage/benchmark/security/review evidence exists",
+        "the 187-row inherited crosswalk is reconciled in HR323"
+      ],
+      "id": "F12",
+      "note": "Final-source evidence replaces the HR2 self-review-only claim.",
+      "status": "FIXED_FINAL_SOURCE",
+      "title": "Historical HR2 evidence vs final-source fresh evidence"
+    }
+  ],
+  "generated_utc": "2026-12-03T08:47:04Z",
+  "schema": "qrt-hr3-audit/1",
+  "source_checks": {
+    "graph_objective_mapper": [
+      985
+    ],
+    "hard_bound_never_default": [
+      294
+    ],
+    "hybrid_topology": [
+      2016
+    ],
+    "min_variance_objective": [
+      46,
+      115,
+      121,
+      129,
+      140,
+      153,
+      741,
+      868,
+      1011,
+      1392
+    ],
+    "per_slice_repricing": [
+      1466,
+      1661,
+      1797,
+      1932,
+      1969,
+      2172,
+      2299
+    ],
+    "request_stage_codes": [
+      751
+    ],
+    "separate_strata": [
+      179,
+      347,
+      525,
+      624,
+      625,
+      657,
+      1697,
+      2732,
+      2733,
+      3556
+    ],
+    "shared_inference": [
+      2845,
+      2847,
+      2945,
+      3383
+    ],
+    "skipped_adaptive": [
+      2546,
+      2929
+    ],
+    "split_single_disclosure": [
+      1485
+    ],
+    "three_way_verdict": [
+      221,
+      316,
+      317,
+      318,
+      319,
+      321,
+      322,
+      323
+    ],
+    "unknown_graph_cost": [
+      693
+    ]
+  },
+  "source_files": {
+    "crates/qrt-core/src/inference.rs": {
+      "lines": 331,
+      "sha256": "3a31dddc0490af1d1fa91d71f0390b7192584fefdc977f43c1e802912dc922f9"
+    },
+    "crates/qrt-engine/src/aggregation.rs": {
+      "lines": 1318,
+      "sha256": "3933d62a8e803b86b660c77144e4e2385cc9a9c618138f59410d7e278eb192f1"
+    },
+    "crates/qrt-engine/src/allocation.rs": {
+      "lines": 1870,
+      "sha256": "67e54ef1f7b19d04bb942398117f9687fd44549ba38ec25b6bc2d6e75d0d1003"
+    },
+    "crates/qrt-engine/src/execution_graph.rs": {
+      "lines": 4019,
+      "sha256": "d8189111873729fc3f7a0b4e5936838bd691567a2bb6dc91156e8057729674f7"
+    },
+    "crates/qrt-engine/src/quality.rs": {
+      "lines": 301,
+      "sha256": "931d0bf37f9d9a4267fa94ababf818b8bc50e17d75a65788789e9239ec311a32"
+    },
+    "crates/qrt-engine/src/request.rs": {
+      "lines": 1082,
+      "sha256": "97277947ff7a1200716a966fc00607829c8fc295fa68f120a30886ef15cd604d"
+    },
+    "crates/qrt-engine/src/runtime.rs": {
+      "lines": 1950,
+      "sha256": "df83b2d652c9199b558922c4ad662ae31fa7d042d8e78789ca547358e6ab75d4"
+    }
+  }
+}

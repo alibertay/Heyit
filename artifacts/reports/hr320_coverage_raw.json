@@ -1,0 +1,166 @@
+{
+  "failures": [],
+  "generated_utc": "2026-12-03T09:03:47Z",
+  "limitations": [
+    "Finite Monte Carlo does not prove exact or universal coverage.",
+    "The mock bit-flip engine is a controlled synthetic stream, not hardware calibration.",
+    "The fixed-N families call the production weighted-observable estimator directly; adaptive and redundant calls use the full graph scheduler.",
+    "A 20-run local-engine adaptive smoke proves the real scheduler path but is not a primary-family sample size.",
+    "No QPU, provider, paid-resource or hardware-bias claim is made."
+  ],
+  "protocol": {
+    "acceptance": "Wilson lower >= 0.92 for every family; theoretical Hoeffding/alpha-spending bound remains primary",
+    "confidence": 0.95,
+    "replications_per_family": 2000,
+    "seed_domain": "0x5152544832xxxx deterministic LCG streams",
+    "synthetic": "Bernoulli streams are synthetic; adaptive/redundant families execute the production graph scheduler with mock bit-flip noise."
+  },
+  "real_local_engine": {
+    "covered": 0,
+    "engine": "local-statevector",
+    "note": "representative actual local-engine execution through the adaptive graph scheduler; not a primary-family sample-size claim",
+    "runs": 20,
+    "target_met": 0,
+    "total_shots": 8000
+  },
+  "rows": [
+    {
+      "coverage": 0.997,
+      "covered": 1994,
+      "family": "graph_fixed_parity",
+      "mean_half_width": 0.12004034891498537,
+      "mean_shots": 512.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "independent Bernoulli(+/-1), fixed N=512"
+      ],
+      "replications": 2000,
+      "truth": -0.3999999999999999,
+      "wilson_lower_95": 0.9934700849260646
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "graph_fixed_parity_boundary_low_count",
+      "mean_half_width": 0.4801613956599415,
+      "mean_shots": 32.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "p=0.9 boundary, N=32 low-count regime"
+      ],
+      "replications": 2000,
+      "truth": -0.8,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 0.996,
+      "covered": 1992,
+      "family": "graph_indicator_probability",
+      "mean_half_width": 0.060020174457492685,
+      "mean_shots": 512.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "[0,1] indicator observable, fixed N=512"
+      ],
+      "replications": 2000,
+      "truth": 0.37,
+      "wilson_lower_95": 0.9921265357039623
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "graph_weighted_pauli",
+      "mean_half_width": 0.3301109595162194,
+      "mean_shots": 512.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "three Z terms, coefficient sum 2.25, declared outcome weights"
+      ],
+      "replications": 2000,
+      "truth": -0.7999999999999999,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "graph_fixed_mixture_unequal_shots",
+      "mean_half_width": 0.1472711644583517,
+      "mean_shots": 800.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "fixed weights 0.4/0.6 with actual shots 320/480"
+      ],
+      "replications": 2000,
+      "truth": 0.24,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 0.9995,
+      "covered": 1999,
+      "family": "graph_bounded_bias",
+      "mean_half_width": 0.15004034891499024,
+      "mean_shots": 512.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "declared bias bound 0.03 composed with sampling width"
+      ],
+      "replications": 2000,
+      "truth": -0.19999999999999996,
+      "wilson_lower_95": 0.9971731374967338
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "graph_adaptive_stopped",
+      "mean_half_width": 0.19447767948969497,
+      "mean_shots": 400.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "actual graph scheduler; target met in 0/2000"
+      ],
+      "replications": 2000,
+      "truth": 0.0,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "graph_adaptive_early_stop",
+      "mean_half_width": 0.2372868791305942,
+      "mean_shots": 308.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "target met 2000/2000",
+        "target unmet 0/2000",
+        "actual graph scheduler; the target-unmet path is the separate epsilon=0.08 family"
+      ],
+      "replications": 2000,
+      "truth": 0.0,
+      "wilson_lower_95": 0.9980829527187468
+    },
+    {
+      "coverage": 1.0,
+      "covered": 2000,
+      "family": "graph_redundant_simultaneous",
+      "mean_half_width": 0.46821528908579213,
+      "mean_shots": 600.0,
+      "method": "hoeffding_fixed_or_anytime_union/1",
+      "nominal_confidence": 0.95,
+      "notes": [
+        "three independent targets, all pairwise differences must cover 0"
+      ],
+      "replications": 2000,
+      "truth": 0.0,
+      "wilson_lower_95": 0.9980829527187468
+    }
+  ],
+  "schema": "qrt-hr320-graph-coverage/1"
+}

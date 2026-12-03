@@ -2,6 +2,6 @@
   "status": "PASS",
   "gpu_available_on_host": true,
   "gpu_cpu_phase_aligned_l2": 8.326672684688674e-17,
-  "duration_ms": 4324.82
+  "duration_ms": 1735.23
 }
 evidence: C:\Users\Ali Bertay SOLAK\Desktop\Heyit\quantum-runtime\artifacts\reports\distributed_gpu_routing.json

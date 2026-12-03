@@ -26,12 +26,80 @@ pub const HEURISTIC_STEP_LIMIT: u64 = 20_000;
 #[serde(tag = "objective", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AllocationObjective {
     MinCost,
+    /// Legacy explicit makespan objective. Kept separate from the user-facing
+    /// MAX_PERFORMANCE objective rather than silently aliased.
     MinMakespan,
+    MaxPerformance,
+    MaxAccuracy,
+    Balanced,
+    Custom {
+        weights: AllocationWeights,
+    },
     /// Minimize sum_i w_i^2 (bias_i^2 + uncertainty_i^2 / n_i) using declared
     /// per-backend bias/uncertainty evidence.
     MinStatistical {
         target_weights: BTreeMap<String, f64>,
     },
+    /// Minimize sum_i w_i^2 uncertainty_i^2 / n_i for a fixed mixture. Unlike
+    /// `MinStatistical`, unknown systematic bias does not block allocation; it
+    /// is still reported as unknown by aggregation.
+    MinVariance {
+        target_weights: BTreeMap<String, f64>,
+    },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AllocationWeights {
+    pub cost: f64,
+    pub time: f64,
+    pub quality: f64,
+}
+
+impl Default for AllocationWeights {
+    fn default() -> Self {
+        Self {
+            cost: 0.35,
+            time: 0.35,
+            quality: 0.30,
+        }
+    }
+}
+
+impl AllocationWeights {
+    pub fn new(cost: f64, time: f64, quality: f64) -> Result<Self> {
+        let weights = Self {
+            cost,
+            time,
+            quality,
+        };
+        weights.normalized()
+    }
+
+    pub fn normalized(&self) -> Result<Self> {
+        for (label, value) in [
+            ("cost", self.cost),
+            ("time", self.time),
+            ("quality", self.quality),
+        ] {
+            if !value.is_finite() || value < 0.0 {
+                return Err(RuntimeError::invalid(format!(
+                    "allocation {label} weight must be finite and nonnegative"
+                )));
+            }
+        }
+        let sum = self.cost + self.time + self.quality;
+        if !sum.is_finite() || sum <= 0.0 {
+            return Err(RuntimeError::invalid(
+                "allocation weights must contain at least one positive value",
+            ));
+        }
+        Ok(Self {
+            cost: self.cost / sum,
+            time: self.time / sum,
+            quality: self.quality / sum,
+        })
+    }
 }
 
 impl AllocationObjective {
@@ -39,15 +107,60 @@ impl AllocationObjective {
         match self {
             Self::MinCost => "min_cost",
             Self::MinMakespan => "min_makespan",
+            Self::MaxPerformance => "max_performance",
+            Self::MaxAccuracy => "max_accuracy",
+            Self::Balanced => "balanced",
+            Self::Custom { .. } => "custom",
             Self::MinStatistical { .. } => "min_statistical",
+            Self::MinVariance { .. } => "min_variance",
         }
     }
 
     fn target_weights(&self) -> Option<&BTreeMap<String, f64>> {
         match self {
-            Self::MinStatistical { target_weights } => Some(target_weights),
+            Self::MinStatistical { target_weights } | Self::MinVariance { target_weights } => {
+                Some(target_weights)
+            }
             _ => None,
         }
+    }
+
+    fn is_variance_only(&self) -> bool {
+        matches!(self, Self::MinVariance { .. })
+    }
+
+    fn weights(&self) -> Result<AllocationWeights> {
+        match self {
+            Self::Balanced
+            | Self::MinCost
+            | Self::MinMakespan
+            | Self::MaxPerformance
+            | Self::MaxAccuracy
+            | Self::MinStatistical { .. }
+            | Self::MinVariance { .. } => Ok(AllocationWeights::default()),
+            Self::Custom { weights } => weights.normalized(),
+        }
+    }
+
+    fn needs_time(&self) -> Result<bool> {
+        Ok(match self {
+            Self::MinMakespan | Self::MaxPerformance => true,
+            Self::Balanced => self.weights()?.time > 0.0,
+            Self::Custom { .. } => self.weights()?.time > 0.0,
+            Self::MinCost
+            | Self::MaxAccuracy
+            | Self::MinStatistical { .. }
+            | Self::MinVariance { .. } => false,
+        })
+    }
+
+    fn needs_quality(&self) -> Result<bool> {
+        Ok(match self {
+            Self::MaxAccuracy => true,
+            Self::Balanced => self.weights()?.quality > 0.0,
+            Self::Custom { .. } => self.weights()?.quality > 0.0,
+            _ => false,
+        })
     }
 }
 
@@ -55,6 +168,10 @@ impl AllocationObjective {
 #[serde(deny_unknown_fields)]
 pub struct AllocationBackend {
     pub id: String,
+    /// Physical resource identity. Engines/aliases sharing one resource must use
+    /// the same key so cardinality is not inflated.
+    #[serde(default)]
+    pub resource_key: String,
     pub available: bool,
     #[serde(default = "zero")]
     pub activation_microusd: u64,
@@ -87,6 +204,14 @@ pub struct AllocationBackend {
     /// False means queue/latency is unknown and cannot satisfy a time objective.
     #[serde(default = "truth")]
     pub time_known: bool,
+    /// Declared result-specific quality error/proxy. `None` means unknown and is
+    /// never treated as perfect accuracy.
+    #[serde(default)]
+    pub quality_error: Option<f64>,
+    #[serde(default)]
+    pub quality_confidence: Option<f64>,
+    #[serde(default)]
+    pub quality_provenance: String,
     pub evidence_class: String,
 }
 
@@ -99,6 +224,10 @@ fn one() -> u64 {
 }
 
 fn one_u32() -> u32 {
+    1
+}
+
+fn one_usize() -> usize {
     1
 }
 
@@ -119,8 +248,12 @@ impl AllocationBackend {
             .max_concurrent_jobs
             .unwrap_or(1)
             .clamp(1, 1024);
+        let vendor = caps.vendor.clone().unwrap_or_else(|| "local".to_string());
+        let device = caps.device_id.clone().unwrap_or_else(|| caps.id.clone());
+        let region = caps.region.clone().unwrap_or_else(|| "local".to_string());
         Self {
             id: caps.id.clone(),
+            resource_key: format!("{vendor}|{device}|{region}"),
             available: true,
             activation_microusd: caps.cost.fixed_microusd.unwrap_or(0),
             per_shot_microusd: caps.cost.per_shot_microusd.unwrap_or(0),
@@ -140,6 +273,10 @@ impl AllocationBackend {
             ),
             price_fresh: price_known,
             time_known: queue_known,
+            quality_error: None,
+            quality_confidence: None,
+            quality_provenance: "no result-specific quality evidence in capability metadata"
+                .to_string(),
             evidence_class: caps.evidence_class.as_str().to_string(),
         }
     }
@@ -204,6 +341,30 @@ impl AllocationBackend {
         {
             return Err(RuntimeError::invalid(
                 "allocation statistical source is invalid",
+            ));
+        }
+        if self.resource_key.len() > 512 || self.resource_key.chars().any(char::is_control) {
+            return Err(RuntimeError::invalid("allocation resource key is invalid"));
+        }
+        if let Some(error) = self.quality_error {
+            if !error.is_finite() || error < 0.0 {
+                return Err(RuntimeError::invalid(
+                    "allocation quality_error must be finite and nonnegative",
+                ));
+            }
+        }
+        if let Some(confidence) = self.quality_confidence {
+            if !confidence.is_finite() || !(0.0..1.0).contains(&confidence) {
+                return Err(RuntimeError::invalid(
+                    "allocation quality confidence must be in [0,1)",
+                ));
+            }
+        }
+        if self.quality_provenance.len() > 256
+            || self.quality_provenance.chars().any(char::is_control)
+        {
+            return Err(RuntimeError::invalid(
+                "allocation quality provenance is invalid",
             ));
         }
         if self.evidence_class.is_empty() {
@@ -310,6 +471,12 @@ pub struct AllocationRequest {
     pub max_total_cost_microusd: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_jobs: Option<u32>,
+    /// Minimum number of distinct physical resource keys. `>1` forbids a single
+    /// target even when it is cheaper/faster.
+    #[serde(default = "one_usize")]
+    pub min_distinct_targets: usize,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_distinct_targets: Option<usize>,
 }
 
 impl AllocationRequest {
@@ -331,6 +498,24 @@ impl AllocationRequest {
                 "allocation max_jobs must be positive when present",
             ));
         }
+        if self.min_distinct_targets == 0 || self.min_distinct_targets > 64 {
+            return Err(RuntimeError::invalid(
+                "allocation min_distinct_targets must be in 1..=64",
+            ));
+        }
+        if let Some(max) = self.max_distinct_targets {
+            if max == 0 || max > 64 {
+                return Err(RuntimeError::invalid(
+                    "allocation max_distinct_targets must be in 1..=64",
+                ));
+            }
+            if max < self.min_distinct_targets {
+                return Err(RuntimeError::invalid(
+                    "allocation min_distinct_targets exceeds max_distinct_targets",
+                ));
+            }
+        }
+        self.objective.weights()?;
         if let Some(weights) = self.objective.target_weights() {
             if weights.is_empty() {
                 return Err(RuntimeError::invalid(
@@ -378,6 +563,8 @@ pub struct OptimalityDisclosure {
 #[serde(deny_unknown_fields)]
 pub struct AllocationSlice {
     pub backend: String,
+    #[serde(default)]
+    pub resource_key: String,
     pub shots: u64,
     pub jobs: u64,
     pub billable_shots: u64,
@@ -406,11 +593,14 @@ pub struct AllocationBaseline {
 pub struct AllocationSolution {
     pub schema_version: u32,
     pub objective: AllocationObjective,
+    pub objective_semantics: String,
     pub total_shots: u64,
     pub allocations: Vec<AllocationSlice>,
     pub total_cost_microusd: u64,
     pub makespan_seconds: f64,
     pub objective_value: f64,
+    pub distinct_targets: usize,
+    pub distinct_resource_keys: Vec<String>,
     pub optimality: OptimalityDisclosure,
     pub best_single: AllocationBaseline,
     pub naive_equal_split: AllocationBaseline,
@@ -422,6 +612,8 @@ struct Candidate {
     shots: Vec<u64>,
     cost: u64,
     makespan: f64,
+    quality_error: Option<f64>,
+    distinct_targets: usize,
     objective_value: f64,
 }
 
@@ -433,6 +625,12 @@ struct Solver<'a> {
     node_limit: u64,
     best: Option<Candidate>,
     started: std::time::Instant,
+    cost_min: f64,
+    cost_max: f64,
+    time_min: f64,
+    time_max: f64,
+    quality_min: f64,
+    quality_max: f64,
 }
 
 impl<'a> Solver<'a> {
@@ -441,6 +639,26 @@ impl<'a> Solver<'a> {
         backends: &'a [AllocationBackend],
         node_limit: u64,
     ) -> Self {
+        let mut cost_min = f64::INFINITY;
+        let mut cost_max = f64::NEG_INFINITY;
+        let mut time_min = f64::INFINITY;
+        let mut time_max = f64::NEG_INFINITY;
+        let mut quality_min = f64::INFINITY;
+        let mut quality_max = f64::NEG_INFINITY;
+        for backend in backends {
+            if let Ok(quote) = backend.quote(request.total_shots) {
+                cost_min = cost_min.min(quote.cost_microusd as f64);
+                cost_max = cost_max.max(quote.cost_microusd as f64);
+                if quote.seconds.is_finite() {
+                    time_min = time_min.min(quote.seconds);
+                    time_max = time_max.max(quote.seconds);
+                }
+            }
+            if let Some(error) = backend.quality_error.filter(|value| value.is_finite()) {
+                quality_min = quality_min.min(error);
+                quality_max = quality_max.max(error);
+            }
+        }
         Self {
             request,
             backends,
@@ -449,6 +667,12 @@ impl<'a> Solver<'a> {
             node_limit,
             best: None,
             started: std::time::Instant::now(),
+            cost_min,
+            cost_max,
+            time_min,
+            time_max,
+            quality_min,
+            quality_max,
         }
     }
 
@@ -459,18 +683,69 @@ impl<'a> Solver<'a> {
         if !backend.price_fresh {
             return Err("UNKNOWN_OR_STALE_COST".to_string());
         }
-        if (matches!(self.request.objective, AllocationObjective::MinMakespan)
+        if !backend.resource_key.is_empty() && backend.resource_key.len() > 512 {
+            return Err("INVALID_RESOURCE_KEY".to_string());
+        }
+        if (self.request.objective.needs_time().unwrap_or(true)
             || self.request.deadline_seconds.is_some())
             && !backend.time_known
         {
             return Err("UNKNOWN_QUEUE_OR_LATENCY".to_string());
         }
-        if self.weights.is_some()
-            && (backend.bias_abs.is_none() || backend.uncertainty_per_shot.is_none())
+        if self.request.objective.needs_quality().unwrap_or(true)
+            && matches!(self.request.objective, AllocationObjective::MaxAccuracy)
+            && backend.quality_error.is_none()
         {
-            return Err("UNKNOWN_STATISTICAL_BIAS_OR_UNCERTAINTY".to_string());
+            return Err("UNKNOWN_QUALITY".to_string());
+        }
+        if self.weights.is_some() {
+            if backend.uncertainty_per_shot.is_none() {
+                return Err("UNKNOWN_STATISTICAL_UNCERTAINTY".to_string());
+            }
+            if !self.request.objective.is_variance_only() && backend.bias_abs.is_none() {
+                return Err("UNKNOWN_STATISTICAL_BIAS_OR_UNCERTAINTY".to_string());
+            }
         }
         Ok(())
+    }
+
+    fn normalized(value: f64, min: f64, max: f64) -> f64 {
+        if !value.is_finite() {
+            1.0
+        } else if max > min {
+            ((value - min) / (max - min)).clamp(0.0, 1.0)
+        } else {
+            0.0
+        }
+    }
+
+    fn objective_value(&self, cost: u64, makespan: f64, quality_error: Option<f64>) -> Result<f64> {
+        let value = match &self.request.objective {
+            AllocationObjective::MinCost => cost as f64,
+            AllocationObjective::MinMakespan | AllocationObjective::MaxPerformance => makespan,
+            AllocationObjective::MaxAccuracy => quality_error.unwrap_or(f64::INFINITY),
+            AllocationObjective::Balanced | AllocationObjective::Custom { .. } => {
+                let weights = self.request.objective.weights()?;
+                let cost_component = Self::normalized(cost as f64, self.cost_min, self.cost_max);
+                let time_component = Self::normalized(makespan, self.time_min, self.time_max);
+                let quality_component = Self::normalized(
+                    quality_error.unwrap_or(f64::INFINITY),
+                    self.quality_min,
+                    self.quality_max,
+                );
+                weights.cost * cost_component
+                    + weights.time * time_component
+                    + weights.quality * quality_component
+            }
+            AllocationObjective::MinStatistical { .. }
+            | AllocationObjective::MinVariance { .. } => 0.0,
+        };
+        if !value.is_finite() {
+            return Err(RuntimeError::internal(
+                "allocation objective produced a non-finite value",
+            ));
+        }
+        Ok(value)
     }
 
     fn evaluate(&self, shots: &[u64]) -> Result<Option<Candidate>> {
@@ -479,6 +754,9 @@ impl<'a> Solver<'a> {
         let mut makespan: f64 = 0.0;
         let mut statistical = 0.0f64;
         let mut used = 0usize;
+        let mut resources = BTreeSet::new();
+        let mut quality_known = true;
+        let mut quality_error = 0.0f64;
         for (index, backend) in self.backends.iter().enumerate() {
             let allocation = shots[index];
             if allocation == 0 {
@@ -497,14 +775,30 @@ impl<'a> Solver<'a> {
                 .checked_add(quote.cost_microusd)
                 .ok_or_else(|| RuntimeError::invalid("allocation cost overflow"))?;
             makespan = makespan.max(quote.seconds);
-            if let (Some(weights), Some(bias), Some(uncertainty)) =
-                (self.weights, backend.bias_abs, backend.uncertainty_per_shot)
+            resources.insert(if backend.resource_key.is_empty() {
+                backend.id.clone()
+            } else {
+                backend.resource_key.clone()
+            });
+            match backend.quality_error {
+                Some(error) => quality_error = quality_error.max(error),
+                None => quality_known = false,
+            }
+            if let (Some(weights), Some(uncertainty)) = (self.weights, backend.uncertainty_per_shot)
             {
                 let weight = weights.get(&backend.id).copied().unwrap_or(0.0);
                 if weight > 0.0 {
+                    let bias_term = if self.request.objective.is_variance_only() {
+                        0.0
+                    } else {
+                        match backend.bias_abs {
+                            Some(bias) => bias * bias,
+                            None => return Ok(None),
+                        }
+                    };
                     statistical += weight
                         * weight
-                        * (bias * bias + uncertainty * uncertainty / allocation as f64);
+                        * (bias_term + uncertainty * uncertainty / allocation as f64);
                 }
             }
             used += 1;
@@ -518,6 +812,19 @@ impl<'a> Solver<'a> {
         if !self.request.allow_split && used > 1 {
             return Ok(None);
         }
+        if resources.len() < self.request.min_distinct_targets {
+            return Ok(None);
+        }
+        if let Some(max) = self.request.max_distinct_targets {
+            if resources.len() > max {
+                return Ok(None);
+            }
+        }
+        let quality = if quality_known {
+            Some(quality_error)
+        } else {
+            None
+        };
         if let Some(cap) = self.request.max_total_cost_microusd {
             if cost > cap {
                 return Ok(None);
@@ -556,15 +863,20 @@ impl<'a> Solver<'a> {
                 }
             }
         }
-        let objective_value = match &self.request.objective {
-            AllocationObjective::MinCost => cost as f64,
-            AllocationObjective::MinMakespan => makespan,
-            AllocationObjective::MinStatistical { .. } => statistical,
+        let objective_value = if matches!(
+            self.request.objective,
+            AllocationObjective::MinStatistical { .. } | AllocationObjective::MinVariance { .. }
+        ) {
+            statistical
+        } else {
+            self.objective_value(cost, makespan, quality)?
         };
         Ok(Some(Candidate {
             shots: shots.to_vec(),
             cost,
             makespan,
+            quality_error: quality,
+            distinct_targets: resources.len(),
             objective_value,
         }))
     }
@@ -586,6 +898,16 @@ impl<'a> Solver<'a> {
                                 && candidate.makespan < current.makespan)
                             || (candidate.cost == current.cost
                                 && candidate.makespan == current.makespan
+                                && candidate.quality_error.unwrap_or(f64::INFINITY)
+                                    < current.quality_error.unwrap_or(f64::INFINITY))
+                            || (candidate.cost == current.cost
+                                && candidate.makespan == current.makespan
+                                && candidate.quality_error == current.quality_error
+                                && candidate.distinct_targets < current.distinct_targets)
+                            || (candidate.cost == current.cost
+                                && candidate.makespan == current.makespan
+                                && candidate.quality_error == current.quality_error
+                                && candidate.distinct_targets == current.distinct_targets
                                 && candidate.shots < current.shots)
                     }
                 }
@@ -663,7 +985,18 @@ impl<'a> Solver<'a> {
                     backend.per_shot_microusd as f64
                         + backend.activation_microusd as f64 / self.request.total_shots as f64
                 }
-                AllocationObjective::MinMakespan => backend.seconds_per_shot,
+                AllocationObjective::MinMakespan | AllocationObjective::MaxPerformance => {
+                    backend.seconds_per_shot
+                }
+                AllocationObjective::MaxAccuracy => backend.quality_error.unwrap_or(f64::INFINITY),
+                AllocationObjective::Balanced | AllocationObjective::Custom { .. } => {
+                    let weights = self.request.objective.weights().unwrap_or_default();
+                    let cost = backend.per_shot_microusd as f64
+                        + backend.activation_microusd as f64 / self.request.total_shots as f64;
+                    weights.cost * cost
+                        + weights.time * backend.seconds_per_shot
+                        + weights.quality * backend.quality_error.unwrap_or(1.0)
+                }
                 AllocationObjective::MinStatistical { target_weights } => {
                     let weight = target_weights.get(&backend.id).copied().unwrap_or(0.0);
                     weight
@@ -674,6 +1007,16 @@ impl<'a> Solver<'a> {
                                 .unwrap_or(f64::INFINITY)
                                 .powi(2)
                                 / self.request.total_shots as f64)
+                }
+                AllocationObjective::MinVariance { target_weights } => {
+                    let weight = target_weights.get(&backend.id).copied().unwrap_or(0.0);
+                    weight
+                        * weight
+                        * backend
+                            .uncertainty_per_shot
+                            .unwrap_or(f64::INFINITY)
+                            .powi(2)
+                        / self.request.total_shots as f64
                 }
             };
             key(left)
@@ -734,6 +1077,74 @@ impl<'a> Solver<'a> {
                     remaining = 0;
                     break;
                 }
+            }
+        }
+        if remaining != 0 {
+            return Ok(None);
+        }
+        Ok(Some(shots))
+    }
+
+    fn cardinality_seed(&self) -> Result<Option<Vec<u64>>> {
+        let minimum = self.request.min_distinct_targets;
+        if minimum <= 1 {
+            return Ok(None);
+        }
+        let mut order: Vec<usize> = (0..self.backends.len()).collect();
+        order.retain(|index| self.backend_eligible(&self.backends[*index]).is_ok());
+        if order.len() < minimum {
+            return Ok(None);
+        }
+        order.sort_by(|a, b| {
+            let left = &self.backends[*a];
+            let right = &self.backends[*b];
+            let key = |backend: &AllocationBackend| match &self.request.objective {
+                AllocationObjective::MinCost => backend.per_shot_microusd as f64,
+                AllocationObjective::MinMakespan | AllocationObjective::MaxPerformance => {
+                    backend.seconds_per_shot
+                }
+                AllocationObjective::MaxAccuracy => backend.quality_error.unwrap_or(f64::INFINITY),
+                _ => backend.per_shot_microusd as f64 + backend.seconds_per_shot,
+            };
+            key(left)
+                .partial_cmp(&key(right))
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| left.id.cmp(&right.id))
+        });
+        let mut shots = vec![0u64; self.backends.len()];
+        let mut assigned = 0u64;
+        for index in order.iter().take(minimum) {
+            let backend = &self.backends[*index];
+            let granularity = backend.shot_granularity.max(1);
+            let base = backend.min_shots.div_ceil(granularity) * granularity;
+            let capacity = backend
+                .max_shots_per_job
+                .saturating_mul(backend.max_jobs as u64);
+            if base == 0 || base > capacity {
+                return Ok(None);
+            }
+            shots[*index] = base;
+            assigned = assigned.saturating_add(base);
+        }
+        if assigned > self.request.total_shots {
+            return Ok(None);
+        }
+        let mut remaining = self.request.total_shots - assigned;
+        for index in &order {
+            if remaining == 0 {
+                break;
+            }
+            let backend = &self.backends[*index];
+            let granularity = backend.shot_granularity.max(1);
+            let capacity = backend
+                .max_shots_per_job
+                .saturating_mul(backend.max_jobs as u64);
+            let available = capacity.saturating_sub(shots[*index]);
+            let mut add = remaining.min(available);
+            add -= add % granularity;
+            if add > 0 {
+                shots[*index] += add;
+                remaining -= add;
             }
         }
         if remaining != 0 {
@@ -950,6 +1361,41 @@ fn naive_equal_split(
     Ok(baseline("naive_equal_split", &allocations, candidate))
 }
 
+fn objective_semantics(objective: &AllocationObjective) -> Result<String> {
+    Ok(match objective {
+        AllocationObjective::MinCost => {
+            "minimize conservative integer marginal spend; tie-break time, quality, id".to_string()
+        }
+        AllocationObjective::MinMakespan => {
+            "legacy minimize conservative end-to-end makespan; tie-break cost, quality, id"
+                .to_string()
+        }
+        AllocationObjective::MaxPerformance => {
+            "minimize conservative end-to-end time-to-qualified-result; tie-break quality, cost, id"
+                .to_string()
+        }
+        AllocationObjective::MaxAccuracy => {
+            "minimize the maximum declared quality error among executed targets; unknown quality is ineligible"
+                .to_string()
+        }
+        AllocationObjective::Balanced => {
+            "minimize normalized weighted cost/time/quality score with versioned balanced weights"
+                .to_string()
+        }
+        AllocationObjective::Custom { weights } => format!(
+            "minimize normalized custom weighted score cost={:.6} time={:.6} quality={:.6}",
+            weights.cost, weights.time, weights.quality
+        ),
+        AllocationObjective::MinStatistical { .. } => {
+            "minimize declared variance/bias composition with fixed target weights".to_string()
+        }
+        AllocationObjective::MinVariance { .. } => {
+            "minimize declared sampling variance composition with fixed target weights; unknown bias is reported separately"
+                .to_string()
+        }
+    })
+}
+
 /// Solve the integer allocation. Returns a feasible incumbent or a typed
 /// infeasibility/unknown-cost error; never rounds a total into feasibility.
 pub fn solve_allocation(
@@ -1014,6 +1460,10 @@ pub fn solve_allocation(
             solver.best = Some(candidate);
         }
         if request.allow_split {
+            if let Some(seed) = solver.cardinality_seed()? {
+                let improved = solver.local_improve(seed)?;
+                solver.consider(&improved)?;
+            }
             if let Some(seed) = solver.greedy_seed()? {
                 let improved = solver.local_improve(seed)?;
                 solver.consider(&improved)?;
@@ -1051,6 +1501,11 @@ pub fn solve_allocation(
         let quote = backend.quote(shots)?;
         allocations.push(AllocationSlice {
             backend: backend.id.clone(),
+            resource_key: if backend.resource_key.is_empty() {
+                backend.id.clone()
+            } else {
+                backend.resource_key.clone()
+            },
             shots,
             jobs: quote.jobs,
             billable_shots: quote.billable_shots,
@@ -1077,15 +1532,24 @@ pub fn solve_allocation(
         .iter()
         .map(|slice| slice.seconds)
         .fold(0.0f64, f64::max);
+    let distinct_resource_keys = allocations
+        .iter()
+        .map(|slice| slice.resource_key.clone())
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect::<Vec<_>>();
     let elapsed_micros = u64::try_from(solver.started.elapsed().as_micros()).unwrap_or(u64::MAX);
     Ok(AllocationSolution {
         schema_version: ALLOCATION_SCHEMA_VERSION,
         objective: request.objective.clone(),
+        objective_semantics: objective_semantics(&request.objective)?,
         total_shots,
         allocations,
         total_cost_microusd: total_cost,
         makespan_seconds: makespan,
         objective_value: candidate.objective_value,
+        distinct_targets: distinct_resource_keys.len(),
+        distinct_resource_keys,
         optimality: OptimalityDisclosure {
             status,
             nodes_explored: solver.nodes,
@@ -1102,6 +1566,10 @@ pub fn solve_allocation(
                 .to_string(),
             "unknown or stale cost cannot be reserved and is never treated as zero".to_string(),
             "statistical allocations use only declared bias/uncertainty evidence, not synthetic fidelity"
+                .to_string(),
+            "distinct-target cardinality counts physical resource keys, so engine aliases on one pool do not multiply slots"
+                .to_string(),
+            "quality values are declared result-specific evidence; unknown quality is never ranked as best accuracy"
                 .to_string(),
         ],
     })
@@ -1122,6 +1590,7 @@ mod tests {
     ) -> AllocationBackend {
         AllocationBackend {
             id: id.to_string(),
+            resource_key: id.to_string(),
             available: true,
             activation_microusd: activation,
             per_shot_microusd: per_shot,
@@ -1138,6 +1607,9 @@ mod tests {
             statistical_source: "declared test evidence".to_string(),
             price_fresh: true,
             time_known: true,
+            quality_error: Some(0.01),
+            quality_confidence: Some(0.95),
+            quality_provenance: "declared test quality".to_string(),
             evidence_class: "synthetic_test_fixture".to_string(),
         }
     }
@@ -1150,6 +1622,8 @@ mod tests {
             deadline_seconds: None,
             max_total_cost_microusd: None,
             max_jobs: None,
+            min_distinct_targets: 1,
+            max_distinct_targets: None,
         }
     }
 

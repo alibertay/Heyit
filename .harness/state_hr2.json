@@ -54,9 +54,9 @@
     "warnings": []
   },
   "last_task": {
-    "id": "HR240",
+    "id": "HR238",
     "overall": "PASS",
-    "run_id": "20261201T181648Z-hr2-task-HR240-a45d3e73"
+    "run_id": "20261203T101144Z-hr2-task-HR238-e60f019e"
   },
   "last_verify": {
     "counts": {
@@ -70,8 +70,8 @@
     "ok": true,
     "overall": "PASS",
     "profile": "hr2-release",
-    "run_id": "20261201T203453Z-hr2-verify-hr2-release-8162bfe7"
+    "run_id": "20261202T153320Z-hr2-verify-hr2-release-9323b11a"
   },
-  "updated_utc": "2026-12-01T21:21:09Z",
+  "updated_utc": "2026-12-03T10:12:37Z",
   "warnings": []
 }

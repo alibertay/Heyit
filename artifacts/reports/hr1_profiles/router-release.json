@@ -20,15 +20,15 @@
         "planner::tests"
       ],
       "command": "cargo test -p qrt-engine planner::tests",
-      "duration_ms": 292,
+      "duration_ms": 638,
       "exit_code": 0,
       "group": "router",
-      "log_sha256": "207fc5263800b5d13536d19777d389d56b9e71d8c20fd2c197987889f21a8d55",
+      "log_sha256": "a5a786e90b2a4914183d8edd42867ad371da6d8f61428d634deb1f8ac6a7388d",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T20:59:53Z",
+      "started_utc": "2026-12-02T16:00:02Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     },
     {
@@ -40,15 +40,15 @@
         "adaptive_planner::tests"
       ],
       "command": "cargo test -p qrt-engine adaptive_planner::tests",
-      "duration_ms": 279,
+      "duration_ms": 389,
       "exit_code": 0,
       "group": "router",
-      "log_sha256": "25450eb54bb4f6c066040f7bdf6b48f8f586adff86880e5979f97785f767e346",
+      "log_sha256": "2dc2bff6b57268469de2d57abdcba628a74df8b7c1014694e714c758c1cbc055",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T20:59:54Z",
+      "started_utc": "2026-12-02T16:00:03Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     },
     {
@@ -58,15 +58,15 @@
         "RouterProviderSelectionTests"
       ],
       "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_runtime_tests.py RouterProviderSelectionTests",
-      "duration_ms": 36927,
+      "duration_ms": 35549,
       "exit_code": 0,
       "group": "router",
-      "log_sha256": "a74adac5d8fdaa11cfbbb791002a5785c5375f928593d496eb13d1923e16581a",
+      "log_sha256": "74412088b0c6312fe23373c8cefe2e1c06473f5da3eaa938a122ad4b6022f6fe",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T20:59:54Z",
+      "started_utc": "2026-12-02T16:00:03Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     },
     {
@@ -75,15 +75,15 @@
         "tests/tooling/hr16_18_evidence.py"
       ],
       "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/hr16_18_evidence.py",
-      "duration_ms": 12459,
+      "duration_ms": 12495,
       "exit_code": 0,
       "group": "router",
       "log_sha256": "76e9a80e9822fafec3583435a0f25f10526b7386d7113210f5e2bc26314dbf55",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T21:00:31Z",
+      "started_utc": "2026-12-02T16:00:39Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     },
     {
@@ -92,15 +92,15 @@
         "tests/e2e/test_api_parity.py"
       ],
       "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_api_parity.py",
-      "duration_ms": 3007,
+      "duration_ms": 2944,
       "exit_code": 0,
       "group": "router",
       "log_sha256": "9afaa2c9975497ed4a685b9bb12339e760c6e9fcc525a36f292e48d8cf31abd1",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T21:00:43Z",
+      "started_utc": "2026-12-02T16:00:51Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     },
     {
@@ -111,15 +111,15 @@
         "HR22"
       ],
       "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/split/hr19_22_evidence.py --task HR22",
-      "duration_ms": 68190,
+      "duration_ms": 66088,
       "exit_code": 0,
       "group": "router",
       "log_sha256": "7c040dd5c1b7eda1c6558f5c347560d232aee4c56b3505915a4812f2d4d88d60",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T21:00:46Z",
+      "started_utc": "2026-12-02T16:00:54Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     },
     {
@@ -130,15 +130,15 @@
         "HR25"
       ],
       "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/adaptive/hr23_25_evidence.py --task HR25",
-      "duration_ms": 656,
+      "duration_ms": 912,
       "exit_code": 0,
       "group": "router",
       "log_sha256": "30f8b81df72c6e90a48f0d3eb36d26979c23744cb0f3f7c5463092f7f5a67171",
       "origin": "router-release/router",
-      "started_utc": "2026-12-01T21:01:55Z",
+      "started_utc": "2026-12-02T16:02:00Z",
       "status": "pass",
-      "stderr_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stderr.log",
-      "stdout_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1\\stdout.log",
+      "stderr_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03\\stdout.log",
       "timed_out": false
     }
   ],
@@ -150,7 +150,7 @@
     "pass": 7,
     "timeout": 0
   },
-  "evidence_path": "artifacts\\runs\\20261201T205952Z-hr1-verify-router-release-4f7d4ab1",
+  "evidence_path": "artifacts\\runs\\20261202T160001Z-hr1-verify-router-release-2a016d03",
   "inherited_sr_contract_present": true,
   "ledger": "hr1",
   "ledger_problems": [],
@@ -158,13 +158,18 @@
   "ok": true,
   "overall": "PASS",
   "profile": "router-release",
-  "run_id": "20261201T205952Z-hr1-verify-router-release-4f7d4ab1",
+  "run_id": "20261202T160001Z-hr1-verify-router-release-2a016d03",
   "schema": "<tmp>/1",
   "source": {
-    "fingerprint": "608822ae63cada98ad96500c91ef6e44b64c583bcd50fa00f37705e55be44b3e",
-    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+    "fingerprint": "cbea0e5117a9533a29cbdd22792c109747b80e7dc6cb2f209285b3dc5702b727",
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "git_dirty": true,
-    "ledger_sha256": "26e1507f1dd676b25f4664e897809ec4c26b222ff9b5dce70b5f258ecd09edf7"
+    "ledger_sha256": "dff95d4019251602a4d663a94abfcef60ee3ac00d48f879e8a6075a9912a6ba4"
+  },
+  "source_tree": {
+    "dirty": true,
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "sha256": "7bf757a182e23e66ad80b48cf6d381f7eb15d3fa790389ccadabfc47fac602b3"
   },
   "task_counts": {
     "BLOCKED_ENV": 0,

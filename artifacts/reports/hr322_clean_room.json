@@ -1,0 +1,275 @@
+{
+  "aer": {
+    "notes": null,
+    "ok": true,
+    "selected_backend": null
+  },
+  "artifacts": {
+    "release_cli": {
+      "path": "target/release/qrt.exe",
+      "sha256": "732602ecaa48b5101df69dd404c19567b4c62fecdfd0ef21c3db178d30e098e9"
+    },
+    "wheel": {
+      "path": "dist/qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl",
+      "sha256": "cbbbc2ab9882c0ed37889374ce8cacdf526b5ec7c1751b0e13520c0bbf30b438"
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "-p",
+        "qrt-cli"
+      ],
+      "exit_code": 0,
+      "name": "cargo-build-release-cli",
+      "ok": true,
+      "seconds": 0.16604779998306185,
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.11s\n",
+      "stdout_tail": ""
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "maturin",
+        "build",
+        "--release",
+        "--out",
+        "dist"
+      ],
+      "exit_code": 0,
+      "name": "maturin-build-wheel",
+      "ok": true,
+      "seconds": 1.0323102000402287,
+      "stderr_tail": "\ud83d\udce6 Including license file `LICENSE`\n\ud83d\udce6 Including license file `NOTICE`\n\ud83c\udf79 Building a mixed python/rust project\n\ud83d\udc0d Found CPython 3.13 at <home> Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\n\ud83d\udd17 Found pyo3 bindings\n\ud83d\udce1 Using build options features from pyproject.toml\nwarning: use of deprecated method `pyo3::IntoPy::into_py`: `IntoPy` is going to be replaced by `IntoPyObject`. See the migration guide (https://pyo3.rs/v0.23.0/migration) for more information.\n  --> crates\\qrt-python\\src\\python.rs:38:41\n   |\n38 |         JsonValue::Bool(value) => value.into_py(py),\n   |                                         ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `pyo3::IntoPy::into_py`: `IntoPy` is going to be replaced by `IntoPyObject`. See the migration guide (https://pyo3.rs/v0.23.0/migration) for more information.\n  --> crates\\qrt-python\\src\\python.rs:41:23\n   |\n41 |                 value.into_py(py)\n   |                       ^^^^^^^\n\nwarning: use of deprecated method `pyo3::IntoPy::into_py`: `IntoPy` is going to be replaced by `IntoPyObject`. See the migration guide (https://pyo3.rs/v0.23.0/migration) for more information.\n  --> crates\\qrt-python\\src\\python.rs:43:23\n   |\n43 |                 value.into_py(py)\n   |                       ^^^^^^^\n\nwarning: use of deprecated method `pyo3::IntoPy::into_py`: `IntoPy` is going to be replaced by `IntoPyObject`. See the migration guide (https://pyo3.rs/v0.23.0/migration) for more information.\n  --> crates\\qrt-python\\src\\python.rs:45:48\n   |\n45 |                 number.as_f64().unwrap_or(0.0).into_py(py)\n   |                                                ^^^^^^^\n\nwarning: use of deprecated method `pyo3::IntoPy::into_py`: `IntoPy` is going to be replaced by `IntoPyObject`. See the migration guide (https://pyo3.rs/v0.23.0/migration) for more information.\n  --> crates\\qrt-python\\src\\python.rs:48:43\n   |\n48 |         JsonValue::String(value) => value.into_py(py),\n   |                                           ^^^^^^^\n\nwarning: `qrt-python` (lib) generated 5 warnings\n    Finished `release` profile [optimized] target(s) in 0.15s\n\ud83d\udce6 Built wheel for CPython 3.13 to dist\\qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl\n",
+      "stdout_tail": ""
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "venv",
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv"
+      ],
+      "exit_code": 0,
+      "name": "fresh-venv",
+      "ok": true,
+      "seconds": 6.594606200000271,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--disable-pip-version-check",
+        "--quiet",
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\dist\\qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl"
+      ],
+      "exit_code": 0,
+      "name": "offline-wheel-install",
+      "ok": true,
+      "seconds": 1.8353097999934107,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv\\Scripts\\python.exe",
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\sdk_all_modes.py"
+      ],
+      "exit_code": 0,
+      "name": "sdk-all-seven-modes",
+      "ok": true,
+      "seconds": 8.706634000060149,
+      "stderr_tail": "",
+      "stdout_tail": "{\"adaptive\": {\"distinct_targets\": 4, \"graph_hash\": \"15cd2b68d1529542f40611371a883c770d5d7266379aab8fdf41d7385651d502\", \"nodes\": 17, \"outcome_kind\": \"adaptive\"}, \"failover\": {\"distinct_targets\": 1, \"graph_hash\": \"755974c064d1e2b9520422249f974fcb830a1754d91d5cae0955c893af09718f\", \"nodes\": 1, \"outcome_kind\": \"failover\"}, \"hybrid\": {\"distinct_targets\": 1, \"graph_hash\": \"d196d56f0deee7279c548d04abbf6b1f0f7c105e57e165328b1957504d0d992f\", \"nodes\": 2, \"outcome_kind\": \"hybrid\"}, \"noise_aware_split\": {\"distinct_targets\": 2, \"graph_hash\": \"8d6fb221e0dcfed47462f5cc9583b63187bbec0b1b936b55aae36ca1fe776cdb\", \"nodes\": 2, \"outcome_kind\": \"explicit_mixture\"}, \"redundant_validation\": {\"distinct_targets\": 2, \"graph_hash\": \"1267e1494904a39e767b9e7f1e106402fe5c9dae4a6388ce7ebbbb05342ecf6c\", \"nodes\": 2, \"outcome_kind\": \"redundant_validation\"}, \"single\": {\"distinct_targets\": 1, \"graph_hash\": \"e190cd94bcd72507af225613acfb317c9244a899e848741b4c4da98011cd25f4\", \"nodes\": 1, \"outcome_kind\": \"single\"}, \"split\": {\"distinct_targets\": 2, \"graph_hash\": \"5bf44df8e0c4ed06b8fab01d4f7c7f25e8b2cc65d5722f501bde4f98707306dc\", \"nodes\": 2, \"outcome_kind\": \"equivalent_counts\"}}\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv\\Scripts\\python.exe",
+        "examples/vqe.py"
+      ],
+      "exit_code": 0,
+      "name": "example-vqe",
+      "ok": true,
+      "seconds": 0.13868179998826236,
+      "stderr_tail": "",
+      "stdout_tail": "backend=python-sdk initial_theta=0.000000\niter=00 theta=-0.100000000 E=0.500000000000 gradient=0.500000000\niter=01 theta=-0.209483758 E=0.447585374316 gradient=0.547418791\niter=02 theta=-0.328093095 E=0.385091714233 gradient=0.593046686\niter=03 theta=-0.454982792 E=0.312210057231 gradient=0.634448485\niter=04 theta=-0.588754337 E=0.229410866673 gradient=0.668857723\niter=05 theta=-0.727450196 E=0.138153776507 gradient=0.693479296\niter=06 theta=-0.868634175 E=0.040952472016 gradient=0.705919893\niter=07 theta=-1.009565914 E=-0.058788809449 gradient=0.704658695\niter=08 theta=-1.147448830 E=-0.157186311056 gradient=0.689414580\niter=09 theta=-1.279702187 E=-0.250452062444 gradient=0.661266788\niter=10 theta=-1.404195281 E=-0.335464962120 gradient=0.622465468\niter=11 theta=-1.519393835 E=-0.410161347471 gradient=0.575992768\niter=12 theta=-1.624399739 E=-0.473649661857 gradient=0.525029521\niter=13 theta=-1.718898332 E=-0.526070713396 gradient=0.472492968\niter=14 theta=-1.803047507 E=-0.568307055992 gradient=0.420745874\niter=15 theta=-1.877345694 E=-0.601659776179 gradient=0.371490934\niter=16 theta=-1.942506681 E=-0.627575608361 gradient=0.325804935\niter=17 theta=-1.999356479 E=-0.647458501964 gradient=0.284248990\niter=18 theta=-2.048756823 E=-0.662563318045 gradient=0.247001720\niter=19 theta=-2.091553392 E=-0.673952032263 gradient=0.213982846\niter=20 theta=-2.128543969 E=-0.682489875703 gradient=0.184952885\niter=21 theta=-2.160461254 E=-0.688862956353 gradient=0.159586426\niter=22 theta=-2.187965703 E=-0.693604809985 gradient=0.137522244\niter=23 theta=-2.211644786 E=-0.697124468969 gradient=0.118395417\niter=24 theta=-2.232016086 E=-0.699732272582 gradient=0.101856501\nfinal theta=-2.232016086 expectation=-0.701661892532 exact_ref=-0.701661892532\nfinal=-0.701661892532 exact_minimum=-0.707106781187 gap=0.005445\nVQE example completed with exact-reference agreement.\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv\\Scripts\\python.exe",
+        "examples/qaoa_toy.py"
+      ],
+      "exit_code": 0,
+      "name": "example-qaoa",
+      "ok": true,
+      "seconds": 2.1393613999243826,
+      "stderr_tail": "",
+      "stdout_tail": "grid=9x9 best_energy=-0.500000000000 beta=1.178097245096 gamma=0.785398163397\nexact_reference=-0.500000000000 error=2.220e-16\nQAOA toy benchmark completed with exact-reference agreement.\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv\\Scripts\\python.exe",
+        "examples/heterogeneous_mixture.py"
+      ],
+      "exit_code": 0,
+      "name": "example-heterogeneous-mixture",
+      "ok": true,
+      "seconds": 1.5391557000111789,
+      "stderr_tail": "",
+      "stdout_tail": "strata are kept separate:\n  ideal  backend=local-statevector provenance_noise=ideal_simulation counts={'00': 998, '11': 1002}\n  noisy  backend=local-aer-noise provenance_noise=noisy_simulation counts={'00': 932, '01': 50, '10': 50, '11': 968}\ndeclared fixed-weight mixture (not an ideal distribution):\n  weights={'ideal': 0.5, 'noisy': 0.5} total_samples=4000 invalid_outcome_probability=0.025000\n  P_mix(01)+P_mix(10) = 0.025000\nrefusal: this mixture is not ideal truth, no fidelity or total-error bound is derived from Bell counts, and the two noise strata are not pooled as if they shared one target distribution.\nheterogeneous mixture example completed with explicit strata and refusal.\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\tmp\\hr2-clean-20261203T102720Z-58zwwtbj\\venv\\Scripts\\python.exe",
+        "examples/qiskit_input.py"
+      ],
+      "disposition": "SKIPPED_OPTIONAL_QISKIT_ABSENT_IN_CLEAN_VENV",
+      "exit_code": 2,
+      "name": "example-qiskit-input-clean-venv",
+      "ok": false,
+      "seconds": 0.044333300087600946,
+      "stderr_tail": "",
+      "stdout_tail": "Qiskit is not installed in this interpreter; install qiskit or use OpenQASM input.\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+        "--json",
+        "--no-store",
+        "run",
+        "examples/ghz.qasm",
+        "--shots",
+        "4000",
+        "--seed",
+        "20261201",
+        "--backend",
+        "local-gpu-statevector"
+      ],
+      "exit_code": 0,
+      "name": "release-cli-real-gpu",
+      "ok": true,
+      "seconds": 1.0433835999574512,
+      "stderr_tail": "",
+      "stdout_tail": "conds\":0.01257003392,\"frontier\":false,\"memory_bytes\":67109504,\"method\":\"cuda_state_vector\",\"notes\":[\"advertised memory cap 1409286144 bytes\"],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_gpu_worker_snapshot\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"measured local GPU f64 parity; declared finite-precision tolerance\",\"not a hardware fidelity claim\"],\"numerical_error\":1e-11,\"upper_abs_error\":1e-11},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.6666666666666666},{\"backend\":\"local-stabilizer\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.0020800000000000003,\"frontier\":true,\"memory_bytes\":42,\"method\":\"stabilizer\",\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-15,\"hard_bound\":false,\"notes\":[\"exact Clifford stabilizer sampling for eligible circuits\",\"declared numerical tolerance only; not a proven bound\"],\"numerical_error\":1e-15,\"upper_abs_error\":1e-15},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.02729834902542626},{\"backend\":\"local-statevector\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.001144288,\"frontier\":true,\"memory_bytes\":65792,\"method\":\"optimized_state_vector\",\"notes\":[\"advertised memory cap 536870912 bytes\"],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"exact local state-vector algorithm; declared f64 numerical tolerance\",\"the numerical tolerance is not a proven hard upper bound\"],\"numerical_error\":1e-12,\"upper_abs_error\":1e-12},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.0333033303330333}],\"backend\":\"local-gpu-statevector\",\"baseline_backend\":\"local-statevector\",\"baseline_reason\":\"baseline min-time single-backend heuristic (total 0.001144s, cost Some(0), quality Some(1e-12))\",\"compilation_steps\":[\"peephole: no changes\",\"full connectivity: no routing required\"],\"compiled_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"created_unix\":1796293662,\"decision_reason\":\"manual router selected 'local-gpu-statevector' (method cuda-statevector) under objective 'balanced', allocation 'single', scope 'any'; 3 eligible candidate(s), 2 on the Pareto frontier, baseline comparison 'local-statevector'; hard constraints applied before ranking\",\"decision_trace\":[\"policy schema 2 objective=balanced allocation=single scope=any manual=true\",\"normalized weights cost=0.333333 time=0.333333 quality=0.333333\",\"hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound\",\"eligible=3 rejected=4 frontier=[\\\"local-stabilizer\\\", \\\"local-statevector\\\"] baseline=local-statevector\",\"baseline single-backend candidate 'local-statevector' total=Some(0.001144288)s cost=Some(0) quality_unknown=false\",\"manual backend override 'local-gpu-statevector' did not bypass hard constraints\",\"selected 'local-gpu-statevector' method=cuda-statevector total=Some(0.01257003392)s cost=Some(0) upper_error=Some(1e-11) confidence=Some(0.95) approx=false\"],\"expires_unix\":1796293962,\"frontier\":[\"local-stabilizer\",\"local-statevector\"],\"input_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"manual_selection\":true,\"method\":\"cuda_state_vector\",\"mode\":\"ideal_simulation\",\"normalized_weights\":{\"cost\":0.3333333333333333,\"quality\":0.3333333333333333,\"time\":0.3333333333333333},\"objective\":\"balanced\",\"policy_hash\":\"695fbf643c3e34b10a72bda8b0d46ddf5c2790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"d8e79c0595dce3641c82d0d4e4a129f4146c745373b9365f9b36d7a5c9956976\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":67109504,\"shots\":4000,\"wall_millis\":13},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.01257003392,\"estimated_queue_seconds\":0.0,\"method\":\"cuda_state_vector\",\"model_version\":\"qrt-gpu-latency-v1+hr04\",\"qubits\":3,\"shots_reserved\":4000,\"state_bytes\":67109504,\"tableau_bytes\":null,\"uncertainty\":\"Measured HR04 warm persistent-worker trace model (1.5x pessimistic) for explicit selection; OOD sizes are refused by admission. Not a hardware speed claim.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":20261201,\"snapshot_unix\":1796293662,\"strategy\":\"manual-backend-override\"},\"plan_hash\":\"64a098cc78f8e5daf2785c2016d38894311f3caf779e6281f7b04279e7c47cbf\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+        "--json",
+        "--no-store",
+        "run",
+        "examples/ghz.qasm",
+        "--shots",
+        "2000",
+        "--seed",
+        "20261201",
+        "--backend",
+        "local-aer-statevector"
+      ],
+      "exit_code": 0,
+      "name": "release-cli-real-aer",
+      "ok": true,
+      "seconds": 1.3139948999742046,
+      "stderr_tail": "",
+      "stdout_tail": "y_bytes\":null,\"method\":null,\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_gpu_worker_snapshot\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"measured local GPU f64 parity; declared finite-precision tolerance\",\"not a hardware fidelity claim\"],\"numerical_error\":1e-11,\"upper_abs_error\":1e-11},\"rejection_reason\":\"GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\",\"resource_fit\":false,\"scope\":\"local\",\"selection_score\":null},{\"backend\":\"local-stabilizer\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.0015400000000000001,\"frontier\":true,\"memory_bytes\":42,\"method\":\"stabilizer\",\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-15,\"hard_bound\":false,\"notes\":[\"exact Clifford stabilizer sampling for eligible circuits\",\"declared numerical tolerance only; not a proven bound\"],\"numerical_error\":1e-15,\"upper_abs_error\":1e-15},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.3333333333333333},{\"backend\":\"local-statevector\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.001072288,\"frontier\":true,\"memory_bytes\":65792,\"method\":\"optimized_state_vector\",\"notes\":[\"advertised memory cap 536870912 bytes\"],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"exact local state-vector algorithm; declared f64 numerical tolerance\",\"the numerical tolerance is not a proven hard upper bound\"],\"numerical_error\":1e-12,\"upper_abs_error\":1e-12},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.0333033303330333}],\"backend\":\"local-aer-statevector\",\"baseline_backend\":\"local-aer-statevector\",\"baseline_reason\":\"baseline min-time single-backend heuristic (total 0.001072s, cost Some(0), quality Some(1e-11))\",\"compilation_steps\":[\"peephole: no changes\",\"full connectivity: no routing required\"],\"compiled_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"created_unix\":1796293663,\"decision_reason\":\"manual router selected 'local-aer-statevector' (method aer-statevector) under objective 'balanced', allocation 'single', scope 'any'; 3 eligible candidate(s), 2 on the Pareto frontier, baseline comparison 'local-aer-statevector'; hard constraints applied before ranking\",\"decision_trace\":[\"policy schema 2 objective=balanced allocation=single scope=any manual=true\",\"normalized weights cost=0.333333 time=0.333333 quality=0.333333\",\"hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound\",\"eligible=3 rejected=4 frontier=[\\\"local-stabilizer\\\", \\\"local-statevector\\\"] baseline=local-aer-statevector\",\"baseline single-backend candidate 'local-aer-statevector' total=Some(0.001072288)s cost=Some(0) quality_unknown=false\",\"manual backend override 'local-aer-statevector' did not bypass hard constraints\",\"selected 'local-aer-statevector' method=aer-statevector total=Some(0.001072288)s cost=Some(0) upper_error=Some(1e-11) confidence=Some(0.95) approx=false\"],\"expires_unix\":1796293963,\"frontier\":[\"local-stabilizer\",\"local-statevector\"],\"input_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"manual_selection\":true,\"method\":\"aer_state_vector\",\"mode\":\"ideal_simulation\",\"normalized_weights\":{\"cost\":0.3333333333333333,\"quality\":0.3333333333333333,\"time\":0.3333333333333333},\"objective\":\"balanced\",\"policy_hash\":\"695fbf643c3e34b10a72bda8b0d46ddf5c2790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"0403f1a7c1e667f9d8ae018f25ce39f54fc2dba3e33f61c2beac29f7ba30ff1e\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65792,\"shots\":2000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001072288,\"estimated_queue_seconds\":0.0,\"method\":\"aer_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":3,\"shots_reserved\":2000,\"state_bytes\":65792,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":20261201,\"snapshot_unix\":1796293663,\"strategy\":\"manual-backend-override\"},\"plan_hash\":\"c219704ba9b75fb38aff759daaf909a0afdc1ddd336016b5bf3638235e643f58\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+        "--json",
+        "--no-store",
+        "run",
+        "examples/ghz.qasm",
+        "--shots",
+        "200",
+        "--seed",
+        "20261201",
+        "--backend",
+        "local-cudaq",
+        "--backend-option",
+        "cudaq_target=qpp-cpu"
+      ],
+      "exit_code": 0,
+      "name": "release-cli-cudaq-qpp-cpu",
+      "ok": true,
+      "seconds": 0.9712494000559673,
+      "stderr_tail": "",
+      "stdout_tail": "e,\"estimated_cost_microusd\":null,\"estimated_total_seconds\":null,\"frontier\":false,\"memory_bytes\":null,\"method\":null,\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_gpu_worker_snapshot\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"measured local GPU f64 parity; declared finite-precision tolerance\",\"not a hardware fidelity claim\"],\"numerical_error\":1e-11,\"upper_abs_error\":1e-11},\"rejection_reason\":\"GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\",\"resource_fit\":false,\"scope\":\"local\",\"selection_score\":null},{\"backend\":\"local-stabilizer\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.001054,\"frontier\":true,\"memory_bytes\":42,\"method\":\"stabilizer\",\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-15,\"hard_bound\":false,\"notes\":[\"exact Clifford stabilizer sampling for eligible circuits\",\"declared numerical tolerance only; not a proven bound\"],\"numerical_error\":1e-15,\"upper_abs_error\":1e-15},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.3333333333333333},{\"backend\":\"local-statevector\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.001007488,\"frontier\":true,\"memory_bytes\":65792,\"method\":\"optimized_state_vector\",\"notes\":[\"advertised memory cap 536870912 bytes\"],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"exact local state-vector algorithm; declared f64 numerical tolerance\",\"the numerical tolerance is not a proven hard upper bound\"],\"numerical_error\":1e-12,\"upper_abs_error\":1e-12},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.0333033303330333}],\"backend\":\"local-cudaq\",\"baseline_backend\":\"local-cudaq\",\"baseline_reason\":\"baseline min-time single-backend heuristic (total 0.001007s, cost Some(0), quality Some(1e-11))\",\"compilation_steps\":[\"peephole: no changes\",\"full connectivity: no routing required\"],\"compiled_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"created_unix\":1796293664,\"decision_reason\":\"manual router selected 'local-cudaq' (method cudaq-statevector) under objective 'balanced', allocation 'single', scope 'any'; 3 eligible candidate(s), 2 on the Pareto frontier, baseline comparison 'local-cudaq'; hard constraints applied before ranking\",\"decision_trace\":[\"policy schema 2 objective=balanced allocation=single scope=any manual=true\",\"normalized weights cost=0.333333 time=0.333333 quality=0.333333\",\"hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound\",\"eligible=3 rejected=4 frontier=[\\\"local-stabilizer\\\", \\\"local-statevector\\\"] baseline=local-cudaq\",\"baseline single-backend candidate 'local-cudaq' total=Some(0.001007488)s cost=Some(0) quality_unknown=false\",\"manual backend override 'local-cudaq' did not bypass hard constraints\",\"selected 'local-cudaq' method=cudaq-statevector total=Some(0.001007488)s cost=Some(0) upper_error=Some(1e-11) confidence=Some(0.95) approx=false\"],\"expires_unix\":1796293964,\"frontier\":[\"local-stabilizer\",\"local-statevector\"],\"input_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"manual_selection\":true,\"method\":\"cudaq_state_vector\",\"mode\":\"ideal_simulation\",\"normalized_weights\":{\"cost\":0.3333333333333333,\"quality\":0.3333333333333333,\"time\":0.3333333333333333},\"objective\":\"balanced\",\"policy_hash\":\"695fbf643c3e34b10a72bda8b0d46ddf5c2790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"0c4b0049bd731425ef3ad9e5e1836543c1e43bfa091d8eb0740b79fdccefd30a\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65792,\"shots\":200,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001007488,\"estimated_queue_seconds\":0.0,\"method\":\"cudaq_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":3,\"shots_reserved\":200,\"state_bytes\":65792,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":20261201,\"snapshot_unix\":1796293664,\"strategy\":\"manual-backend-override\"},\"plan_hash\":\"99c4da3bbb54d8af0ff0980cc6c6612c3f7bb9b6e43088eebaef57102208d1ad\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\target\\release\\qrt.exe",
+        "--json",
+        "--no-store",
+        "run",
+        "examples/ghz.qasm",
+        "--shots",
+        "200",
+        "--seed",
+        "20261201",
+        "--backend",
+        "local-cudaq",
+        "--backend-option",
+        "cudaq_target=nvidia"
+      ],
+      "exit_code": 0,
+      "name": "release-cli-cudaq-nvidia",
+      "ok": true,
+      "seconds": 1.2214882000116631,
+      "stderr_tail": "",
+      "stdout_tail": "e,\"estimated_cost_microusd\":null,\"estimated_total_seconds\":null,\"frontier\":false,\"memory_bytes\":null,\"method\":null,\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_gpu_worker_snapshot\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"measured local GPU f64 parity; declared finite-precision tolerance\",\"not a hardware fidelity claim\"],\"numerical_error\":1e-11,\"upper_abs_error\":1e-11},\"rejection_reason\":\"GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\",\"resource_fit\":false,\"scope\":\"local\",\"selection_score\":null},{\"backend\":\"local-stabilizer\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.001054,\"frontier\":true,\"memory_bytes\":42,\"method\":\"stabilizer\",\"notes\":[],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-15,\"hard_bound\":false,\"notes\":[\"exact Clifford stabilizer sampling for eligible circuits\",\"declared numerical tolerance only; not a proven bound\"],\"numerical_error\":1e-15,\"upper_abs_error\":1e-15},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.3333333333333333},{\"backend\":\"local-statevector\",\"dominated_by\":null,\"eligible\":true,\"estimated_cost_microusd\":0,\"estimated_total_seconds\":0.001007488,\"frontier\":true,\"memory_bytes\":65792,\"method\":\"optimized_state_vector\",\"notes\":[\"advertised memory cap 536870912 bytes\"],\"quality\":{\"confidence\":0.95,\"evidence_class\":\"measured_local\",\"evidence_provenance\":\"declared numerical tolerance, not a proven hard bound\",\"evidence_source\":\"local_runtime_build\",\"exact\":true,\"expected_abs_error\":1e-12,\"hard_bound\":false,\"notes\":[\"exact local state-vector algorithm; declared f64 numerical tolerance\",\"the numerical tolerance is not a proven hard upper bound\"],\"numerical_error\":1e-12,\"upper_abs_error\":1e-12},\"rejection_reason\":null,\"resource_fit\":true,\"scope\":\"local\",\"selection_score\":0.0333033303330333}],\"backend\":\"local-cudaq\",\"baseline_backend\":\"local-cudaq\",\"baseline_reason\":\"baseline min-time single-backend heuristic (total 0.001007s, cost Some(0), quality Some(1e-11))\",\"compilation_steps\":[\"peephole: no changes\",\"full connectivity: no routing required\"],\"compiled_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"created_unix\":1796293665,\"decision_reason\":\"manual router selected 'local-cudaq' (method cudaq-statevector) under objective 'balanced', allocation 'single', scope 'any'; 3 eligible candidate(s), 2 on the Pareto frontier, baseline comparison 'local-cudaq'; hard constraints applied before ranking\",\"decision_trace\":[\"policy schema 2 objective=balanced allocation=single scope=any manual=true\",\"normalized weights cost=0.333333 time=0.333333 quality=0.333333\",\"hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound\",\"eligible=3 rejected=4 frontier=[\\\"local-stabilizer\\\", \\\"local-statevector\\\"] baseline=local-cudaq\",\"baseline single-backend candidate 'local-cudaq' total=Some(0.001007488)s cost=Some(0) quality_unknown=false\",\"manual backend override 'local-cudaq' did not bypass hard constraints\",\"selected 'local-cudaq' method=cudaq-statevector total=Some(0.001007488)s cost=Some(0) upper_error=Some(1e-11) confidence=Some(0.95) approx=false\"],\"expires_unix\":1796293965,\"frontier\":[\"local-stabilizer\",\"local-statevector\"],\"input_hash\":\"1fb20ff1ed4caf9cd1d443058d76ecff0f2d896a0dc8e2c1bc9953d639b36250\",\"manual_selection\":true,\"method\":\"cudaq_state_vector\",\"mode\":\"ideal_simulation\",\"normalized_weights\":{\"cost\":0.3333333333333333,\"quality\":0.3333333333333333,\"time\":0.3333333333333333},\"objective\":\"balanced\",\"policy_hash\":\"695fbf643c3e34b10a72bda8b0d46ddf5c2790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"16b23a82b872587397974bfa8db0cc0643d5151324a12fb70235a73486b38066\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65792,\"shots\":200,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001007488,\"estimated_queue_seconds\":0.0,\"method\":\"cudaq_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":3,\"shots_reserved\":200,\"state_bytes\":65792,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":20261201,\"snapshot_unix\":1796293665,\"strategy\":\"manual-backend-override\"},\"plan_hash\":\"a5ba83661a751e158d2f1b140f27f3690042dfa12bce07c36273f20266ec242c\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n"
+    },
+    {
+      "command": [
+        "<home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe",
+        "tests/providers/provider_offline_tests.py"
+      ],
+      "exit_code": 0,
+      "name": "offline-ibm-braket-bridge",
+      "ok": true,
+      "seconds": 31.284762200084515,
+      "stderr_tail": "etDiscoveryTests.test_real_circuit_and_program_objects) ... ok\ntest_ambiguous_connection_failure_never_retries_or_mints_token (__main__.Q15BraketTaskTests.test_ambiguous_connection_failure_never_retries_or_mints_token) ... ok\ntest_cancel_through_actual_task (__main__.Q15BraketTaskTests.test_cancel_through_actual_task) ... ok\ntest_expired_aws_token_classified_as_auth_failure (__main__.Q15BraketTaskTests.test_expired_aws_token_classified_as_auth_failure) ... ok\ntest_result_parsing_through_actual_aws_quantum_task (__main__.Q15BraketTaskTests.test_result_parsing_through_actual_aws_quantum_task) ... ok\ntest_s3_destination_validation_rejects_escape_and_mismatch (__main__.Q15BraketTaskTests.test_s3_destination_validation_rejects_escape_and_mismatch) ... ok\ntest_stubbed_create_request_shape_and_explicit_client_token (__main__.Q15BraketTaskTests.test_stubbed_create_request_shape_and_explicit_client_token) ... ok\ntest_throttle_retries_reuse_the_same_token (__main__.Q15BraketTaskTests.test_throttle_retries_reuse_the_same_token) ... ok\ntest_conformance_matrix_cost_policy_and_hardware_only (__main__.Q16ConformanceTests.test_conformance_matrix_cost_policy_and_hardware_only) ... ok\ntest_hardware_only_never_simulates_and_unknown_is_not_zero (__main__.Q16ConformanceTests.test_hardware_only_never_simulates_and_unknown_is_not_zero) ... ok\ntest_ibm_submission_failure_does_not_fall_back_to_simulation (__main__.Q16ConformanceTests.test_ibm_submission_failure_does_not_fall_back_to_simulation) ... ok\ntest_cli_doctor_plan_and_offline_run_without_credentials (__main__.Q17IntegrationTests.test_cli_doctor_plan_and_offline_run_without_credentials) ... ok\ntest_cli_not_configured_is_typed (__main__.Q17IntegrationTests.test_cli_not_configured_is_typed) ... ok\ntest_http_provider_status_and_offline_run (__main__.Q17IntegrationTests.test_http_provider_status_and_offline_run) ... <home> Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>\n  if method() is not None:\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n<home> Bertay SOLAK\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>\n  if method() is not None:\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_sdk_methods_if_extension_is_installed (__main__.Q17IntegrationTests.test_sdk_methods_if_extension_is_installed) ... skipped 'QRT native extension not installed in this interpreter'\ntest_authorization_gate_rejects_missing_credential_and_expiry (__main__.Q18LiveHarnessTests.test_authorization_gate_rejects_missing_credential_and_expiry) ... ok\ntest_live_harness_defaults_to_refuse_live (__main__.Q18LiveHarnessTests.test_live_harness_defaults_to_refuse_live) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 30.567s\n\nOK (skipped=1)\n",
+      "stdout_tail": "{\n  \"schema_version\": 1,\n  \"kind\": \"qrt-provider-live-certification\",\n  \"ok\": true,\n  \"provider\": \"ibm-quantum\",\n  \"phase\": \"offline\",\n  \"status\": \"OFFLINE_DRY_RUN_COMPLETED\",\n  \"run_utc\": \"2026-12-03T10:28:17Z\",\n  \"checks\": {\n    \"offline_fixture\": true,\n    \"network_attempted\": false\n  },\n  \"authorization\": {\n    \"present\": false,\n    \"owner\": null,\n    \"credential_env\": null,\n    \"device_allowlist\": [],\n    \"max_cost_microusd\": null,\n    \"expires_unix\": null\n  },\n  \"safety\": {\n    \"credential_values_emitted\": false,\n    \"live_calls_made\": false,\n    \"agent_must_not_run_live\": true,\n    \"paid_access_default\": \"refused\"\n  },\n  \"result\": {\n    \"capabilities\": {\n      \"device\": \"offline-ibm-5q-line-fixture\",\n      \"device_kind\": \"qpu\",\n      \"gates\": [\n        \"cp\",\n        \"s\",\n        \"cz\",\n        \"y\",\n        \"id\",\n        \"swap\",\n        \"tdg\",\n        \"rx\",\n        \"z\",\n        \"x\",\n        \"h\",\n        \"sdg\",\n        \"ry\",\n        \"t\",\n        \"rz\",\n        \"cx\"\n      ],\n      \"max_shots\": 100000\n    },\n    \"plan_execution\": \"dry_run_no_auth_no_network\",\n    \"offline_execution\": \"offline_fixture_simulation_not_hardware\",\n    \"counts\": {\n      \"counts\": {\n        \"00\": 4,\n        \"11\": 6\n      },\n      \"shots\": 10,\n      \"num_bits\": 2,\n      \"bit_order\": \"char_at_len_minus_1_minus_k_is_clbit_k\"\n    }\n  }\n}\n{\n  \"schema_version\": 1,\n  \"kind\": \"qrt-provider-live-certification\",\n  \"ok\": false,\n  \"provider\": \"ibm-quantum\",\n  \"phase\": \"submit\",\n  \"status\": \"REFUSED\",\n  \"run_utc\": \"2026-12-03T10:28:17Z\",\n  \"checks\": {\n    \"refused\": true,\n    \"code\": \"AUTHORIZATION_REQUIRED\"\n  },\n  \"authorization\": {\n    \"present\": false,\n    \"owner\": null,\n    \"credential_env\": null,\n    \"device_allowlist\": [],\n    \"max_cost_microusd\": null,\n    \"expires_unix\": null\n  },\n  \"safety\": {\n    \"credential_values_emitted\": false,\n    \"live_calls_made\": false,\n    \"agent_must_not_run_live\": true,\n    \"paid_access_default\": \"refused\"\n  },\n  \"result\": null\n}\n"
+    }
+  ],
+  "cudaq": {
+    "bridge_distro": "Ubuntu-26.04",
+    "reason": "The optional WSL2/Linux CUDA-Q bridge was explicitly configured and the release CLI executed the qpp-cpu and nvidia targets.",
+    "status": "measured",
+    "targets": [
+      "release-cli-cudaq-qpp-cpu",
+      "release-cli-cudaq-nvidia"
+    ]
+  },
+  "generated_utc": "2026-12-03T10:28:19Z",
+  "gpu": {
+    "notes": null,
+    "ok": true,
+    "selected_backend": null
+  },
+  "limitations": [
+    "The optional Qiskit ingestion example is skipped in the isolated venv because Qiskit is not installed there; the installed wheel import and CPU SDK path are verified.",
+    "CUDA-Q was executed through the configured WSL2/Linux bridge on qpp-cpu and nvidia; this is local simulation, not a QPU or provider claim.",
+    "Remote CI was not run on this uncommitted working tree; the local equivalent is the authoritative evidence.",
+    "No package was published, tagged or uploaded."
+  ],
+  "problems": [],
+  "remote_ci": {
+    "attempted": true,
+    "available": true,
+    "current_tree_tested": false,
+    "detail": "completed\tsuccess\tComplete HEYIT final router HR2/SR roadmap\tqrt-local-ci\tmain\tpush\t46749231290\t2m16s\t2026-12-01T21:28:30Z\n",
+    "note": "No commit/push was performed; a remote run cannot certify this working tree."
+  },
+  "schema": "qrt-hr2-clean-room/1",
+  "status": "PASS"
+}

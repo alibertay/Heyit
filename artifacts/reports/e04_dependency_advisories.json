@@ -2,7 +2,7 @@
   "ok": true,
   "suite": "e04-dependency-advisories",
   "source": "OSV",
-  "network_used": true,
+  "network_used": false,
   "components_checked": 205,
   "vulnerabilities": [
     {
@@ -105,7 +105,7 @@
       "withdrawn": null
     }
   ],
-  "limitation": null,
-  "duration_seconds": 2.59,
+  "limitation": "offline snapshot captured at 2026-12-03T07:56:25Z; freshness not re-checked",
+  "duration_seconds": 7.12,
   "live_calls_made": false
 }

@@ -1,14 +1,14 @@
 # HR1 Review — current-tree audit and work preservation
 
-Generated (UTC): 2026-12-01T12:46:12Z
+Generated (UTC): 2026-12-02T10:28:03Z
 
 ## Provenance
 
-- Current HEAD: `da7d6cdc074d40e74d21b1a3ffc43c563472fdca` on branch `main`
+- Current HEAD: `97805c663f9486b7d0cbfa73179c23ec2dc7e4e3` on branch `main`
 - Reviewed baseline: `ec05f2446e24fc42cb30ddcbeac3966f14ace12e`
-- Dirty files: 137 (none discarded, stashed, reset or rebased)
-- Committed diff from reviewed baseline: 313 file(s)
-- Source: https://github.com/alibertay/Heyit/blob/da7d6cdc074d40e74d21b1a3ffc43c563472fdca
+- Dirty files: 131 (none discarded, stashed, reset or rebased)
+- Committed diff from reviewed baseline: 413 file(s)
+- Source: https://github.com/alibertay/Heyit/blob/97805c663f9486b7d0cbfa73179c23ec2dc7e4e3
 
 ## Baseline gates
 
@@ -26,7 +26,7 @@ Generated (UTC): 2026-12-01T12:46:12Z
 
 ## Inventory
 
-- Rust files indexed: 99 across 6 crates.
+- Rust files indexed: 109 across 6 crates.
 - Python provider/GPU modules indexed: 13.
 - Public schema snapshots: 7.
 - Owner ASM: `crates/qrt-sim/src/asm_kernel.rs` (7793 bytes, `e8bedcb4f7f37bdb3fe636cd9ab64e4149984a550753639b7a058179b4ea5ef0`), preserved.
@@ -59,7 +59,7 @@ Generated (UTC): 2026-12-01T12:46:12Z
 
 - v1: 64 tasks, preserved (`harness/tasks_v1.json`); counts {'BLOCKED_EXTERNAL': 7, 'DEFERRED_EXPERIMENTAL': 4, 'DONE': 53}.
 - v2: 61 tasks; counts {'DONE': 59, 'LIVE_EXEMPT': 2}; missing v1 crosswalk IDs: none.
-- v2 status report timestamp: 2026-12-01T12:20:19Z; handoff status: INCOMPLETE_HOST_LIMIT.
+- v2 status report timestamp: 2026-12-01T20:59:51Z; handoff status: INCOMPLETE_HOST_LIMIT.
 - HR1: 30 tasks in `harness/tasks_hr1.json`; counts {'DONE': 30}.
 - SR: PRESENT — QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; SR status is unverified and not fabricated.
 
@@ -93,7 +93,7 @@ Generated (UTC): 2026-12-01T12:46:12Z
 
 - No owner change was discarded; no reset, stash, rebase or force operation was run.
 - Historical reports and raw evidence remain byte-preserved.
-- New HR curated output is sanitized. Historical reports with personal path strings: [{'path': 'docs/reports/HR2_CERTIFICATION.md', 'personal_path_occurrences': 1}].
+- New HR curated output is sanitized. Historical reports with personal path strings: none detected.
 
 ## Evidence
 

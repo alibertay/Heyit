@@ -1,6 +1,6 @@
 {
   "schema": "qrt-hr05-persistent-gpu/1",
-  "generated_utc": "2026-11-30T15:34:30Z",
+  "generated_utc": "2026-12-03T10:13:37Z",
   "status": "PASS",
   "checks": {
     "protocol_suite": true,
@@ -20,36 +20,36 @@
   "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
   "sequential": {
     "contexts": [
-      "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
-      "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
-      "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500"
+      "33020:NVIDIA GeForce RTX 4060 Laptop GPU:1796292803387948700",
+      "33020:NVIDIA GeForce RTX 4060 Laptop GPU:1796292803387948700",
+      "33020:NVIDIA GeForce RTX 4060 Laptop GPU:1796292803387948700"
     ],
     "cpu_parity_l2": 4.881094822543631e-15,
     "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
     "different_circuit_l2": 0.7201859945572144,
     "pass": true,
     "pids": [
-      28548,
-      28548,
-      28548
+      33020,
+      33020,
+      33020
     ],
     "same_circuit_repeat_l2": 0.0,
     "scenario": "sequential"
   },
   "concurrent": {
     "contexts": [
-      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
-      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
-      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
-      "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500"
+      "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000",
+      "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000",
+      "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000",
+      "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000"
     ],
     "errors": [],
     "pass": true,
     "pids": [
-      24692,
-      24692,
-      24692,
-      24692
+      35240,
+      35240,
+      35240,
+      35240
     ],
     "scenario": "concurrent",
     "shot_totals": [
@@ -62,9 +62,9 @@
   "real_runs": {
     "sequential": {
       "exit_code": 0,
-      "duration_seconds": 1.1312593999900855,
+      "duration_seconds": 1.1353359000058845,
       "document": {
-        "duration_seconds": 1.1148516,
+        "duration_seconds": 1.1234341,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -75,18 +75,18 @@
         "ok": true,
         "result": {
           "contexts": [
-            "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
-            "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500",
-            "28548:NVIDIA GeForce RTX 4060 Laptop GPU:1796052856294105500"
+            "33020:NVIDIA GeForce RTX 4060 Laptop GPU:1796292803387948700",
+            "33020:NVIDIA GeForce RTX 4060 Laptop GPU:1796292803387948700",
+            "33020:NVIDIA GeForce RTX 4060 Laptop GPU:1796292803387948700"
           ],
           "cpu_parity_l2": 4.881094822543631e-15,
           "device": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
           "different_circuit_l2": 0.7201859945572144,
           "pass": true,
           "pids": [
-            28548,
-            28548,
-            28548
+            33020,
+            33020,
+            33020
           ],
           "same_circuit_repeat_l2": 0.0,
           "scenario": "sequential"
@@ -97,9 +97,9 @@
     },
     "concurrent": {
       "exit_code": 0,
-      "duration_seconds": 1.2503852000227198,
+      "duration_seconds": 1.2441033999202773,
       "document": {
-        "duration_seconds": 1.2386776,
+        "duration_seconds": 1.234634,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -110,18 +110,18 @@
         "ok": true,
         "result": {
           "contexts": [
-            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
-            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
-            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500",
-            "24692:NVIDIA GeForce RTX 4060 Laptop GPU:1796052857433814500"
+            "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000",
+            "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000",
+            "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000",
+            "35240:NVIDIA GeForce RTX 4060 Laptop GPU:1796292804532663000"
           ],
           "errors": [],
           "pass": true,
           "pids": [
-            24692,
-            24692,
-            24692,
-            24692
+            35240,
+            35240,
+            35240,
+            35240
           ],
           "scenario": "concurrent",
           "shot_totals": [
@@ -137,9 +137,9 @@
     },
     "cancellation": {
       "exit_code": 0,
-      "duration_seconds": 3.7013070000102744,
+      "duration_seconds": 3.6603392000542954,
       "document": {
-        "duration_seconds": 3.690165,
+        "duration_seconds": 3.6492609,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -162,9 +162,9 @@
     },
     "kill_restart": {
       "exit_code": 0,
-      "duration_seconds": 2.220346799993422,
+      "duration_seconds": 2.276073299930431,
       "document": {
-        "duration_seconds": 2.2055712,
+        "duration_seconds": 2.2667231,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -177,8 +177,8 @@
           "killed": true,
           "pass": true,
           "pid_after_failure": null,
-          "pid_after_restart": 25876,
-          "pid_before": 32040,
+          "pid_after_restart": 33296,
+          "pid_before": 12768,
           "scenario": "kill_restart",
           "second_error_kind": "BackendUnavailable",
           "second_ok": false,
@@ -191,9 +191,9 @@
     },
     "idle_restart": {
       "exit_code": 0,
-      "duration_seconds": 4.369901900005061,
+      "duration_seconds": 4.414470900082961,
       "document": {
-        "duration_seconds": 4.3583859,
+        "duration_seconds": 4.4036546,
         "environment": {
           "idle_seconds": "1",
           "max_queue": null,
@@ -204,8 +204,8 @@
         "ok": true,
         "result": {
           "pass": true,
-          "pid_after": 26880,
-          "pid_before": 13604,
+          "pid_after": 23532,
+          "pid_before": 14180,
           "scenario": "idle_restart"
         },
         "scenario": "idle_restart",
@@ -214,9 +214,9 @@
     },
     "shutdown": {
       "exit_code": 0,
-      "duration_seconds": 1.3446820999961346,
+      "duration_seconds": 1.3469185000285506,
       "document": {
-        "duration_seconds": 1.3326075,
+        "duration_seconds": 1.3355304000000001,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -227,7 +227,7 @@
         "ok": true,
         "result": {
           "pass": true,
-          "pid": 26400,
+          "pid": 18760,
           "pid_alive_after_shutdown": false,
           "scenario": "shutdown",
           "worker_pid_after_shutdown": null
@@ -241,7 +241,7 @@
     "duplicate_response": {
       "exit_code": 0,
       "document": {
-        "duration_seconds": 0.0840314,
+        "duration_seconds": 0.0837563,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -254,12 +254,12 @@
           "first": {
             "counts_total": 32,
             "ok": true,
-            "pid": 14724
+            "pid": 4532
           },
           "pass": true,
           "scenario": "two_runs",
           "second": {
-            "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU IPC protocol violation: expected response id \"12808:3\", got Some(\"12808:2\") (duplicate or stale frame)",
+            "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU IPC protocol violation: expected response id \"24128:3\", got Some(\"24128:2\") (duplicate or stale frame)",
             "kind": "BackendUnavailable",
             "ok": false
           }
@@ -271,7 +271,7 @@
     "malformed_response": {
       "exit_code": 1,
       "document": {
-        "duration_seconds": 0.0890514,
+        "duration_seconds": 0.0879081,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -293,7 +293,7 @@
     "wrong_response_id": {
       "exit_code": 1,
       "document": {
-        "duration_seconds": 0.0843939,
+        "duration_seconds": 0.0739026,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -303,7 +303,7 @@
         },
         "ok": false,
         "result": {
-          "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU IPC protocol violation: expected response id \"8468:2\", got Some(\"bogus-id\") (duplicate or stale frame)",
+          "error": "QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: GPU IPC protocol violation: expected response id \"33284:2\", got Some(\"bogus-id\") (duplicate or stale frame)",
           "error_kind": "BackendUnavailable",
           "pass": false,
           "scenario": "single_run"
@@ -315,7 +315,7 @@
     "child_exit_restart": {
       "exit_code": 0,
       "document": {
-        "duration_seconds": 0.1608685,
+        "duration_seconds": 0.1665669,
         "environment": {
           "idle_seconds": null,
           "max_queue": null,
@@ -335,7 +335,7 @@
           "second": {
             "counts_total": 32,
             "ok": true,
-            "pid": 23532
+            "pid": 25324
           }
         },
         "scenario": "two_runs",
@@ -353,8 +353,8 @@
           "id": "readiness-info",
           "ok": true,
           "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
-          "pid": 31068,
-          "context_id": "31068:NVIDIA GeForce RTX 4060 Laptop GPU:1796052852174229700",
+          "pid": 17220,
+          "context_id": "17220:NVIDIA GeForce RTX 4060 Laptop GPU:1796292799332863100",
           "cupy_version": "14.2.0"
         },
         {

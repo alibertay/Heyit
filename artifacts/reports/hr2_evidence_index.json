@@ -3,49 +3,49 @@
     {
       "name": "public_surfaces",
       "path": "artifacts/reports/hr2_public_surfaces.json",
-      "sha256": "8ed3abc54252e061ff6cb51877e3c01252de86449734b58f6fc34e0d42dba0c0",
+      "sha256": "22be4ed7e26427a50c50269c0af5d5c0e401d183ba3a4d871cc7321b9e3c4b87",
       "status": "PASS"
     },
     {
       "name": "science_oracle",
       "path": "artifacts/reports/hr2_science_oracle.json",
-      "sha256": "01f84802e777929d3e342300b0ba5f1b725596ba0182c9bf0726ac14e430e33d",
+      "sha256": "6360568b1c468503cfdde6cd5bb7fc247f762fed381aef3e6ed6264f858b3b9d",
       "status": "PASS"
     },
     {
       "name": "learning",
       "path": "artifacts/reports/hr2_learning.json",
-      "sha256": "32afdd50685833608b5d59b3e23d889ae16d931800f3f508dfb4d3cbd270c71e",
+      "sha256": "ca585fcb4ed2616e1d350d5f16459e8e8e7a6fd0a994b8c499664439e5d09505",
       "status": "PASS"
     },
     {
       "name": "benchmark",
       "path": "artifacts/reports/hr2_benchmark.json",
-      "sha256": "de1b8539c19179a4d2691521fcba4b3d895725a583e57587485929f65c3baeb3",
+      "sha256": "5589737ebf347806864857dec04c2e1d47bb8c1fc6d29cf470b79677f601008b",
       "status": "PASS"
     },
     {
       "name": "statistics",
       "path": "artifacts/reports/hr2_statistics.json",
-      "sha256": "ba449652a148107bd3e299452b09c9b0d59aa5dc668d7130f800b7f7ee029e1d",
+      "sha256": "f22242dbe75094d991a8d7b7be5d91a55a834ff4b1c551a51343a4cf11a2dd50",
       "status": "PASS"
     },
     {
       "name": "security",
       "path": "artifacts/reports/hr2_security.json",
-      "sha256": "66167be24e2e871dded98daa7e05975f5e6a54ab268428a339f3fcd4b3368aac",
+      "sha256": "b9d888980f0c9ac821b4c113162706a06c2218933a20ad38aa4b78ed782a98bf",
       "status": "PASS"
     },
     {
       "name": "clean_room",
       "path": "artifacts/reports/hr2_clean_room.json",
-      "sha256": "caaa5b0219e8dca07400cf8539d5f74f82f45dee70f8ce3d21ee810a28676773",
+      "sha256": "f1dcf504fc83bd06b344c1cc48bf41c035c24a06ac144279fc841abc024bae4b",
       "status": "PASS"
     },
     {
       "name": "docs_truth",
       "path": "artifacts/reports/hr2_docs_truth.json",
-      "sha256": "308d34a3c7fc1649a844d84bf88f1d1f045dbb724c77b2558f993db64b0c3e2e",
+      "sha256": "cc7968cfba01408f2082f71c34fb7abe615f14a19b88f79451013c00fa5bda9d",
       "status": "PASS"
     },
     {
@@ -57,24 +57,24 @@
     {
       "name": "review",
       "path": "artifacts/reports/hr2_review.json",
-      "sha256": "63d2e2460be1e90bf512b4e84c6620905167e9b178d5b21782f510c554223076",
+      "sha256": "e554cad430cb74be5eda63a28423b51aa6add3ef5ebd66b62ce92d7652372534",
       "status": "PASS"
     },
     {
       "name": "e05_final",
       "path": "artifacts/reports/e05_final_benchmarks.json",
-      "sha256": "8af739d2914b691fdfa4a2824a403d2dd15f97033283a27458e22212ccf95a8c",
+      "sha256": "40751dfcd1400e6ec07d7a9b40531eaf3ef0bef50c4a44142f707d3daf7df1c5",
       "status": "PASS"
     },
     {
       "name": "hr27_final",
       "path": "artifacts/reports/hr27_final.json",
-      "sha256": "75c2109021fdb01bc44c13c77325450925dd34ef3d6a5578333557cf4f372945",
+      "sha256": "6a56092738c27f03302c613508bda0d745fa481f8e16414e9da9006581efa620",
       "status": "PASS"
     }
   ],
   "excluded_private_raw": "artifacts/runs/**",
-  "generated_utc": "2026-12-01T21:21:09Z",
+  "generated_utc": "2026-12-02T16:20:29Z",
   "sanitization": "curated HR2 reports scanned by tests/hr2/hr2_docs_truth.py for owner absolute paths and secrets",
   "schema": "qrt-hr2-evidence-index/1"
 }

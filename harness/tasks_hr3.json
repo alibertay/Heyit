@@ -1,0 +1,1739 @@
+[
+  {
+    "acceptance": [
+      "Confirm F01-F12 with source anchors and current baseline commands."
+    ],
+    "attempts": 9,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr3_audit.py"
+      ]
+    ],
+    "depends_on": [],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr3_audit.py",
+        "duration_ms": 249,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084704Z-hr3-task-HR301-13b28151\\evidence.json",
+        "evidence_sha256": "9112f5eac1f0e32acd28cc6aa2aaabe038dc969ba0107f5939182a40843eb44a",
+        "exit_code": 0,
+        "log_sha256": "70b77361290b898a8cab86dbaf5e8de338ade96c53bfcc0de00cc92c76f3c607",
+        "run_id": "20261203T084704Z-hr3-task-HR301-13b28151",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:04Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084704Z-hr3-task-HR301-13b28151\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084704Z-hr3-task-HR301-13b28151\\stdout.log"
+      }
+    ],
+    "id": "HR301",
+    "implementation_files": [
+      "tests/hr3/hr3_audit.py",
+      "artifacts/reports/hr3_audit.json"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR301"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "contract",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Baseline audit and counterexample reproduction"
+  },
+  {
+    "acceptance": [
+      "Create 24 rows, seven profiles and a 187-row inherited crosswalk with fraud-refusal self-tests."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "harness/tests_hr3/test_harness_hr3.py"
+      ],
+      [
+        "python",
+        "tests/hr3/validate_inherited_crosswalk.py"
+      ]
+    ],
+    "depends_on": [
+      "HR301"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe harness/tests_hr3/test_harness_hr3.py",
+        "duration_ms": 4177,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084706Z-hr3-task-HR302-1969c095\\evidence.json",
+        "evidence_sha256": "0eac15bcd9fe149d498f9f86c57e5a124349315fa315089b3e22dc29a615f82e",
+        "exit_code": 0,
+        "log_sha256": "78a80a97d26818d985c0a0cc52e7bce53b6b4962ba78cdb7765a1b4fd7f4ab46",
+        "run_id": "20261203T084706Z-hr3-task-HR302-1969c095",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:06Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084706Z-hr3-task-HR302-1969c095\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084706Z-hr3-task-HR302-1969c095\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/validate_inherited_crosswalk.py",
+        "duration_ms": 71,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084706Z-hr3-task-HR302-1969c095\\evidence.json",
+        "evidence_sha256": "0eac15bcd9fe149d498f9f86c57e5a124349315fa315089b3e22dc29a615f82e",
+        "exit_code": 0,
+        "log_sha256": "f0bb2b730ec48f705cc111431c5418c3920bb64b398972934417dfc194645fa0",
+        "run_id": "20261203T084706Z-hr3-task-HR302-1969c095",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:10Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084706Z-hr3-task-HR302-1969c095\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084706Z-hr3-task-HR302-1969c095\\stdout.log"
+      }
+    ],
+    "id": "HR302",
+    "implementation_files": [
+      "harness/tests_hr3/test_harness_hr3.py",
+      "tests/hr3/validate_inherited_crosswalk.py",
+      "harness/inherited_crosswalk_hr3.json",
+      "harness/config_hr3.json"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR302"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "contract",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "HR3 harness and evidence governance"
+  },
+  {
+    "acceptance": [
+      "Versioned graph contract, canonical hash, migration and typed refusal matrix."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_contract"
+      ]
+    ],
+    "depends_on": [
+      "HR302"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_contract",
+        "duration_ms": 175,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084712Z-hr3-task-HR303-d7adb23a\\evidence.json",
+        "evidence_sha256": "b3654fe66580605e0ff560d3bc05612826ef2f2fc4cbae707049bddde2c70860",
+        "exit_code": 0,
+        "log_sha256": "cfb34847f69fa8a26bcf6a156aa37813d825693c85a2f8d017246c08b3751230",
+        "run_id": "20261203T084712Z-hr3-task-HR303-d7adb23a",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:12Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084712Z-hr3-task-HR303-d7adb23a\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084712Z-hr3-task-HR303-d7adb23a\\stdout.log"
+      }
+    ],
+    "id": "HR303",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_contract.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR303"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "contract",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Common graph invariants and public compatibility contract"
+  },
+  {
+    "acceptance": [
+      "Separate numerical, sampling, approximation and bias; weighted Pauli ranges; no fake hard bound."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_quality"
+      ]
+    ],
+    "depends_on": [
+      "HR303"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_quality",
+        "duration_ms": 150,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084715Z-hr3-task-HR304-31825f47\\evidence.json",
+        "evidence_sha256": "5a5e73b17bef1fcfa1c37864812cbc4ea30e20135896924e458f5a98c4d44c23",
+        "exit_code": 0,
+        "log_sha256": "7a4673d1a6b1a0dcf94093cef0b210fbdd5e75d0f01b4a61693054a3b8f2540f",
+        "run_id": "20261203T084715Z-hr3-task-HR304-31825f47",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:15Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084715Z-hr3-task-HR304-31825f47\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084715Z-hr3-task-HR304-31825f47\\stdout.log"
+      }
+    ],
+    "id": "HR304",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_quality.rs",
+      "crates/qrt-engine/src/quality.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR304"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Result-specific quality and scientific evidence"
+  },
+  {
+    "acceptance": [
+      "Per-slice compile/quote, minima/granularity/capacity, unknown cost refusal and alias identity."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_admission"
+      ]
+    ],
+    "depends_on": [
+      "HR303",
+      "HR304"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_admission",
+        "duration_ms": 159,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084717Z-hr3-task-HR305-349fcb72\\evidence.json",
+        "evidence_sha256": "45262c6f57d02579794fbce4cd0fe46addf6c6a3189b56de296b2b0d1a41bad9",
+        "exit_code": 0,
+        "log_sha256": "fb90870ff2fdd5dfb97226445aa99dddc501f42e9fab6ec82d9df325ecca508d",
+        "run_id": "20261203T084717Z-hr3-task-HR305-349fcb72",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:17Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084717Z-hr3-task-HR305-349fcb72\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084717Z-hr3-task-HR305-349fcb72\\stdout.log"
+      }
+    ],
+    "id": "HR305",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_admission.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR305"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "planner",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Candidate admission and per-slice resource/price"
+  },
+  {
+    "acceptance": [
+      "Five objective semantics, >=300 small oracle cases, cardinality, best-single and bounded large."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_optimizer"
+      ]
+    ],
+    "depends_on": [
+      "HR305"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_optimizer",
+        "duration_ms": 272,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084719Z-hr3-task-HR306-9226909f\\evidence.json",
+        "evidence_sha256": "be3ae09140704630afd44be31cca835e1fdfdc440e1b92fa2195932d8e3d3170",
+        "exit_code": 0,
+        "log_sha256": "e225b2424953e1d46dacb86f12985d5b0c10ac8385550cb1f38214f3d5ae5326",
+        "run_id": "20261203T084719Z-hr3-task-HR306-9226909f",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:19Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084719Z-hr3-task-HR306-9226909f\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084719Z-hr3-task-HR306-9226909f\\stdout.log"
+      }
+    ],
+    "id": "HR306",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_optimizer.rs",
+      "crates/qrt-engine/src/allocation.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR306"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "planner",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Full multi-objective optimizer with hard cardinality"
+  },
+  {
+    "acceptance": [
+      "One verified solver output, no equal fallback, per-slice repricing, deterministic plan and receipts."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_materialize"
+      ]
+    ],
+    "depends_on": [
+      "HR306"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_materialize",
+        "duration_ms": 162,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084721Z-hr3-task-HR307-5f6c10b2\\evidence.json",
+        "evidence_sha256": "947c0723af689360c8ec760947e1d12140d516a8e8290e86b50ad6ad80e0c84c",
+        "exit_code": 0,
+        "log_sha256": "b560da385e9d716051a4858591c406e75d52e418d99d01d71c75d4e9f1d0d58e",
+        "run_id": "20261203T084721Z-hr3-task-HR307-5f6c10b2",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:21Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084721Z-hr3-task-HR307-5f6c10b2\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084721Z-hr3-task-HR307-5f6c10b2\\stdout.log"
+      }
+    ],
+    "id": "HR307",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_materialize.rs",
+      "crates/qrt-engine/src/execution_graph.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR307"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "planner",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Materialize exact optimizer output into the graph"
+  },
+  {
+    "acceptance": [
+      "Fixed weights immutable, optimized shots, automatic separate strata, no renormalization."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "noise_aware"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "automatic_separate_strata"
+      ]
+    ],
+    "depends_on": [
+      "HR304",
+      "HR306",
+      "HR307"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science noise_aware",
+        "duration_ms": 172,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084723Z-hr3-task-HR308-91d0bfba\\evidence.json",
+        "evidence_sha256": "7e1911e66545e87e22866e87ed9f4999fdab7c7a8e98ca42a136b535749f631c",
+        "exit_code": 0,
+        "log_sha256": "7ba7d91b63605a364e932b8076d2c563f8d141f456c98f65537565fe0d0c6082",
+        "run_id": "20261203T084723Z-hr3-task-HR308-91d0bfba",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:23Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084723Z-hr3-task-HR308-91d0bfba\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084723Z-hr3-task-HR308-91d0bfba\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science automatic_separate_strata",
+        "duration_ms": 169,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084723Z-hr3-task-HR308-91d0bfba\\evidence.json",
+        "evidence_sha256": "7e1911e66545e87e22866e87ed9f4999fdab7c7a8e98ca42a136b535749f631c",
+        "exit_code": 0,
+        "log_sha256": "fb38aa67bcf33f68857cb151310474d449dcc13dffe1476ee4035aa0e315d5bf",
+        "run_id": "20261203T084723Z-hr3-task-HR308-91d0bfba",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:24Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084723Z-hr3-task-HR308-91d0bfba\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084723Z-hr3-task-HR308-91d0bfba\\stdout.log"
+      }
+    ],
+    "id": "HR308",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_science.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR308"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Genuine NOISE_AWARE_SPLIT estimand preservation"
+  },
+  {
+    "acceptance": [
+      "Parity/indicator Hoeffding, weighted Pauli, alpha spending, simultaneous tests and actual graph path."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-core",
+        "inference"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "graph_statistics"
+      ]
+    ],
+    "depends_on": [
+      "HR304"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-core inference",
+        "duration_ms": 128,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084726Z-hr3-task-HR309-4d36ba3a\\evidence.json",
+        "evidence_sha256": "535b25a65f195f95a46f1b66cd2945b8ab5e4278887d12eed2eb266faf1d1a81",
+        "exit_code": 0,
+        "log_sha256": "eaeba5e69a59bb5f84bcfe7c1680526df98868fabddd04def612b5e21920facc",
+        "run_id": "20261203T084726Z-hr3-task-HR309-4d36ba3a",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:26Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084726Z-hr3-task-HR309-4d36ba3a\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084726Z-hr3-task-HR309-4d36ba3a\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science graph_statistics",
+        "duration_ms": 158,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084726Z-hr3-task-HR309-4d36ba3a\\evidence.json",
+        "evidence_sha256": "535b25a65f195f95a46f1b66cd2945b8ab5e4278887d12eed2eb266faf1d1a81",
+        "exit_code": 0,
+        "log_sha256": "4f6e14f46c872318a4b08c4667d14c57d0043e4b293fcd7886ad3ee0dd067b47",
+        "run_id": "20261203T084726Z-hr3-task-HR309-4d36ba3a",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:26Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084726Z-hr3-task-HR309-4d36ba3a\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084726Z-hr3-task-HR309-4d36ba3a\\stdout.log"
+      }
+    ],
+    "id": "HR309",
+    "implementation_files": [
+      "crates/qrt-core/src/inference.rs",
+      "crates/qrt-engine/tests/hr3_science.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR309"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Unified bounded inference library and graph stopping"
+  },
+  {
+    "acceptance": [
+      "AGREE/DISAGREE/INCONCLUSIVE from simultaneous difference intervals; noisy counterexample."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "redundant"
+      ]
+    ],
+    "depends_on": [
+      "HR307",
+      "HR309"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science redundant",
+        "duration_ms": 162,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084728Z-hr3-task-HR310-025ed443\\evidence.json",
+        "evidence_sha256": "b48e6f9d5c4b3b36274f27729c8aad43dbcbd0bf1b333966a170f886ce99f391",
+        "exit_code": 0,
+        "log_sha256": "36086a86730584c38f2d428ff979e3198fe646db3a5ec6f06496a428dbe50e75",
+        "run_id": "20261203T084728Z-hr3-task-HR310-025ed443",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:28Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084728Z-hr3-task-HR310-025ed443\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084728Z-hr3-task-HR310-025ed443\\stdout.log"
+      }
+    ],
+    "id": "HR310",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_science.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR310"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "REDUNDANT_VALIDATION three-way scientific decision"
+  },
+  {
+    "acceptance": [
+      "Pilot outcomes change future target; unselected alternatives never dispatch; alpha-spending stop."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "adaptive_pilot"
+      ]
+    ],
+    "depends_on": [
+      "HR307",
+      "HR308",
+      "HR309"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science adaptive_pilot",
+        "duration_ms": 167,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084730Z-hr3-task-HR311-5af44551\\evidence.json",
+        "evidence_sha256": "36ad0d5347ff211c6ee318e199293829f07cf6a0e35a81b0ec0a2dffde508cfd",
+        "exit_code": 0,
+        "log_sha256": "edead2a9f6031ab090e4e5621a06dc3f5ff666da8eaf26f86744bd0e66ecc8ec",
+        "run_id": "20261203T084730Z-hr3-task-HR311-5af44551",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:30Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084730Z-hr3-task-HR311-5af44551\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084730Z-hr3-task-HR311-5af44551\\stdout.log"
+      }
+    ],
+    "id": "HR311",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_science.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR311"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Actual pilot-driven adaptive revision"
+  },
+  {
+    "acceptance": [
+      "Cycle/missing edge rejection, per-stage binding/compile/target, checkpoint and typed classical refusal."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "hybrid_"
+      ]
+    ],
+    "depends_on": [
+      "HR303",
+      "HR307",
+      "HR311"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science hybrid_",
+        "duration_ms": 150,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084732Z-hr3-task-HR312-2ef94d16\\evidence.json",
+        "evidence_sha256": "b6199f5c135eda10f3aa649ef7df937dab5f064c4e0b0f0e4efdd44ed804ccbf",
+        "exit_code": 0,
+        "log_sha256": "27e95432b3f360e7bfef1ce23c34e63447d214d724d277800e5661db1a831158",
+        "run_id": "20261203T084732Z-hr3-task-HR312-2ef94d16",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:32Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084732Z-hr3-task-HR312-2ef94d16\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084732Z-hr3-task-HR312-2ef94d16\\stdout.log"
+      }
+    ],
+    "id": "HR312",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_science.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR312"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "HYBRID typed DAG classical/quantum stages"
+  },
+  {
+    "acceptance": [
+      "Safe alternate, unused unavailable alternative, no simulator fallback, cancellation and QEA."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science",
+        "unavailable_unused"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_graph",
+        "failover"
+      ]
+    ],
+    "depends_on": [
+      "HR307",
+      "HR308",
+      "HR310",
+      "HR312"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_science unavailable_unused",
+        "duration_ms": 144,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084735Z-hr3-task-HR313-8c50ac7e\\evidence.json",
+        "evidence_sha256": "28d3286c8785cef5e4255fcfe1b532482b619121241d657aa00d73e89fb34522",
+        "exit_code": 0,
+        "log_sha256": "5ea7ebb0ebc63f71f0505e019c100943132acab7ea9ff301055c7c970e58be7a",
+        "run_id": "20261203T084735Z-hr3-task-HR313-8c50ac7e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:35Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084735Z-hr3-task-HR313-8c50ac7e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084735Z-hr3-task-HR313-8c50ac7e\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr2_graph failover",
+        "duration_ms": 152,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084735Z-hr3-task-HR313-8c50ac7e\\evidence.json",
+        "evidence_sha256": "28d3286c8785cef5e4255fcfe1b532482b619121241d657aa00d73e89fb34522",
+        "exit_code": 0,
+        "log_sha256": "60fe66f36d8767e2821d324d1443aab789da8f3d5f0eb73ba50752569e62174f",
+        "run_id": "20261203T084735Z-hr3-task-HR313-8c50ac7e",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:35Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084735Z-hr3-task-HR313-8c50ac7e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084735Z-hr3-task-HR313-8c50ac7e\\stdout.log"
+      }
+    ],
+    "id": "HR313",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_science.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR313"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "FAILOVER and SINGLE semantic completeness"
+  },
+  {
+    "acceptance": [
+      "Durable parent/children, unknown cost refusal, concurrent cap and ledger reconciliation."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_lifecycle"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "atomic_aggregate"
+      ]
+    ],
+    "depends_on": [
+      "HR305",
+      "HR307",
+      "HR313"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr3_lifecycle",
+        "duration_ms": 184,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084737Z-hr3-task-HR314-1192c10d\\evidence.json",
+        "evidence_sha256": "e0f6aceb9c9648bbc317c28e50bfe93c52a0da9dd418ede9b6fde3344614751e",
+        "exit_code": 0,
+        "log_sha256": "b8ee9a60a8edfa9b4540e2e5b689356e64ff67e376243e80e777060f2ba26112",
+        "run_id": "20261203T084737Z-hr3-task-HR314-1192c10d",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:37Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084737Z-hr3-task-HR314-1192c10d\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084737Z-hr3-task-HR314-1192c10d\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr2_durable atomic_aggregate",
+        "duration_ms": 170,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084737Z-hr3-task-HR314-1192c10d\\evidence.json",
+        "evidence_sha256": "e0f6aceb9c9648bbc317c28e50bfe93c52a0da9dd418ede9b6fde3344614751e",
+        "exit_code": 0,
+        "log_sha256": "27601dc1185943ec31381796d1b00e6560fb2e32a042a3ff2959c3728ff59b45",
+        "run_id": "20261203T084737Z-hr3-task-HR314-1192c10d",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:37Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084737Z-hr3-task-HR314-1192c10d\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084737Z-hr3-task-HR314-1192c10d\\stdout.log"
+      }
+    ],
+    "id": "HR314",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr3_lifecycle.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR314"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "lifecycle",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Atomic graph admission and aggregate resource limits"
+  },
+  {
+    "acceptance": [
+      "Planned child attempt before dispatch, no duplicate resume, bounded parallel local execution."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_parallel"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "queued_and_partially"
+      ]
+    ],
+    "depends_on": [
+      "HR314"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr2_parallel",
+        "duration_ms": 1225,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084739Z-hr3-task-HR315-e78a83d0\\evidence.json",
+        "evidence_sha256": "9f87952464cef005fe80ea8b49ea93790c21cb91ff640c61186b455d9117c602",
+        "exit_code": 0,
+        "log_sha256": "2a7097bc48d07bce0ba0d4b8d0d86b2f1f96f29f99485c950ae4c72557fdc46d",
+        "run_id": "20261203T084739Z-hr3-task-HR315-e78a83d0",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:39Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084739Z-hr3-task-HR315-e78a83d0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084739Z-hr3-task-HR315-e78a83d0\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr2_durable queued_and_partially",
+        "duration_ms": 200,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084739Z-hr3-task-HR315-e78a83d0\\evidence.json",
+        "evidence_sha256": "9f87952464cef005fe80ea8b49ea93790c21cb91ff640c61186b455d9117c602",
+        "exit_code": 0,
+        "log_sha256": "fefb720ac06a26c6fa8354d216b2b8e1fdaaf0acd85fd736b7cc86f945ec2349",
+        "run_id": "20261203T084739Z-hr3-task-HR315-e78a83d0",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:41Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084739Z-hr3-task-HR315-e78a83d0\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084739Z-hr3-task-HR315-e78a83d0\\stdout.log"
+      }
+    ],
+    "id": "HR315",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr2_parallel.rs",
+      "crates/qrt-engine/tests/hr2_durable.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR315"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "lifecycle",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Durable child scheduling, bounded parallelism and fencing"
+  },
+  {
+    "acceptance": [
+      "Intercepted pinned IBM/Braket discovery and provider children, no live call or credential."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_discovery"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_provider_children",
+        "ibm_and_braket"
+      ]
+    ],
+    "depends_on": [
+      "HR308",
+      "HR314",
+      "HR315"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr2_discovery",
+        "duration_ms": 22315,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084743Z-hr3-task-HR316-ea649323\\evidence.json",
+        "evidence_sha256": "7cebc289d8716723a7db09be0c86202e517f99ecd20355a9dacf9c97ba7be3b5",
+        "exit_code": 0,
+        "log_sha256": "f87af7e6b3bcedee7e8f622ffd6dc7a9c485113fdb868314d07ba1fb68607822",
+        "run_id": "20261203T084743Z-hr3-task-HR316-ea649323",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:47:43Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084743Z-hr3-task-HR316-ea649323\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084743Z-hr3-task-HR316-ea649323\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr2_provider_children ibm_and_braket",
+        "duration_ms": 31758,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084743Z-hr3-task-HR316-ea649323\\evidence.json",
+        "evidence_sha256": "7cebc289d8716723a7db09be0c86202e517f99ecd20355a9dacf9c97ba7be3b5",
+        "exit_code": 0,
+        "log_sha256": "5f24bf66bff2f77c1e30c0bcacd21a806b010278d8ccf518beb822d9079a3ae6",
+        "run_id": "20261203T084743Z-hr3-task-HR316-ea649323",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:48:05Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084743Z-hr3-task-HR316-ea649323\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084743Z-hr3-task-HR316-ea649323\\stdout.log"
+      }
+    ],
+    "id": "HR316",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr2_discovery.rs",
+      "crates/qrt-engine/tests/hr2_provider_children.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR316"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "providers",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Provider lifecycle and device discovery end-to-end"
+  },
+  {
+    "acceptance": [
+      "Durable resume/cancel/restart paths, no duplicate completed child and preserved QEA."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr2_durable",
+        "queued_and_partially"
+      ],
+      [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_lifecycle"
+      ]
+    ],
+    "depends_on": [
+      "HR311",
+      "HR313",
+      "HR315",
+      "HR316"
+    ],
+    "evidence": [
+      {
+        "command": "cargo test -p qrt-engine --test hr2_durable queued_and_partially",
+        "duration_ms": 211,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084839Z-hr3-task-HR317-14faa4be\\evidence.json",
+        "evidence_sha256": "6f3642c9c6075504baf18345d8a60ee93a183e37ee50c543ffc887631e54852a",
+        "exit_code": 0,
+        "log_sha256": "fefb720ac06a26c6fa8354d216b2b8e1fdaaf0acd85fd736b7cc86f945ec2349",
+        "run_id": "20261203T084839Z-hr3-task-HR317-14faa4be",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:48:39Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084839Z-hr3-task-HR317-14faa4be\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084839Z-hr3-task-HR317-14faa4be\\stdout.log"
+      },
+      {
+        "command": "cargo test -p qrt-engine --test hr3_lifecycle",
+        "duration_ms": 177,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084839Z-hr3-task-HR317-14faa4be\\evidence.json",
+        "evidence_sha256": "6f3642c9c6075504baf18345d8a60ee93a183e37ee50c543ffc887631e54852a",
+        "exit_code": 0,
+        "log_sha256": "b8ee9a60a8edfa9b4540e2e5b689356e64ff67e376243e80e777060f2ba26112",
+        "run_id": "20261203T084839Z-hr3-task-HR317-14faa4be",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:48:39Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084839Z-hr3-task-HR317-14faa4be\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084839Z-hr3-task-HR317-14faa4be\\stdout.log"
+      }
+    ],
+    "id": "HR317",
+    "implementation_files": [
+      "crates/qrt-engine/tests/hr2_durable.rs",
+      "crates/qrt-engine/tests/hr3_lifecycle.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR317"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "lifecycle",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Restart, ambiguity, cancellation and safe graph revisions"
+  },
+  {
+    "acceptance": [
+      "All-mode public surfaces, durable cancel/replay/QEA, learning opt-in and privacy."
+    ],
+    "attempts": 6,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr2/test_public_surfaces.py",
+        "--surface",
+        "all"
+      ],
+      [
+        "python",
+        "tests/hr3/test_public_lifecycle.py"
+      ]
+    ],
+    "depends_on": [
+      "HR312",
+      "HR313",
+      "HR317"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/test_public_surfaces.py --surface all",
+        "duration_ms": 27800,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084841Z-hr3-task-HR318-366d6bcd\\evidence.json",
+        "evidence_sha256": "76cda0a87f7efd2f8460eff0ac861874a8fdeca9e83921879a66b1641e5197d1",
+        "exit_code": 0,
+        "log_sha256": "c6c111d11a2317c785ca40a2a43f1b49c82acbead314d1870e86c825801f6ee4",
+        "run_id": "20261203T084841Z-hr3-task-HR318-366d6bcd",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:48:41Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084841Z-hr3-task-HR318-366d6bcd\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084841Z-hr3-task-HR318-366d6bcd\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/test_public_lifecycle.py",
+        "duration_ms": 28039,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T084841Z-hr3-task-HR318-366d6bcd\\evidence.json",
+        "evidence_sha256": "76cda0a87f7efd2f8460eff0ac861874a8fdeca9e83921879a66b1641e5197d1",
+        "exit_code": 0,
+        "log_sha256": "42a6274b1980810471feafab619d4dabc903bf54c78c5a917040397debb8e497",
+        "run_id": "20261203T084841Z-hr3-task-HR318-366d6bcd",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:49:09Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T084841Z-hr3-task-HR318-366d6bcd\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T084841Z-hr3-task-HR318-366d6bcd\\stdout.log"
+      }
+    ],
+    "id": "HR318",
+    "implementation_files": [
+      "tests/hr3/test_public_lifecycle.py",
+      "tests/hr2/test_public_surfaces.py"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR318"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "public",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Public lifecycle parity, QEA and model safety"
+  },
+  {
+    "acceptance": [
+      "Full inherited oracle, native/GPU/Aer/CUDA-Q parity and graph counterexamples."
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr319_scientific_oracle.py"
+      ]
+    ],
+    "depends_on": [
+      "HR308",
+      "HR309",
+      "HR310",
+      "HR311",
+      "HR312",
+      "HR318"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr319_scientific_oracle.py",
+        "duration_ms": 23689,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261202T162404Z-hr3-task-HR319-50296e83\\evidence.json",
+        "evidence_sha256": "53d5950ff7ee98f1b631c46154b59ba99dfa39335a0c1691fbf62ac07f997c19",
+        "exit_code": 0,
+        "log_sha256": "e492e37331548f29ae48042acbca9a218a1b41cf8bda11eed05675979c23560c",
+        "run_id": "20261202T162404Z-hr3-task-HR319-50296e83",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-02T16:24:04Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261202T162404Z-hr3-task-HR319-50296e83\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T162404Z-hr3-task-HR319-50296e83\\stdout.log"
+      }
+    ],
+    "id": "HR319",
+    "implementation_files": [
+      "tests/hr3/hr319_scientific_oracle.py",
+      "crates/qrt-engine/tests/hr319_graph_oracle.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR319"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Independent integrated scientific oracle"
+  },
+  {
+    "acceptance": [
+      "Preregistered coverage families through actual graph paths."
+    ],
+    "attempts": 3,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr320_coverage.py"
+      ]
+    ],
+    "depends_on": [
+      "HR319"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr320_coverage.py",
+        "duration_ms": 88645,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T085002Z-hr3-task-HR320-a6526d08\\evidence.json",
+        "evidence_sha256": "e7c801439357e6be6fc0fb34596093cfc9ce4eeec6555f2cae76b122f9c0fc79",
+        "exit_code": 0,
+        "log_sha256": "5c385f8d0ab5546edfcbf497d4a52382d9d6b6e18aef01202bbe5e6082c720c1",
+        "run_id": "20261203T085002Z-hr3-task-HR320-a6526d08",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:50:02Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T085002Z-hr3-task-HR320-a6526d08\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T085002Z-hr3-task-HR320-a6526d08\\stdout.log"
+      }
+    ],
+    "id": "HR320",
+    "implementation_files": [
+      "tests/hr3/hr320_coverage.py",
+      "crates/qrt-engine/tests/hr320_graph_coverage.rs"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR320"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "science",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Statistical coverage on actual graph estimators"
+  },
+  {
+    "acceptance": [
+      "Fresh E05/HR1/HR2 benchmark and integrated planner benchmark."
+    ],
+    "attempts": 3,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr321_benchmark.py"
+      ]
+    ],
+    "depends_on": [
+      "HR318",
+      "HR319",
+      "HR320"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr321_benchmark.py",
+        "duration_ms": 1324225,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T085133Z-hr3-task-HR321-8a9b7568\\evidence.json",
+        "evidence_sha256": "1a4632241f1725b74c8b0e38439d2ab880b5da2abc74bae9a30f8382a253cde7",
+        "exit_code": 0,
+        "log_sha256": "f0387ef1d0bba6290611785afd853fe66c82d7ae74b3c7fe65f888209408cd95",
+        "run_id": "20261203T085133Z-hr3-task-HR321-8a9b7568",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T08:51:33Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T085133Z-hr3-task-HR321-8a9b7568\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T085133Z-hr3-task-HR321-8a9b7568\\stdout.log"
+      }
+    ],
+    "id": "HR321",
+    "implementation_files": [
+      "tests/hr3/hr321_benchmark.py"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR321"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "release",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Fair final performance and routing evaluation"
+  },
+  {
+    "acceptance": [
+      "Security/fuzz/advisory/native audit, clean-room build and wheel."
+    ],
+    "attempts": 1,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr322_verification.py"
+      ]
+    ],
+    "depends_on": [
+      "HR316",
+      "HR317",
+      "HR318",
+      "HR321"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr322_verification.py",
+        "duration_ms": 434712,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261202T164652Z-hr3-task-HR322-a25590e7\\evidence.json",
+        "evidence_sha256": "1c1e3f0a39a6712b6faa09e7777aec821bba8ee124e40967320d701f3ce68a54",
+        "exit_code": 0,
+        "log_sha256": "2630f68296adcdd4cf450803dcc1792a34e06ccf74c1bc41a1e0308214adbeeb",
+        "run_id": "20261202T164652Z-hr3-task-HR322-a25590e7",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-02T16:46:52Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261202T164652Z-hr3-task-HR322-a25590e7\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T164652Z-hr3-task-HR322-a25590e7\\stdout.log"
+      }
+    ],
+    "id": "HR322",
+    "implementation_files": [
+      "tests/hr3/hr322_verification.py"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR322"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "release",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Fault, dependency and clean-room verification"
+  },
+  {
+    "acceptance": [
+      "Review final code and 187 inherited rows; repair contradicted evidence."
+    ],
+    "attempts": 3,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr323_review.py"
+      ]
+    ],
+    "depends_on": [
+      "HR319",
+      "HR320",
+      "HR321",
+      "HR322"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr323_review.py",
+        "duration_ms": 2960486,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T072543Z-hr3-task-HR323-2709c013\\evidence.json",
+        "evidence_sha256": "32c11bcea3d8222cfa794b1732470e03d463adfb42398f9816f6267fcfc5b26a",
+        "exit_code": 0,
+        "log_sha256": "06ae1884e68eee5895afae580768110d9c5946c4fd09c9ccd5e06b8bd90ba197",
+        "run_id": "20261203T072543Z-hr3-task-HR323-2709c013",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T07:25:43Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T072543Z-hr3-task-HR323-2709c013\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T072543Z-hr3-task-HR323-2709c013\\stdout.log"
+      }
+    ],
+    "id": "HR323",
+    "implementation_files": [
+      "tests/hr3/hr323_review.py",
+      "harness/inherited_crosswalk_hr3.json"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR323"
+    ],
+    "next_action": null,
+    "notes": "",
+    "scope": "release",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Independent-pass adversarial review and inherited reconciliation"
+  },
+  {
+    "acceptance": [
+      "Final source fingerprint, 24/24 HR3 and 187/187 inherited, exact Q19/Q20 exemption."
+    ],
+    "attempts": 2,
+    "blockers": [],
+    "checks": [
+      [
+        "python",
+        "tests/hr3/hr324_certify.py"
+      ]
+    ],
+    "depends_on": [
+      "HR323"
+    ],
+    "evidence": [
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr324_certify.py",
+        "duration_ms": 3600024,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261202T182428Z-hr3-task-HR324-d5b60362\\evidence.json",
+        "evidence_sha256": "89d135e8f6c7d9a212956506729874e8b840fc229376a6302d39a966fad342db",
+        "exit_code": 0,
+        "log_sha256": "103de03dc9fdc2dd288be08f46a0e1b707ad05645e741bbd26ebd5c126046633",
+        "run_id": "20261202T182428Z-hr3-task-HR324-d5b60362",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-02T18:24:28Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261202T182428Z-hr3-task-HR324-d5b60362\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T182428Z-hr3-task-HR324-d5b60362\\stdout.log"
+      },
+      {
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr3/hr324_certify.py",
+        "duration_ms": 4642716,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261203T055849Z-hr3-task-HR324-d5888779\\evidence.json",
+        "evidence_sha256": "d753549b0c9c7ca4873d5113d381836605012d111d126c7d545163aba28eaf8b",
+        "exit_code": 0,
+        "log_sha256": "08e5599214aba1ef4feea913310fddae42de62a15dbddb841e4d5431056677a8",
+        "run_id": "20261203T055849Z-hr3-task-HR324-d5888779",
+        "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+        "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+        "started_utc": "2026-12-03T05:58:49Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261203T055849Z-hr3-task-HR324-d5888779\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261203T055849Z-hr3-task-HR324-d5888779\\stdout.log"
+      }
+    ],
+    "id": "HR324",
+    "implementation_files": [
+      "tests/hr3/hr324_certify.py"
+    ],
+    "last_source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+    "last_tested_tree": null,
+    "mapped_legacy_ids": [
+      "HR324"
+    ],
+    "next_action": "Inspect logs, repair, rerun the registered HR3 checks.",
+    "notes": "",
+    "scope": "release",
+    "source_refs": [
+      "plan/HEYIT_PRE_LIVE_COMPLETION_ROADMAP.md#3"
+    ],
+    "status": "DONE",
+    "title": "Fresh final certification and precise live handoff"
+  }
+]

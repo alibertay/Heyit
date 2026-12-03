@@ -19,6 +19,7 @@ fn backend(
 ) -> AllocationBackend {
     AllocationBackend {
         id: id.to_string(),
+        resource_key: id.to_string(),
         available: true,
         activation_microusd: activation,
         per_shot_microusd: per_shot,
@@ -35,6 +36,9 @@ fn backend(
         statistical_source: "declared fixture bias/uncertainty; not fidelity".to_string(),
         price_fresh: true,
         time_known: true,
+        quality_error: None,
+        quality_confidence: None,
+        quality_provenance: "fixture has no declared quality bound".to_string(),
         evidence_class: "synthetic_fixture".to_string(),
     }
 }
@@ -47,6 +51,8 @@ fn request(objective: AllocationObjective, total: u64, allow_split: bool) -> All
         deadline_seconds: None,
         max_total_cost_microusd: None,
         max_jobs: None,
+        min_distinct_targets: 1,
+        max_distinct_targets: None,
     }
 }
 

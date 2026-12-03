@@ -5,16 +5,19 @@
    "connectivity": "full",
    "depth": 9,
    "evidence_class": "measured_local",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
    "evidence_source": "qiskit_aer_local_bridge",
    "exact": false,
    "expected_abs_error": null,
    "gates": 8,
+   "hard_bound": false,
    "measurements": 8,
    "method": "aer_mps",
    "notes": [
     "approximate MPS path; truncation error depends on explicit options",
     "requires allow_approximation opt-in"
    ],
+   "numerical_error": null,
    "quality_confidence": null,
    "qubits": 8,
    "requires_approximation": true,
@@ -27,15 +30,18 @@
    "connectivity": "full",
    "depth": 9,
    "evidence_class": "measured_local",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
    "evidence_source": "qiskit_aer_local_bridge",
    "exact": false,
    "expected_abs_error": null,
    "gates": 8,
+   "hard_bound": false,
    "measurements": 8,
    "method": "aer_noise",
    "notes": [
-    "explicit simulated noise model; not calibrated hardware"
+    "explicit simulated noise model; not calibrated hardware and not a bias bound"
    ],
+   "numerical_error": null,
    "quality_confidence": null,
    "qubits": 8,
    "requires_approximation": true,
@@ -44,71 +50,132 @@
    "upper_abs_error": null
   },
   {
-   "backend": "local-gpu-statevector",
+   "backend": "local-aer-statevector",
    "connectivity": "full",
    "depth": 9,
    "evidence_class": "measured_local",
-   "evidence_source": "local_gpu_worker_snapshot",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
+   "evidence_source": "qiskit_aer_local_bridge",
    "exact": true,
-   "expected_abs_error": 1e-13,
+   "expected_abs_error": 1e-12,
    "gates": 8,
+   "hard_bound": false,
    "measurements": 8,
-   "method": "cuda_state_vector",
+   "method": "aer_state_vector",
    "notes": [
-    "measured local GPU f64 parity; finite-precision bound only",
-    "not a hardware fidelity claim"
+    "pinned Qiskit Aer statevector method; declared f64 numerical tolerance",
+    "local simulator; not a hardware fidelity claim"
    ],
+   "numerical_error": 1e-11,
    "quality_confidence": 0.95,
    "qubits": 8,
    "requires_approximation": false,
    "terminal_measurements_only": true,
    "two_qubit_gates": 7,
-   "upper_abs_error": 1e-12
+   "upper_abs_error": 1e-11
+  },
+  {
+   "backend": "local-cudaq",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
+   "evidence_source": "cudaq_local_bridge",
+   "exact": true,
+   "expected_abs_error": 1e-12,
+   "gates": 8,
+   "hard_bound": false,
+   "measurements": 8,
+   "method": "cudaq_state_vector",
+   "notes": [
+    "optional CUDA-Q local target through an isolated WSL2/Linux bridge; fp64 option",
+    "local simulator; not a hardware-QPU or provider fidelity claim"
+   ],
+   "numerical_error": 1e-11,
+   "quality_confidence": 0.95,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 1e-11
+  },
+  {
+   "backend": "local-gpu-statevector",
+   "connectivity": "full",
+   "depth": 9,
+   "evidence_class": "measured_local",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
+   "evidence_source": "local_gpu_worker_snapshot",
+   "exact": true,
+   "expected_abs_error": 1e-12,
+   "gates": 8,
+   "hard_bound": false,
+   "measurements": 8,
+   "method": "cuda_state_vector",
+   "notes": [
+    "measured local GPU f64 parity; declared finite-precision tolerance",
+    "not a hardware fidelity claim"
+   ],
+   "numerical_error": 1e-11,
+   "quality_confidence": 0.95,
+   "qubits": 8,
+   "requires_approximation": false,
+   "terminal_measurements_only": true,
+   "two_qubit_gates": 7,
+   "upper_abs_error": 1e-11
   },
   {
    "backend": "local-stabilizer",
    "connectivity": "full",
    "depth": 9,
    "evidence_class": "measured_local",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
    "evidence_source": "local_runtime_build",
    "exact": true,
-   "expected_abs_error": 0.0,
+   "expected_abs_error": 1e-15,
    "gates": 8,
+   "hard_bound": false,
    "measurements": 8,
    "method": "stabilizer",
    "notes": [
-    "exact Clifford stabilizer sampling for eligible circuits"
+    "exact Clifford stabilizer sampling for eligible circuits",
+    "declared numerical tolerance only; not a proven bound"
    ],
-   "quality_confidence": 0.999999,
+   "numerical_error": 1e-15,
+   "quality_confidence": 0.95,
    "qubits": 8,
    "requires_approximation": false,
    "terminal_measurements_only": false,
    "two_qubit_gates": 7,
-   "upper_abs_error": 0.0
+   "upper_abs_error": 1e-15
   },
   {
    "backend": "local-statevector",
    "connectivity": "full",
    "depth": 9,
    "evidence_class": "measured_local",
+   "evidence_provenance": "declared numerical tolerance, not a proven hard bound",
    "evidence_source": "local_runtime_build",
    "exact": true,
-   "expected_abs_error": 0.0,
+   "expected_abs_error": 1e-12,
    "gates": 8,
+   "hard_bound": false,
    "measurements": 8,
    "method": "optimized_state_vector",
    "notes": [
-    "exact local state-vector arithmetic; f64 reference"
+    "exact local state-vector algorithm; declared f64 numerical tolerance",
+    "the numerical tolerance is not a proven hard upper bound"
    ],
-   "quality_confidence": 0.999999,
+   "numerical_error": 1e-12,
+   "quality_confidence": 0.95,
    "qubits": 8,
    "requires_approximation": false,
    "terminal_measurements_only": false,
    "two_qubit_gates": 7,
-   "upper_abs_error": 0.0
+   "upper_abs_error": 1e-12
   }
  ],
- "generated_utc": "2026-11-30T14:16:13Z",
+ "generated_utc": "2026-12-03T10:17:09Z",
  "note": "Registry profiles are planning observations, not authorization or live device status.",
  "observed_evidence_classes": [
   "measured_local"
@@ -240,7 +307,7 @@
     "epoch": "qiskit-aer-local-bridge",
     "source": "local pinned Qiskit Aer bridge",
     "ttl_seconds": 86400,
-    "updated_unix": 1796048080
+    "updated_unix": 1796292935
    },
    "calibration_stale": false,
    "capabilities": {
@@ -248,7 +315,7 @@
      "epoch": "qiskit-aer-local-bridge",
      "source": "local pinned Qiskit Aer bridge",
      "ttl_seconds": 86400,
-     "updated_unix": 1796048080
+     "updated_unix": 1796292935
     },
     "concurrency": {
      "max_concurrent_jobs": 1,
@@ -259,7 +326,7 @@
      "fixed_microusd": 0,
      "minimum_microusd": 0,
      "per_shot_microusd": 0,
-     "quoted_unix": 1796048080,
+     "quoted_unix": 1796292935,
      "shot_granularity": 1,
      "source": "local_no_provider_fee"
     },
@@ -305,7 +372,7 @@
     "schema_version": 1,
     "snapshot_source": "qiskit_aer_local_bridge",
     "snapshot_ttl_seconds": 86400,
-    "snapshot_unix": 1796048080,
+    "snapshot_unix": 1796292935,
     "supports_conditionals": false,
     "supports_mid_circuit": false,
     "supports_reset": false,
@@ -318,12 +385,12 @@
    "evidence_class": "measured_local",
    "location": null,
    "max_memory_bytes": null,
-   "observed_unix": 1796048080,
+   "observed_unix": 1796292935,
    "price": {
     "activation_microusd": 0,
     "billable_shots": 1000,
     "minimum_microusd": 0,
-    "quoted_unix": 1796048080,
+    "quoted_unix": 1796292935,
     "shot_granularity": 1,
     "source": "local_no_provider_fee",
     "total_microusd": 0,
@@ -332,7 +399,7 @@
    "price_fresh": true,
    "schema_version": 1,
    "snapshot_age_seconds": 0,
-   "snapshot_expires_unix": 1796134480,
+   "snapshot_expires_unix": 1796379335,
    "snapshot_source": "qiskit_aer_local_bridge",
    "stale": false
   },
@@ -344,7 +411,7 @@
     "epoch": "qiskit-aer-local-bridge",
     "source": "local pinned Qiskit Aer bridge",
     "ttl_seconds": 86400,
-    "updated_unix": 1796048080
+    "updated_unix": 1796292935
    },
    "calibration_stale": false,
    "capabilities": {
@@ -352,7 +419,7 @@
      "epoch": "qiskit-aer-local-bridge",
      "source": "local pinned Qiskit Aer bridge",
      "ttl_seconds": 86400,
-     "updated_unix": 1796048080
+     "updated_unix": 1796292935
     },
     "concurrency": {
      "max_concurrent_jobs": 1,
@@ -363,7 +430,7 @@
      "fixed_microusd": 0,
      "minimum_microusd": 0,
      "per_shot_microusd": 0,
-     "quoted_unix": 1796048080,
+     "quoted_unix": 1796292935,
      "shot_granularity": 1,
      "source": "local_no_provider_fee"
     },
@@ -409,7 +476,7 @@
     "schema_version": 1,
     "snapshot_source": "qiskit_aer_local_bridge",
     "snapshot_ttl_seconds": 86400,
-    "snapshot_unix": 1796048080,
+    "snapshot_unix": 1796292935,
     "supports_conditionals": false,
     "supports_mid_circuit": false,
     "supports_reset": false,
@@ -422,12 +489,12 @@
    "evidence_class": "measured_local",
    "location": null,
    "max_memory_bytes": null,
-   "observed_unix": 1796048080,
+   "observed_unix": 1796292935,
    "price": {
     "activation_microusd": 0,
     "billable_shots": 1000,
     "minimum_microusd": 0,
-    "quoted_unix": 1796048080,
+    "quoted_unix": 1796292935,
     "shot_granularity": 1,
     "source": "local_no_provider_fee",
     "total_microusd": 0,
@@ -436,19 +503,228 @@
    "price_fresh": true,
    "schema_version": 1,
    "snapshot_age_seconds": 0,
-   "snapshot_expires_unix": 1796134480,
+   "snapshot_expires_unix": 1796379335,
    "snapshot_source": "qiskit_aer_local_bridge",
    "stale": false
   },
   {
    "availability_reason": "available",
    "available": true,
-   "cache_signature": "1f2ba116116eead93f64103277f3ba32b3bcb328fdc5ef756478fbc60e474a19",
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "qiskit-aer-local-bridge",
+    "source": "local pinned Qiskit Aer bridge",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796292935
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "qiskit-aer-local-bridge",
+     "source": "local pinned Qiskit Aer bridge",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796292935
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 1,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796292935,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "python:qiskit-aer-local-aer-statevector",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap",
+     "cp"
+    ],
+    "id": "local-aer-statevector",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 20,
+    "max_shots": 10000000,
+    "methods": [
+     "aer_state_vector"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_python_bridge"
+    },
+    "region": null,
+    "results": [
+     "counts",
+     "expectation",
+     "state_vector"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "qiskit_aer_local_bridge",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796292935,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "qiskit-aer"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 1,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796292935,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796292935,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796379335,
+   "snapshot_source": "qiskit_aer_local_bridge",
+   "stale": false
+  },
+  {
+   "availability_reason": "CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
+   "available": false,
+   "cache_signature": null,
+   "calibration": {
+    "epoch": "cudaq-local-bridge",
+    "source": "optional CUDA-Q WSL2/Linux bridge",
+    "ttl_seconds": 86400,
+    "updated_unix": 1796292935
+   },
+   "calibration_stale": false,
+   "capabilities": {
+    "calibration": {
+     "epoch": "cudaq-local-bridge",
+     "source": "optional CUDA-Q WSL2/Linux bridge",
+     "ttl_seconds": 86400,
+     "updated_unix": 1796292935
+    },
+    "concurrency": {
+     "max_concurrent_jobs": 1,
+     "max_queue_depth": null
+    },
+    "connectivity": "full",
+    "cost": {
+     "fixed_microusd": 0,
+     "minimum_microusd": 0,
+     "per_shot_microusd": 0,
+     "quoted_unix": 1796292935,
+     "shot_granularity": 1,
+     "source": "local_no_provider_fee"
+    },
+    "device_id": "python:cudaq-local-cudaq",
+    "evidence_class": "measured_local",
+    "gates": [
+     "id",
+     "x",
+     "y",
+     "z",
+     "h",
+     "s",
+     "sdg",
+     "t",
+     "tdg",
+     "rx",
+     "ry",
+     "rz",
+     "cx",
+     "cz",
+     "swap"
+    ],
+    "id": "local-cudaq",
+    "kind": "simulator",
+    "live": false,
+    "max_memory_bytes": null,
+    "max_qubits": 28,
+    "max_shots": 10000000,
+    "methods": [
+     "cudaq_state_vector"
+    ],
+    "precision": "f64",
+    "queue": {
+     "estimate_seconds": 0.0,
+     "known": true,
+     "source": "local_python_bridge"
+    },
+    "region": null,
+    "results": [
+     "counts"
+    ],
+    "schema_version": 1,
+    "snapshot_source": "cudaq_local_bridge",
+    "snapshot_ttl_seconds": 86400,
+    "snapshot_unix": 1796292935,
+    "supports_conditionals": false,
+    "supports_mid_circuit": false,
+    "supports_reset": false,
+    "vendor": "nvidia-cudaq"
+   },
+   "concurrency": {
+    "max_concurrent_jobs": 1,
+    "max_queue_depth": null
+   },
+   "evidence_class": "measured_local",
+   "location": null,
+   "max_memory_bytes": null,
+   "observed_unix": 1796292935,
+   "price": {
+    "activation_microusd": 0,
+    "billable_shots": 1000,
+    "minimum_microusd": 0,
+    "quoted_unix": 1796292935,
+    "shot_granularity": 1,
+    "source": "local_no_provider_fee",
+    "total_microusd": 0,
+    "variable_microusd": 0
+   },
+   "price_fresh": true,
+   "schema_version": 1,
+   "snapshot_age_seconds": 0,
+   "snapshot_expires_unix": 1796379335,
+   "snapshot_source": "cudaq_local_bridge",
+   "stale": false
+  },
+  {
+   "availability_reason": "available",
+   "available": true,
+   "cache_signature": "11d2c36397fd35387d4e1c79c0734477b560aaf347d237dbc16de050dbfde86e",
    "calibration": {
     "epoch": "hr04-gpu-warm-trace",
     "source": "measured local RTX persistent-worker trace",
     "ttl_seconds": 86400,
-    "updated_unix": 1796048080
+    "updated_unix": 1796292935
    },
    "calibration_stale": false,
    "capabilities": {
@@ -456,7 +732,7 @@
      "epoch": "hr04-gpu-warm-trace",
      "source": "measured local RTX persistent-worker trace",
      "ttl_seconds": 86400,
-     "updated_unix": 1796048080
+     "updated_unix": 1796292935
     },
     "concurrency": {
      "max_concurrent_jobs": 8,
@@ -467,7 +743,7 @@
      "fixed_microusd": 0,
      "minimum_microusd": 0,
      "per_shot_microusd": 0,
-     "quoted_unix": 1796048080,
+     "quoted_unix": 1796292935,
      "shot_granularity": 1,
      "source": "local_no_provider_fee"
     },
@@ -514,7 +790,7 @@
     "schema_version": 1,
     "snapshot_source": "local_gpu_worker_snapshot",
     "snapshot_ttl_seconds": 86400,
-    "snapshot_unix": 1796048080,
+    "snapshot_unix": 1796292935,
     "supports_conditionals": false,
     "supports_mid_circuit": false,
     "supports_reset": false,
@@ -527,12 +803,12 @@
    "evidence_class": "measured_local",
    "location": null,
    "max_memory_bytes": 1409286144,
-   "observed_unix": 1796048080,
+   "observed_unix": 1796292935,
    "price": {
     "activation_microusd": 0,
     "billable_shots": 1000,
     "minimum_microusd": 0,
-    "quoted_unix": 1796048080,
+    "quoted_unix": 1796292935,
     "shot_granularity": 1,
     "source": "local_no_provider_fee",
     "total_microusd": 0,
@@ -541,7 +817,7 @@
    "price_fresh": true,
    "schema_version": 1,
    "snapshot_age_seconds": 0,
-   "snapshot_expires_unix": 1796134480,
+   "snapshot_expires_unix": 1796379335,
    "snapshot_source": "local_gpu_worker_snapshot",
    "stale": false
   },
@@ -553,7 +829,7 @@
     "epoch": "qrt-compiler-0.1.0",
     "source": "local deterministic engine build",
     "ttl_seconds": 86400,
-    "updated_unix": 1796048080
+    "updated_unix": 1796292935
    },
    "calibration_stale": false,
    "capabilities": {
@@ -561,7 +837,7 @@
      "epoch": "qrt-compiler-0.1.0",
      "source": "local deterministic engine build",
      "ttl_seconds": 86400,
-     "updated_unix": 1796048080
+     "updated_unix": 1796292935
     },
     "concurrency": {
      "max_concurrent_jobs": null,
@@ -572,7 +848,7 @@
      "fixed_microusd": 0,
      "minimum_microusd": 0,
      "per_shot_microusd": 0,
-     "quoted_unix": 1796048080,
+     "quoted_unix": 1796292935,
      "shot_granularity": 1,
      "source": "local_no_provider_fee"
     },
@@ -612,7 +888,7 @@
     "schema_version": 1,
     "snapshot_source": "local_runtime_build",
     "snapshot_ttl_seconds": 86400,
-    "snapshot_unix": 1796048080,
+    "snapshot_unix": 1796292935,
     "supports_conditionals": true,
     "supports_mid_circuit": true,
     "supports_reset": true,
@@ -625,12 +901,12 @@
    "evidence_class": "measured_local",
    "location": null,
    "max_memory_bytes": null,
-   "observed_unix": 1796048080,
+   "observed_unix": 1796292935,
    "price": {
     "activation_microusd": 0,
     "billable_shots": 1000,
     "minimum_microusd": 0,
-    "quoted_unix": 1796048080,
+    "quoted_unix": 1796292935,
     "shot_granularity": 1,
     "source": "local_no_provider_fee",
     "total_microusd": 0,
@@ -639,7 +915,7 @@
    "price_fresh": true,
    "schema_version": 1,
    "snapshot_age_seconds": 0,
-   "snapshot_expires_unix": 1796134480,
+   "snapshot_expires_unix": 1796379335,
    "snapshot_source": "local_runtime_build",
    "stale": false
   },
@@ -651,7 +927,7 @@
     "epoch": "qrt-compiler-0.1.0",
     "source": "local deterministic engine build",
     "ttl_seconds": 86400,
-    "updated_unix": 1796048080
+    "updated_unix": 1796292935
    },
    "calibration_stale": false,
    "capabilities": {
@@ -659,7 +935,7 @@
      "epoch": "qrt-compiler-0.1.0",
      "source": "local deterministic engine build",
      "ttl_seconds": 86400,
-     "updated_unix": 1796048080
+     "updated_unix": 1796292935
     },
     "concurrency": {
      "max_concurrent_jobs": null,
@@ -670,7 +946,7 @@
      "fixed_microusd": 0,
      "minimum_microusd": 0,
      "per_shot_microusd": 0,
-     "quoted_unix": 1796048080,
+     "quoted_unix": 1796292935,
      "shot_granularity": 1,
      "source": "local_no_provider_fee"
     },
@@ -718,7 +994,7 @@
     "schema_version": 1,
     "snapshot_source": "local_runtime_build",
     "snapshot_ttl_seconds": 86400,
-    "snapshot_unix": 1796048080,
+    "snapshot_unix": 1796292935,
     "supports_conditionals": true,
     "supports_mid_circuit": true,
     "supports_reset": true,
@@ -731,12 +1007,12 @@
    "evidence_class": "measured_local",
    "location": null,
    "max_memory_bytes": 536870912,
-   "observed_unix": 1796048080,
+   "observed_unix": 1796292935,
    "price": {
     "activation_microusd": 0,
     "billable_shots": 1000,
     "minimum_microusd": 0,
-    "quoted_unix": 1796048080,
+    "quoted_unix": 1796292935,
     "shot_granularity": 1,
     "source": "local_no_provider_fee",
     "total_microusd": 0,
@@ -745,7 +1021,7 @@
    "price_fresh": true,
    "schema_version": 1,
    "snapshot_age_seconds": 0,
-   "snapshot_expires_unix": 1796134480,
+   "snapshot_expires_unix": 1796379335,
    "snapshot_source": "local_runtime_build",
    "stale": false
   }

@@ -1,6 +1,6 @@
 {
   "schema": "qrt-final-history/1",
-  "created_utc": "2026-12-01T14:43:31Z",
+  "created_utc": "2026-12-03T08:51:35Z",
   "policy": "Copy-once snapshot of evidence that predates the E05 final run. Existing snapshots are never overwritten.",
   "copied": [],
   "skipped": [
@@ -70,5 +70,5 @@
       "source": "artifacts\\reports\\adaptive_research_summary.json"
     }
   ],
-  "source_tree_hash": "6b41616c9dc0c8bd7e3c8e594cc532c1cbd2fc59cdad723183238d3b516df3d4"
+  "source_tree_hash": "f3eb5a73b6ccd51924695982c9a2e7643727469d238d0e06f47c2ea2925a42bb"
 }

@@ -104,9 +104,9 @@
     ]
   },
   "last_task": {
-    "id": "HR30",
+    "id": "HR22",
     "overall": "PASS",
-    "run_id": "20261201T054513Z-hr1-task-HR30-e77b7dcd"
+    "run_id": "20261202T130340Z-hr1-task-HR22-28d6bac3"
   },
   "last_verify": {
     "counts": {
@@ -120,10 +120,8 @@
     "ok": true,
     "overall": "PASS",
     "profile": "review-release",
-    "run_id": "20261201T210156Z-hr1-verify-review-release-87d13d32"
+    "run_id": "20261202T160202Z-hr1-verify-review-release-b3df27d0"
   },
-  "updated_utc": "2026-12-01T21:20:00Z",
-  "warnings": [
-    "SR IDs are mapped but QRT_SMART_ROUTING_AGENT_ROADMAP.md is absent; inherited SR status is unverified"
-  ]
+  "updated_utc": "2026-12-03T07:57:07Z",
+  "warnings": []
 }

@@ -55,7 +55,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -69,9 +69,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -92,11 +92,12 @@
           "policy schema 2 objective=balanced allocation=single scope=any manual=false",
           "normalized weights cost=0.333333 time=0.333333 quality=0.333333",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(1e-12) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
@@ -145,7 +146,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -159,9 +160,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -176,21 +177,22 @@
             "scope": "local"
           }
         ],
-        "backend": "local-statevector",
+        "backend": "local-stabilizer",
         "baseline_backend": "local-statevector",
         "decision_trace": [
           "policy schema 2 objective=custom allocation=single scope=local_only manual=false",
           "normalized weights cost=0.166667 time=0.333333 quality=0.500000",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-stabilizer' method=stabilizer total=Some(0.001008)s cost=Some(0) upper_error=Some(1e-15) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
-        "method": "optimized_state_vector",
+        "method": "stabilizer",
         "normalized_weights": {
           "cost": 0.16666666666666666,
           "quality": 0.5,
@@ -235,7 +237,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -249,9 +251,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -272,11 +274,12 @@
           "policy schema 2 objective=balanced allocation=single scope=any manual=false",
           "normalized weights cost=0.333333 time=0.333333 quality=0.333333",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(1e-12) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
@@ -325,7 +328,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -339,9 +342,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -362,11 +365,12 @@
           "policy schema 2 objective=balanced allocation=single scope=local_only manual=false",
           "normalized weights cost=0.333333 time=0.333333 quality=0.333333",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(1e-12) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
@@ -415,7 +419,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -429,9 +433,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -446,21 +450,22 @@
             "scope": "local"
           }
         ],
-        "backend": "local-statevector",
+        "backend": "local-stabilizer",
         "baseline_backend": "local-statevector",
         "decision_trace": [
           "policy schema 2 objective=max_accuracy allocation=single scope=any manual=false",
           "normalized weights cost=0.000000 time=0.000000 quality=1.000000",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-stabilizer' method=stabilizer total=Some(0.001008)s cost=Some(0) upper_error=Some(1e-15) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
-        "method": "optimized_state_vector",
+        "method": "stabilizer",
         "normalized_weights": {
           "cost": 0.0,
           "quality": 1.0,
@@ -505,7 +510,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -519,9 +524,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -542,11 +547,12 @@
           "policy schema 2 objective=max_performance allocation=single scope=any manual=false",
           "normalized weights cost=0.000000 time=1.000000 quality=0.000000",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(1e-12) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
@@ -595,7 +601,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -609,9 +615,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -632,11 +638,12 @@
           "policy schema 2 objective=min_cost allocation=single scope=any manual=false",
           "normalized weights cost=1.000000 time=0.000000 quality=0.000000",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(1e-12) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
@@ -685,7 +692,7 @@
             "eligible": false,
             "frontier": false,
             "quality_known": true,
-            "rejection_reason": "advanced simulator requires explicit backend selection or allow_external_engines policy opt-in",
+            "rejection_reason": "backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
             "scope": "local"
           },
           {
@@ -699,9 +706,9 @@
           },
           {
             "backend": "local-stabilizer",
-            "dominated_by": "local-statevector",
+            "dominated_by": null,
             "eligible": true,
-            "frontier": false,
+            "frontier": true,
             "quality_known": true,
             "rejection_reason": null,
             "scope": "local"
@@ -722,11 +729,12 @@
           "policy schema 2 objective=min_time allocation=single scope=any manual=false",
           "normalized weights cost=0.000000 time=1.000000 quality=0.000000",
           "hard filters applied before Pareto ranking: availability, allowlist, scope, capability support, budget/deadline, required quality bound",
-          "eligible=2 rejected=5 frontier=[\"local-statevector\"] baseline=local-statevector",
+          "eligible=2 rejected=5 frontier=[\"local-stabilizer\", \"local-statevector\"] baseline=local-statevector",
           "baseline single-backend candidate 'local-statevector' total=Some(0.001002496)s cost=Some(0) quality_unknown=false",
-          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(0.0) confidence=Some(0.999999) approx=false"
+          "selected 'local-statevector' method=optimized-statevector total=Some(0.001002496)s cost=Some(0) upper_error=Some(1e-12) confidence=Some(0.95) approx=false"
         ],
         "frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "manual_selection": false,
@@ -756,9 +764,9 @@
         "device": {
           "clock_rate_khz": 2250000,
           "compute_capability": "8.9",
-          "context_id": "34432:NVIDIA GeForce RTX 4060 Laptop GPU:1796158842295904900",
+          "context_id": "9612:NVIDIA GeForce RTX 4060 Laptop GPU:1796291043900290000",
           "context_init_count": 1,
-          "context_init_seconds": 0.11324380000587553,
+          "context_init_seconds": 0.1175731000257656,
           "cupy_version": "14.2.0",
           "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
           "device_index": 0,
@@ -767,36 +775,36 @@
           "gates": 2,
           "multiprocessors": 24,
           "numpy_version": "2.5.5",
-          "pid": 34432,
+          "pid": 9612,
           "qubits": 2,
           "runtime_version": 13020,
           "timings": {
-            "context_init_seconds": 0.11324380000587553,
-            "cupy_import_seconds": 0.5036874999641441,
+            "context_init_seconds": 0.1175731000257656,
+            "cupy_import_seconds": 0.462901100050658,
             "d2h_bytes": 32,
-            "d2h_seconds": 0.0009439000277779996,
+            "d2h_seconds": 0.0009257999481633306,
             "device_free_after_bytes": 7446986752,
             "device_free_before_bytes": 7446986752,
             "device_memory_used_bytes": 0,
             "device_total_memory_bytes": 8585216000,
             "gates": 2,
             "h2d_bytes": 64,
-            "h2d_seconds": 0.0006152000278234482,
-            "host_allocation_seconds": 1.4499993994832039e-05,
-            "kernel_cuda_event_seconds": 0.29290655517578124,
-            "kernel_wall_seconds": 0.29344109998783097,
+            "h2d_seconds": 0.0006414999952539802,
+            "host_allocation_seconds": 2.4699955247342587e-05,
+            "kernel_cuda_event_seconds": 0.25397021484375,
+            "kernel_wall_seconds": 0.25420450000092387,
             "memory_pool_total_bytes": 7168,
             "memory_pool_used_bytes": 512,
-            "module_import_seconds": 0.5036898999824189,
-            "parse_qasm_seconds": 0.0005429000011645257,
+            "module_import_seconds": 0.4629025999456644,
+            "parse_qasm_seconds": 0.0006167000392451882,
             "qasm_parser": "fast",
             "qiskit_import_seconds": 0.0,
             "qiskit_imported": false,
             "qubits": 2,
-            "run_total_seconds": 0.40918580000288785,
-            "sampling_seconds": 0.00021609995746985078,
-            "script_wall_seconds": 0.40923839999595657,
-            "serialization_seconds": 3.809999907389283e-05,
+            "run_total_seconds": 0.37431159999687225,
+            "sampling_seconds": 0.0002495000371709466,
+            "script_wall_seconds": 0.3743702999781817,
+            "serialization_seconds": 4.409998655319214e-05,
             "state_bytes": 64
           },
           "total_memory_bytes": 8585216000
@@ -806,7 +814,7 @@
       },
       "status": "PASS"
     },
-    "http_max_accuracy_backend": "local-statevector",
+    "http_max_accuracy_backend": "local-stabilizer",
     "manual_and_scope_tests": "see planner::tests and policy checks"
   },
   "hr18": {
@@ -853,7 +861,7 @@
       "cudaq_importable": true,
       "documented_install": "isolated Linux/WSL2 Python 3.11/3.12 venv plus QRT_CUDAQ_WSL_DISTRO/QRT_CUDAQ_WSL_PYTHON (the pinned Windows Python 3.13 has no wheel)",
       "evidence": "artifacts/reports/hr18_cudaq.json",
-      "evidence_sha256": "1efe67be764116bcf7cbb33d6511bd89fe1a81417e3f32134746572ab2491b18",
+      "evidence_sha256": "9d56c00611aaf7cb2bfebbbaaffa84e916a794d1de736d07ce3f58ddcc44af6b",
       "metrics": {
         "bell_nvidia": {
           "00": 201,
@@ -881,11 +889,11 @@
         "sdk-policy-plan"
       ],
       "result": {
-        "backend": "local-statevector",
+        "backend": "local-stabilizer",
         "clbits": 2,
         "counts": {
-          "00": 52,
-          "11": 48
+          "00": 50,
+          "11": 50
         },
         "measurements": [
           [
@@ -897,8 +905,9 @@
             0
           ]
         ],
-        "plan_backend": "local-statevector",
+        "plan_backend": "local-stabilizer",
         "plan_frontier": [
+          "local-stabilizer",
           "local-statevector"
         ],
         "plan_objective": "custom",
@@ -926,6 +935,6 @@
   "schema": "qrt-hr16-18-evidence/1",
   "source": {
     "binary": "target\\debug\\qrt.exe",
-    "binary_sha256": "f63b0ba33d481fd80af27421fa8e2dee63f203fbb1f9420d94294a634155d5e8"
+    "binary_sha256": "b370eeadbccf0f1e64a8a06f032839b15a942e9ccc63ef05f0e1bbf0e77850e4"
   }
 }

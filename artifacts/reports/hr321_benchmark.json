@@ -1,0 +1,497 @@
+{
+  "commands": [
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/bench/final_benchmarks.py",
+      "exit_code": 0,
+      "name": "e05-full-current-tree",
+      "ok": true,
+      "seconds": 906.924,
+      "stderr_tail": "",
+      "stdout_tail": "[history] copied=0 skipped=13\n[PASS] build-release-cli (0.2s)\n[PASS] build-release-qrtd (0.2s)\n[PASS] build-release-examples (0.1s)\n[PASS] build-debug-cli (0.2s)\n[PASS] build-debug-qrtd (3.2s)\n[PASS] build-debug-examples (0.9s)\n[PASS] cpu-dispatch (1.7s)\n[PASS] cpu-scaling (5.4s)\n[PASS] stabilizer (5.5s)\n[PASS] competitive-cpu (9.6s)\n[PASS] cli-full-suite (2.1s)\n[PASS] gpu (58.6s)\n[PASS] distributed-tls (7.7s)\n[PASS] distributed-gpu-routing (1.9s)\n[PASS] distributed-fault-injection (37.7s)\n[PASS] providers-offline (35.7s)\n[PASS] providers-egress-trap (12.4s)\n[PASS] qir (2.6s)\n[PASS] advanced-sim (4.6s)\n[PASS] adaptive-cost-traces (23.8s)\n[PASS] adaptive-research (23.6s)\n[PASS] oracle-full (4.6s)\n[PASS] planner-scenarios (154.5s)\n[PASS] cudaq-optional (0.1s)\n[PASS] planner-cache (0.5s)\n[PASS] e2e-test_cli (0.6s)\n[PASS] e2e-test_http (0.5s)\n[PASS] e2e-test_workers (2.3s)\n[PASS] e2e-test_api_parity (1.2s)\n[PASS] security-suite (1.3s)\n[PASS] security-fuzz (11.2s)\n[PASS] docs-check (30.0s)\n[PASS] quality-fmt (1.0s)\n[PASS] quality-workspace-tests (453.6s)\n[PASS] quality-clippy (0.4s)\n[PASS] quality-python-check (0.2s)\n[PASS] quality-no-default-features (3.3s)\n{\n  \"ok\": true,\n  \"status\": \"PASS\",\n  \"steps\": 37,\n  \"step_failures\": [],\n  \"threshold_failures\": [],\n  \"tree_unchanged\": true,\n  \"historical_regressions\": 3,\n  \"report\": \"docs\\\\reports\\\\FINAL_BENCHMARKS.md\",\n  \"evidence\": \"artifacts\\\\reports\\\\e05_final_benchmarks.json\"\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_benchmark.py",
+      "exit_code": 0,
+      "name": "hr2-integrated-benchmark",
+      "ok": true,
+      "seconds": 246.532,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"report\": \"artifacts\\\\reports\\\\hr2_benchmark.json\",\n  \"planner_scenarios\": 1000,\n  \"planner_failures\": 0,\n  \"mode_failures\": [],\n  \"engine_failures\": [],\n  \"cudaq\": \"skipped_not_configured\",\n  \"tls\": \"PASS\",\n  \"provider_offline\": true\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/bench/hr27_planner_scenarios.py",
+      "exit_code": 0,
+      "name": "hr27-1000-planner-scenarios",
+      "ok": true,
+      "seconds": 145.781,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"status\": \"PASS\",\n  \"scenarios\": 1000,\n  \"failures\": 0,\n  \"categories\": {\n    \"feasible\": 700,\n    \"exact-oracle\": 150,\n    \"infeasible\": 80,\n    \"stale-drift\": 40,\n    \"fault\": 30\n  },\n  \"evidence\": \"artifacts\\\\reports\\\\hr27_planner_scenarios.json\"\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/bench/hr1_baseline.py --profile quick",
+      "exit_code": 0,
+      "name": "hr1-fair-baseline-quick",
+      "ok": true,
+      "seconds": 24.481,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"artifact\": \"artifacts\\\\reports\\\\hr03_baseline.json\",\n  \"blockers\": [],\n  \"checks\": {\n    \"cold_cli_24q_typed_refusal\": true,\n    \"cold_cli_counts_valid_and_deterministic\": true,\n    \"gpu_executed_without_fallback\": true,\n    \"historical_reports_unchanged\": true,\n    \"kernel_checksums_consistent\": true,\n    \"planner_identity_stable\": true,\n    \"scopes_present\": [\n      \"cold_cli\",\n      \"gpu_bridge\",\n      \"kernel_only\",\n      \"planner\",\n      \"service\",\n      \"warm_inprocess\"\n    ],\n    \"service_jobs_succeeded\": true,\n    \"warm_benchmark_completed\": true\n  },\n  \"ok\": true,\n  \"raw\": \"artifacts\\\\benchmarks\\\\hr1_baseline\\\\raw\\\\hr03_raw.json\",\n  \"report\": \"artifacts\\\\reports\\\\hr03_baseline.md\",\n  \"status\": \"PASS\"\n}\n",
+      "timed_out": false
+    }
+  ],
+  "e05": {
+    "artifact_sha256": "9306c747d5ebad7d9b4c1d8cdc9038f82446e86a8299a3adc5b9fe0a05315f51",
+    "negative_findings": [
+      "QRT release CLI is slower than in-process Qiskit Aer on 8q (2.46x), 12q (1.92x), 16q (4.02x), 20q (6.43x); timing scopes differ (CLI startup included).",
+      "QRT stabilizer sampling is slower than in-process Stim on 16q (810.4x), 32q (778.6x), 64q (523.4x), 100q (576.0x); this is retained as negative evidence and no Stim-parity claim is made.",
+      "The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.17x); bridge startup/transfer dominates small circuits.",
+      "Adaptive cost-model holdout interval coverage is 0.9090909090909091; below nominal 0.95, so it is a relative local estimator, not a hard guarantee.",
+      "Variance-aware adaptive allocation remains feature-flagged because the measured held-out improvement did not meet the predeclared >=10% promotion gate.",
+      "Online bandit evidence is synthetic offline replay only; the path remains disabled by default."
+    ],
+    "source_tree_hash": "f3eb5a73b6ccd51924695982c9a2e7643727469d238d0e06f47c2ea2925a42bb",
+    "status": "PASS",
+    "threshold_checks": [
+      {
+        "detail": {
+          "clifford": 1000,
+          "dynamic": 200,
+          "unitary": 2000
+        },
+        "id": "oracle-counts",
+        "ok": true
+      },
+      {
+        "detail": {
+          "limit": 1e-10,
+          "numpy": 1.3685297503223546e-15,
+          "qiskit": 1.3685297503223546e-15
+        },
+        "id": "oracle-numpy-qiskit-l2",
+        "ok": true
+      },
+      {
+        "detail": {
+          "limit": 1e-05,
+          "value": 1.7114271261167714e-08
+        },
+        "id": "oracle-stim-l2",
+        "ok": true
+      },
+      {
+        "detail": {
+          "limit": 0.12,
+          "value": 0.04400000000000001
+        },
+        "id": "oracle-dynamic-tvd",
+        "ok": true
+      },
+      {
+        "detail": {
+          "reason": "CUDA-Q bridge is not configured; optional external-engine measurement was not claimed.",
+          "skipped_env": true,
+          "status": "SKIPPED_ENV"
+        },
+        "id": "cudaq-local-target",
+        "ok": true
+      },
+      {
+        "detail": {
+          "categories": {
+            "exact-oracle": 150,
+            "fault": 30,
+            "feasible": 700,
+            "infeasible": 80,
+            "stale-drift": 40
+          },
+          "failure_count": 0,
+          "limit": 1000,
+          "scenario_count": 1000,
+          "status": "PASS"
+        },
+        "id": "planner-scenarios",
+        "ok": true
+      },
+      {
+        "detail": {
+          "checks": {
+            "adaptive_not_regressed_gt_10pct": true,
+            "bell_not_regressed_gt_10pct": true,
+            "cache_bytes_bounded": true,
+            "cache_entries_bounded": true,
+            "cache_on_hits_positive": true,
+            "cache_on_misses_bounded": true,
+            "compilations_drop": true,
+            "planner_hash_stable_cache_off": true,
+            "planner_hash_stable_cache_on": true,
+            "planner_reduction_ge_50pct": true,
+            "profile_cache_hits": true
+          },
+          "hits": 423,
+          "planner_20_plans": {
+            "after_p50_seconds": 0.0007064,
+            "after_p95_seconds": 0.0007743,
+            "before_p50_seconds": 0.0025848,
+            "before_p95_seconds": 0.0049174,
+            "name": "planner_20_plans",
+            "p50_reduction": 0.726709996904983,
+            "regression_gt_10pct": false
+          }
+        },
+        "id": "planner-cache-addressed-regression",
+        "ok": true
+      },
+      {
+        "detail": {
+          "cases": 232,
+          "limit": 1e-12,
+          "max_abs_error": 1.1102230246251565e-16,
+          "pass": true
+        },
+        "id": "cpu-dispatch-differential",
+        "ok": true
+      },
+      {
+        "detail": {
+          "checksum_consistent_across_threads": true,
+          "pass": true,
+          "rows": 40
+        },
+        "id": "cpu-scaling-parity",
+        "ok": true
+      },
+      {
+        "detail": {
+          "latency_limit_ms": 1500.0,
+          "median_ms_1000q": 553.2717,
+          "pass": true,
+          "peak_rss_1000q": 5414912,
+          "qubits_present": [
+            100,
+            500,
+            1000
+          ],
+          "required_qubits": [
+            100,
+            500,
+            1000
+          ],
+          "rss_limit": 67108864
+        },
+        "id": "stabilizer-tractable-large",
+        "ok": true
+      },
+      {
+        "detail": {
+          "cases": 21,
+          "device_note": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU",
+          "max_component_error": 2.220446049250313e-16,
+          "max_phase_l2": 4.967249742063608e-16,
+          "passed": true
+        },
+        "id": "gpu-real-parity",
+        "ok": true
+      },
+      {
+        "detail": {
+          "physical_multi_host": false,
+          "results": 10,
+          "topology": "two loopback worker OS processes over TLS/mTLS; coordinator separate process/state"
+        },
+        "id": "distributed-two-process-tls",
+        "ok": true
+      },
+      {
+        "detail": {
+          "gpu_available": true,
+          "phase_l2": 8.326672684688674e-17,
+          "status": "PASS"
+        },
+        "id": "distributed-gpu-routing",
+        "ok": true
+      },
+      {
+        "detail": {
+          "failures": 0,
+          "live_calls_made": false,
+          "tests_run": 39
+        },
+        "id": "providers-offline",
+        "ok": true
+      },
+      {
+        "detail": {
+          "checks": [
+            "ibm-doctor-no-network",
+            "braket-doctor-no-network",
+            "ibm-quantum-plan-offline-no-network",
+            "aws-braket-plan-offline-no-network",
+            "live-submit-refused-before-network"
+          ],
+          "ok": true
+        },
+        "id": "providers-no-egress",
+        "ok": true
+      },
+      {
+        "detail": {
+          "checks": [
+            "pyqir-ll-bc-parity",
+            "unsupported-intrinsic-rejected",
+            "malformed-rejected",
+            "control-flow-rejected",
+            "dynamic-allocation-rejected"
+          ],
+          "failures": []
+        },
+        "id": "qir-subset",
+        "ok": true
+      },
+      {
+        "detail": {
+          "checks": [
+            "ideal-baseline",
+            "depolarizing-noise",
+            "bit-flip-analytic",
+            "mps-ghz",
+            "explicit-opt-in",
+            "auto-does-not-select-advanced",
+            "invalid-noise-model-rejected"
+          ],
+          "failures": []
+        },
+        "id": "advanced-aer-noise-mps",
+        "ok": true
+      },
+      {
+        "detail": {
+          "coverage_floor": 0.9955,
+          "coverage_limit": 0.92,
+          "noise_proxy_delta": 0.0017999999999999128,
+          "noise_proxy_tolerance": 0.02
+        },
+        "id": "adaptive-coverage-and-proxy",
+        "ok": true
+      },
+      {
+        "detail": {
+          "duration_seconds": 29.84,
+          "failures": []
+        },
+        "id": "docs-commands-clean-env",
+        "ok": true
+      },
+      {
+        "detail": {
+          "e2e-test_api_parity": "PASS",
+          "e2e-test_cli": "PASS",
+          "e2e-test_http": "PASS",
+          "e2e-test_workers": "PASS",
+          "quality-clippy": "PASS",
+          "quality-fmt": "PASS",
+          "quality-no-default-features": "PASS",
+          "quality-python-check": "PASS",
+          "quality-workspace-tests": "PASS",
+          "security-fuzz": "PASS",
+          "security-suite": "PASS"
+        },
+        "id": "e2e-security-quality-steps",
+        "ok": true
+      }
+    ],
+    "tree_unchanged_during_run": true
+  },
+  "generated_utc": "2026-12-03T09:13:37Z",
+  "hr1": {
+    "artifact_sha256": "a48458bd526da008700c9ea9aaae9a903deb5e03d53a8a7f4a0d375642f1d2e7",
+    "profile": "quick",
+    "summary": "PASS"
+  },
+  "hr2": {
+    "artifact_sha256": "0d9f07a3fe320ec9b3da44ba0d4e0389950cd018924a5ac54a21e44f11609f23",
+    "engines": [
+      {
+        "backend": "local-statevector",
+        "engine": "cpu",
+        "errors": [],
+        "observed_backend": "local-statevector",
+        "ok": true,
+        "p50_seconds": 0.025989699992351234,
+        "p95_seconds": 0.028559700003825128,
+        "peak_sampled_bytes": 11235328,
+        "reps": 5,
+        "shots": 4000
+      },
+      {
+        "backend": "local-gpu-statevector",
+        "engine": "gpu",
+        "errors": [],
+        "observed_backend": "local-gpu-statevector",
+        "ok": true,
+        "p50_seconds": 1.0536624999949709,
+        "p95_seconds": 1.069354600040242,
+        "peak_sampled_bytes": 11661312,
+        "reps": 5,
+        "shots": 4000
+      },
+      {
+        "backend": "local-aer-statevector",
+        "engine": "aer",
+        "errors": [],
+        "observed_backend": "local-aer-statevector",
+        "ok": true,
+        "p50_seconds": 1.4205125999869779,
+        "p95_seconds": 1.4413106000283733,
+        "peak_sampled_bytes": 11493376,
+        "reps": 5,
+        "shots": 2000
+      }
+    ],
+    "modes": {
+      "adaptive": {
+        "cold_seconds": 2.4548851000145078,
+        "distinct_targets": 4,
+        "nodes": 17,
+        "outcome_kind": "adaptive",
+        "warm_p50_seconds": 3.118819750030525,
+        "warm_p95_seconds": 3.8061829999787733
+      },
+      "failover": {
+        "cold_seconds": 1.4155694999499246,
+        "distinct_targets": 1,
+        "nodes": 1,
+        "outcome_kind": "failover",
+        "warm_p50_seconds": 1.3868447000277229,
+        "warm_p95_seconds": 1.4554063000250608
+      },
+      "hybrid": {
+        "cold_seconds": 1.3779805999947712,
+        "distinct_targets": 1,
+        "nodes": 2,
+        "outcome_kind": "hybrid",
+        "warm_p50_seconds": 1.4103874000138603,
+        "warm_p95_seconds": 1.441272999974899
+      },
+      "noise_aware_split": {
+        "cold_seconds": 1.462220299988985,
+        "distinct_targets": 2,
+        "nodes": 2,
+        "outcome_kind": "explicit_mixture",
+        "warm_p50_seconds": 1.4115556000033394,
+        "warm_p95_seconds": 1.464728599996306
+      },
+      "redundant_validation": {
+        "cold_seconds": 1.3996645000297576,
+        "distinct_targets": 2,
+        "nodes": 2,
+        "outcome_kind": "redundant_validation",
+        "warm_p50_seconds": 1.4144752499414608,
+        "warm_p95_seconds": 1.4507140000350773
+      },
+      "single": {
+        "cold_seconds": 0.03865889995358884,
+        "distinct_targets": 0,
+        "nodes": 0,
+        "outcome_kind": "counts",
+        "warm_p50_seconds": 0.03471949999220669,
+        "warm_p95_seconds": 0.03492749994620681
+      },
+      "split": {
+        "cold_seconds": 0.04717459995299578,
+        "distinct_targets": 2,
+        "nodes": 2,
+        "outcome_kind": "equivalent_counts",
+        "warm_p50_seconds": 0.04365120001602918,
+        "warm_p95_seconds": 0.04850199993234128
+      }
+    },
+    "planner": {
+      "categories": {
+        "exact-oracle": 150,
+        "fault": 30,
+        "feasible": 700,
+        "infeasible": 80,
+        "stale-drift": 40
+      },
+      "command": [
+        "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/bench/hr27_planner_scenarios.py"
+      ],
+      "elapsed_seconds": 145.65507580002304,
+      "evidence_sha256": "21e6853515b49f574e13f825622b0bee9c0aaa789a5bd2f730d3ef105bf995bb",
+      "exit_code": 0,
+      "failure_count": 0,
+      "ok": true,
+      "scenario_count": 1000,
+      "status": "PASS",
+      "stderr_tail": ""
+    },
+    "provider_status": null,
+    "tls_status": "PASS"
+  },
+  "limitations": [
+    "TLS is loopback multi-process, not physical multi-host WAN",
+    "Provider timing/price paths are intercepted offline, never live",
+    "CUDA-Q is an optional local target; E05 recorded status=SKIPPED_ENV ok=True (not a QPU/provider claim)"
+  ],
+  "ok": true,
+  "planner_artifact_sha256": "6dc00434e4a9bde494ebb29c98dfcc9844cc70174b59f803169257d5b96f112d",
+  "problems": [],
+  "receipts_match_plans": "HR27 exact-oracle and HR2 mode rows validate receipt/plan invariants and shot conservation",
+  "regressions": [
+    {
+      "classification": "regression",
+      "current_median_seconds": 0.00036605000000000003,
+      "current_p95_seconds": 0.0004663,
+      "historical_median_seconds": 0.0002416,
+      "historical_p95_seconds": 0.0002806,
+      "name": "end_to_end_bell_run",
+      "ratio": 1.51510761589404
+    },
+    {
+      "classification": "regression",
+      "current_median_seconds": 0.0007167,
+      "current_p95_seconds": 0.000824,
+      "historical_median_seconds": 0.0002591,
+      "historical_p95_seconds": 0.0002595,
+      "name": "planner_20_plans",
+      "ratio": 2.7661134697028174
+    },
+    {
+      "classification": "regression",
+      "current_median_seconds": 0.00029739999999999996,
+      "current_p95_seconds": 0.0003501,
+      "historical_median_seconds": 0.00014635,
+      "historical_p95_seconds": 0.0002325,
+      "name": "adaptive_expectation_z",
+      "ratio": 2.0321147933037236
+    }
+  ],
+  "schema": "qrt-hr321-benchmark/1",
+  "scope": {
+    "e05_full_claimed": true,
+    "e05_mode": "full",
+    "modes": [
+      "single",
+      "split",
+      "noise_aware_split",
+      "redundant_validation",
+      "adaptive",
+      "hybrid",
+      "failover"
+    ],
+    "objectives": [
+      "balanced",
+      "max-performance",
+      "min-cost",
+      "max-accuracy",
+      "custom"
+    ],
+    "planner_scenarios_observed": 1000,
+    "planner_scenarios_target": 1000
+  },
+  "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+  "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f"
+}

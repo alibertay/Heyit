@@ -2,8 +2,8 @@
   "schema": "qrt-hr30-final/1",
   "status": "HEYIT_ROUTER_READY_PROVIDER_OFFLINE",
   "problems": [],
-  "source_commit": "14672bcb700a439032b09cae5a9de4a1a6528be5",
-  "git_dirty": false,
+  "source_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+  "git_dirty": true,
   "hr_tasks": {
     "total": 30,
     "done": 30,
@@ -50,5 +50,5 @@
   "network_used_for_live_provider": false,
   "credentials_read": false,
   "published": false,
-  "generated_utc": "2026-12-01T06:25:15Z"
+  "generated_utc": "2026-12-03T07:57:06Z"
 }

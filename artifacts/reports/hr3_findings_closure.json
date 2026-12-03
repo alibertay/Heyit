@@ -1,0 +1,128 @@
+{
+  "all_missing_evidence_empty": true,
+  "findings": [
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_optimizer.rs",
+        "crates/qrt-engine/tests/hr319_graph_oracle.rs"
+      ],
+      "id": "F01",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_materialize.rs"
+      ],
+      "id": "F02",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_admission.rs"
+      ],
+      "id": "F03",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_science.rs",
+        "crates/qrt-engine/tests/hr319_graph_oracle.rs"
+      ],
+      "id": "F04",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-core/src/inference.rs",
+        "crates/qrt-engine/tests/hr319_graph_oracle.rs"
+      ],
+      "id": "F05",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_science.rs",
+        "crates/qrt-engine/tests/hr320_graph_coverage.rs"
+      ],
+      "id": "F06",
+      "missing_evidence": [],
+      "note": "Pilot outcomes select future preplanned production chains; the graph does not synthesize arbitrary new DAG nodes at runtime.",
+      "status": "FIXED_BOUNDED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_quality.rs"
+      ],
+      "id": "F07",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_science.rs",
+        "crates/qrt-engine/src/adaptive_workflow.rs"
+      ],
+      "id": "F08",
+      "missing_evidence": [],
+      "note": "Typed hybrid quantum stages, dependency/barrier checks and per-stage compile hashes are enforced. The graph path refuses arbitrary classical callbacks; supported VQE/QAOA/sweep execution remains in the typed adaptive workflow module.",
+      "status": "FIXED_BOUNDED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr2_durable.rs",
+        "crates/qrt-engine/tests/hr3_lifecycle.rs"
+      ],
+      "id": "F09",
+      "missing_evidence": [],
+      "note": "Existing durable resume/reconciliation and the HR3 cancellation-before-dispatch test were rerun on the current tree.",
+      "status": "CARRIED_VERIFIED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr2_discovery.rs",
+        "crates/qrt-engine/tests/hr2_provider_children.rs"
+      ],
+      "id": "F10",
+      "missing_evidence": [],
+      "note": "Existing intercepted IBM/Braket discovery and provider-child tests were rerun; no live call was made.",
+      "status": "CARRIED_VERIFIED"
+    },
+    {
+      "evidence": [
+        "crates/qrt-engine/tests/hr3_science.rs",
+        "crates/qrt-engine/tests/hr2_graph.rs"
+      ],
+      "id": "F11",
+      "missing_evidence": [],
+      "note": "",
+      "status": "FIXED"
+    },
+    {
+      "evidence": [
+        "artifacts/reports/hr319_scientific_oracle.json",
+        "artifacts/reports/hr320_coverage.json",
+        "artifacts/reports/hr321_benchmark.json",
+        "artifacts/reports/hr322_verification.json"
+      ],
+      "id": "F12",
+      "missing_evidence": [],
+      "note": "Fresh HR319-HR323 evidence and the 187-row crosswalk replace the earlier self-review-only claim.",
+      "status": "FIXED_FINAL_SOURCE"
+    }
+  ],
+  "generated_utc": "2026-12-03T08:15:04Z",
+  "review_identity": "independent-pass self-review by the implementing agent; no separate human reviewer was available",
+  "schema": "qrt-hr3-findings-closure/1",
+  "source_tree_sha256": "7bf757a182e23e66ad80b48cf6d381f7eb15d3fa790389ccadabfc47fac602b3"
+}

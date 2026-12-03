@@ -1,0 +1,120 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "hr3-optimizer/optimizer": {
+        "commands": 3,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 3,
+    "unique_commands": 3
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_optimizer"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_optimizer",
+      "duration_ms": 248,
+      "exit_code": 0,
+      "group": "optimizer",
+      "log_sha256": "5b1120393b948bb9496d1319e653022f0421aa0263178ef5df0c0ac4050aea00",
+      "origin": "hr3-optimizer/optimizer",
+      "started_utc": "2026-12-02T08:35:11Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_admission"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_admission",
+      "duration_ms": 142,
+      "exit_code": 0,
+      "group": "optimizer",
+      "log_sha256": "a15e407af68f0af49c40266d8996566feebbc1547e136d6c55b03b6ad2dcf6a8",
+      "origin": "hr3-optimizer/optimizer",
+      "started_utc": "2026-12-02T08:35:11Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_materialize"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_materialize",
+      "duration_ms": 145,
+      "exit_code": 0,
+      "group": "optimizer",
+      "log_sha256": "5217485066a6120dee0c3d65ef48fa93b02451b599e72c1398279f47fbddc06d",
+      "origin": "hr3-optimizer/optimizer",
+      "started_utc": "2026-12-02T08:35:12Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 3,
+    "fail": 0,
+    "pass": 3,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261202T083510Z-hr3-verify-hr3-optimizer-037e3736",
+  "ledger": "hr3",
+  "ledger_problems": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "hr3-optimizer",
+  "run_id": "20261202T083510Z-hr3-verify-hr3-optimizer-037e3736",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "dde75815f4c99fd15a490f7f21677641e01727d04ac98e9094a85ae0d8b41e6d",
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "git_dirty": true,
+    "ledger_sha256": "613b3ca7a1f180fb032f97f5b8567c56f0a6e9dcaa2ff9b71b4a84f75d5a9e3e"
+  },
+  "source_tree": {
+    "dirty": true,
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "sha256": "bab1e1c0960b84806bcaa3247e6afd8da695ceae2d3a2e47cd2a93f465c9a63a"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 18,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 6
+  },
+  "warnings": [
+    "HR319: no automated checks registered yet",
+    "HR320: no automated checks registered yet",
+    "HR321: no automated checks registered yet",
+    "HR322: no automated checks registered yet",
+    "HR323: no automated checks registered yet",
+    "HR324: no automated checks registered yet"
+  ]
+}

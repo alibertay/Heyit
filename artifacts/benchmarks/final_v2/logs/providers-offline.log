@@ -45,7 +45,7 @@ test_authorization_gate_rejects_missing_credential_and_expiry (__main__.Q18LiveH
 test_live_harness_defaults_to_refuse_live (__main__.Q18LiveHarnessTests.test_live_harness_defaults_to_refuse_live) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 31.279s
+Ran 39 tests in 34.788s
 
 OK (skipped=1)
 {
@@ -55,7 +55,7 @@ OK (skipped=1)
   "provider": "ibm-quantum",
   "phase": "offline",
   "status": "OFFLINE_DRY_RUN_COMPLETED",
-  "run_utc": "2026-12-01T14:47:57Z",
+  "run_utc": "2026-12-03T08:54:26Z",
   "checks": {
     "offline_fixture": true,
     "network_attempted": false
@@ -80,21 +80,21 @@ OK (skipped=1)
       "device_kind": "qpu",
       "gates": [
         "h",
-        "t",
-        "z",
-        "tdg",
-        "rz",
-        "cx",
-        "ry",
-        "s",
-        "id",
-        "sdg",
         "x",
+        "t",
+        "s",
+        "y",
+        "ry",
+        "id",
+        "cx",
+        "tdg",
         "rx",
-        "swap",
+        "sdg",
         "cp",
+        "swap",
+        "z",
         "cz",
-        "y"
+        "rz"
       ],
       "max_shots": 100000
     },
@@ -118,7 +118,7 @@ OK (skipped=1)
   "provider": "ibm-quantum",
   "phase": "submit",
   "status": "REFUSED",
-  "run_utc": "2026-12-01T14:47:57Z",
+  "run_utc": "2026-12-03T08:54:26Z",
   "checks": {
     "refused": true,
     "code": "AUTHORIZATION_REQUIRED"

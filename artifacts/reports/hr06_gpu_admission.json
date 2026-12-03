@@ -1,6 +1,6 @@
 {
   "schema": "qrt-hr06-gpu-admission/1",
-  "generated_utc": "2026-11-30T11:44:48Z",
+  "generated_utc": "2026-12-03T10:13:56Z",
   "status": "PASS",
   "checks": {
     "actual_device_identity": true,
@@ -19,16 +19,16 @@
   },
   "device": {
     "compute_capability": "8.9",
-    "context_id": "20284:NVIDIA GeForce RTX 4060 Laptop GPU:1796039069190411100",
+    "context_id": "21708:NVIDIA GeForce RTX 4060 Laptop GPU:1796292818144649200",
     "context_init_count": 1,
-    "context_init_seconds": 0.03118629998061806,
+    "context_init_seconds": 0.033160599996335804,
     "cupy_version": "14.2.0",
     "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
     "device_index": 0,
     "driver_version": 13030,
     "free_memory_bytes": 7446986752,
-    "pid": 20284,
-    "probe_unix": 1796039069,
+    "pid": 21708,
+    "probe_unix": 1796292818,
     "runtime_version": 13020,
     "total_memory_bytes": 8585216000
   },
@@ -142,158 +142,158 @@
       "amplitudes"
     ],
     "coefficients": {
-      "fixed_seconds": -0.038628084969016284,
-      "per_gate_seconds": 0.0006553018550612547,
-      "per_gate_amplitude_seconds": -5.578244072526396e-10,
-      "per_amplitude_seconds": 2.0966926513253718e-07
+      "fixed_seconds": -0.033383496797352925,
+      "per_gate_seconds": 0.0005885886306532653,
+      "per_gate_amplitude_seconds": -4.896039261716511e-10,
+      "per_amplitude_seconds": 2.012777124700397e-07
     },
     "rows": [
       {
         "qubits": 8,
         "gates": 184,
         "amplitudes": 256,
-        "observed_seconds": 0.09147649997612461,
+        "observed_seconds": 0.08892610005568713,
         "source": "hr04_warm_p50"
       },
       {
         "qubits": 12,
         "gates": 280,
         "amplitudes": 4096,
-        "observed_seconds": 0.14389089995529503,
+        "observed_seconds": 0.12896990007720888,
         "source": "hr04_warm_p50"
       },
       {
         "qubits": 16,
         "gates": 188,
         "amplitudes": 65536,
-        "observed_seconds": 0.10008970001945272,
+        "observed_seconds": 0.0888305000262335,
         "source": "hr04_warm_p50"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.2015874999924563,
+        "observed_seconds": 0.1904285999480635,
         "source": "hr04_warm_p50"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1954527,
+        "observed_seconds": 0.2130889,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1941676,
+        "observed_seconds": 0.2050573,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.2066871,
+        "observed_seconds": 0.1982817,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1914089,
+        "observed_seconds": 0.1892126,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.2008813,
+        "observed_seconds": 0.1934487,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.2023271,
+        "observed_seconds": 0.1882392,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1871289,
+        "observed_seconds": 0.1999746,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1986248,
+        "observed_seconds": 0.1899216,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1986535,
+        "observed_seconds": 0.189019,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.200434,
+        "observed_seconds": 0.1926964,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 20,
         "gates": 236,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1869628,
+        "observed_seconds": 0.1860313,
         "source": "hr06_warm_repeated"
       },
       {
         "qubits": 8,
         "gates": 92,
         "amplitudes": 256,
-        "observed_seconds": 0.0495198,
+        "observed_seconds": 0.0444183,
         "source": "hr06_crossover_gpu_p50"
       },
       {
         "qubits": 12,
         "gates": 140,
         "amplitudes": 4096,
-        "observed_seconds": 0.0685245,
+        "observed_seconds": 0.068601,
         "source": "hr06_crossover_gpu_p50"
       },
       {
         "qubits": 16,
         "gates": 141,
         "amplitudes": 65536,
-        "observed_seconds": 0.0722735,
+        "observed_seconds": 0.0698015,
         "source": "hr06_crossover_gpu_p50"
       },
       {
         "qubits": 20,
         "gates": 118,
         "amplitudes": 1048576,
-        "observed_seconds": 0.1068815,
+        "observed_seconds": 0.1034045,
         "source": "hr06_crossover_gpu_p50"
       },
       {
         "qubits": 22,
         "gates": 130,
         "amplitudes": 4194304,
-        "observed_seconds": 0.6446039,
+        "observed_seconds": 0.6433171,
         "source": "hr06_crossover_gpu_p50"
       }
     ],
     "observations": 20,
-    "train_rmse_seconds": 0.021252434699269514,
-    "train_p95_abs_residual_seconds": 0.030561072088150478,
-    "loo_rmse_seconds": 0.08841810543380181,
-    "loo_p95_abs_residual_seconds": 0.11711242543683224,
+    "train_rmse_seconds": 0.021717111786613057,
+    "train_p95_abs_residual_seconds": 0.02658810363905154,
+    "loo_rmse_seconds": 0.08899347737930095,
+    "loo_p95_abs_residual_seconds": 0.11781251246131261,
     "note": "Small-sample fit; a small negative per-amplitude term is a collinearity artifact, not a physical speedup. Routing keeps an explicit safety factor.",
     "out_of_distribution_policy": "No extrapolation beyond the measured <=22q warm trace; automatic routing keeps the conservative safety factor and admission refuses sizes outside the GPU cap."
   },
@@ -362,16 +362,16 @@
     "auto_kept_cpu": true,
     "facts": {
       "compute_capability": "8.9",
-      "context_id": "29116:NVIDIA GeForce RTX 4060 Laptop GPU:1796039074937403300",
+      "context_id": "26684:NVIDIA GeForce RTX 4060 Laptop GPU:1796292823929627400",
       "context_init_count": 1,
-      "context_init_seconds": 0.03571580001153052,
+      "context_init_seconds": 0.03318769996985793,
       "cupy_version": "14.2.0",
       "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
       "device_index": 0,
       "driver_version": 13030,
       "free_memory_bytes": 7446986752,
-      "pid": 29116,
-      "probe_unix": 1796039074,
+      "pid": 26684,
+      "probe_unix": 1796292823,
       "runtime_version": 13020,
       "total_memory_bytes": 8585216000
     },
@@ -500,104 +500,104 @@
     "scenario": "unavailable"
   },
   "warm_repeated": {
-    "first_seconds": 1.0826807999999999,
-    "first_to_warm_speedup": 5.4508842803114215,
+    "first_seconds": 1.0962391,
+    "first_to_warm_speedup": 5.6889443705227505,
     "pass": true,
     "samples": [
       {
         "error": null,
         "index": 0,
         "ok": true,
-        "seconds": 1.0826807999999999
+        "seconds": 1.0962391
       },
       {
         "error": null,
         "index": 1,
         "ok": true,
-        "seconds": 0.1954527
+        "seconds": 0.2130889
       },
       {
         "error": null,
         "index": 2,
         "ok": true,
-        "seconds": 0.1941676
+        "seconds": 0.2050573
       },
       {
         "error": null,
         "index": 3,
         "ok": true,
-        "seconds": 0.2066871
+        "seconds": 0.1982817
       },
       {
         "error": null,
         "index": 4,
         "ok": true,
-        "seconds": 0.1914089
+        "seconds": 0.1892126
       },
       {
         "error": null,
         "index": 5,
         "ok": true,
-        "seconds": 0.2008813
+        "seconds": 0.1934487
       },
       {
         "error": null,
         "index": 6,
         "ok": true,
-        "seconds": 0.2023271
+        "seconds": 0.1882392
       },
       {
         "error": null,
         "index": 7,
         "ok": true,
-        "seconds": 0.1871289
+        "seconds": 0.1999746
       },
       {
         "error": null,
         "index": 8,
         "ok": true,
-        "seconds": 0.1986248
+        "seconds": 0.1899216
       },
       {
         "error": null,
         "index": 9,
         "ok": true,
-        "seconds": 0.1986535
+        "seconds": 0.189019
       },
       {
         "error": null,
         "index": 10,
         "ok": true,
-        "seconds": 0.200434
+        "seconds": 0.1926964
       },
       {
         "error": null,
         "index": 11,
         "ok": true,
-        "seconds": 0.1869628
+        "seconds": 0.1860313
       }
     ],
     "scenario": "warm_repeated",
-    "warm_median_seconds": 0.1986248,
-    "warm_p95_seconds": 0.2066871,
+    "warm_median_seconds": 0.1926964,
+    "warm_p95_seconds": 0.2130889,
     "warm_samples": [
-      0.1954527,
-      0.1941676,
-      0.2066871,
-      0.1914089,
-      0.2008813,
-      0.2023271,
-      0.1871289,
-      0.1986248,
-      0.1986535,
-      0.200434,
-      0.1869628
+      0.2130889,
+      0.2050573,
+      0.1982817,
+      0.1892126,
+      0.1934487,
+      0.1882392,
+      0.1999746,
+      0.1899216,
+      0.189019,
+      0.1926964,
+      0.1860313
     ]
   },
   "hr04_cold_warm": {
-    "cold_wall_p50_median_seconds": 1.1120438000070862,
-    "warm_round_trip_p50_median_seconds": 0.12199029998737387,
-    "median_speedup": 9.115837899588607
+    "cold_wall_p50_median_seconds": 1.07293630001368,
+    "warm_round_trip_p50_median_seconds": 0.108948000066448,
+    "median_speedup": 9.848150487932685
   },
   "crossover": {
     "measured_crossover_qubits": null,
@@ -605,111 +605,111 @@
     "pass": true,
     "rows": [
       {
-        "cpu_p50_seconds": 0.000114,
+        "cpu_p50_seconds": 0.0001055,
         "cpu_samples": [
-          0.000116,
-          0.0001334,
-          9.95e-05,
-          7.24e-05,
-          0.000114
+          0.000108,
+          0.0001669,
+          0.0001055,
+          5.67e-05,
+          5.77e-05
         ],
         "depth": 4,
-        "gpu_over_cpu": 434.38421052631577,
-        "gpu_p50_seconds": 0.0495198,
+        "gpu_over_cpu": 421.0265402843602,
+        "gpu_p50_seconds": 0.0444183,
         "gpu_samples": [
-          0.0512242,
-          0.0679617,
-          0.0495198,
-          0.0442703,
-          0.0479866
+          0.0463311,
+          0.0447484,
+          0.0444183,
+          0.0427413,
+          0.0406556
         ],
         "gpu_wins": false,
         "qubits": 8
       },
       {
-        "cpu_p50_seconds": 0.0004959,
+        "cpu_p50_seconds": 0.0005164,
         "cpu_samples": [
-          0.0008394,
-          0.0004749,
-          0.0004959,
-          0.0005304,
-          0.0004859
+          0.0005034,
+          0.0004736,
+          0.0005164,
+          0.0005318,
+          0.0005359
         ],
         "depth": 4,
-        "gpu_over_cpu": 138.18209316394436,
-        "gpu_p50_seconds": 0.0685245,
+        "gpu_over_cpu": 132.84469403563128,
+        "gpu_p50_seconds": 0.068601,
         "gpu_samples": [
-          0.0679604,
-          0.0675229,
-          0.0685245,
-          0.072711,
-          0.0746653
+          0.07003,
+          0.0653343,
+          0.0689272,
+          0.0665556,
+          0.068601
         ],
         "gpu_wins": false,
         "qubits": 12
       },
       {
-        "cpu_p50_seconds": 0.0065712,
+        "cpu_p50_seconds": 0.0067446,
         "cpu_samples": [
-          0.0067508,
-          0.0064238,
-          0.0067086,
-          0.0065712,
-          0.0063619
+          0.0065378,
+          0.0067446,
+          0.0068724,
+          0.0066868,
+          0.0080013
         ],
         "depth": 3,
-        "gpu_over_cpu": 10.998523861699537,
-        "gpu_p50_seconds": 0.0722735,
+        "gpu_over_cpu": 10.349242356848443,
+        "gpu_p50_seconds": 0.0698015,
         "gpu_samples": [
-          0.0701908,
-          0.0781794,
-          0.0761616,
-          0.0722735,
-          0.0698042
+          0.0706998,
+          0.0684707,
+          0.0698015,
+          0.0701158,
+          0.0688971
         ],
         "gpu_wins": false,
         "qubits": 16
       },
       {
-        "cpu_p50_seconds": 0.1003523,
+        "cpu_p50_seconds": 0.0882396,
         "cpu_samples": [
-          0.0952436,
-          0.1007196,
-          0.0988455,
-          0.1003523,
-          0.105023
+          0.0866434,
+          0.0987283,
+          0.0882396,
+          0.0877256,
+          0.0992993
         ],
         "depth": 2,
-        "gpu_over_cpu": 1.065062783812628,
-        "gpu_p50_seconds": 0.1068815,
+        "gpu_over_cpu": 1.1718604798752488,
+        "gpu_p50_seconds": 0.1034045,
         "gpu_samples": [
-          0.1046562,
-          0.1105734,
-          0.1001889,
-          0.1068815,
-          0.1152499
+          0.1034045,
+          0.1065883,
+          0.1030192,
+          0.0998663,
+          0.1046359
         ],
         "gpu_wins": false,
         "qubits": 20
       },
       {
-        "cpu_p50_seconds": 0.4072894,
+        "cpu_p50_seconds": 0.3851289,
         "cpu_samples": [
-          0.4174789,
-          0.4072894,
-          0.4065036,
-          0.3995577,
-          0.4137803
+          0.3912951,
+          0.3827456,
+          0.3832626,
+          0.3851289,
+          0.3921269
         ],
         "depth": 2,
-        "gpu_over_cpu": 1.5826679997073334,
-        "gpu_p50_seconds": 0.6446039,
+        "gpu_over_cpu": 1.6703942498212936,
+        "gpu_p50_seconds": 0.6433171,
         "gpu_samples": [
-          0.6446039,
-          0.6419625,
-          0.6468208,
-          0.6434099,
-          0.6477567
+          0.6414048,
+          0.6433171,
+          0.6436399,
+          0.6426038,
+          0.645454
         ],
         "gpu_wins": false,
         "qubits": 22
@@ -720,37 +720,37 @@
   "runs": {
     "probe": {
       "exit_code": 0,
-      "duration_seconds": 0.7689267999958247,
+      "duration_seconds": 0.7150904999580234,
       "stderr_tail": ""
     },
     "parity": {
       "exit_code": 0,
-      "duration_seconds": 4.9778267000219785,
+      "duration_seconds": 5.037790100090206,
       "stderr_tail": ""
     },
     "selection": {
       "exit_code": 0,
-      "duration_seconds": 0.7698763000080362,
+      "duration_seconds": 0.7466949999798089,
       "stderr_tail": ""
     },
     "insufficient": {
       "exit_code": 0,
-      "duration_seconds": 0.009622699988540262,
+      "duration_seconds": 0.010670699994079769,
       "stderr_tail": ""
     },
     "unavailable": {
       "exit_code": 0,
-      "duration_seconds": 0.010083600005600601,
+      "duration_seconds": 0.015178399975411594,
       "stderr_tail": ""
     },
     "warm_repeated": {
       "exit_code": 0,
-      "duration_seconds": 3.3594050999963656,
+      "duration_seconds": 3.3431091000093147,
       "stderr_tail": ""
     },
     "crossover": {
       "exit_code": 0,
-      "duration_seconds": 9.864653899974655,
+      "duration_seconds": 9.520118099986576,
       "stderr_tail": ""
     }
   },

@@ -6,7 +6,7 @@
       "Run baseline cargo test --workspace and quick harness with original failures preserved.",
       "Emit sanitized hr01_inventory.json and HR1_REVIEW.md with immutable source links."
     ],
-    "attempts": 1,
+    "attempts": 2,
     "blockers": [],
     "checks": [
       [
@@ -18,31 +18,25 @@
     "depends_on": [],
     "evidence": [
       {
-        "command": "python tests/tooling/hr1_audit.py --run-baseline",
-        "evidence_file": "artifacts/reports/hr01_inventory.json",
-        "evidence_sha256": "55b367e7605861c2b7f7b703dbd63fd71274da113e67d594d9c953ad54bb3bc1",
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/tooling/hr1_audit.py --check",
+        "duration_ms": 133,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261202T130144Z-hr1-task-HR01-d1a8a129\\evidence.json",
+        "evidence_sha256": "36401b806b32403d1f2b957d929de59d009505993e34250bd7db2f80c7789fcb",
         "exit_code": 0,
-        "log_sha256": "9f3460ec3d194301386d3b9653300fd51e6622e016f3d122ec72427fe0a07d83",
-        "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
-        "status": "pass"
-      },
-      {
-        "command": "python harness/run.py validate-ledger",
-        "evidence_file": "artifacts/reports/hr01_inventory.json",
-        "evidence_sha256": "55b367e7605861c2b7f7b703dbd63fd71274da113e67d594d9c953ad54bb3bc1",
-        "exit_code": 0,
-        "log_sha256": "9f3460ec3d194301386d3b9653300fd51e6622e016f3d122ec72427fe0a07d83",
-        "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
-        "status": "pass"
-      },
-      {
-        "command": "python harness/run.py validate-ledger --ledger hr1",
-        "evidence_file": "artifacts/reports/hr01_inventory.json",
-        "evidence_sha256": "55b367e7605861c2b7f7b703dbd63fd71274da113e67d594d9c953ad54bb3bc1",
-        "exit_code": 0,
-        "log_sha256": "9f3460ec3d194301386d3b9653300fd51e6622e016f3d122ec72427fe0a07d83",
-        "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
-        "status": "pass"
+        "log_sha256": "2ca5977d88da14c261c3e638fc28bd659ad072a501262d5432dd323d5a6778ca",
+        "run_id": "20261202T130144Z-hr1-task-HR01-d1a8a129",
+        "source_fingerprint": "0fc235f481a570a2293ae4b69dee58fa7799765205077d1c4297a4f45623222c",
+        "source_tree_sha256": "15bf68c0e86213053684a2ce3558c131f5eabcc7a391eb4f75302302b21f34f5",
+        "started_utc": "2026-12-02T13:01:44Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261202T130144Z-hr1-task-HR01-d1a8a129\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130144Z-hr1-task-HR01-d1a8a129\\stdout.log"
       }
     ],
     "id": "HR01",
@@ -51,8 +45,8 @@
       "artifacts/reports/hr01_inventory.json",
       "docs/reports/HR1_REVIEW.md"
     ],
-    "last_source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
-    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "last_source_fingerprint": "0fc235f481a570a2293ae4b69dee58fa7799765205077d1c4297a4f45623222c",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mandatory": true,
     "mapped_legacy_ids": [
       "U01",
@@ -173,7 +167,7 @@
       "Record CPU scalar/SSE2/AVX2/ASM, GPU bridge and planner baselines without OOM.",
       "Preserve historical reports and emit runnable tests/bench/hr1_baseline.py plus raw/curated evidence."
     ],
-    "attempts": 1,
+    "attempts": 3,
     "blockers": [],
     "checks": [
       [
@@ -188,13 +182,25 @@
     ],
     "evidence": [
       {
-        "command": "python tests/bench/hr1_baseline.py --profile quick",
-        "evidence_file": "artifacts/reports/hr03_baseline.json",
-        "evidence_sha256": "775ecc7b3a260ced722f5f289a9c327e10ebffc5d630eb79761f35b3d576db25",
+        "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/bench/hr1_baseline.py --profile quick",
+        "duration_ms": 23961,
+        "environment": {
+          "arch": "AMD64",
+          "os": "Windows",
+          "python": "3.13.1",
+          "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+        },
+        "evidence_file": "artifacts\\runs\\20261202T130257Z-hr1-task-HR03-28b7707e\\evidence.json",
+        "evidence_sha256": "bf8fed1ed5f664c31d7711e7e1de7e6d14137d2964b7b8d33d6bef67d6fa7f0a",
         "exit_code": 0,
-        "log_sha256": "298870168014b2a2b39fca6c045a989443abf83cacfb03b7c78094b3d3453da4",
-        "source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
-        "status": "pass"
+        "log_sha256": "dfeb1e19348be1819f8b2077600637c1a326f96e275a592a507cd820e18cedc4",
+        "run_id": "20261202T130257Z-hr1-task-HR03-28b7707e",
+        "source_fingerprint": "f4b04b078b30481c633814269e4b89f86d63b26a08021b88852c12a3135c04d1",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:02:57Z",
+        "status": "pass",
+        "stderr_path": "artifacts\\runs\\20261202T130257Z-hr1-task-HR03-28b7707e\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130257Z-hr1-task-HR03-28b7707e\\stdout.log"
       }
     ],
     "id": "HR03",
@@ -204,8 +210,8 @@
       "artifacts/reports/hr03_baseline.md",
       "artifacts/benchmarks/hr1_baseline/raw/hr03_raw.json"
     ],
-    "last_source_fingerprint": "82fca7bb502db388f41de1a249370b8286f1d2b497ba81deb2e4662a41a82655",
-    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "last_source_fingerprint": "f4b04b078b30481c633814269e4b89f86d63b26a08021b88852c12a3135c04d1",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mandatory": true,
     "mapped_legacy_ids": [
       "N01",
@@ -1841,7 +1847,7 @@
       "Reject gate-sequence/statevector fragments, incompatible bindings/basis/noise/postselection and overflow/duplicate children.",
       "Test shot conservation, unique seeds, 40k/50k/10k Bell plan, real small independent local jobs and exact-statevector split rejection."
     ],
-    "attempts": 4,
+    "attempts": 5,
     "blockers": [],
     "checks": [
       [
@@ -1877,92 +1883,87 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-engine split::tests",
-        "duration_ms": 191,
+        "duration_ms": 9581,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\evidence.json",
-        "evidence_sha256": "e13a79fbbf9879b05333c5b79ef8582d8b91fdfb57ea70c2029cf79b15f37c0e",
+        "evidence_file": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\evidence.json",
+        "evidence_sha256": "94409dc3e7f5f769a61b772c7bc3570063b6c0db822effc488d1d596d3d858de",
         "exit_code": 0,
-        "log_sha256": "9e2a62bc9f44e6868bc6f3a742d9fb23d10785c59e83679102cf01a05bdef4e5",
-        "run_id": "20261130T171123Z-hr1-task-HR19-c7c3f085",
-        "source_fingerprint": "5a977be6866af2ebdf7838c7df948631ec85948fae78591f93d98aab66112e39",
-        "started_utc": "2026-11-30T17:11:23Z",
+        "log_sha256": "7fcf2341e6ceb643937c63910491f5eab73dfa19ada13ed5ead2d3e0850b4047",
+        "run_id": "20261202T130326Z-hr1-task-HR19-6262a473",
+        "source_fingerprint": "ed9e04e61b821668234ac96ad015472ef8ac707c5aa9d63c3d8d5cc96b0ca3df",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:03:26Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test split_runtime",
-        "duration_ms": 192,
+        "duration_ms": 190,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\evidence.json",
-        "evidence_sha256": "e13a79fbbf9879b05333c5b79ef8582d8b91fdfb57ea70c2029cf79b15f37c0e",
+        "evidence_file": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\evidence.json",
+        "evidence_sha256": "94409dc3e7f5f769a61b772c7bc3570063b6c0db822effc488d1d596d3d858de",
         "exit_code": 0,
-        "log_sha256": "5afea864e75f97023e4da9638851742dd254c6406c82120a67c54abdaf62fc6f",
-        "run_id": "20261130T171123Z-hr1-task-HR19-c7c3f085",
-        "source_fingerprint": "5a977be6866af2ebdf7838c7df948631ec85948fae78591f93d98aab66112e39",
-        "started_utc": "2026-11-30T17:11:23Z",
+        "log_sha256": "57edb478169823e6dac74e1933e6ba8cf01034fff519df9d0e72f5fd6fab2783",
+        "run_id": "20261202T130326Z-hr1-task-HR19-6262a473",
+        "source_fingerprint": "ed9e04e61b821668234ac96ad015472ef8ac707c5aa9d63c3d8d5cc96b0ca3df",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:03:36Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/split/hr19_22_evidence.py --task HR19",
-        "duration_ms": 1220,
+        "duration_ms": 1509,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\evidence.json",
-        "evidence_sha256": "e13a79fbbf9879b05333c5b79ef8582d8b91fdfb57ea70c2029cf79b15f37c0e",
+        "evidence_file": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\evidence.json",
+        "evidence_sha256": "94409dc3e7f5f769a61b772c7bc3570063b6c0db822effc488d1d596d3d858de",
         "exit_code": 0,
         "log_sha256": "1ddfe24e40c75454f4044e39521b1d38789cb7d526c5fbaa222677d0101e4e54",
-        "run_id": "20261130T171123Z-hr1-task-HR19-c7c3f085",
-        "source_fingerprint": "5a977be6866af2ebdf7838c7df948631ec85948fae78591f93d98aab66112e39",
-        "started_utc": "2026-11-30T17:11:23Z",
+        "run_id": "20261202T130326Z-hr1-task-HR19-6262a473",
+        "source_fingerprint": "ed9e04e61b821668234ac96ad015472ef8ac707c5aa9d63c3d8d5cc96b0ca3df",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:03:36Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/e2e/test_http.py",
-        "duration_ms": 493,
+        "duration_ms": 1059,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\evidence.json",
-        "evidence_sha256": "e13a79fbbf9879b05333c5b79ef8582d8b91fdfb57ea70c2029cf79b15f37c0e",
+        "evidence_file": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\evidence.json",
+        "evidence_sha256": "94409dc3e7f5f769a61b772c7bc3570063b6c0db822effc488d1d596d3d858de",
         "exit_code": 0,
-        "log_sha256": "10ab5119326590fb919738062dca6be1f133c622145359d2a4691bb72f984b3f",
-        "run_id": "20261130T171123Z-hr1-task-HR19-c7c3f085",
-        "source_fingerprint": "5a977be6866af2ebdf7838c7df948631ec85948fae78591f93d98aab66112e39",
-        "started_utc": "2026-11-30T17:11:24Z",
+        "log_sha256": "50105d3bf1b135d326c067c1dab721a7afd70c827de92ab0b6de1689226fbe1e",
+        "run_id": "20261202T130326Z-hr1-task-HR19-6262a473",
+        "source_fingerprint": "ed9e04e61b821668234ac96ad015472ef8ac707c5aa9d63c3d8d5cc96b0ca3df",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:03:37Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171123Z-hr1-task-HR19-c7c3f085\\stdout.log"
-      },
-      {
-        "command": "python tests/split/hr19_22_evidence.py --task HR19",
-        "evidence_file": "artifacts/reports/hr19_split.json",
-        "evidence_sha256": "8c1298a07a4ebdc9d0184c9947b1b4278012f11df6a7d656da7cf8cb5997f762",
-        "exit_code": 0,
-        "log_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "run_id": "curated-hr19",
-        "status": "pass"
+        "stderr_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130326Z-hr1-task-HR19-6262a473\\stdout.log"
       }
     ],
     "id": "HR19",
@@ -1978,8 +1979,8 @@
       "python/qrt/__init__.pyi",
       "tests/split/hr19_22_evidence.py"
     ],
-    "last_source_fingerprint": "5a977be6866af2ebdf7838c7df948631ec85948fae78591f93d98aab66112e39",
-    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "last_source_fingerprint": "ed9e04e61b821668234ac96ad015472ef8ac707c5aa9d63c3d8d5cc96b0ca3df",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mandatory": true,
     "mapped_legacy_ids": [
       "SR03",
@@ -2209,7 +2210,7 @@
       "Enforce fencing, backpressure, timeout, cancellation, partial results, safe replay and undispatched-only replanning with global caps.",
       "Test two real loopback TLS processes, actual local engines, failure/failover, restart mid-batch, lost ack, duplicate/late usage and partial target-unmet."
     ],
-    "attempts": 5,
+    "attempts": 6,
     "blockers": [],
     "checks": [
       [
@@ -2244,73 +2245,66 @@
     "evidence": [
       {
         "command": "cargo test -p qrt-distributed --test split",
-        "duration_ms": 9977,
+        "duration_ms": 10422,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\evidence.json",
-        "evidence_sha256": "60e7aa406b5e42cc85dd04815ff7bc2256212f2f7bc06fd037699c0bed8990b1",
+        "evidence_file": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\evidence.json",
+        "evidence_sha256": "c15b1839f90dcc65b0ccb8deae09c36dc8b6a53d90cfb003db9050c0b017262b",
         "exit_code": 0,
-        "log_sha256": "69a7b15b0cf27d245f54ae89d00ad0f14f36b01089f0dd3ca5d9c2c0f68c39f4",
-        "run_id": "20261130T171134Z-hr1-task-HR22-b9483bbc",
-        "source_fingerprint": "de03749688ec9dda851e049c81ee7ef0721a99faff96aa35d5c5f51644bd6be4",
-        "started_utc": "2026-11-30T17:11:34Z",
+        "log_sha256": "693512f8691af6975ecf72b8b05a517850f514d782e3bbb1f83e9aafec5484e9",
+        "run_id": "20261202T130340Z-hr1-task-HR22-28d6bac3",
+        "source_fingerprint": "f76007932a8ea042dbe63f787be47dc8df5d6a4050ceaae31c7f65de281f08eb",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:03:40Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\stdout.log"
       },
       {
         "command": "cargo test -p qrt-engine --test provider_lifecycle split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts",
-        "duration_ms": 31138,
+        "duration_ms": 33106,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\evidence.json",
-        "evidence_sha256": "60e7aa406b5e42cc85dd04815ff7bc2256212f2f7bc06fd037699c0bed8990b1",
+        "evidence_file": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\evidence.json",
+        "evidence_sha256": "c15b1839f90dcc65b0ccb8deae09c36dc8b6a53d90cfb003db9050c0b017262b",
         "exit_code": 0,
-        "log_sha256": "4d4507ee661e1dbb30780ffe669b09cee8a3a77c3b42f9ff52e45c3e7d386d0b",
-        "run_id": "20261130T171134Z-hr1-task-HR22-b9483bbc",
-        "source_fingerprint": "de03749688ec9dda851e049c81ee7ef0721a99faff96aa35d5c5f51644bd6be4",
-        "started_utc": "2026-11-30T17:11:44Z",
+        "log_sha256": "9055882f94c944b0e0f6f8da518ec33dff240405027ce44fd41d12f3968d499b",
+        "run_id": "20261202T130340Z-hr1-task-HR22-28d6bac3",
+        "source_fingerprint": "f76007932a8ea042dbe63f787be47dc8df5d6a4050ceaae31c7f65de281f08eb",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:03:50Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\stdout.log"
+        "stderr_path": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\stdout.log"
       },
       {
         "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/split/hr19_22_evidence.py --task HR22",
-        "duration_ms": 64830,
+        "duration_ms": 67849,
         "environment": {
           "arch": "AMD64",
           "os": "Windows",
           "python": "3.13.1",
           "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
         },
-        "evidence_file": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\evidence.json",
-        "evidence_sha256": "60e7aa406b5e42cc85dd04815ff7bc2256212f2f7bc06fd037699c0bed8990b1",
+        "evidence_file": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\evidence.json",
+        "evidence_sha256": "c15b1839f90dcc65b0ccb8deae09c36dc8b6a53d90cfb003db9050c0b017262b",
         "exit_code": 0,
         "log_sha256": "7c040dd5c1b7eda1c6558f5c347560d232aee4c56b3505915a4812f2d4d88d60",
-        "run_id": "20261130T171134Z-hr1-task-HR22-b9483bbc",
-        "source_fingerprint": "de03749688ec9dda851e049c81ee7ef0721a99faff96aa35d5c5f51644bd6be4",
-        "started_utc": "2026-11-30T17:12:16Z",
+        "run_id": "20261202T130340Z-hr1-task-HR22-28d6bac3",
+        "source_fingerprint": "f76007932a8ea042dbe63f787be47dc8df5d6a4050ceaae31c7f65de281f08eb",
+        "source_tree_sha256": "7a301d585d33e8acc8684759fb2c784614e97790d0d29d0ded06136d4c07656e",
+        "started_utc": "2026-12-02T13:04:23Z",
         "status": "pass",
-        "stderr_path": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\stderr.log",
-        "stdout_path": "artifacts\\runs\\20261130T171134Z-hr1-task-HR22-b9483bbc\\stdout.log"
-      },
-      {
-        "command": "python tests/split/hr19_22_evidence.py --task HR22",
-        "evidence_file": "artifacts/reports/hr22_distributed_split.json",
-        "evidence_sha256": "387371e1cfba5a8b4c02fc8f47f5c64e4cf964f3848948980c46fea0c0d75966",
-        "exit_code": 0,
-        "log_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "run_id": "curated-hr22-refresh-20261201",
-        "status": "pass",
-        "started_utc": "2026-12-01T12:22:20Z"
+        "stderr_path": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\stderr.log",
+        "stdout_path": "artifacts\\runs\\20261202T130340Z-hr1-task-HR22-28d6bac3\\stdout.log"
       }
     ],
     "id": "HR22",
@@ -2323,8 +2317,8 @@
       "crates/qrt-engine/tests/provider_lifecycle.rs",
       "tests/split/hr19_22_evidence.py"
     ],
-    "last_source_fingerprint": "de03749688ec9dda851e049c81ee7ef0721a99faff96aa35d5c5f51644bd6be4",
-    "last_tested_tree": "beff63b222a86521f817cdf2436e73f6b8b01ae8",
+    "last_source_fingerprint": "f76007932a8ea042dbe63f787be47dc8df5d6a4050ceaae31c7f65de281f08eb",
+    "last_tested_tree": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
     "mandatory": true,
     "mapped_legacy_ids": [
       "SR31",

@@ -1,0 +1,99 @@
+{
+  "aggregation": {
+    "duplicate_commands": [],
+    "groups": {
+      "hr3-science/science": {
+        "commands": 2,
+        "duplicates": 0
+      }
+    },
+    "profile_commands": 2,
+    "unique_commands": 2
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_quality"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_quality",
+      "duration_ms": 143,
+      "exit_code": 0,
+      "group": "science",
+      "log_sha256": "7a4673d1a6b1a0dcf94093cef0b210fbdd5e75d0f01b4a61693054a3b8f2540f",
+      "origin": "hr3-science/science",
+      "started_utc": "2026-12-02T08:35:13Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083512Z-hr3-verify-hr3-science-243f9842\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083512Z-hr3-verify-hr3-science-243f9842\\stdout.log",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr3_science"
+      ],
+      "command": "cargo test -p qrt-engine --test hr3_science",
+      "duration_ms": 162,
+      "exit_code": 0,
+      "group": "science",
+      "log_sha256": "2713708f79844521b372020f96bf5385911864dca537723ad4cc993998a05e25",
+      "origin": "hr3-science/science",
+      "started_utc": "2026-12-02T08:35:13Z",
+      "status": "pass",
+      "stderr_path": "artifacts\\runs\\20261202T083512Z-hr3-verify-hr3-science-243f9842\\stderr.log",
+      "stdout_path": "artifacts\\runs\\20261202T083512Z-hr3-verify-hr3-science-243f9842\\stdout.log",
+      "timed_out": false
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "deduplicated": 0,
+    "executed": 2,
+    "fail": 0,
+    "pass": 2,
+    "timeout": 0
+  },
+  "evidence_path": "artifacts\\runs\\20261202T083512Z-hr3-verify-hr3-science-243f9842",
+  "ledger": "hr3",
+  "ledger_problems": [],
+  "ok": true,
+  "overall": "PASS",
+  "profile": "hr3-science",
+  "run_id": "20261202T083512Z-hr3-verify-hr3-science-243f9842",
+  "schema": "<tmp>/1",
+  "source": {
+    "fingerprint": "dde75815f4c99fd15a490f7f21677641e01727d04ac98e9094a85ae0d8b41e6d",
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "git_dirty": true,
+    "ledger_sha256": "613b3ca7a1f180fb032f97f5b8567c56f0a6e9dcaa2ff9b71b4a84f75d5a9e3e"
+  },
+  "source_tree": {
+    "dirty": true,
+    "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "sha256": "bab1e1c0960b84806bcaa3247e6afd8da695ceae2d3a2e47cd2a93f465c9a63a"
+  },
+  "task_counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 18,
+    "FAILED": 0,
+    "IN_PROGRESS": 0,
+    "TODO": 6
+  },
+  "warnings": [
+    "HR319: no automated checks registered yet",
+    "HR320: no automated checks registered yet",
+    "HR321: no automated checks registered yet",
+    "HR322: no automated checks registered yet",
+    "HR323: no automated checks registered yet",
+    "HR324: no automated checks registered yet"
+  ]
+}

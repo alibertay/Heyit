@@ -36,7 +36,7 @@
     "sr53_surfaces": "PASS",
     "statistics": "PASS"
   },
-  "generated_utc": "2026-12-01T21:21:09Z",
+  "generated_utc": "2026-12-02T16:20:29Z",
   "high_critical_advisories": [],
   "limitations": [
     "Provider paths are intercepted pinned-SDK offline paths; no live IBM/Braket call, credential, paid job or QPU result is claimed.",
@@ -51,7 +51,7 @@
   "profiles": {
     "release-v1": {
       "ok": true,
-      "path": "artifacts/runs/20261201T205135Z-verify-release-v1-09e38ef3/evidence.json"
+      "path": "artifacts/runs/20261202T155037Z-verify-release-v1-7f99bf98/evidence.json"
     },
     "review-release": {
       "ok": true,
@@ -62,7 +62,7 @@
       "path": "artifacts/reports/hr1_profiles/router-release.json"
     }
   },
-  "ready_claimed": true,
+  "ready_claimed": false,
   "schema": "qrt-hr2-final/1",
   "scope": "local, credential-free engineering certification; live IBM/Braket Q19/Q20 remain LIVE_EXEMPT; no public distribution or live QPU validation",
   "source": {
@@ -136,8 +136,12 @@
         "sha256": "2d889aaebd383d9210be2e497bbc63802caa571df88f9cc0e0ad4181701b3dc3"
       },
       {
+        "path": "crates/qrt-core/src/inference.rs",
+        "sha256": "3a31dddc0490af1d1fa91d71f0390b7192584fefdc977f43c1e802912dc922f9"
+      },
+      {
         "path": "crates/qrt-core/src/lib.rs",
-        "sha256": "bc37a5f62cac9ccfe3c4f317d16be7401cf2105bc24a47b91ef8b8b3ab7db5a1"
+        "sha256": "167072e5bbee9658beae3a1585c51dfcde39552c3b56565379bcd939ed731949"
       },
       {
         "path": "crates/qrt-core/src/limits.rs",
@@ -153,7 +157,7 @@
       },
       {
         "path": "crates/qrt-core/src/result.rs",
-        "sha256": "ddc4f6cbd9fce5648355cc16129ff193195031818323b17c445497a13e8a30cf"
+        "sha256": "1c3fa74e80a0eec8b8ef4052e1c134246a530ccbae912a1f1a2a0effc5c59b78"
       },
       {
         "path": "crates/qrt-core/src/types.rs",
@@ -285,15 +289,15 @@
       },
       {
         "path": "crates/qrt-engine/examples/hr20_allocation_evidence.rs",
-        "sha256": "0de4ac000998ffa70b05f53dff4b5cc6bca110b474e4293b9d7f5bb65c65dfbb"
+        "sha256": "e500d32e771916b7be8698ac2b8bee935bc2468d10154ba0f24f351c402dbba5"
       },
       {
         "path": "crates/qrt-engine/src/adaptive.rs",
-        "sha256": "7b77437200406578f1e7a72a095777375f3c084de6788ad866b768104f8d823d"
+        "sha256": "42df92e47324d8a1d614c3417e8dfbeea07bf74866b93dede2d615c86ffc5556"
       },
       {
         "path": "crates/qrt-engine/src/adaptive_controller.rs",
-        "sha256": "f932b163b370f11ecd0007fd4d1a9167234f228512ce42bb78a03e86c577bbe1"
+        "sha256": "3e128ff67215c218caeddd20f05daf074efbdc5f901a284aa1e2bdbbc06b7962"
       },
       {
         "path": "crates/qrt-engine/src/adaptive_cost.rs",
@@ -325,11 +329,11 @@
       },
       {
         "path": "crates/qrt-engine/src/aggregation.rs",
-        "sha256": "3aea3e22d76f192a7f3e714817f51e652da27d5acb5cc94b4c3fa65bdd3dad0b"
+        "sha256": "3933d62a8e803b86b660c77144e4e2385cc9a9c618138f59410d7e278eb192f1"
       },
       {
         "path": "crates/qrt-engine/src/allocation.rs",
-        "sha256": "c6abc26f868c0200c207f0324443106ab69b205e5594c1f486b0b4676b9004c0"
+        "sha256": "67e54ef1f7b19d04bb942398117f9687fd44549ba38ec25b6bc2d6e75d0d1003"
       },
       {
         "path": "crates/qrt-engine/src/analyze.rs",
@@ -341,7 +345,7 @@
       },
       {
         "path": "crates/qrt-engine/src/capabilities.rs",
-        "sha256": "5653de9a844777ec5bd9168ba1d4535d69aa7171fc821d1004fd0f8dd199ea9e"
+        "sha256": "eb99df30b27f01d86531e0d1dc93031c0de8af0bfde38d89ff3be649d444ee33"
       },
       {
         "path": "crates/qrt-engine/src/compiler.rs",
@@ -357,7 +361,7 @@
       },
       {
         "path": "crates/qrt-engine/src/execution_graph.rs",
-        "sha256": "4d536411ff8fffff37b6913035ff692a7f1692f572e3e47e30280c0c22405068"
+        "sha256": "d8189111873729fc3f7a0b4e5936838bd691567a2bb6dc91156e8057729674f7"
       },
       {
         "path": "crates/qrt-engine/src/executor.rs",
@@ -373,7 +377,7 @@
       },
       {
         "path": "crates/qrt-engine/src/lib.rs",
-        "sha256": "17ec9ff8271b338a6667d090e77467080681f9ba6ec03237b16295e48c6347df"
+        "sha256": "f2ac56f45aabcd6ea0dbf8a218ea4ee9746d86063e367b80204b3680b31fe32a"
       },
       {
         "path": "crates/qrt-engine/src/lifecycle.rs",
@@ -381,11 +385,11 @@
       },
       {
         "path": "crates/qrt-engine/src/noise_proxy.rs",
-        "sha256": "5fb1404f1ef7debe1d988f83d221181f44b7553c7ac3738b8928ed5a33e4a4a9"
+        "sha256": "980cb12c767a217e6e0bcb24357ececa168dc89413ddac838a8fdfef3304aa88"
       },
       {
         "path": "crates/qrt-engine/src/planner.rs",
-        "sha256": "f64a666bc3cbde2d6b7182288cc8757694aa9f53bd6470bf86b20f285c2d113f"
+        "sha256": "433ad6dcd7fbd0f5c36b23a954479a08ffdf8318d939ffd395cfaf6149aee27f"
       },
       {
         "path": "crates/qrt-engine/src/providers.rs",
@@ -397,15 +401,15 @@
       },
       {
         "path": "crates/qrt-engine/src/quality.rs",
-        "sha256": "f90046b59ca650f642b7ea9bbc6cd4e818e23c89e33d0500b5bdb89feab3e435"
+        "sha256": "931d0bf37f9d9a4267fa94ababf818b8bc50e17d75a65788789e9239ec311a32"
       },
       {
         "path": "crates/qrt-engine/src/request.rs",
-        "sha256": "965e390c8b403e6e9c925aa30f346a048f7af0cf47e698390e597a1028136b63"
+        "sha256": "97277947ff7a1200716a966fc00607829c8fc295fa68f120a30886ef15cd604d"
       },
       {
         "path": "crates/qrt-engine/src/runtime.rs",
-        "sha256": "807ebfdf38ed206bac871d4b892bf9ddf683c4d59b149e36dd3e00069a498d21"
+        "sha256": "df83b2d652c9199b558922c4ad662ae31fa7d042d8e78789ca547358e6ab75d4"
       },
       {
         "path": "crates/qrt-engine/src/split.rs",
@@ -445,7 +449,7 @@
       },
       {
         "path": "crates/qrt-engine/tests/hr2_graph.rs",
-        "sha256": "5e0fd2116522e1206a0c3d409f62dd0798483db9d5848d92bc496cfccca0ad3a"
+        "sha256": "0b5d5573b04c1595acea95a4786f20a2d416e9d260a904ce2f4fb8ef8ec77cec"
       },
       {
         "path": "crates/qrt-engine/tests/hr2_learning.rs",
@@ -465,11 +469,47 @@
       },
       {
         "path": "crates/qrt-engine/tests/hr2_quality.rs",
-        "sha256": "f802506001a74837bd0cc9f60d138104e3ffdb5b715de090d23cce7b0b796efa"
+        "sha256": "cec21af8f5c351c6f689b7b4d043f4d293bd020b7c546e8660847de011346273"
       },
       {
         "path": "crates/qrt-engine/tests/hr2_statistics.rs",
         "sha256": "2172e73bbe96369623647ea3f1633009a6ceafc423dd671efce9ce5baa80244e"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr319_graph_oracle.rs",
+        "sha256": "2b5a2ff9f4af630854f36fddae40bf932672156c9a51d380f46fa9da20020a83"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr320_graph_coverage.rs",
+        "sha256": "d4b3039ba92f0568c3e84c90d4aedcaadaae04863704f52410a5981ed2e7228c"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_admission.rs",
+        "sha256": "576be1e29c38c228c9d7953d1bad0d69265cf99aed801c16bd307160eb98297a"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_contract.rs",
+        "sha256": "58e0f25c12c27d60bfe950a9162892f2e1813f9a18b90b5ffa1c1884c3edd248"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_lifecycle.rs",
+        "sha256": "0a639944fc2b1f9a36c27d73041f9bbcefbcb4b5491751ea1930e828f6757f7a"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_materialize.rs",
+        "sha256": "b8bbc6cbbd77f5a46d90e4ae260bf9dc594ccbd28af5f1db9f731e62cfc9dff2"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_optimizer.rs",
+        "sha256": "018177a8e2de158f6b7a22e2fabf7f22fd2d1eb4e03fd020b3b6daa7d2c6d287"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_quality.rs",
+        "sha256": "8a5593e302957a2faa167b00dae0c43fb57242fc5f44742966cbdf1f43e1975e"
+      },
+      {
+        "path": "crates/qrt-engine/tests/hr3_science.rs",
+        "sha256": "c26b4635276ad4cd7a5f6c61a4f6d210862b7a7e9c2717965390bebf658cb8aa"
       },
       {
         "path": "crates/qrt-engine/tests/provider_lifecycle.rs",
@@ -513,7 +553,7 @@
       },
       {
         "path": "crates/qrt-sim/src/estimator.rs",
-        "sha256": "4a9d96c9db601f9ef7f43c3f6b184523076bb4d8ed5e05f20a49a085a47b43bd"
+        "sha256": "70b1ef39ee56a5635a8281657ff29af138d071d6e7adb15f409df4568dd7ba7b"
       },
       {
         "path": "crates/qrt-sim/src/lib.rs",
@@ -525,7 +565,7 @@
       },
       {
         "path": "crates/qrt-sim/src/sampling.rs",
-        "sha256": "b32d160539913d49cbb9296d2b913dcef04042a543117aaae4263386e11f684a"
+        "sha256": "6ff410df30b8dc62abb662de7799767fd534c5195189be5cf337e96a630f52b6"
       },
       {
         "path": "crates/qrt-sim/src/stabilizer.rs",
@@ -584,6 +624,10 @@
         "sha256": "811642ef8ca1fda0e18cae49233bb0d700fb0f2ad09154deb7eda26e90896754"
       },
       {
+        "path": "docs/HANDOFF_HR3.md",
+        "sha256": "db260cb8ae1c9629a59e2aae7990a878e7719adbfa403fd44ce3b4f4aae0e9b2"
+      },
+      {
         "path": "docs/HANDOFF_V2.md",
         "sha256": "e9fb443cf56960f61bf5bc0925fb8c80ff3a39da75168d67014106ff7e6693f5"
       },
@@ -633,11 +677,15 @@
       },
       {
         "path": "docs/STATUS_HR1.md",
-        "sha256": "74df024c48997eb6297e201ccc19831ab8c0d2555bca612d56fc588ebebc6b27"
+        "sha256": "d67451856aecb455ee7705849755e9d50b705cebfb3e16439ce32bce8a0ce579"
+      },
+      {
+        "path": "docs/STATUS_HR3.md",
+        "sha256": "9133b66573ffecb60827b0c7a6e768b70c135680c9a960856cb7b82db076a4a8"
       },
       {
         "path": "docs/STATUS_V2.md",
-        "sha256": "573a783586eace5de7de117afdd74fbcc054e6b695ea0a5bc108b5242160261b"
+        "sha256": "5a1fe84ed8168795d40eb00af6ab45e1eeaaec36cb005eee13ab44c16d3038ed"
       },
       {
         "path": "docs/TUTORIALS.md",
@@ -792,6 +840,10 @@
         "sha256": "0808d59383b68e97e00d22bd657b84fbc1ece8e1884d8f6aca313f53f2ad6b9e"
       },
       {
+        "path": "harness/config_hr3.json",
+        "sha256": "0096dc5a03ea4e36de9c1a4d161e0f071400501da0b4c115565b609f34b82fc9"
+      },
+      {
         "path": "harness/config_v1.json",
         "sha256": "0efc5fa3ef96e6d3c5b8c2cb1d70bfa7c2fd247a5a8df466f622efb3b200a02f"
       },
@@ -802,6 +854,10 @@
       {
         "path": "harness/generate_hr1_tasks.py",
         "sha256": "ff09143775800b14abfce6d30ab52ae335f61ba386d59ac1de83c9036e184fd8"
+      },
+      {
+        "path": "harness/generate_hr3_tasks.py",
+        "sha256": "12129bbd89655ba09e82b57983e3439a2c0038d0564fb40e478b5bcdb11e65a5"
       },
       {
         "path": "harness/generate_tasks.py",
@@ -824,8 +880,16 @@
         "sha256": "93ec3859819f02b4bb957ab56b1932100311fdc32ce01aca3d0c190a7c263d88"
       },
       {
+        "path": "harness/hr3_checks.json",
+        "sha256": "4a52a51f4aaeac71d9d19c2b96711e83066b930595be8092a731631550005b79"
+      },
+      {
+        "path": "harness/inherited_crosswalk_hr3.json",
+        "sha256": "7582e35d09bff36e44bc2e1fa0314d2f4b28386ffb94b5c60266f77cb9dd0fb3"
+      },
+      {
         "path": "harness/run.py",
-        "sha256": "32e1e895ee85758ba15391188f3e5db0e8c53687af5f5aa313852a67d2d9e921"
+        "sha256": "a997e9b2451760d33b94781ab1d167f154ac47f3b548e459625237f4f18b8445"
       },
       {
         "path": "harness/run_v1.py",
@@ -848,6 +912,10 @@
         "sha256": "5533f33120ee30979100248ea058149b60a1888b32af823223c95eed974dd83d"
       },
       {
+        "path": "harness/tasks_hr3.json",
+        "sha256": "7563a7c75280cf134724838196484a6213226a5357a3f5b693e885520ed623f1"
+      },
+      {
         "path": "harness/tasks_v1.json",
         "sha256": "5533f33120ee30979100248ea058149b60a1888b32af823223c95eed974dd83d"
       },
@@ -862,6 +930,10 @@
       {
         "path": "harness/tests_hr2/test_harness_hr2.py",
         "sha256": "7fcb495cbbd88b31dad69822385d5459f3b0f4a8d2c5f6fe24eca805ae3e4fcd"
+      },
+      {
+        "path": "harness/tests_hr3/test_harness_hr3.py",
+        "sha256": "4bd385eea23fb1b973261d2ee305fb5c07aa50d7cf0a864abfd47ae88161cb5f"
       },
       {
         "path": "harness/tests_v2/test_harness.py",
@@ -1236,6 +1308,42 @@
         "sha256": "4a82630bc05b6c6924e23c4bbb7b3e61b56c43df81e6673d8211118894eceb00"
       },
       {
+        "path": "tests/hr3/hr319_scientific_oracle.py",
+        "sha256": "df5f2127c1e5b732febcbb7e2e21abd66fd7878929b39543c94e17dabea30412"
+      },
+      {
+        "path": "tests/hr3/hr320_coverage.py",
+        "sha256": "6a7cbd28b6d7f37ef09d98d24dcd2f28eebd776cc71bd7e4820053240f07d09e"
+      },
+      {
+        "path": "tests/hr3/hr321_benchmark.py",
+        "sha256": "722778bbcc5681220effde5c37f1c7fb621709c929ae09ebc09abaca39d27283"
+      },
+      {
+        "path": "tests/hr3/hr322_verification.py",
+        "sha256": "ab46e5232227eb8dcbc7bb1e5bc0f3eebaf5f4f2860d6084314ce8b0780a3346"
+      },
+      {
+        "path": "tests/hr3/hr323_review.py",
+        "sha256": "82d67681c7644fad24004ef6d60af0879f84da51f2f8bcb09bcbd5d0d4fb3310"
+      },
+      {
+        "path": "tests/hr3/hr324_certify.py",
+        "sha256": "c0fb29c95a44937a5e4c0245c08a6ce0f5dd7beb9ffaf82c3a4c92214235b3e7"
+      },
+      {
+        "path": "tests/hr3/hr3_audit.py",
+        "sha256": "cf0b75e80fd2c198920d69f7d148c1c72bf46211db0225e3c58ed457fc4644f5"
+      },
+      {
+        "path": "tests/hr3/test_public_lifecycle.py",
+        "sha256": "db678d8e8fbbb807ca08b42f5589dde5a0861a8bed1e1db6d54ce35f1164989a"
+      },
+      {
+        "path": "tests/hr3/validate_inherited_crosswalk.py",
+        "sha256": "295c02f598ebfa63c48583a86f237fbbf2e1f91953f5878e18bf08cad5bf5591"
+      },
+      {
         "path": "tests/oracle/README.md",
         "sha256": "25d1eb920ecdfe93bc1614293843d5615c92623e63b9ab65bc26c699ff1ec147"
       },
@@ -1401,7 +1509,7 @@
       },
       {
         "path": "tests/tooling/hr16_18_evidence.py",
-        "sha256": "241c6a220e82459ae950d0cf15a85dcf51b8ba1fd185b6826bb7fc70df93ce46"
+        "sha256": "523943b709366bf33cdbd82991755b4d752469347372776a006f5271e4f28fc0"
       },
       {
         "path": "tests/tooling/hr1_audit.py",
@@ -1420,9 +1528,9 @@
         "sha256": "c785b3a22fa49bf65751d0de20f26142efbd431ea79129a85591d253aaf9eb9d"
       }
     ],
-    "files": 338,
-    "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
-    "sha256": "899f108a4e0650e1d7f9da1cf0b2fe015794703abdd7aeb9a073f575e21368ff"
+    "files": 365,
+    "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
+    "sha256": "fb74a2efcedc8f716d70bdde3c570a6e633efe46c6aeb8747a5094511101b92d"
   },
-  "terminal_status": "HEYIT_FULL_ROUTER_READY_PROVIDER_OFFLINE"
+  "terminal_status": "READY_RECORDED"
 }

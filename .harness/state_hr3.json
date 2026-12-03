@@ -1,0 +1,51 @@
+{
+  "last_ledger_validation": {
+    "errors": [],
+    "ok": true,
+    "warnings": []
+  },
+  "last_report": {
+    "blocked_chains": {},
+    "counts": {
+      "BLOCKED_ENV": 0,
+      "DONE": 23,
+      "FAILED": 1,
+      "IN_PROGRESS": 0,
+      "TODO": 0
+    },
+    "dag_fingerprint": "d4beebeb385f521cb1e0ad5179846dd32bb4289cbcf13e04ceb8e4d16d28840a",
+    "errors": [],
+    "inherited_crosswalk": {
+      "live_exempt_count": 2,
+      "mandatory_row_count": 187,
+      "revalidation_required": 0,
+      "row_count": 189
+    },
+    "ledger": "hr3",
+    "ok": true,
+    "status_artifact": "artifacts/reports/hr3_status.json",
+    "task_count": 24,
+    "warnings": []
+  },
+  "last_task": {
+    "id": "HR321",
+    "overall": "PASS",
+    "run_id": "20261203T085133Z-hr3-task-HR321-8a9b7568"
+  },
+  "last_verify": {
+    "counts": {
+      "blocked": 0,
+      "deduplicated": 0,
+      "executed": 29,
+      "fail": 1,
+      "pass": 28,
+      "timeout": 0
+    },
+    "ok": false,
+    "overall": "FAIL",
+    "profile": "hr3-release",
+    "run_id": "20261203T055850Z-hr3-verify-hr3-release-5a20036e"
+  },
+  "updated_utc": "2026-12-03T10:33:18Z",
+  "warnings": []
+}

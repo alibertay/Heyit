@@ -72,7 +72,7 @@
       "exit_code": 0,
       "name": "security-suite",
       "ok": true,
-      "seconds": 1.2180298999883235,
+      "seconds": 1.2644052999676205,
       "stderr_tail": "",
       "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"oversized-qasm\",\n    \"qubit-allocation-cap\",\n    \"expression-depth-cap\",\n    \"nonfinite-angle\",\n    \"duplicate-operand\",\n    \"include-path-denied\",\n    \"shot-limits\",\n    \"memory-cap\",\n    \"typed-injection-inputs\",\n    \"doctor-secret-redaction\",\n    \"offline-no-network\",\n    \"malformed-input-fuzz\",\n    \"http-auth-and-body-cap\"\n  ]\n}\n"
     },
@@ -84,7 +84,7 @@
       "exit_code": 0,
       "name": "http-multiuser",
       "ok": true,
-      "seconds": 2.4582091000047512,
+      "seconds": 2.5165865999879315,
       "stderr_tail": "",
       "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"tls-ready\",\n    \"unauthorized\",\n    \"features-and-version\",\n    \"tenant-isolation\",\n    \"worker-trust-separation\",\n    \"replay-protection\",\n    \"tenant-quotas\",\n    \"token-rotation\",\n    \"tls-client-verification\",\n    \"tls-downgrade-refused\",\n    \"log-redaction\",\n    \"nonloopback-without-tls-auth\",\n    \"nonloopback-without-auth\",\n    \"auth-config-digests-only\"\n  ]\n}\n"
     },
@@ -96,7 +96,7 @@
       "exit_code": 0,
       "name": "adversarial-boundaries",
       "ok": true,
-      "seconds": 0.3641670999932103,
+      "seconds": 0.891531599976588,
       "stderr_tail": "",
       "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"secret-redaction\",\n    \"bounds-overflow\",\n    \"optional-engine-fail-closed\",\n    \"provider-config-refusal\",\n    \"http-auth-body-id-boundaries\"\n  ],\n  \"evidence\": \"artifacts\\\\reports\\\\hr28_boundaries.json\"\n}\n"
     },
@@ -108,7 +108,7 @@
       "exit_code": 0,
       "name": "bounded-fuzz",
       "ok": true,
-      "seconds": 10.102951399981976,
+      "seconds": 10.461890999984462,
       "stderr_tail": "",
       "stdout_tail": "{\n  \"ok\": true,\n  \"qasm\": {\n    \"iterations\": 120,\n    \"accepted\": 3,\n    \"failures\": []\n  },\n  \"http_json\": {\n    \"iterations\": 80,\n    \"raw_cases\": 8,\n    \"failures\": []\n  },\n  \"qir\": {\n    \"available\": true,\n    \"iterations\": 30,\n    \"failures\": []\n  },\n  \"provider_config\": {\n    \"iterations\": 20,\n    \"failures\": []\n  }\n}\n"
     },
@@ -120,9 +120,9 @@
       "exit_code": 0,
       "name": "tls-topology",
       "ok": true,
-      "seconds": 6.673955200007185,
+      "seconds": 6.649890500004403,
       "stderr_tail": "",
-      "stdout_tail": "[PASS] build (191.72 ms)\n[PASS] certgen (30.11 ms)\n[PASS] coordinator_start (58.67 ms)\n[PASS] two_worker_processes_online (86.16 ms)\n[PASS] python_tls_submit_idempotent (84.02 ms)\n[PASS] health_readiness_metrics (68.74 ms)\n[PASS] worker_kill_and_supervisor_restart (405.28 ms)\n[PASS] plaintext_untrusted_expired_rejected (59.62 ms)\n[PASS] log_and_metrics_redaction (31.58 ms)\n[PASS] backup_restore_roundtrip (1030.09 ms)\nevidence: <home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\reports\\distributed_tls_topology.json\n"
+      "stdout_tail": "[PASS] build (197.87 ms)\n[PASS] certgen (26.81 ms)\n[PASS] coordinator_start (57.26 ms)\n[PASS] two_worker_processes_online (92.7 ms)\n[PASS] python_tls_submit_idempotent (68.71 ms)\n[PASS] health_readiness_metrics (69.71 ms)\n[PASS] worker_kill_and_supervisor_restart (512.25 ms)\n[PASS] plaintext_untrusted_expired_rejected (51.03 ms)\n[PASS] log_and_metrics_redaction (26.97 ms)\n[PASS] backup_restore_roundtrip (957.19 ms)\nevidence: <home> Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\artifacts\\reports\\distributed_tls_topology.json\n"
     },
     {
       "command": [
@@ -132,9 +132,9 @@
       "exit_code": 0,
       "name": "unsafe-public-scan",
       "ok": true,
-      "seconds": 1.0375720000010915,
+      "seconds": 1.4485354999778792,
       "stderr_tail": "",
-      "stdout_tail": "cle_quick.json\",\n    \"artifacts/benchmarks/final_v2/logs/adaptive-research.log\",\n    \"artifacts/benchmarks/final_v2/logs/build-debug-examples.log\",\n    \"artifacts/benchmarks/final_v2/logs/build-debug-qrtd.log\",\n    \"artifacts/benchmarks/final_v2/logs/build-release-qrtd.log\",\n    \"artifacts/benchmarks/final_v2/logs/cpu-dispatch.log\",\n    \"artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log\",\n    \"artifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log\",\n    \"artifacts/benchmarks/final_v2/logs/distributed-tls.log\",\n    \"artifacts/benchmarks/final_v2/logs/docs-check.log\",\n    \"artifacts/benchmarks/final_v2/logs/e2e-test_cli.log\",\n    \"artifacts/benchmarks/final_v2/logs/oracle-full.log\",\n    \"artifacts/benchmarks/final_v2/logs/providers-offline.log\",\n    \"artifacts/benchmarks/final_v2/logs/quality-clippy.log\",\n    \"artifacts/benchmarks/final_v2/logs/quality-no-default-features.log\",\n    \"artifacts/benchmarks/final_v2/logs/quality-python-check.log\",\n    \"artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log\",\n    \"artifacts/benchmarks/final_v2/logs/stabilizer.log\",\n    \"artifacts/benchmarks/final_v2/raw/cli_backends.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_doctor.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_features.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_identity.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_version.json\",\n    \"artifacts/benchmarks/final_v2/raw/cpu_dispatch.json\",\n    \"artifacts/benchmarks/final_v2/raw/distributed_gpu.json\",\n    \"artifacts/benchmarks/final_v2/raw/docs_check.json\",\n    \"artifacts/benchmarks/final_v2/raw/oracle_v2.json\",\n    \"artifacts/reports/cpu_dispatch.json\",\n    \"artifacts/reports/distributed_gpu_routing.json\",\n    \"artifacts/reports/doctor_v2.json\",\n    \"artifacts/reports/e01_api_parity.json\",\n    \"artifacts/reports/e04_security_audit.json\",\n    \"artifacts/reports/e0_quality_gates.json\",\n    \"artifacts/reports/hr12_2.log\",\n    \"artifacts/reports/hr14_2.log\",\n    \"artifacts/reports/hr28_public_scan.json\",\n    \"artifacts/reports/oracle_full.json\",\n    \"artifacts/reports/oracle_quick.json\",\n    \"artifacts/reports/oracle_v2.json\",\n    \"harness/tasks.json\",\n    \"harness/tasks_hr1.json\",\n    \"harness/tasks_v1.json\",\n    \"harness/tasks_v2.json\",\n    \"tests/providers/provider_offline_tests.py\",\n    \"tests/security/audit_v2.py\",\n    \"tests/security/hr28_boundaries.py\",\n    \"tests/security/hr28_public_scan.py\"\n  ],\n  \"evidence\": \"artifacts\\\\reports\\\\hr28_public_scan.json\"\n}\n"
+      "stdout_tail": "s/adaptive_comparison.json\",\n    \"artifacts/benchmarks/final_v2/historical/e05_fcee573.json\",\n    \"artifacts/benchmarks/final_v2/historical/pre_e05_cpu_dispatch.json\",\n    \"artifacts/benchmarks/final_v2/historical/pre_e05_oracle_v2.json\",\n    \"artifacts/benchmarks/final_v2/historical/pre_e05_stabilizer_perf.json\",\n    \"artifacts/benchmarks/final_v2/historical/v1_oracle_full.json\",\n    \"artifacts/benchmarks/final_v2/historical/v1_oracle_quick.json\",\n    \"artifacts/benchmarks/final_v2/logs/build-debug-examples.log\",\n    \"artifacts/benchmarks/final_v2/logs/cpu-dispatch.log\",\n    \"artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log\",\n    \"artifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log\",\n    \"artifacts/benchmarks/final_v2/logs/distributed-tls.log\",\n    \"artifacts/benchmarks/final_v2/logs/docs-check.log\",\n    \"artifacts/benchmarks/final_v2/logs/e2e-test_cli.log\",\n    \"artifacts/benchmarks/final_v2/logs/oracle-full.log\",\n    \"artifacts/benchmarks/final_v2/logs/providers-offline.log\",\n    \"artifacts/benchmarks/final_v2/logs/quality-no-default-features.log\",\n    \"artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log\",\n    \"artifacts/benchmarks/final_v2/logs/stabilizer.log\",\n    \"artifacts/benchmarks/final_v2/raw/cli_backends.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_doctor.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_features.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_identity.json\",\n    \"artifacts/benchmarks/final_v2/raw/cli_version.json\",\n    \"artifacts/benchmarks/final_v2/raw/cpu_dispatch.json\",\n    \"artifacts/benchmarks/final_v2/raw/docs_check.json\",\n    \"artifacts/benchmarks/final_v2/raw/oracle_v2.json\",\n    \"artifacts/reports/cpu_dispatch.json\",\n    \"artifacts/reports/doctor_v2.json\",\n    \"artifacts/reports/e01_api_parity.json\",\n    \"artifacts/reports/e04_security_audit.json\",\n    \"artifacts/reports/e0_quality_gates.json\",\n    \"artifacts/reports/hr12_2.log\",\n    \"artifacts/reports/hr14_2.log\",\n    \"artifacts/reports/hr28_public_scan.json\",\n    \"artifacts/reports/oracle_full.json\",\n    \"artifacts/reports/oracle_quick.json\",\n    \"artifacts/reports/oracle_v2.json\",\n    \"harness/tasks.json\",\n    \"harness/tasks_hr1.json\",\n    \"harness/tasks_v1.json\",\n    \"harness/tasks_v2.json\",\n    \"tests/providers/provider_offline_tests.py\",\n    \"tests/security/audit_v2.py\",\n    \"tests/security/hr28_boundaries.py\",\n    \"tests/security/hr28_public_scan.py\"\n  ],\n  \"evidence\": \"artifacts\\\\reports\\\\hr28_public_scan.json\"\n}\n"
     },
     {
       "command": [
@@ -144,7 +144,7 @@
       "exit_code": 0,
       "name": "advisory-sbom-unsafe-audit",
       "ok": true,
-      "seconds": 14.587920400022995,
+      "seconds": 15.216330299968831,
       "stderr_tail": "",
       "stdout_tail": "{\n  \"ok\": true,\n  \"status\": \"PASS\",\n  \"problems\": [],\n  \"cargo_packages\": 135,\n  \"sbom_components\": 205,\n  \"advisory_high_critical\": 0,\n  \"unsafe_occurrences\": 9,\n  \"secret_scan_clean\": true,\n  \"evidence\": \"artifacts\\\\reports\\\\hr28_audit.json\"\n}\n"
     },
@@ -156,7 +156,7 @@
       "exit_code": 0,
       "name": "provider-egress-trap",
       "ok": true,
-      "seconds": 11.380992599995807,
+      "seconds": 11.436720500001684,
       "stderr_tail": "",
       "stdout_tail": "{\n  \"ok\": true,\n  \"suite\": \"provider-egress-trap\",\n  \"checks\": [\n    \"ibm-doctor-no-network\",\n    \"braket-doctor-no-network\",\n    \"ibm-quantum-plan-offline-no-network\",\n    \"aws-braket-plan-offline-no-network\",\n    \"live-submit-refused-before-network\"\n  ],\n  \"blocked_network_attempts\": 0,\n  \"credential_values_emitted\": false,\n  \"live_calls_made\": false,\n  \"python\": \"3.13.1\"\n}\n"
     },
@@ -172,9 +172,9 @@
       "exit_code": 0,
       "name": "graph-and-durable-adversarial",
       "ok": true,
-      "seconds": 0.3150650999741629,
-      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running tests\\hr2_graph.rs (target\\debug\\deps\\hr2_graph-552c194a51dc4c22.exe)\n",
-      "stdout_tail": "\nrunning 9 tests\ntest invalid_constraints_fail_before_dispatch ... ok\ntest hybrid_checkpoint_commits_after_quantum_stage ... ok\ntest single_counts_graph_is_equivalent_and_keeps_legacy_selection ... ok\ntest noise_aware_split_preserves_fixed_weights_and_separate_strata ... ok\ntest redundant_validation_keeps_results_separate ... ok\ntest adaptive_executes_pilot_and_production_batches ... ok\ntest failover_uses_real_alternate_after_primary_timeout ... ok\ntest graph_contract_roundtrip_and_tamper_rejection ... ok\ntest automatic_split_uses_multiple_real_local_engines_and_conserves_shots ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s\n\n"
+      "seconds": 0.1757388999685645,
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\hr2_graph.rs (target\\debug\\deps\\hr2_graph-552c194a51dc4c22.exe)\n",
+      "stdout_tail": "\nrunning 9 tests\ntest invalid_constraints_fail_before_dispatch ... ok\ntest graph_contract_roundtrip_and_tamper_rejection ... ok\ntest single_counts_graph_is_equivalent_and_keeps_legacy_selection ... ok\ntest hybrid_checkpoint_commits_after_quantum_stage ... ok\ntest failover_uses_real_alternate_after_primary_timeout ... ok\ntest adaptive_executes_pilot_and_production_batches ... ok\ntest redundant_validation_keeps_results_separate ... ok\ntest automatic_split_uses_multiple_real_local_engines_and_conserves_shots ... ok\ntest noise_aware_split_preserves_fixed_weights_and_separate_strata ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\n"
     },
     {
       "command": [
@@ -188,9 +188,9 @@
       "exit_code": 0,
       "name": "durable-admission-adversarial",
       "ok": true,
-      "seconds": 0.22776350000640377,
-      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\hr2_durable.rs (target\\debug\\deps\\hr2_durable-ece7641b42eff9f2.exe)\n",
-      "stdout_tail": "\nrunning 3 tests\ntest atomic_aggregate_admission_serializes_concurrent_parents ... ok\ntest submit_persists_parent_children_receipts_and_qea_totals ... ok\ntest queued_and_partially_completed_parents_resume_from_receipts ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\n\n"
+      "seconds": 0.23503129999153316,
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running tests\\hr2_durable.rs (target\\debug\\deps\\hr2_durable-ece7641b42eff9f2.exe)\n",
+      "stdout_tail": "\nrunning 3 tests\ntest atomic_aggregate_admission_serializes_concurrent_parents ... ok\ntest submit_persists_parent_children_receipts_and_qea_totals ... ok\ntest queued_and_partially_completed_parents_resume_from_receipts ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s\n\n"
     },
     {
       "command": [
@@ -204,9 +204,9 @@
       "exit_code": 0,
       "name": "provider-child-adversarial",
       "ok": true,
-      "seconds": 99.49808500002837,
+      "seconds": 94.48412209999515,
       "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\hr2_provider_children.rs (target\\debug\\deps\\hr2_provider_children-51f61006aab5ce5c.exe)\n",
-      "stdout_tail": "\nrunning 3 tests\ntest ibm_and_braket_children_use_separate_admissions_and_one_parent_ledger ... ok\ntest provider_primary_failure_fails_over_to_the_other_provider has been running for over 60 seconds\ntest single_provider_child_executes_and_records_attempt has been running for over 60 seconds\ntest provider_primary_failure_fails_over_to_the_other_provider ... ok\ntest single_provider_child_executes_and_records_attempt ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 99.34s\n\n"
+      "stdout_tail": "\nrunning 3 tests\ntest single_provider_child_executes_and_records_attempt ... ok\ntest ibm_and_braket_children_use_separate_admissions_and_one_parent_ledger ... ok\ntest provider_primary_failure_fails_over_to_the_other_provider has been running for over 60 seconds\ntest provider_primary_failure_fails_over_to_the_other_provider ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 94.33s\n\n"
     }
   ],
   "egress": {
@@ -215,7 +215,7 @@
     "ok": true
   },
   "fuzz_status": true,
-  "generated_utc": "2026-12-01T20:49:56Z",
+  "generated_utc": "2026-12-02T15:49:05Z",
   "limitations": [
     "Windows host: libFuzzer/ASAN/UBSAN and cargo-fuzz are unavailable; the bounded deterministic fuzz smoke plus static unsafe inventory are the local equivalent.",
     "Provider paths are intercepted offline; no live credential, network or QPU call was made.",
@@ -231,7 +231,7 @@
     },
     "path": "artifacts/reports/sbom.cdx.json",
     "python_components": 70,
-    "sha256": "18fc40b3053f27b99debdd0c77d0cc294c06d222dabda0b9fcb2035c5028d2fe"
+    "sha256": "9474d3f8860709aea351bcdc76aa5fa4570bf55e2754804511d9d1af002198fa"
   },
   "schema": "qrt-hr2-security/1",
   "status": "PASS",

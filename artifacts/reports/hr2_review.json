@@ -14,7 +14,7 @@
     "G8_fresh_final_source_gates": "artifacts/reports/hr2_benchmark.json",
     "G9_local_gpu_tls_sdk_lanes": "artifacts/reports/hr2_clean_room.json"
   },
-  "generated_utc": "2026-12-01T20:51:33Z",
+  "generated_utc": "2026-12-02T15:50:35Z",
   "hr2_done": 40,
   "limitations": [
     "This is a self-review, not an independent external audit.",

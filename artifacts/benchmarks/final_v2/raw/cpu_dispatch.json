@@ -1,6 +1,6 @@
 {
   "schema": "qrt-cpu-dispatch-evidence/1",
-  "generated_unix": 1796136307,
+  "generated_unix": 1796287901,
   "platform": {
     "machine": "AMD64",
     "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
@@ -24,7 +24,7 @@
         "cpu_bench"
       ],
       "exit_code": 0,
-      "duration_ms": 118.623,
+      "duration_ms": 122.862,
       "stdout_tail": "",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.07s\n"
     },
@@ -35,7 +35,7 @@
         "dispatch"
       ],
       "exit_code": 0,
-      "duration_ms": 11.493,
+      "duration_ms": 9.823,
       "stdout_tail": "{\"checked_modes\":[\"scalar\",\"sse2\",\"avx2\",\"asm_sse2\",\"optimized\"],\"differential_cases\":232,\"dispatch\":{\"architecture\":\"x86_64\",\"available_kernels\":[\"scalar\",\"sse2\",\"avx2\",\"asm_sse2\"],\"default_kernel\":\"avx2\",\"features\":{\"asm_kernel_build\":true,\"avx2\":true,\"fma\":true,\"sse2\":true},\"os\":\"windows\",\"portable_fallback\":true,\"reference_kernel\":true},\"f64_tolerance\":1e-12,\"forced_dispatch_refusal\":{\"asm_refused\":true,\"avx2_refused\":true,\"optimized_falls_back_to_scalar\":true,\"sse2_refused\":true},\"max_abs_error\":1.1102230246251565e-16,\"pass\":true,\"schema\":\"qrt-cpu-dispatch/1\"}\n",
       "stderr_tail": ""
     }
@@ -86,7 +86,7 @@
       "--version"
     ],
     "exit_code": 1,
-    "duration_ms": 473.964,
+    "duration_ms": 482.723,
     "stdout_tail": "",
     "stderr_tail": "error: the 'miri' component which provides the command 'cargo-miri.exe' is not available for the 'stable-x86_64-pc-windows-msvc' toolchain\n"
   },
@@ -102,7 +102,7 @@
         "statevector::tests::dispatch_report_is_runtime_and_self_consistent"
       ],
       "exit_code": 0,
-      "duration_ms": 127.143,
+      "duration_ms": 152.255,
       "stdout_tail": "\nrunning 1 test\ntest statevector::tests::dispatch_report_is_runtime_and_self_consistent ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "name": "dispatch_report"
@@ -117,7 +117,7 @@
         "statevector::tests::forced_dispatch_refuses_unsupported_kernels"
       ],
       "exit_code": 0,
-      "duration_ms": 133.813,
+      "duration_ms": 131.925,
       "stdout_tail": "\nrunning 1 test\ntest statevector::tests::forced_dispatch_refuses_unsupported_kernels ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "name": "forced_refusal"
@@ -132,7 +132,7 @@
         "statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets"
       ],
       "exit_code": 0,
-      "duration_ms": 135.632,
+      "duration_ms": 132.29,
       "stdout_tail": "\nrunning 1 test\ntest statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "name": "stride_target_differential"
@@ -147,7 +147,7 @@
         "statevector::tests::two_three_and_four_qubit_gates_match_composed_reference"
       ],
       "exit_code": 0,
-      "duration_ms": 130.32,
+      "duration_ms": 130.424,
       "stdout_tail": "\nrunning 1 test\ntest statevector::tests::two_three_and_four_qubit_gates_match_composed_reference ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
       "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "name": "two_three_four_qubit_differential"
@@ -162,9 +162,9 @@
         "statevector::tests::generic_two_qubit_matches_specialized_kernel"
       ],
       "exit_code": 0,
-      "duration_ms": 123.293,
+      "duration_ms": 133.841,
       "stdout_tail": "\nrunning 1 test\ntest statevector::tests::generic_two_qubit_matches_specialized_kernel ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.07s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "name": "generic_two_qubit"
     },
     {
@@ -177,9 +177,9 @@
         "statevector::tests::thread_override_is_checked_and_bounded"
       ],
       "exit_code": 0,
-      "duration_ms": 133.432,
+      "duration_ms": 128.677,
       "stdout_tail": "\nrunning 1 test\ntest statevector::tests::thread_override_is_checked_and_bounded ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.07s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
+      "stderr_tail": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\release\\deps\\qrt_sim-0c129a87e25abe87.exe)\n     Running tests\\hr07_kernels.rs (target\\release\\deps\\hr07_kernels-6ab045c7d3efea7a.exe)\n",
       "name": "thread_override"
     }
   ],

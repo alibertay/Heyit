@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_version": "qrt-calibrated-adaptive-cost-v2-conformal",
   "generated_by": "qrt-engine adaptive_cost",
-  "provenance": "Wall-clock CLI invocations on the local host; process startup included. No provider, cloud or paid resource was used. Local provider fee is zero; electricity/equipment cost is not included. GPU/Aer rows are present only when the real local bridge executed.; fits=11; method_fits=10; cost_fits=11; calibration_pools=26; samples=55; fitted_unix=1796136577; max_age_seconds=315360000",
+  "provenance": "Wall-clock CLI invocations on the local host; process startup included. No provider, cloud or paid resource was used. Local provider fee is zero; electricity/equipment cost is not included. GPU/Aer rows are present only when the real local bridge executed.; fits=11; method_fits=10; cost_fits=11; calibration_pools=26; samples=55; fitted_unix=1796288170; max_age_seconds=315360000",
   "train_samples": 33,
   "validation_samples": 11,
   "holdout_samples": 11,
   "non_actual_traces": 0,
   "calibration_method": "split_conformal_absolute_residual",
   "nominal_confidence": 0.95,
-  "fitted_unix": 1796136577,
+  "fitted_unix": 1796288170,
   "max_age_seconds": 315360000,
   "calibration_pools": [
     {
@@ -147,78 +147,78 @@
     {
       "key": "local-aer-mps|aer-mps|mps-ghz-4q-100",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.035577750000000075,
-      "median_absolute_percentage_error": 0.025559361639478508,
+      "mean_absolute_error_seconds": 0.0654678333333335,
+      "median_absolute_percentage_error": 0.0437852803681152,
       "interval_coverage": 0.0
     },
     {
       "key": "local-aer-noise|aer-noise|noise-bell-2q-100",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.017437050000000065,
-      "median_absolute_percentage_error": 0.01316803155988868,
+      "mean_absolute_error_seconds": 0.029668499999999987,
+      "median_absolute_percentage_error": 0.01978925352404301,
       "interval_coverage": 0.0
     },
     {
       "key": "local-gpu-statevector|cuda-statevector|gpu-counts-8q-100",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.01803880000000002,
-      "median_absolute_percentage_error": 0.01690392985010826,
+      "mean_absolute_error_seconds": 0.014612533333333122,
+      "median_absolute_percentage_error": 0.012918493022281919,
       "interval_coverage": 0.0
     },
     {
       "key": "local-stabilizer|stabilizer|stabilizer-ghz-16q-10",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.0010790333333333298,
-      "median_absolute_percentage_error": 0.029797295159262622,
+      "mean_absolute_error_seconds": 0.004762416666666668,
+      "median_absolute_percentage_error": 0.13681835916042123,
       "interval_coverage": 0.0
     },
     {
       "key": "local-stabilizer|stabilizer|stabilizer-ghz-32q-10",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.0043511500000000015,
-      "median_absolute_percentage_error": 0.12767197111709763,
+      "mean_absolute_error_seconds": 0.002688050000000001,
+      "median_absolute_percentage_error": 0.06756710721548603,
       "interval_coverage": 0.0
     },
     {
       "key": "local-statevector|optimized-statevector|bell-counts-2q-100",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.002291383333333334,
-      "median_absolute_percentage_error": 0.06805798536423983,
+      "mean_absolute_error_seconds": 0.00022029999999999966,
+      "median_absolute_percentage_error": 0.00601985013554868,
       "interval_coverage": 0.0
     },
     {
       "key": "local-statevector|optimized-statevector|bell-counts-2q-1000",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.0014749666666666744,
-      "median_absolute_percentage_error": 0.03897682636379248,
+      "mean_absolute_error_seconds": 0.0014028999999999986,
+      "median_absolute_percentage_error": 0.03826744261317355,
       "interval_coverage": 0.0
     },
     {
       "key": "local-statevector|optimized-statevector|estimate-adaptive-bell-zz-512",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.0011130500000000008,
-      "median_absolute_percentage_error": 0.049470012455777757,
+      "mean_absolute_error_seconds": 0.0008538,
+      "median_absolute_percentage_error": 0.03851026215487939,
       "interval_coverage": 0.0
     },
     {
       "key": "local-statevector|optimized-statevector|estimate-exact-bell-zz",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.00535886666666667,
-      "median_absolute_percentage_error": 0.2586214036140393,
+      "mean_absolute_error_seconds": 0.0024619166666666695,
+      "median_absolute_percentage_error": 0.12285587810813564,
       "interval_coverage": 0.0
     },
     {
       "key": "local-statevector|optimized-statevector|ghz-counts-12q-500",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.007794966666666667,
-      "median_absolute_percentage_error": 0.23447884166136368,
+      "mean_absolute_error_seconds": 0.006527799999999997,
+      "median_absolute_percentage_error": 0.18319581637051224,
       "interval_coverage": 0.0
     },
     {
       "key": "local-statevector|optimized-statevector|ghz-counts-8q-500",
       "samples": 3,
-      "mean_absolute_error_seconds": 0.001989649999999999,
-      "median_absolute_percentage_error": 0.056688229673257914,
+      "mean_absolute_error_seconds": 0.0020522833333333317,
+      "median_absolute_percentage_error": 0.05040332522950363,
       "interval_coverage": 0.0
     }
   ],
@@ -228,8 +228,8 @@
     "interval_samples": 0,
     "refused_samples": 11,
     "unknown_samples": 0,
-    "mean_absolute_error_seconds": 0.010346033333333322,
-    "median_absolute_percentage_error": 0.04048042953681476,
+    "mean_absolute_error_seconds": 0.011822836363636373,
+    "median_absolute_percentage_error": 0.04037437427657401,
     "interval_coverage": 0.0,
     "coverage_wilson_lower": 0.0,
     "coverage_wilson_upper": 1.0
@@ -240,8 +240,8 @@
     "interval_samples": 0,
     "refused_samples": 11,
     "unknown_samples": 0,
-    "mean_absolute_error_seconds": 0.007200633333333375,
-    "median_absolute_percentage_error": 0.04163624558619793,
+    "mean_absolute_error_seconds": 0.011944133333333313,
+    "median_absolute_percentage_error": 0.0471961864596564,
     "interval_coverage": 0.0,
     "coverage_wilson_lower": 0.0,
     "coverage_wilson_upper": 1.0

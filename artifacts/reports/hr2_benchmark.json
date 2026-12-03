@@ -1,37 +1,11 @@
 {
   "cudaq": {
-    "available": true,
-    "configured": true,
-    "reason": "configured CUDA-Q bridge; explicit execution verifies the target and import",
-    "status": "measured",
-    "targets": {
-      "nvidia": {
-        "backend": "local-cudaq",
-        "engine": "cudaq-nvidia",
-        "errors": [],
-        "observed_backend": "local-cudaq",
-        "ok": true,
-        "p50_seconds": 1.2079171999939717,
-        "p95_seconds": 1.208979899995029,
-        "peak_sampled_bytes": 11448320,
-        "reps": 3,
-        "shots": 200
-      },
-      "qpp-cpu": {
-        "backend": "local-cudaq",
-        "engine": "cudaq-qpp-cpu",
-        "errors": [],
-        "observed_backend": "local-cudaq",
-        "ok": true,
-        "p50_seconds": 0.9804134999867529,
-        "p95_seconds": 0.9826949000125751,
-        "peak_sampled_bytes": 11251712,
-        "reps": 3,
-        "shots": 200
-      }
-    }
+    "available": false,
+    "configured": false,
+    "reason": "CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)",
+    "status": "skipped_not_configured"
   },
-  "elapsed_seconds": 258.4954414999811,
+  "elapsed_seconds": 230.739500900032,
   "engines": [
     {
       "backend": "local-statevector",
@@ -39,9 +13,9 @@
       "errors": [],
       "observed_backend": "local-statevector",
       "ok": true,
-      "p50_seconds": 0.026592200039885938,
-      "p95_seconds": 0.02764659997774288,
-      "peak_sampled_bytes": 11055104,
+      "p50_seconds": 0.025444300030358136,
+      "p95_seconds": 0.02644379995763302,
+      "peak_sampled_bytes": 11186176,
       "reps": 5,
       "shots": 4000
     },
@@ -51,9 +25,9 @@
       "errors": [],
       "observed_backend": "local-gpu-statevector",
       "ok": true,
-      "p50_seconds": 1.0458346999948844,
-      "p95_seconds": 1.1291449000127614,
-      "peak_sampled_bytes": 11583488,
+      "p50_seconds": 1.0321746000554413,
+      "p95_seconds": 1.0527858999557793,
+      "peak_sampled_bytes": 11599872,
       "reps": 5,
       "shots": 4000
     },
@@ -63,9 +37,9 @@
       "errors": [],
       "observed_backend": "local-aer-statevector",
       "ok": true,
-      "p50_seconds": 1.3184784000040963,
-      "p95_seconds": 1.3603293999913149,
-      "peak_sampled_bytes": 11345920,
+      "p50_seconds": 1.3148116000229493,
+      "p95_seconds": 1.3520938999718055,
+      "peak_sampled_bytes": 11407360,
       "reps": 5,
       "shots": 2000
     }
@@ -78,7 +52,7 @@
     "tools_python_packages": "2.6.2 0.18.4 2.5.5"
   },
   "failures": [],
-  "generated_utc": "2026-12-01T20:47:22Z",
+  "generated_utc": "2026-12-03T10:11:36Z",
   "limitations": [
     "CUDA-Q is not configured on this host; its block is skipped, not passed.",
     "Provider paths use intercepted pinned SDK transport only; no live network, credential, paid job or QPU was used.",
@@ -91,101 +65,101 @@
     "rows": {
       "adaptive": {
         "cold": {
-          "distinct_targets": 1,
-          "graph_hash": "205ce7c36da0a0d09bfaa3641dab792e800cf6bcdca63ee6c814ecb6847f1179",
-          "nodes": 2,
+          "distinct_targets": 4,
+          "graph_hash": "8d1537eb5bb5ddf8cf6f41d552009fa59b16e485a9b7af5f22a1bf221bc4336d",
+          "nodes": 17,
           "ok": true,
           "outcome_kind": "adaptive",
-          "peak_sampled_bytes": 14192640,
-          "seconds": 2.7662174999713898,
+          "peak_sampled_bytes": 16130048,
+          "seconds": 2.4102568000089377,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 2.7420008999761194,
-          "min_seconds": 2.7013514999998733,
-          "p50_seconds": 2.7048670499934815,
-          "p95_seconds": 2.7420008999761194,
-          "peak_sampled_bytes": 14237696,
+          "max_seconds": 2.403247099951841,
+          "min_seconds": 2.3455321000656113,
+          "p50_seconds": 2.3689002999453805,
+          "p95_seconds": 2.403247099951841,
+          "peak_sampled_bytes": 16269312,
           "reps": 4
         }
       },
       "failover": {
         "cold": {
           "distinct_targets": 1,
-          "graph_hash": "de2535e13ed240292a926db74214f2b8c23ee66537656ecf41cc6e8c784d5202",
+          "graph_hash": "ee8c14d266448515cc38292fb88eea86f9315758e66c1ee8aa240c185f769ca6",
           "nodes": 1,
           "ok": true,
           "outcome_kind": "failover",
-          "peak_sampled_bytes": 14082048,
-          "seconds": 1.2856793000246398,
+          "peak_sampled_bytes": 15106048,
+          "seconds": 1.3630803999258205,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 1.4307805999997072,
-          "min_seconds": 1.306646200013347,
-          "p50_seconds": 1.370182200014824,
-          "p95_seconds": 1.4307805999997072,
-          "peak_sampled_bytes": 14118912,
+          "max_seconds": 1.3246688999934122,
+          "min_seconds": 1.2938612999860197,
+          "p50_seconds": 1.3119163499795832,
+          "p95_seconds": 1.3246688999934122,
+          "peak_sampled_bytes": 15147008,
           "reps": 4
         }
       },
       "hybrid": {
         "cold": {
           "distinct_targets": 1,
-          "graph_hash": "1030278f7865ba3e0e812dc285a5492f84415af33dc4a2d18f6ff44998f0de3d",
+          "graph_hash": "02599fca0288dadff1d91bd8ab8620ea144196a818ec0ea4b5dae69a4bd8089a",
           "nodes": 2,
           "ok": true,
           "outcome_kind": "hybrid",
-          "peak_sampled_bytes": 14061568,
-          "seconds": 1.3933344999677502,
+          "peak_sampled_bytes": 15130624,
+          "seconds": 1.3706649999367073,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 1.419633999990765,
-          "min_seconds": 1.2590543000260368,
-          "p50_seconds": 1.3622160499799065,
-          "p95_seconds": 1.419633999990765,
-          "peak_sampled_bytes": 14118912,
+          "max_seconds": 1.3489519000286236,
+          "min_seconds": 1.3185043999692425,
+          "p50_seconds": 1.3396524000563659,
+          "p95_seconds": 1.3489519000286236,
+          "peak_sampled_bytes": 15179776,
           "reps": 4
         }
       },
       "noise_aware_split": {
         "cold": {
           "distinct_targets": 2,
-          "graph_hash": "126ee5da28e848f0204cf3a37b8e6ba292ca3b6c619c8c5ec695c6ff596de26b",
+          "graph_hash": "65c87f0e2def4e3d2285aae458d98b8cd9991bbcf57b0a74b42133dd3a9e7ab1",
           "nodes": 2,
           "ok": true,
           "outcome_kind": "explicit_mixture",
-          "peak_sampled_bytes": 14372864,
-          "seconds": 1.332017500011716,
+          "peak_sampled_bytes": 15622144,
+          "seconds": 1.365997700020671,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 1.3989547999808565,
-          "min_seconds": 1.3112838999950327,
-          "p50_seconds": 1.3247352000325918,
-          "p95_seconds": 1.3989547999808565,
-          "peak_sampled_bytes": 14405632,
+          "max_seconds": 1.4271214000182226,
+          "min_seconds": 1.3287005999591202,
+          "p50_seconds": 1.3563313000486232,
+          "p95_seconds": 1.4271214000182226,
+          "peak_sampled_bytes": 15577088,
           "reps": 4
         }
       },
       "redundant_validation": {
         "cold": {
           "distinct_targets": 2,
-          "graph_hash": "6d18cfa8e99412d45821ee27006524697e492eeb7d13aa4b8f985b416f9d6a8c",
+          "graph_hash": "d20d8129e23d9e34f0c54c3a201f7bbac1c176d1ebac111aade5a2e671c9ec22",
           "nodes": 2,
           "ok": true,
           "outcome_kind": "redundant_validation",
-          "peak_sampled_bytes": 14286848,
-          "seconds": 1.4576186999911442,
+          "peak_sampled_bytes": 15339520,
+          "seconds": 1.3316968000726774,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 1.4585032999748364,
-          "min_seconds": 1.3870324000017717,
-          "p50_seconds": 1.4346123000141233,
-          "p95_seconds": 1.4585032999748364,
-          "peak_sampled_bytes": 14278656,
+          "max_seconds": 1.3841448000166565,
+          "min_seconds": 1.3061546999961138,
+          "p50_seconds": 1.3120816499576904,
+          "p95_seconds": 1.3841448000166565,
+          "peak_sampled_bytes": 15376384,
           "reps": 4
         }
       },
@@ -196,36 +170,36 @@
           "nodes": 0,
           "ok": true,
           "outcome_kind": "counts",
-          "peak_sampled_bytes": 13561856,
-          "seconds": 0.03740709996782243,
+          "peak_sampled_bytes": 14528512,
+          "seconds": 0.04108299990184605,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 0.036055499978829175,
-          "min_seconds": 0.03518810000969097,
-          "p50_seconds": 0.03562295000301674,
-          "p95_seconds": 0.036055499978829175,
-          "peak_sampled_bytes": 13701120,
+          "max_seconds": 0.03949839994311333,
+          "min_seconds": 0.03819610003847629,
+          "p50_seconds": 0.03894035000121221,
+          "p95_seconds": 0.03949839994311333,
+          "peak_sampled_bytes": 14610432,
           "reps": 4
         }
       },
       "split": {
         "cold": {
           "distinct_targets": 2,
-          "graph_hash": "e37b9948146d5d39f91d2b6835c57ef43ab00614bb65f010bbc9b7744b6a17a8",
+          "graph_hash": "86d890b3861b7061f4a206053306d1de277d444b786312d0bb129cb544d94b0e",
           "nodes": 2,
           "ok": true,
           "outcome_kind": "equivalent_counts",
-          "peak_sampled_bytes": 14381056,
-          "seconds": 1.408116600010544,
+          "peak_sampled_bytes": 15069184,
+          "seconds": 0.047260899911634624,
           "stderr_tail": ""
         },
         "warm": {
-          "max_seconds": 1.4701240000431426,
-          "min_seconds": 1.4304770000162534,
-          "p50_seconds": 1.4336469499976374,
-          "p95_seconds": 1.4701240000431426,
-          "peak_sampled_bytes": 14393344,
+          "max_seconds": 0.0483745998935774,
+          "min_seconds": 0.043757200008258224,
+          "p50_seconds": 0.045561600010842085,
+          "p95_seconds": 0.0483745998935774,
+          "peak_sampled_bytes": 15228928,
           "reps": 4
         }
       }
@@ -243,8 +217,8 @@
       "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tests/bench/hr27_planner_scenarios.py"
     ],
-    "elapsed_seconds": 146.50739369995426,
-    "evidence_sha256": "678e6122722de6660f39ef6e850b5169035bc5ce6a7b602cb776e15d615ffaf4",
+    "elapsed_seconds": 140.4612489999272,
+    "evidence_sha256": "907e3b88ba48e3d610081b3014997036926e1cd3d09244e1d70a80f7f42e820f",
     "exit_code": 0,
     "failure_count": 0,
     "ok": true,
@@ -257,10 +231,10 @@
       "<repo>\\.venv-tools\\Scripts\\python.exe",
       "tests/providers/provider_offline_tests.py"
     ],
-    "evidence_sha256": "2ad90b324a022172477b8fbc6d2f63c0a95d1990729950310acc40b1e0c69a1d",
+    "evidence_sha256": "9f3b493f0b7e0e4bab0da16bdcc52aefc94de2048f5966c5ca0925d365c884ae",
     "exit_code": 0,
     "ok": true,
-    "seconds": 33.28756700002123,
+    "seconds": 31.541227599955164,
     "skip_count": 1,
     "status": true,
     "stderr_tail": "",
@@ -283,7 +257,7 @@
   "tls": {
     "checks": [
       {
-        "duration_ms": 3071.56,
+        "duration_ms": 189.29,
         "name": "build",
         "status": "PASS"
       },
@@ -291,27 +265,27 @@
         "detail": {
           "workers": 2
         },
-        "duration_ms": 926.37,
+        "duration_ms": 33.33,
         "name": "certgen",
         "status": "PASS"
       },
       {
         "detail": {
-          "health_port": 60513,
-          "port": 60512
+          "health_port": 57846,
+          "port": 57845
         },
-        "duration_ms": 57.06,
+        "duration_ms": 57.35,
         "name": "coordinator_start",
         "status": "PASS"
       },
       {
         "detail": {
           "pids": [
-            30884,
-            34124
+            25124,
+            28000
           ]
         },
-        "duration_ms": 78.63,
+        "duration_ms": 75.14,
         "name": "two_worker_processes_online",
         "status": "PASS"
       },
@@ -322,25 +296,25 @@
             "11": 97
           }
         },
-        "duration_ms": 85.96,
+        "duration_ms": 84.28,
         "name": "python_tls_submit_idempotent",
         "status": "PASS"
       },
       {
-        "duration_ms": 82.56,
+        "duration_ms": 56.56,
         "name": "health_readiness_metrics",
         "status": "PASS"
       },
       {
         "detail": {
-          "victim_pid": 34124
+          "victim_pid": 28000
         },
-        "duration_ms": 407.32,
+        "duration_ms": 438.67,
         "name": "worker_kill_and_supervisor_restart",
         "status": "PASS"
       },
       {
-        "duration_ms": 13.9,
+        "duration_ms": 66.97,
         "name": "plaintext_untrusted_expired_rejected",
         "status": "PASS"
       },
@@ -348,7 +322,7 @@
         "detail": {
           "log_files": 4
         },
-        "duration_ms": 27.03,
+        "duration_ms": 30.7,
         "name": "log_and_metrics_redaction",
         "status": "PASS"
       },
@@ -356,7 +330,7 @@
         "detail": {
           "terminal": 2
         },
-        "duration_ms": 969.22,
+        "duration_ms": 937.33,
         "name": "backup_restore_roundtrip",
         "status": "PASS"
       }
@@ -365,10 +339,10 @@
       "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tests/distributed/tls_topology.py"
     ],
-    "evidence_sha256": "8c02eb001145fc1da66c157aeab6d9e1f18d05463cbf3be9b22883afdca642a0",
+    "evidence_sha256": "3d189654f5b48f1ab846d092e6d89e85356ef2b8920b008e4bc2b08152403712",
     "exit_code": 0,
     "ok": true,
-    "seconds": 10.312563999963459,
+    "seconds": 6.530190699966624,
     "status": "PASS",
     "stderr_tail": ""
   }

@@ -40,7 +40,7 @@
     ],
     "qiskit_input": [
       "qiskit-input backend=local-statevector counts={'00': 240, '11': 272}",
-      "plan_hash=bcc95900ade36fcae6dea785718f956dc59dd64e6878fccd4fb77d82e144b352"
+      "plan_hash=e4fd8666068db4d68bd9a3700b82abe03660c29727cf4a5b9b10ff6e89a3e024"
     ],
     "toy_examples": {
       "vqe.py": "VQE example completed with exact-reference agreement.",
@@ -67,6 +67,6 @@
   "live_provider_calls": false,
   "credentials_read": false,
   "published": false,
-  "duration_seconds": 16.46,
-  "generated_utc": "2026-12-01T21:18:41Z"
+  "duration_seconds": 17.17,
+  "generated_utc": "2026-12-03T07:55:45Z"
 }

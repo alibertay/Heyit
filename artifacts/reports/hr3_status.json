@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "BLOCKED_ENV": 0,
+    "DONE": 23,
+    "FAILED": 1,
+    "IN_PROGRESS": 0,
+    "TODO": 0
+  },
+  "dag_fingerprint": "d4beebeb385f521cb1e0ad5179846dd32bb4289cbcf13e04ceb8e4d16d28840a",
+  "generated_utc": "2026-12-03T08:27:29Z",
+  "inherited_crosswalk": {
+    "live_exempt_count": 2,
+    "mandatory_row_count": 187,
+    "revalidation_required": 0,
+    "row_count": 189
+  },
+  "inherited_crosswalk_errors": [],
+  "ledger": "harness/tasks_hr3.json",
+  "pending": [
+    {
+      "blockers": [],
+      "id": "HR324",
+      "status": "FAILED",
+      "title": "Fresh final certification and precise live handoff"
+    }
+  ],
+  "schema": "<tmp>/1",
+  "statuses": {
+    "HR301": "DONE",
+    "HR302": "DONE",
+    "HR303": "DONE",
+    "HR304": "DONE",
+    "HR305": "DONE",
+    "HR306": "DONE",
+    "HR307": "DONE",
+    "HR308": "DONE",
+    "HR309": "DONE",
+    "HR310": "DONE",
+    "HR311": "DONE",
+    "HR312": "DONE",
+    "HR313": "DONE",
+    "HR314": "DONE",
+    "HR315": "DONE",
+    "HR316": "DONE",
+    "HR317": "DONE",
+    "HR318": "DONE",
+    "HR319": "DONE",
+    "HR320": "DONE",
+    "HR321": "DONE",
+    "HR322": "DONE",
+    "HR323": "DONE",
+    "HR324": "FAILED"
+  },
+  "task_count": 24
+}

@@ -1,6 +1,6 @@
 {
   "task": "R01,R02,R03,R06",
-  "generated_utc": "2026-12-01T14:47:25Z",
+  "generated_utc": "2026-12-03T08:53:51Z",
   "environment": {
     "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.13.1",
@@ -13,7 +13,7 @@
       "repeats": 1,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 3583.5,
+      "duration_ms": 344.77,
       "summary": "test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
       "command": "cargo test -p qrt-distributed --lib -- --test-threads=1"
     },
@@ -23,7 +23,7 @@
       "repeats": 1,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 2171.85,
+      "duration_ms": 334.04,
       "summary": "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s",
       "command": "cargo test -p qrt-distributed --test durability -- --test-threads=1"
     },
@@ -33,8 +33,8 @@
       "repeats": 3,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 3942.29,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.23s",
+      "duration_ms": 1172.66,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.95s",
       "command": "cargo test -p qrt-distributed --test faults late_result_after_lease_expiry_is_fenced_and_job_completes_once -- --test-threads=1"
     },
     {
@@ -43,7 +43,7 @@
       "repeats": 3,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 996.36,
+      "duration_ms": 1001.57,
       "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.78s",
       "command": "cargo test -p qrt-distributed --test faults late_result_after_lease_expiry_is_fenced_and_job_completes_once -- --test-threads=1"
     },
@@ -53,8 +53,8 @@
       "repeats": 3,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 980.24,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.78s",
+      "duration_ms": 986.58,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.77s",
       "command": "cargo test -p qrt-distributed --test faults late_result_after_lease_expiry_is_fenced_and_job_completes_once -- --test-threads=1"
     },
     {
@@ -63,8 +63,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 739.99,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.52s",
+      "duration_ms": 732.64,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.53s",
       "command": "cargo test -p qrt-distributed --test faults duplicate_result_delivery_is_idempotent -- --test-threads=1"
     },
     {
@@ -73,8 +73,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 732.83,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.51s",
+      "duration_ms": 830.83,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.62s",
       "command": "cargo test -p qrt-distributed --test faults duplicate_result_delivery_is_idempotent -- --test-threads=1"
     },
     {
@@ -83,8 +83,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 10116.78,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.10s",
+      "duration_ms": 7337.99,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.11s",
       "command": "cargo test -p qrt-distributed --test topology worker_kill_isolated_and_job_recovered_on_survivor -- --test-threads=1"
     },
     {
@@ -93,8 +93,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 7355.45,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.14s",
+      "duration_ms": 7370.43,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.15s",
       "command": "cargo test -p qrt-distributed --test topology worker_kill_isolated_and_job_recovered_on_survivor -- --test-threads=1"
     },
     {
@@ -103,8 +103,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 7912.97,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.69s",
+      "duration_ms": 7877.75,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.64s",
       "command": "cargo test -p qrt-distributed --test topology coordinator_restart_resumes_job_and_preserves_terminal_result -- --test-threads=1"
     },
     {
@@ -113,8 +113,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 7914.43,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.70s",
+      "duration_ms": 7825.11,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 7.60s",
       "command": "cargo test -p qrt-distributed --test topology coordinator_restart_resumes_job_and_preserves_terminal_result -- --test-threads=1"
     },
     {
@@ -123,8 +123,8 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 919.53,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.71s",
+      "duration_ms": 880.06,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.66s",
       "command": "cargo test -p qrt-distributed --test topology running_job_cancellation_propagates_and_releases_reservation -- --test-threads=1"
     },
     {
@@ -133,10 +133,10 @@
       "repeats": 2,
       "status": "PASS",
       "exit_code": 0,
-      "duration_ms": 866.27,
-      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.66s",
+      "duration_ms": 873.16,
+      "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.65s",
       "command": "cargo test -p qrt-distributed --test topology running_job_cancellation_propagates_and_releases_reservation -- --test-threads=1"
     }
   ],
-  "total_duration_ms": 48302.53
+  "total_duration_ms": 37633.86
 }

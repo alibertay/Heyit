@@ -1,10 +1,10 @@
 {
   "schema": "qrt-hr03-baseline/1",
-  "generated_utc": "2026-12-01T21:11:32Z",
+  "generated_utc": "2026-12-03T10:13:01Z",
   "status": "PASS",
   "profile": "quick",
   "environment": {
-    "generated_utc": "2026-12-01T21:11:09Z",
+    "generated_utc": "2026-12-03T10:12:38Z",
     "host": {
       "platform": "Windows-11-10.0.26300-SP0",
       "machine": "AMD64",
@@ -12,7 +12,7 @@
       "cpu_model": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
       "logical_cpus": 16,
       "memory_bytes": 33620348928,
-      "available_memory_bytes": 5794082816,
+      "available_memory_bytes": 10639851520,
       "gpu": {
         "available": true,
         "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 610.91, 8188 MiB, 7956 MiB",
@@ -38,26 +38,26 @@
       }
     },
     "source": {
-      "git_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+      "git_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
       "git_dirty": true,
-      "git_status_entries": 217,
-      "code_tree_hash": "d1dc15196a11599799349e2d6fd75a88788be03749028c0dbd5f08950039490f",
-      "code_tree_files": 305,
+      "git_status_entries": 225,
+      "code_tree_hash": "2c4e19719819c5f86a1991f47337d7ad22e438760d71a8138a9b49e2fc26f17f",
+      "code_tree_files": 330,
       "script_sha256": "202197f581833fe881bb07831570c40aeffe2a0eb6f9a5bad2287ff9fbc1b2b2",
-      "harness_ledger_sha256": "622d3a1dba68d60dbf31ddb5c66f80ae614aeda0ad10fd92662b0dca23e51ebb"
+      "harness_ledger_sha256": "dff95d4019251602a4d663a94abfcef60ee3ac00d48f879e8a6075a9912a6ba4"
     },
     "builds": [
       {
         "name": "build-release-cli",
         "command": "cargo build --release -p qrt-cli",
         "exit_code": 0,
-        "duration_seconds": 0.189
+        "duration_seconds": 0.162
       },
       {
         "name": "build-release-cpu-bench",
         "command": "cargo build --release -p qrt-sim --examples",
         "exit_code": 0,
-        "duration_seconds": 0.116
+        "duration_seconds": 0.11
       }
     ]
   },
@@ -179,7 +179,7 @@
         "ok": true,
         "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
         "compiled_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-        "plan_hash": "0908c0403fdbbdf3bc31f3bcc08424838e58ea0e0405725ff004f5e888eda883",
+        "plan_hash": "c3a6c5c713f22316a7f65647eefd9bb393e008951b4015eac4117aff2b5600c5",
         "backend": "local-statevector",
         "method": "optimized_state_vector",
         "reservation": {
@@ -210,7 +210,7 @@
         "ok": true,
         "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
         "compiled_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-        "plan_hash": "f634865f159ec3b0c5ef453c7908c35e5daf80b054fba4d8e80ce039db2b2c5c",
+        "plan_hash": "4faf9839b41098bcec11d2579dd715230271f737c6397c65861472e9e150f036",
         "backend": "local-statevector",
         "method": "optimized_state_vector",
         "reservation": {
@@ -241,7 +241,7 @@
         "ok": true,
         "input_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
         "compiled_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
-        "plan_hash": "89db6cae12d0affb91038b15ccd99a47d3660ecebd06836a8a9115a46ed24a23",
+        "plan_hash": "89caeb76a28fc43166b9218f5b002cefe2fe696571fdcd408b86bc138e65a0f4",
         "backend": "local-statevector",
         "method": "optimized_state_vector",
         "reservation": {
@@ -272,7 +272,7 @@
         "ok": true,
         "input_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
         "compiled_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
-        "plan_hash": "9972ccb84f9615159f7bfc507965bda7c253a0793daa0449e5323e08b039fc54",
+        "plan_hash": "f3cd37935ae5dee31c8d93588725f57c38d5fdde9670797e35229062fda2aa56",
         "backend": "local-statevector",
         "method": "optimized_state_vector",
         "reservation": {
@@ -303,7 +303,7 @@
         "ok": true,
         "input_hash": "cc55379d12748823801070f16355d7030e11a449db90d14a9fc85a43509b3bed",
         "compiled_hash": "cc55379d12748823801070f16355d7030e11a449db90d14a9fc85a43509b3bed",
-        "plan_hash": "91a6c4196519d3d9097fd6c2a8ee8a0adfb4d342792664b8c91680db763ef561",
+        "plan_hash": "8f79ca5b499d9ec1a02c38f91f3329e82f171a1965cbdd78d37a723290d9c9aa",
         "backend": "local-statevector",
         "method": "optimized_state_vector",
         "reservation": {
@@ -333,7 +333,7 @@
       "plan": {
         "ok": false,
         "exit_code": 8,
-        "stderr": "AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23); objective=balanced; rejected=local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23; scope=any\n"
+        "stderr": "stabilizer; local-statevector: 24 qubits exceed backend limit 23); objective=balanced; rejected=local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23; scope=any\n"
       }
     },
     {
@@ -354,7 +354,7 @@
         "ok": true,
         "input_hash": "fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f",
         "compiled_hash": "fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f",
-        "plan_hash": "6a775fbd94c2a3961bae8b1251f5bbc9befdd9540630316ac0de44f741127fec",
+        "plan_hash": "f1f960eb3736d6aebbdebe8864b98497387bb02b56f618c06ff7aa0a15b3382f",
         "backend": "local-statevector",
         "method": "optimized_state_vector",
         "reservation": {
@@ -387,26 +387,26 @@
         "memory_cap_mb": 256,
         "circuit_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
         "circuit_hash_sha256": "b1101e582e2c3dd39139dcc76131537255434131f99deed0d5115f6d95ccc3dd",
-        "plan_hash": "0908c0403fdbbdf3bc31f3bcc08424838e58ea0e0405725ff004f5e888eda883",
+        "plan_hash": "c3a6c5c713f22316a7f65647eefd9bb393e008951b4015eac4117aff2b5600c5",
         "warmup": {
           "ok": true,
-          "seconds": 0.019235099956858903,
+          "seconds": 0.013847499969415367,
           "selected_backend": "local-statevector",
           "counts_total": 1000
         },
         "stats": {
           "samples": 5,
           "samples_seconds": [
-            0.012881700007710606,
-            0.01297139999223873,
-            0.015245199960190803,
-            0.014164399995934218,
-            0.012534499983303249
+            0.013625500025227666,
+            0.011700799921527505,
+            0.014134599943645298,
+            0.013857900048606098,
+            0.013703300035558641
           ],
-          "p50_seconds": 0.01297139999223873,
-          "p95_seconds": 0.015245199960190803,
-          "min_seconds": 0.012534499983303249,
-          "max_seconds": 0.015245199960190803
+          "p50_seconds": 0.013703300035558641,
+          "p95_seconds": 0.014134599943645298,
+          "min_seconds": 0.011700799921527505,
+          "max_seconds": 0.014134599943645298
         },
         "deterministic_counts": true,
         "counts_signature": "257dce0d117f5fd6489138f2ac59aa29e04e7b26e44f8a4a2b9a7ccf48c4620f",
@@ -414,15 +414,15 @@
         "errors": [],
         "samples": [
           {
-            "seconds": 0.012881700007710606,
+            "seconds": 0.013625500025227666,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "81c0505d86ddc69ef0e905766c2ad95a895d49858ad2bf805dd3e3372bf67e16",
+            "stdout_sha256": "09884098377ac4712e8024fc6e4966e1d6ee00d924c608acab0367444ca5f4b3",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-            "plan_hash": "596bdf429664a5bbbfa9c10ec2597b86eae0b40bc6d9c47da4c118d0a33b81ed",
+            "plan_hash": "dd438266878413f10a62b2d46f14edd956306c61b7699c24d9aaa0cc33612478",
             "completed_shots": 1000,
             "counts": {
               "00000000": 132,
@@ -609,15 +609,15 @@
             "counts_signature": "257dce0d117f5fd6489138f2ac59aa29e04e7b26e44f8a4a2b9a7ccf48c4620f"
           },
           {
-            "seconds": 0.01297139999223873,
+            "seconds": 0.011700799921527505,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "7821d36629a6c654c2d72676329d8db3e9d273b4ff8267e6881c35a4b23545ee",
+            "stdout_sha256": "b07806251cc006aedc57344a341724bf670b3a27bc319c18df20110a93ecb7ed",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-            "plan_hash": "75d21e9c8d71b28a42e258384eb40e20faf5f367bafcf3bb01496a540f9f3f2d",
+            "plan_hash": "8b09c36fb269c3a7092d978a332a4395f4b6da1f19b2da30ca7b381ec5ec0ab9",
             "completed_shots": 1000,
             "counts": {
               "00000000": 132,
@@ -804,15 +804,15 @@
             "counts_signature": "257dce0d117f5fd6489138f2ac59aa29e04e7b26e44f8a4a2b9a7ccf48c4620f"
           },
           {
-            "seconds": 0.015245199960190803,
+            "seconds": 0.014134599943645298,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "7821d36629a6c654c2d72676329d8db3e9d273b4ff8267e6881c35a4b23545ee",
+            "stdout_sha256": "b07806251cc006aedc57344a341724bf670b3a27bc319c18df20110a93ecb7ed",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-            "plan_hash": "75d21e9c8d71b28a42e258384eb40e20faf5f367bafcf3bb01496a540f9f3f2d",
+            "plan_hash": "8b09c36fb269c3a7092d978a332a4395f4b6da1f19b2da30ca7b381ec5ec0ab9",
             "completed_shots": 1000,
             "counts": {
               "00000000": 132,
@@ -999,15 +999,15 @@
             "counts_signature": "257dce0d117f5fd6489138f2ac59aa29e04e7b26e44f8a4a2b9a7ccf48c4620f"
           },
           {
-            "seconds": 0.014164399995934218,
+            "seconds": 0.013857900048606098,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "7821d36629a6c654c2d72676329d8db3e9d273b4ff8267e6881c35a4b23545ee",
+            "stdout_sha256": "b07806251cc006aedc57344a341724bf670b3a27bc319c18df20110a93ecb7ed",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-            "plan_hash": "75d21e9c8d71b28a42e258384eb40e20faf5f367bafcf3bb01496a540f9f3f2d",
+            "plan_hash": "8b09c36fb269c3a7092d978a332a4395f4b6da1f19b2da30ca7b381ec5ec0ab9",
             "completed_shots": 1000,
             "counts": {
               "00000000": 132,
@@ -1194,15 +1194,15 @@
             "counts_signature": "257dce0d117f5fd6489138f2ac59aa29e04e7b26e44f8a4a2b9a7ccf48c4620f"
           },
           {
-            "seconds": 0.012534499983303249,
+            "seconds": 0.013703300035558641,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "7821d36629a6c654c2d72676329d8db3e9d273b4ff8267e6881c35a4b23545ee",
+            "stdout_sha256": "b07806251cc006aedc57344a341724bf670b3a27bc319c18df20110a93ecb7ed",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-            "plan_hash": "75d21e9c8d71b28a42e258384eb40e20faf5f367bafcf3bb01496a540f9f3f2d",
+            "plan_hash": "8b09c36fb269c3a7092d978a332a4395f4b6da1f19b2da30ca7b381ec5ec0ab9",
             "completed_shots": 1000,
             "counts": {
               "00000000": 132,
@@ -1404,26 +1404,26 @@
         "memory_cap_mb": 256,
         "circuit_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
         "circuit_hash_sha256": "da9484772262d21521446a0345692b23eb593fccd6310b1fda462ca8bd83b3b4",
-        "plan_hash": "f634865f159ec3b0c5ef453c7908c35e5daf80b054fba4d8e80ce039db2b2c5c",
+        "plan_hash": "4faf9839b41098bcec11d2579dd715230271f737c6397c65861472e9e150f036",
         "warmup": {
           "ok": true,
-          "seconds": 0.021325399982742965,
+          "seconds": 0.017428999999538064,
           "selected_backend": "local-statevector",
           "counts_total": 1000
         },
         "stats": {
           "samples": 5,
           "samples_seconds": [
-            0.015735500026494265,
-            0.017879099992569536,
-            0.017136499984189868,
-            0.01630919997114688,
-            0.016505900013726205
+            0.014105600072070956,
+            0.01841060002334416,
+            0.013818599982187152,
+            0.012644600006751716,
+            0.018916600034572184
           ],
-          "p50_seconds": 0.016505900013726205,
-          "p95_seconds": 0.017879099992569536,
-          "min_seconds": 0.015735500026494265,
-          "max_seconds": 0.017879099992569536
+          "p50_seconds": 0.014105600072070956,
+          "p95_seconds": 0.018916600034572184,
+          "min_seconds": 0.012644600006751716,
+          "max_seconds": 0.018916600034572184
         },
         "deterministic_counts": true,
         "counts_signature": "826436cbe2b454cbb21b8f69efc13684bee80d8bf87c726d52b43a0a96fc322a",
@@ -1431,15 +1431,15 @@
         "errors": [],
         "samples": [
           {
-            "seconds": 0.015735500026494265,
+            "seconds": 0.014105600072070956,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "a89111d43711f2453188855799fcbfc4eaa39c968664818995cc6018f0688b1d",
+            "stdout_sha256": "3851812dc60cf0b0451affae6ea28fb426cc7a2c1705982885fdf8941e7c9377",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-            "plan_hash": "0f6adffdfe6bdc70e4294ea3c204330e0ae0db5a65f4263663188debfed28ec0",
+            "plan_hash": "6077bb34de5b4a02c1c7cc383fa6ca1c6eff4abc94a115d66682e42c9c2f338d",
             "completed_shots": 1000,
             "counts": {
               "000000000000": 57,
@@ -2020,15 +2020,15 @@
             "counts_signature": "826436cbe2b454cbb21b8f69efc13684bee80d8bf87c726d52b43a0a96fc322a"
           },
           {
-            "seconds": 0.017879099992569536,
+            "seconds": 0.01841060002334416,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "4e6f5a0693729ccaa25afa9316cd32c36b0ce397e93a82c92f138e31e7dfcdbc",
+            "stdout_sha256": "e805e5f95cb4aa8bcccff768052b74f1698743f436dfe04e70db753b4ca6d96f",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-            "plan_hash": "4309797d805b8b333bdcdb6df2bc5f7988e33617738e6b9ba227f823694edbbb",
+            "plan_hash": "2bc87408a6467a96b7132f71f31c7c76cf8c6235c6ea39af783b43cddc2386f3",
             "completed_shots": 1000,
             "counts": {
               "000000000000": 57,
@@ -2609,15 +2609,15 @@
             "counts_signature": "826436cbe2b454cbb21b8f69efc13684bee80d8bf87c726d52b43a0a96fc322a"
           },
           {
-            "seconds": 0.017136499984189868,
+            "seconds": 0.013818599982187152,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "4e6f5a0693729ccaa25afa9316cd32c36b0ce397e93a82c92f138e31e7dfcdbc",
+            "stdout_sha256": "e805e5f95cb4aa8bcccff768052b74f1698743f436dfe04e70db753b4ca6d96f",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-            "plan_hash": "4309797d805b8b333bdcdb6df2bc5f7988e33617738e6b9ba227f823694edbbb",
+            "plan_hash": "2bc87408a6467a96b7132f71f31c7c76cf8c6235c6ea39af783b43cddc2386f3",
             "completed_shots": 1000,
             "counts": {
               "000000000000": 57,
@@ -3198,15 +3198,15 @@
             "counts_signature": "826436cbe2b454cbb21b8f69efc13684bee80d8bf87c726d52b43a0a96fc322a"
           },
           {
-            "seconds": 0.01630919997114688,
+            "seconds": 0.012644600006751716,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "4e6f5a0693729ccaa25afa9316cd32c36b0ce397e93a82c92f138e31e7dfcdbc",
+            "stdout_sha256": "e805e5f95cb4aa8bcccff768052b74f1698743f436dfe04e70db753b4ca6d96f",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-            "plan_hash": "4309797d805b8b333bdcdb6df2bc5f7988e33617738e6b9ba227f823694edbbb",
+            "plan_hash": "2bc87408a6467a96b7132f71f31c7c76cf8c6235c6ea39af783b43cddc2386f3",
             "completed_shots": 1000,
             "counts": {
               "000000000000": 57,
@@ -3787,15 +3787,15 @@
             "counts_signature": "826436cbe2b454cbb21b8f69efc13684bee80d8bf87c726d52b43a0a96fc322a"
           },
           {
-            "seconds": 0.016505900013726205,
+            "seconds": 0.018916600034572184,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "4e6f5a0693729ccaa25afa9316cd32c36b0ce397e93a82c92f138e31e7dfcdbc",
+            "stdout_sha256": "e805e5f95cb4aa8bcccff768052b74f1698743f436dfe04e70db753b4ca6d96f",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-            "plan_hash": "4309797d805b8b333bdcdb6df2bc5f7988e33617738e6b9ba227f823694edbbb",
+            "plan_hash": "2bc87408a6467a96b7132f71f31c7c76cf8c6235c6ea39af783b43cddc2386f3",
             "completed_shots": 1000,
             "counts": {
               "000000000000": 57,
@@ -4391,24 +4391,24 @@
         "memory_cap_mb": 512,
         "circuit_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
         "circuit_hash_sha256": "fde5a92e545cf8cd52a25cfefd594014aa2af4ea9037ef49e4122c245877ac16",
-        "plan_hash": "89db6cae12d0affb91038b15ccd99a47d3660ecebd06836a8a9115a46ed24a23",
+        "plan_hash": "89caeb76a28fc43166b9218f5b002cefe2fe696571fdcd408b86bc138e65a0f4",
         "warmup": {
           "ok": true,
-          "seconds": 0.02799070003675297,
+          "seconds": 0.0253487000009045,
           "selected_backend": "local-statevector",
           "counts_total": 1000
         },
         "stats": {
           "samples": 3,
           "samples_seconds": [
-            0.02380200003972277,
-            0.02284619997953996,
-            0.02615500002866611
+            0.022763799992389977,
+            0.0230049000820145,
+            0.02093690005131066
           ],
-          "p50_seconds": 0.02380200003972277,
-          "p95_seconds": 0.02615500002866611,
-          "min_seconds": 0.02284619997953996,
-          "max_seconds": 0.02615500002866611
+          "p50_seconds": 0.022763799992389977,
+          "p95_seconds": 0.0230049000820145,
+          "min_seconds": 0.02093690005131066,
+          "max_seconds": 0.0230049000820145
         },
         "deterministic_counts": true,
         "counts_signature": "59175fc8bbf606c0fad8ce39bb6601b414510e467e6e564276833368d04cd3e8",
@@ -4416,15 +4416,15 @@
         "errors": [],
         "samples": [
           {
-            "seconds": 0.02380200003972277,
+            "seconds": 0.022763799992389977,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "6a1c2bfebd387d65539ab9ca95d5ff50c01156d151f6e3f15b49466f40c92ea2",
+            "stdout_sha256": "f9023d2cbafe24afc873ebdc0d915dcf1d33980827b493c068e0f930b1c1dffc",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
-            "plan_hash": "e11e54020dc0e4d2b51c7bee40cdd90bedd5589875c94c4199d90e7e23dae591",
+            "plan_hash": "42ac6397746bea76bb73630d5257e9698c13553fb64825fc383123e6e0c835f8",
             "completed_shots": 1000,
             "counts": {
               "0000000000000000": 441,
@@ -4587,15 +4587,15 @@
             "counts_signature": "59175fc8bbf606c0fad8ce39bb6601b414510e467e6e564276833368d04cd3e8"
           },
           {
-            "seconds": 0.02284619997953996,
+            "seconds": 0.0230049000820145,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "204cc36186c113e074074553b6a8059d0462c4226a457947f4e427b29582a46f",
+            "stdout_sha256": "e563b6894d5ebc17ee0be9a0da18f50698aa2a68d1c0ecc0d864e855b7469e1d",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
-            "plan_hash": "1286d803096d0d2515d36a1932d46392ddcc06ea15c5101947b63c9f2c6c2c70",
+            "plan_hash": "e74c2c16d8e9861e9592b526d6b1dde4d3d8afe1b16e1d193e20d7bd5c5802b2",
             "completed_shots": 1000,
             "counts": {
               "0000000000000000": 441,
@@ -4758,15 +4758,15 @@
             "counts_signature": "59175fc8bbf606c0fad8ce39bb6601b414510e467e6e564276833368d04cd3e8"
           },
           {
-            "seconds": 0.02615500002866611,
+            "seconds": 0.02093690005131066,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "204cc36186c113e074074553b6a8059d0462c4226a457947f4e427b29582a46f",
+            "stdout_sha256": "e563b6894d5ebc17ee0be9a0da18f50698aa2a68d1c0ecc0d864e855b7469e1d",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
-            "plan_hash": "1286d803096d0d2515d36a1932d46392ddcc06ea15c5101947b63c9f2c6c2c70",
+            "plan_hash": "e74c2c16d8e9861e9592b526d6b1dde4d3d8afe1b16e1d193e20d7bd5c5802b2",
             "completed_shots": 1000,
             "counts": {
               "0000000000000000": 441,
@@ -4944,23 +4944,23 @@
         "memory_cap_mb": 512,
         "circuit_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
         "circuit_hash_sha256": "53923d0a05596795ec8612b858ef75044d8308f6e3f1b0d22a895cd5278e3b26",
-        "plan_hash": "9972ccb84f9615159f7bfc507965bda7c253a0793daa0449e5323e08b039fc54",
+        "plan_hash": "f3cd37935ae5dee31c8d93588725f57c38d5fdde9670797e35229062fda2aa56",
         "warmup": {
           "ok": true,
-          "seconds": 0.22727979999035597,
+          "seconds": 0.19428659998811781,
           "selected_backend": "local-statevector",
           "counts_total": 1000
         },
         "stats": {
           "samples": 2,
           "samples_seconds": [
-            0.21109070000238717,
-            0.2053093999857083
+            0.18050319992471486,
+            0.19722849992103875
           ],
-          "p50_seconds": 0.20820004999404773,
-          "p95_seconds": 0.21109070000238717,
-          "min_seconds": 0.2053093999857083,
-          "max_seconds": 0.21109070000238717
+          "p50_seconds": 0.1888658499228768,
+          "p95_seconds": 0.19722849992103875,
+          "min_seconds": 0.18050319992471486,
+          "max_seconds": 0.19722849992103875
         },
         "deterministic_counts": true,
         "counts_signature": "2d3c3b9cca0af2995dde86aa3901dc5cbd1256099cdcebcfd7a154788d9ba50e",
@@ -4968,15 +4968,15 @@
         "errors": [],
         "samples": [
           {
-            "seconds": 0.21109070000238717,
+            "seconds": 0.18050319992471486,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "69680c64097668a22bf14465f6b82511e6e3809d46ad8d2be77c85fd636d69c7",
+            "stdout_sha256": "ea7087e717c371509821267f1703eda2c43e266458d9b2b95a5c95786ac2553f",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
-            "plan_hash": "59b04c4f3840886aa1be34064a41fe66dc9e53de764d0049e32df242f3b51b83",
+            "plan_hash": "372efba12934f9a593c085dcb45497d5af7f76b6557684c87636d434a9255ab3",
             "completed_shots": 1000,
             "counts": {
               "00000000000000000000": 363,
@@ -5196,15 +5196,15 @@
             "counts_signature": "2d3c3b9cca0af2995dde86aa3901dc5cbd1256099cdcebcfd7a154788d9ba50e"
           },
           {
-            "seconds": 0.2053093999857083,
+            "seconds": 0.19722849992103875,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "e8202ff3160b366da830fa04cb09300ce6cdc0f0159006bbeb5ed4986ffda289",
+            "stdout_sha256": "8448c0d353033f91f75a157815da9a8bd11bb1e15d7f121028940d0c4020fbf9",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
-            "plan_hash": "12e2af5c09e7350cc243dedc701a538791a00d3b8766626f4b07dc401854f8b6",
+            "plan_hash": "9516d1d8b657e489b630741f91b7659e6d4100e46f6b4f5d122659110466322e",
             "completed_shots": 1000,
             "counts": {
               "00000000000000000000": 363,
@@ -5439,22 +5439,22 @@
         "memory_cap_mb": 512,
         "circuit_hash": "cc55379d12748823801070f16355d7030e11a449db90d14a9fc85a43509b3bed",
         "circuit_hash_sha256": "c102f31e8299a3c18143df344088604759eb4478a2613062c7bc87e07871048b",
-        "plan_hash": "91a6c4196519d3d9097fd6c2a8ee8a0adfb4d342792664b8c91680db763ef561",
+        "plan_hash": "8f79ca5b499d9ec1a02c38f91f3329e82f171a1965cbdd78d37a723290d9c9aa",
         "warmup": {
           "ok": true,
-          "seconds": 0.8606719000381418,
+          "seconds": 0.9051281000720337,
           "selected_backend": "local-statevector",
           "counts_total": 100
         },
         "stats": {
           "samples": 1,
           "samples_seconds": [
-            0.8587052999646403
+            0.8589186000172049
           ],
-          "p50_seconds": 0.8587052999646403,
-          "p95_seconds": 0.8587052999646403,
-          "min_seconds": 0.8587052999646403,
-          "max_seconds": 0.8587052999646403
+          "p50_seconds": 0.8589186000172049,
+          "p95_seconds": 0.8589186000172049,
+          "min_seconds": 0.8589186000172049,
+          "max_seconds": 0.8589186000172049
         },
         "deterministic_counts": true,
         "counts_signature": "becb59deb07f345c4f3e34b6148a72a6e840364b22718eb93c67d247d111b80c",
@@ -5462,15 +5462,15 @@
         "errors": [],
         "samples": [
           {
-            "seconds": 0.8587052999646403,
+            "seconds": 0.8589186000172049,
             "exit_code": 0,
             "timed_out": false,
-            "stdout_sha256": "1c4d9b2e2a8efc9dd3911d10e3547756d8b86e0ca22a7ae5f7d6d85af713b7f4",
+            "stdout_sha256": "bc616a76140b1b6454b8166bc2101fdb88cd249a449bfff34cf48e80148edeba",
             "stderr_tail": "",
             "ok": true,
             "selected_backend": "local-statevector",
             "input_hash": "cc55379d12748823801070f16355d7030e11a449db90d14a9fc85a43509b3bed",
-            "plan_hash": "00b93e9455170668b406efe186cc6031355bd10e40453324857908f5dfd6e064",
+            "plan_hash": "4aa9f9872d848efda7b4d75839a5d064c74152adfd8b4b99f2da3faf5f92edaa",
             "completed_shots": 100,
             "counts": {
               "00000000000000000000000": 90,
@@ -5505,19 +5505,19 @@
         "plan_hash": null,
         "warmup": {
           "ok": false,
-          "seconds": 0.014232599991373718,
+          "seconds": 0.012043099966831505,
           "selected_backend": null,
           "counts_total": null
         },
         "stats": {
           "samples": 1,
           "samples_seconds": [
-            0.010717700002714992
+            0.009206900023855269
           ],
-          "p50_seconds": 0.010717700002714992,
-          "p95_seconds": 0.010717700002714992,
-          "min_seconds": 0.010717700002714992,
-          "max_seconds": 0.010717700002714992
+          "p50_seconds": 0.009206900023855269,
+          "p95_seconds": 0.009206900023855269,
+          "min_seconds": 0.009206900023855269,
+          "max_seconds": 0.009206900023855269
         },
         "deterministic_counts": false,
         "counts_signature": null,
@@ -5527,30 +5527,30 @@
             "code": "QRT-E-BACKEND-UNAVAILABLE",
             "details": {
               "objective": "balanced",
-              "rejected": "local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23",
+              "rejected": "local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23",
               "scope": "any"
             },
             "kind": "backend_unavailable",
-            "message": "no eligible backend for this request (local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23)"
+            "message": "no eligible backend for this request (local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23)"
           }
         ],
         "samples": [
           {
-            "seconds": 0.010717700002714992,
+            "seconds": 0.009206900023855269,
             "exit_code": 8,
             "timed_out": false,
-            "stdout_sha256": "9827329c11abd2a5b47a98a782539b881db372ceae3cce287014b18581ad60cf",
-            "stderr_tail": "xceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23; scope=any\n",
+            "stdout_sha256": "2c17b62dc41c2f9d666d4f28315768445308e687ff3ed1d54ff3fc5d6e86856a",
+            "stderr_tail": " an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23; scope=any\n",
             "ok": false,
             "error": {
               "code": "QRT-E-BACKEND-UNAVAILABLE",
               "details": {
                 "objective": "balanced",
-                "rejected": "local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23",
+                "rejected": "local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23",
                 "scope": "any"
               },
               "kind": "backend_unavailable",
-              "message": "no eligible backend for this request (local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23)"
+              "message": "no eligible backend for this request (local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23)"
             }
           }
         ]
@@ -5563,19 +5563,19 @@
     "stats": {
       "samples": 8,
       "samples_seconds": [
-        0.011430400016251951,
-        0.009278199984692037,
-        0.010249199985992163,
-        0.008819900045637041,
-        0.008172900008503348,
-        0.008660599996801466,
-        0.00724649999756366,
-        0.007433999970089644
+        0.008160199970006943,
+        0.00823350006248802,
+        0.008496199967339635,
+        0.009130800026468933,
+        0.007622199947945774,
+        0.007558699930086732,
+        0.00931630004197359,
+        0.010263600037433207
       ],
-      "p50_seconds": 0.008740250021219254,
-      "p95_seconds": 0.011430400016251951,
-      "min_seconds": 0.00724649999756366,
-      "max_seconds": 0.011430400016251951
+      "p50_seconds": 0.008364850014913827,
+      "p95_seconds": 0.010263600037433207,
+      "min_seconds": 0.007558699930086732,
+      "max_seconds": 0.010263600037433207
     }
   },
   "warm_inprocess": {
@@ -5583,10 +5583,10 @@
     "description": "One release process runs the built-in suite with its own warmups; includes in-process planner, kernels, sampling and Bell/adaptive paths.",
     "command": "<repo>\\target\\release\\qrt.exe --json benchmark --suite quick --output <repo>\\artifacts\\benchmarks\\hr1_baseline\\raw\\inprocess_quick.json",
     "exit_code": 0,
-    "duration_seconds": 0.15148599998792633,
+    "duration_seconds": 0.15355589997489005,
     "ok": true,
     "artifact": "artifacts/benchmarks/hr1_baseline/raw/inprocess_quick.json",
-    "artifact_sha256": "cf090264882601b53b179603b20965965bc1e6bc91edf2600a0e0073f36b382d",
+    "artifact_sha256": "d780696c171caff56d01f646e5655cb139df29e6b2a9f075f2b7819ce2dd9d18",
     "environment": {
       "arch": "x86_64",
       "asm_kernel": true,
@@ -5599,19 +5599,19 @@
     },
     "runs": {
       "statevector_prepare_4q": {
-        "median_seconds": 7e-06,
-        "p95_seconds": 1.03e-05,
+        "median_seconds": 1.2e-05,
+        "p95_seconds": 3.5e-05,
         "samples_seconds": [
-          1.03e-05,
-          7.2e-06,
-          7e-06,
-          7e-06,
-          7.1e-06,
-          7e-06,
-          6.9e-06,
-          6.9e-06,
-          7.1e-06,
-          7e-06
+          1.04e-05,
+          3.5e-05,
+          1.27e-05,
+          1.2e-05,
+          1.22e-05,
+          1.2e-05,
+          1.18e-05,
+          1.18e-05,
+          1.17e-05,
+          1.2e-05
         ],
         "config": {
           "depth": 8,
@@ -5621,14 +5621,14 @@
         "category": "gate_kernel"
       },
       "statevector_sample_4q": {
-        "median_seconds": 1.93e-05,
-        "p95_seconds": 2.04e-05,
+        "median_seconds": 3.29e-05,
+        "p95_seconds": 3.58e-05,
         "samples_seconds": [
-          2.04e-05,
-          1.91e-05,
-          1.93e-05,
-          1.93e-05,
-          1.85e-05
+          3.58e-05,
+          3.29e-05,
+          3.41e-05,
+          3.21e-05,
+          3.19e-05
         ],
         "config": {
           "qubits": 4,
@@ -5637,19 +5637,19 @@
         "category": "sampling"
       },
       "statevector_prepare_8q": {
-        "median_seconds": 4.16e-05,
-        "p95_seconds": 4.17e-05,
+        "median_seconds": 4.12e-05,
+        "p95_seconds": 8.7e-05,
         "samples_seconds": [
-          4.17e-05,
-          4.15e-05,
-          4.14e-05,
-          4.16e-05,
-          4.16e-05,
-          4.17e-05,
-          4.16e-05,
-          4.15e-05,
-          4.15e-05,
-          4.16e-05
+          8.7e-05,
+          5.7e-05,
+          4.11e-05,
+          4.13e-05,
+          4.11e-05,
+          4.12e-05,
+          4.11e-05,
+          4.12e-05,
+          4.13e-05,
+          4.12e-05
         ],
         "config": {
           "depth": 8,
@@ -5659,14 +5659,14 @@
         "category": "gate_kernel"
       },
       "statevector_sample_8q": {
-        "median_seconds": 0.0001057,
-        "p95_seconds": 0.0001127,
+        "median_seconds": 9.92e-05,
+        "p95_seconds": 0.0001181,
         "samples_seconds": [
-          0.0001127,
-          9.99e-05,
-          9.4e-05,
-          0.0001057,
-          0.0001083
+          0.0001113,
+          9.76e-05,
+          9.92e-05,
+          0.0001181,
+          9.52e-05
         ],
         "config": {
           "qubits": 8,
@@ -5675,19 +5675,19 @@
         "category": "sampling"
       },
       "statevector_prepare_12q": {
-        "median_seconds": 0.0007378,
-        "p95_seconds": 0.0007778,
+        "median_seconds": 0.00077425,
+        "p95_seconds": 0.001236,
         "samples_seconds": [
-          0.0007387,
-          0.000736,
-          0.0007384,
-          0.0007348,
-          0.0007778,
-          0.0007359,
-          0.0007705,
-          0.0007361,
-          0.000738,
-          0.0007376
+          0.0007888,
+          0.0007696,
+          0.000763,
+          0.0007561,
+          0.0007609,
+          0.0007639,
+          0.0008387,
+          0.001236,
+          0.0008117,
+          0.0007789
         ],
         "config": {
           "depth": 8,
@@ -5697,14 +5697,14 @@
         "category": "gate_kernel"
       },
       "statevector_sample_12q": {
-        "median_seconds": 0.0016334,
-        "p95_seconds": 0.0016725,
+        "median_seconds": 0.0016107,
+        "p95_seconds": 0.0016265,
         "samples_seconds": [
-          0.0016336,
-          0.0016212,
-          0.0016334,
-          0.0016162,
-          0.0016725
+          0.0016107,
+          0.0016142,
+          0.0016083,
+          0.0016265,
+          0.0016101
         ],
         "config": {
           "qubits": 12,
@@ -5713,12 +5713,12 @@
         "category": "sampling"
       },
       "statevector_prepare_16q": {
-        "median_seconds": 0.0080996,
-        "p95_seconds": 0.0082203,
+        "median_seconds": 0.0081011,
+        "p95_seconds": 0.0081494,
         "samples_seconds": [
-          0.0080996,
-          0.0080842,
-          0.0082203
+          0.008087,
+          0.0081494,
+          0.0081011
         ],
         "config": {
           "depth": 4,
@@ -5728,14 +5728,14 @@
         "category": "gate_kernel"
       },
       "statevector_sample_16q": {
-        "median_seconds": 0.0102305,
-        "p95_seconds": 0.0115936,
+        "median_seconds": 0.0103364,
+        "p95_seconds": 0.0105825,
         "samples_seconds": [
-          0.0102305,
-          0.01019,
-          0.0102506,
-          0.0115936,
-          0.0101852
+          0.0102622,
+          0.0102717,
+          0.0105825,
+          0.0105128,
+          0.0103364
         ],
         "config": {
           "qubits": 16,
@@ -5744,14 +5744,14 @@
         "category": "sampling"
       },
       "stabilizer_ghz_16q": {
-        "median_seconds": 3.13e-05,
-        "p95_seconds": 3.53e-05,
+        "median_seconds": 3.08e-05,
+        "p95_seconds": 3.18e-05,
         "samples_seconds": [
-          3.21e-05,
-          3.13e-05,
-          3.06e-05,
-          3.07e-05,
-          3.53e-05
+          3.18e-05,
+          3.1e-05,
+          3.08e-05,
+          3.05e-05,
+          3.07e-05
         ],
         "config": {
           "qubits": 16,
@@ -5760,14 +5760,14 @@
         "category": "stabilizer"
       },
       "stabilizer_ghz_32q": {
-        "median_seconds": 9.08e-05,
-        "p95_seconds": 9.15e-05,
+        "median_seconds": 9.37e-05,
+        "p95_seconds": 0.0001609,
         "samples_seconds": [
-          9.15e-05,
-          9.07e-05,
-          9.09e-05,
-          9.07e-05,
-          9.08e-05
+          0.0001609,
+          0.000103,
+          9.37e-05,
+          9.33e-05,
+          9.33e-05
         ],
         "config": {
           "qubits": 32,
@@ -5776,14 +5776,14 @@
         "category": "stabilizer"
       },
       "stabilizer_ghz_64q": {
-        "median_seconds": 0.0002988,
-        "p95_seconds": 0.0003016,
+        "median_seconds": 0.0004136,
+        "p95_seconds": 0.0004936,
         "samples_seconds": [
-          0.0003016,
-          0.0002988,
-          0.0002985,
-          0.0003002,
-          0.000298
+          0.0003302,
+          0.0004782,
+          0.0004936,
+          0.0004136,
+          0.0003087
         ],
         "config": {
           "qubits": 64,
@@ -5792,14 +5792,14 @@
         "category": "stabilizer"
       },
       "stabilizer_ghz_100q": {
-        "median_seconds": 0.0008589,
-        "p95_seconds": 0.000866,
+        "median_seconds": 0.0008526,
+        "p95_seconds": 0.0008568,
         "samples_seconds": [
-          0.0008583,
-          0.0008589,
-          0.000866,
-          0.0008592,
-          0.0008557
+          0.0008484,
+          0.0008493,
+          0.0008527,
+          0.0008568,
+          0.0008526
         ],
         "config": {
           "qubits": 100,
@@ -5808,19 +5808,19 @@
         "category": "stabilizer"
       },
       "end_to_end_bell_run": {
-        "median_seconds": 0.0003036,
-        "p95_seconds": 0.0004128,
+        "median_seconds": 0.00027479999999999996,
+        "p95_seconds": 0.0003811,
         "samples_seconds": [
-          0.0003879,
-          0.0004086,
-          0.0002849,
-          0.0003436,
-          0.0003137,
-          0.0004128,
-          0.0002566,
-          0.0002935,
-          0.0002881,
-          0.0002767
+          0.0003446,
+          0.0002554,
+          0.0002476,
+          0.000229,
+          0.0002318,
+          0.0002296,
+          0.0003104,
+          0.0002942,
+          0.0003811,
+          0.0003067
         ],
         "config": {
           "seed": 42,
@@ -5829,14 +5829,14 @@
         "category": "end_to_end"
       },
       "planner_20_plans": {
-        "median_seconds": 0.0006683,
-        "p95_seconds": 0.0007146,
+        "median_seconds": 0.0007358,
+        "p95_seconds": 0.0010097,
         "samples_seconds": [
-          0.0006618,
-          0.0006683,
-          0.0007146,
-          0.0006658,
-          0.0006693
+          0.0007279,
+          0.0009299,
+          0.0010097,
+          0.0007358,
+          0.0007279
         ],
         "config": {
           "plans": 20
@@ -5844,19 +5844,19 @@
         "category": "planner"
       },
       "adaptive_expectation_z": {
-        "median_seconds": 0.00028175,
-        "p95_seconds": 0.0003719,
+        "median_seconds": 0.00026275,
+        "p95_seconds": 0.0003602,
         "samples_seconds": [
-          0.0002601,
-          0.0002244,
-          0.0002381,
-          0.0003719,
-          0.0002507,
-          0.000238,
-          0.0003246,
-          0.0003547,
-          0.0003034,
-          0.0003257
+          0.0003602,
+          0.0003232,
+          0.0002841,
+          0.0002753,
+          0.0002225,
+          0.0002616,
+          0.0002222,
+          0.0002133,
+          0.0002639,
+          0.0002396
         ],
         "config": {
           "confidence": 0.9,
@@ -5909,14 +5909,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.8589,
-        "min_ms": 1.8428,
+        "median_ms": 1.8469,
+        "min_ms": 1.8307,
         "timings_ms": [
-          1.9197000000000002,
-          1.8428,
-          1.8752,
-          1.8589,
-          1.8433
+          2.039,
+          1.8768,
+          1.838,
+          1.8307,
+          1.8469
         ],
         "checksum": "13250007502142490014",
         "dispatch": {
@@ -5948,14 +5948,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 0.7357,
-        "min_ms": 0.7273,
+        "median_ms": 0.7895000000000001,
+        "min_ms": 0.7408,
         "timings_ms": [
-          0.8155,
-          0.7357,
-          0.7401000000000001,
-          0.7273,
-          0.7292000000000001
+          0.8926000000000001,
+          0.9218,
+          0.7766,
+          0.7408,
+          0.7895000000000001
         ],
         "checksum": "13250007502142490014",
         "dispatch": {
@@ -5987,14 +5987,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 0.8486,
-        "min_ms": 0.7290000000000001,
+        "median_ms": 0.7515,
+        "min_ms": 0.734,
         "timings_ms": [
-          2.0666,
-          1.0451,
-          0.8486,
-          0.7716,
-          0.7290000000000001
+          0.9081,
+          0.8089,
+          0.75,
+          0.7515,
+          0.734
         ],
         "checksum": "13250007502142490014",
         "dispatch": {
@@ -6026,14 +6026,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.1495,
-        "min_ms": 1.1217,
+        "median_ms": 1.6084999999999998,
+        "min_ms": 1.3017,
         "timings_ms": [
-          1.1655,
-          1.1217,
-          1.1495,
-          1.1992,
-          1.125
+          1.3059,
+          1.613,
+          1.3017,
+          1.6084999999999998,
+          1.9063
         ],
         "checksum": "13250007502142490014",
         "dispatch": {
@@ -6065,14 +6065,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 0.7388,
-        "min_ms": 0.7337999999999999,
+        "median_ms": 0.7433,
+        "min_ms": 0.7303000000000001,
         "timings_ms": [
-          1.091,
-          0.7337999999999999,
-          0.7388,
-          0.7404,
-          0.7368
+          0.7574,
+          0.7303000000000001,
+          0.7433,
+          0.7515,
+          0.7321
         ],
         "checksum": "13250007502142490014",
         "dispatch": {
@@ -6104,14 +6104,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.529,
-        "min_ms": 1.5135999999999998,
+        "median_ms": 1.5211000000000001,
+        "min_ms": 1.5141,
         "timings_ms": [
-          1.5402,
-          1.5144,
-          1.5135999999999998,
-          1.5501,
-          1.529
+          1.6784000000000001,
+          1.5141,
+          1.5211000000000001,
+          1.5169000000000001,
+          1.5446
         ],
         "checksum": "2327313669960607757",
         "dispatch": {
@@ -6143,14 +6143,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.5251,
-        "min_ms": 1.5098,
+        "median_ms": 1.9842000000000002,
+        "min_ms": 1.5022,
         "timings_ms": [
-          1.5330000000000001,
-          1.5364,
-          1.5098,
-          1.5223,
-          1.5251
+          1.5022,
+          1.6977,
+          2.0208,
+          1.9842000000000002,
+          2.0554
         ],
         "checksum": "2327313669960607757",
         "dispatch": {
@@ -6182,14 +6182,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.524,
-        "min_ms": 1.5186,
+        "median_ms": 1.7308,
+        "min_ms": 1.613,
         "timings_ms": [
-          1.5186,
-          1.524,
-          1.5192999999999999,
-          1.5502999999999998,
-          1.5328
+          1.8132000000000001,
+          1.7308,
+          1.613,
+          1.618,
+          1.8098999999999998
         ],
         "checksum": "2327313669960607757",
         "dispatch": {
@@ -6221,14 +6221,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.5276,
-        "min_ms": 1.5245,
+        "median_ms": 1.5250000000000001,
+        "min_ms": 1.5167,
         "timings_ms": [
-          1.5245,
-          1.5269000000000001,
-          1.5403,
-          1.5276,
-          1.5795
+          1.5499,
+          1.5167,
+          1.5215,
+          1.5250000000000001,
+          1.5467
         ],
         "checksum": "2327313669960607757",
         "dispatch": {
@@ -6260,14 +6260,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 1.5388000000000002,
-        "min_ms": 1.5266,
+        "median_ms": 1.5368000000000002,
+        "min_ms": 1.5264,
         "timings_ms": [
-          1.5455,
-          1.5266,
-          1.5388000000000002,
-          1.5483,
-          1.5291000000000001
+          1.5368000000000002,
+          1.5498,
+          1.5305,
+          1.6856,
+          1.5264
         ],
         "checksum": "2327313669960607757",
         "dispatch": {
@@ -6299,14 +6299,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 31.0591,
-        "min_ms": 30.099500000000003,
+        "median_ms": 31.0502,
+        "min_ms": 29.8954,
         "timings_ms": [
-          31.087699999999998,
-          30.099500000000003,
-          31.0434,
-          31.0591,
-          31.972599999999996
+          32.5959,
+          30.473,
+          29.8954,
+          32.7586,
+          31.0502
         ],
         "checksum": "2138215376273989200",
         "dispatch": {
@@ -6338,14 +6338,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 14.468200000000001,
-        "min_ms": 12.1619,
+        "median_ms": 14.2318,
+        "min_ms": 12.162299999999998,
         "timings_ms": [
-          14.468200000000001,
-          12.1619,
-          12.2545,
-          17.878800000000002,
-          17.5624
+          14.700299999999999,
+          14.2318,
+          12.162299999999998,
+          13.9891,
+          15.939499999999999
         ],
         "checksum": "2138215376273989200",
         "dispatch": {
@@ -6377,14 +6377,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 13.0837,
-        "min_ms": 12.2558,
+        "median_ms": 14.7424,
+        "min_ms": 12.4075,
         "timings_ms": [
-          13.3339,
-          13.0837,
-          12.2558,
-          12.4468,
-          13.7111
+          18.5578,
+          12.4075,
+          13.1532,
+          17.9834,
+          14.7424
         ],
         "checksum": "2138215376273989200",
         "dispatch": {
@@ -6416,14 +6416,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 23.502499999999998,
-        "min_ms": 18.0955,
+        "median_ms": 20.722,
+        "min_ms": 18.5577,
         "timings_ms": [
-          18.0955,
-          20.0975,
-          28.1672,
-          23.6227,
-          23.502499999999998
+          18.5577,
+          21.4102,
+          18.794600000000003,
+          22.1513,
+          20.722
         ],
         "checksum": "2138215376273989200",
         "dispatch": {
@@ -6455,14 +6455,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 16.7993,
-        "min_ms": 15.780599999999998,
+        "median_ms": 12.3605,
+        "min_ms": 12.1858,
         "timings_ms": [
-          16.4026,
-          16.7993,
-          21.1035,
-          15.780599999999998,
-          20.8119
+          12.3605,
+          12.1858,
+          12.6584,
+          18.4329,
+          12.344100000000001
         ],
         "checksum": "2138215376273989200",
         "dispatch": {
@@ -6494,14 +6494,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 27.948500000000003,
-        "min_ms": 25.3458,
+        "median_ms": 26.8417,
+        "min_ms": 25.7668,
         "timings_ms": [
-          27.948500000000003,
-          25.3458,
-          28.0841,
-          25.7708,
-          29.372100000000003
+          25.7668,
+          27.992900000000002,
+          27.922099999999997,
+          26.8417,
+          26.3789
         ],
         "checksum": "8937432471084771914",
         "dispatch": {
@@ -6533,14 +6533,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 27.633000000000003,
-        "min_ms": 24.848,
+        "median_ms": 25.6801,
+        "min_ms": 24.9025,
         "timings_ms": [
-          30.581400000000002,
-          24.963099999999997,
-          27.633000000000003,
-          28.2738,
-          24.848
+          25.6801,
+          26.6134,
+          24.9025,
+          27.9558,
+          25.3554
         ],
         "checksum": "8937432471084771914",
         "dispatch": {
@@ -6572,14 +6572,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 27.1205,
-        "min_ms": 25.8628,
+        "median_ms": 26.6494,
+        "min_ms": 24.9789,
         "timings_ms": [
-          31.426500000000004,
-          28.3035,
-          25.8628,
-          27.1205,
-          26.2449
+          26.6494,
+          29.5062,
+          28.2075,
+          25.196099999999998,
+          24.9789
         ],
         "checksum": "8937432471084771914",
         "dispatch": {
@@ -6611,14 +6611,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 26.5384,
-        "min_ms": 24.5726,
+        "median_ms": 25.9173,
+        "min_ms": 24.7369,
         "timings_ms": [
-          24.5726,
-          28.5352,
-          26.8125,
-          25.601,
-          26.5384
+          25.9173,
+          26.413800000000002,
+          24.7369,
+          25.631500000000003,
+          26.463
         ],
         "checksum": "8937432471084771914",
         "dispatch": {
@@ -6650,14 +6650,14 @@
         "repeats": 5,
         "exit_code": 0,
         "ok": true,
-        "median_ms": 27.435100000000002,
-        "min_ms": 26.7949,
+        "median_ms": 27.2003,
+        "min_ms": 26.6768,
         "timings_ms": [
-          28.560499999999998,
-          27.064999999999998,
-          26.7949,
-          27.435100000000002,
-          29.733
+          27.093,
+          29.2994,
+          30.8382,
+          27.2003,
+          26.6768
         ],
         "checksum": "8937432471084771914",
         "dispatch": {
@@ -6695,11 +6695,11 @@
         "plan_hash_is_time_bound": true,
         "identity_stable": true,
         "plan_hashes": [
-          "af554e22a410ba05e80631e325a9d830e758b4b7c6395d1e2412e3028f0237d9",
-          "af554e22a410ba05e80631e325a9d830e758b4b7c6395d1e2412e3028f0237d9",
-          "af554e22a410ba05e80631e325a9d830e758b4b7c6395d1e2412e3028f0237d9",
-          "af554e22a410ba05e80631e325a9d830e758b4b7c6395d1e2412e3028f0237d9",
-          "af554e22a410ba05e80631e325a9d830e758b4b7c6395d1e2412e3028f0237d9"
+          "3ec1ae8238de61fc65769119970c17e17ad9fca4819dfbf12ce903114367a5f7",
+          "3ec1ae8238de61fc65769119970c17e17ad9fca4819dfbf12ce903114367a5f7",
+          "3ec1ae8238de61fc65769119970c17e17ad9fca4819dfbf12ce903114367a5f7",
+          "3ec1ae8238de61fc65769119970c17e17ad9fca4819dfbf12ce903114367a5f7",
+          "3ec1ae8238de61fc65769119970c17e17ad9fca4819dfbf12ce903114367a5f7"
         ],
         "identity_hashes": [
           {
@@ -6727,16 +6727,16 @@
         "stats": {
           "samples": 5,
           "samples_seconds": [
-            0.013891099952161312,
-            0.010919699969235808,
-            0.012191299989353865,
-            0.013026700005866587,
-            0.010917100007645786
+            0.011568799964152277,
+            0.011880600010044873,
+            0.011069200001657009,
+            0.010843600030057132,
+            0.011803800007328391
           ],
-          "p50_seconds": 0.012191299989353865,
-          "p95_seconds": 0.013891099952161312,
-          "min_seconds": 0.010917100007645786,
-          "max_seconds": 0.013891099952161312
+          "p50_seconds": 0.011568799964152277,
+          "p95_seconds": 0.011880600010044873,
+          "min_seconds": 0.010843600030057132,
+          "max_seconds": 0.011880600010044873
         }
       },
       {
@@ -6748,11 +6748,11 @@
         "plan_hash_is_time_bound": true,
         "identity_stable": true,
         "plan_hashes": [
-          "79f558563d81f31ddfc6a76033716b3b3defc8e6aa8e0c5552db4b8ae558de36",
-          "79f558563d81f31ddfc6a76033716b3b3defc8e6aa8e0c5552db4b8ae558de36",
-          "79f558563d81f31ddfc6a76033716b3b3defc8e6aa8e0c5552db4b8ae558de36",
-          "79f558563d81f31ddfc6a76033716b3b3defc8e6aa8e0c5552db4b8ae558de36",
-          "79f558563d81f31ddfc6a76033716b3b3defc8e6aa8e0c5552db4b8ae558de36"
+          "ec852be443adf64b6e6cd437bbeaad1a700f8ec79209309fa9280105bd0b7633",
+          "ec852be443adf64b6e6cd437bbeaad1a700f8ec79209309fa9280105bd0b7633",
+          "ec852be443adf64b6e6cd437bbeaad1a700f8ec79209309fa9280105bd0b7633",
+          "ec852be443adf64b6e6cd437bbeaad1a700f8ec79209309fa9280105bd0b7633",
+          "ec852be443adf64b6e6cd437bbeaad1a700f8ec79209309fa9280105bd0b7633"
         ],
         "identity_hashes": [
           {
@@ -6780,16 +6780,16 @@
         "stats": {
           "samples": 5,
           "samples_seconds": [
-            0.010686199995689094,
-            0.010766500025056303,
-            0.012351299985311925,
-            0.011717000044882298,
-            0.009754500002600253
+            0.008616299950517714,
+            0.010020299931056798,
+            0.009506199974566698,
+            0.009254899923689663,
+            0.010410699993371964
           ],
-          "p50_seconds": 0.010766500025056303,
-          "p95_seconds": 0.012351299985311925,
-          "min_seconds": 0.009754500002600253,
-          "max_seconds": 0.012351299985311925
+          "p50_seconds": 0.009506199974566698,
+          "p95_seconds": 0.010410699993371964,
+          "min_seconds": 0.008616299950517714,
+          "max_seconds": 0.010410699993371964
         }
       }
     ]
@@ -6797,59 +6797,59 @@
   "service": {
     "scope": "loopback_service",
     "description": "Release qrt serve; warm server submit-to-terminal wall time, 2q Bell, durable SQLite store.",
-    "cold_start_seconds": 0.028064999962225556,
+    "cold_start_seconds": 0.03651430003810674,
     "workers": 2,
     "shots": 1000,
     "seed": 42,
     "stats": {
       "samples": 5,
       "samples_seconds": [
-        0.015597900026477873,
-        0.03106950002256781,
-        0.04640519997337833,
-        0.02083130000391975,
-        0.0412967000156641
+        0.061619199928827584,
+        0.062302200007252395,
+        0.0465208999812603,
+        0.015455399989150465,
+        0.014759899931959808
       ],
-      "p50_seconds": 0.03106950002256781,
-      "p95_seconds": 0.04640519997337833,
-      "min_seconds": 0.015597900026477873,
-      "max_seconds": 0.04640519997337833
+      "p50_seconds": 0.0465208999812603,
+      "p95_seconds": 0.062302200007252395,
+      "min_seconds": 0.014759899931959808,
+      "max_seconds": 0.062302200007252395
     },
     "valid_jobs": 5,
     "total_jobs": 5,
     "samples": [
       {
         "ok": true,
-        "seconds": 0.015597900026477873,
-        "job_id": "job-676e9fdad86e9216",
+        "seconds": 0.061619199928827584,
+        "job_id": "job-d84877b412dd3754",
         "counts_total": 0,
         "counts": {}
       },
       {
         "ok": true,
-        "seconds": 0.03106950002256781,
-        "job_id": "job-6f197a531fdf5ec8",
+        "seconds": 0.062302200007252395,
+        "job_id": "job-cb6032bfab2d1c81",
         "counts_total": 0,
         "counts": {}
       },
       {
         "ok": true,
-        "seconds": 0.04640519997337833,
-        "job_id": "job-8b4a796c5db8a5f9",
+        "seconds": 0.0465208999812603,
+        "job_id": "job-31e8718c4e6c0990",
         "counts_total": 0,
         "counts": {}
       },
       {
         "ok": true,
-        "seconds": 0.02083130000391975,
-        "job_id": "job-63b72adf6c3266c8",
+        "seconds": 0.015455399989150465,
+        "job_id": "job-8474bb1cddd12126",
         "counts_total": 0,
         "counts": {}
       },
       {
         "ok": true,
-        "seconds": 0.0412967000156641,
-        "job_id": "job-e5535b87cdaa55f9",
+        "seconds": 0.014759899931959808,
+        "job_id": "job-7b51839125c14eaf",
         "counts_total": 0,
         "counts": {}
       }
@@ -6875,36 +6875,36 @@
         "warmup": {
           "gpu": {
             "ok": true,
-            "seconds": 1.211421000014525,
+            "seconds": 1.0957424000371248,
             "selected_backend": "local-gpu-statevector"
           },
           "cpu": {
             "ok": true,
-            "seconds": 0.014559399976860732,
+            "seconds": 0.014964000089094043,
             "selected_backend": "local-statevector"
           }
         },
         "gpu": {
           "samples": 2,
           "samples_seconds": [
-            1.1538505000062287,
-            1.1539641999988817
+            1.1201034999685362,
+            1.0728927000891417
           ],
-          "p50_seconds": 1.1539073500025552,
-          "p95_seconds": 1.1539641999988817,
-          "min_seconds": 1.1538505000062287,
-          "max_seconds": 1.1539641999988817
+          "p50_seconds": 1.096498100028839,
+          "p95_seconds": 1.1201034999685362,
+          "min_seconds": 1.0728927000891417,
+          "max_seconds": 1.1201034999685362
         },
         "cpu_companion": {
           "samples": 2,
           "samples_seconds": [
-            0.013551400043070316,
-            0.013082900026347488
+            0.012473200098611414,
+            0.0108913000440225
           ],
-          "p50_seconds": 0.013317150034708902,
-          "p95_seconds": 0.013551400043070316,
-          "min_seconds": 0.013082900026347488,
-          "max_seconds": 0.013551400043070316
+          "p50_seconds": 0.011682250071316957,
+          "p95_seconds": 0.012473200098611414,
+          "min_seconds": 0.0108913000440225,
+          "max_seconds": 0.012473200098611414
         },
         "gpu_selected_backend": [
           "local-gpu-statevector",
@@ -6918,15 +6918,15 @@
         "samples": {
           "gpu": [
             {
-              "seconds": 1.1538505000062287,
+              "seconds": 1.1201034999685362,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "cf88f3f02fb2e7eab1df2e32546bd296350e23a75c70373b84616d102a004938",
+              "stdout_sha256": "d5571b02a552a4852444bae6aeffb9cabb5892c1e8f2d2c99fc30bf843d2da34",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-gpu-statevector",
               "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-              "plan_hash": "6af142aa40847faca6904fe706d28245bf3c07298b1b6a0dc588a4a14edfb8b6",
+              "plan_hash": "535d9e1581350992adffd2d9b7c7703467cfaffde932a760b141c89c33c831b1",
               "completed_shots": 100,
               "counts": {
                 "00000000": 15,
@@ -6988,15 +6988,15 @@
               "counts_signature": "85887d4c323055838db334d85adc026e851081f9e3983a2bff0e2d8f7ea5e504"
             },
             {
-              "seconds": 1.1539641999988817,
+              "seconds": 1.0728927000891417,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "2b1a802b8e9c011d21b799c5fb00a747b83d465837cdb3904a8369de42f87724",
+              "stdout_sha256": "80c8a392f0e889db8f67fd8fa52a4ce5c4acb2747453bfc8f3270cd1213ed119",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-gpu-statevector",
               "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-              "plan_hash": "714e691e094d55aed0ea48efccbd7ede6593a6e8bb91d20a66ce18033b9b1449",
+              "plan_hash": "2d65686e96175bb27acfcfa11b1fab8dc84ea8b93aeae989d9a0360182c99914",
               "completed_shots": 100,
               "counts": {
                 "00000000": 15,
@@ -7060,15 +7060,15 @@
           ],
           "cpu": [
             {
-              "seconds": 0.013551400043070316,
+              "seconds": 0.012473200098611414,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "5d2ffca20dcf3512be10ee72bf97494b6d899dc7b736221d6769bccd425c7297",
+              "stdout_sha256": "0ffc95163b0ec514eca7919b928fe13319097b98cda0e3602276424d03031ce1",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-statevector",
               "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-              "plan_hash": "ce8558dadbe11a759456fc6f9392cae9c80dcb3a09a281792a7b711b4a5faef7",
+              "plan_hash": "6944828487f569331856d0805ef5f4b0bddc0049316f8328dc0ce954ad994ffb",
               "completed_shots": 100,
               "counts": {
                 "00000000": 9,
@@ -7142,15 +7142,15 @@
               "counts_signature": "24bb0a522c0e395c892cce1ecb95d755be7abd85bf4cb9c89daafd4384e6fe13"
             },
             {
-              "seconds": 0.013082900026347488,
+              "seconds": 0.0108913000440225,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "5d2ffca20dcf3512be10ee72bf97494b6d899dc7b736221d6769bccd425c7297",
+              "stdout_sha256": "0ffc95163b0ec514eca7919b928fe13319097b98cda0e3602276424d03031ce1",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-statevector",
               "input_hash": "edf88405faf908d80af6b1e78a9c96b7105329958e6713d2b0308ab4534bd02b",
-              "plan_hash": "ce8558dadbe11a759456fc6f9392cae9c80dcb3a09a281792a7b711b4a5faef7",
+              "plan_hash": "6944828487f569331856d0805ef5f4b0bddc0049316f8328dc0ce954ad994ffb",
               "completed_shots": 100,
               "counts": {
                 "00000000": 9,
@@ -7239,36 +7239,36 @@
         "warmup": {
           "gpu": {
             "ok": true,
-            "seconds": 1.1460511999903247,
+            "seconds": 1.1611601000186056,
             "selected_backend": "local-gpu-statevector"
           },
           "cpu": {
             "ok": true,
-            "seconds": 0.018476800003554672,
+            "seconds": 0.017771300044842064,
             "selected_backend": "local-statevector"
           }
         },
         "gpu": {
           "samples": 2,
           "samples_seconds": [
-            1.1523387999623083,
-            1.1649156999774277
+            1.1438182999845594,
+            1.1513473000377417
           ],
-          "p50_seconds": 1.158627249969868,
-          "p95_seconds": 1.1649156999774277,
-          "min_seconds": 1.1523387999623083,
-          "max_seconds": 1.1649156999774277
+          "p50_seconds": 1.1475828000111505,
+          "p95_seconds": 1.1513473000377417,
+          "min_seconds": 1.1438182999845594,
+          "max_seconds": 1.1513473000377417
         },
         "cpu_companion": {
           "samples": 2,
           "samples_seconds": [
-            0.012723699968773872,
-            0.012995299999602139
+            0.01591820002067834,
+            0.013163199997507036
           ],
-          "p50_seconds": 0.012859499984188005,
-          "p95_seconds": 0.012995299999602139,
-          "min_seconds": 0.012723699968773872,
-          "max_seconds": 0.012995299999602139
+          "p50_seconds": 0.014540700009092689,
+          "p95_seconds": 0.01591820002067834,
+          "min_seconds": 0.013163199997507036,
+          "max_seconds": 0.01591820002067834
         },
         "gpu_selected_backend": [
           "local-gpu-statevector",
@@ -7282,15 +7282,15 @@
         "samples": {
           "gpu": [
             {
-              "seconds": 1.1523387999623083,
+              "seconds": 1.1438182999845594,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "2f81425613ad046ad11ee1c1fd67719d44cf3596160f241b528e164d2d8f5361",
+              "stdout_sha256": "921f0f2fab8ca889e35849bb78fbc6348c72c15b3d67649afb7f1fd4c2c0b887",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-gpu-statevector",
               "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-              "plan_hash": "78eb850e2406c0abe19dc5606d02c8ec47dc5cb587aaf78634bb9aa59446aa39",
+              "plan_hash": "c0eb17c1778f677b032a85a425d5fe353be716fb633995949e7948692b607b49",
               "completed_shots": 100,
               "counts": {
                 "000000000000": 7,
@@ -7386,15 +7386,15 @@
               "counts_signature": "91d9c56f3f28c4caf1751a70b759427798fdcc128a416f7ae70cb02c62676eb8"
             },
             {
-              "seconds": 1.1649156999774277,
+              "seconds": 1.1513473000377417,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "fddf631926ce649218015abbb762c4a030c15b7f30021be76a4d5631b2c511ab",
+              "stdout_sha256": "87f0c2b30027fe9619e2b02801c38d58778bc656fd79e9535cb37c82f2ec6346",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-gpu-statevector",
               "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-              "plan_hash": "90bff361869b79c42c8ef4532b87ed822facdeba1f844bf42eb733bf09c5f256",
+              "plan_hash": "642b7c69f848287bf906ea91e7bd89c1c9bf61f623fce1e1f2a1bc2e26f5ad07",
               "completed_shots": 100,
               "counts": {
                 "000000000000": 7,
@@ -7492,15 +7492,15 @@
           ],
           "cpu": [
             {
-              "seconds": 0.012723699968773872,
+              "seconds": 0.01591820002067834,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "f993e3413e7cdb5285dd3a3aa741868cd5bd0b5afbcb2044ef94a062cd2eb46c",
+              "stdout_sha256": "dbf3029f22dea4808022c4b6c22ba21c17e0e12bfe5d13b9a083a262c3daefd9",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-statevector",
               "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-              "plan_hash": "ae72ddc86d6d82c5b7d983092414d0df25257284b0dff784c73a6d3e0332b95f",
+              "plan_hash": "927f2549c8ce25d2603aeb437008be578ee3cfb8fe617395586a603dec2feda1",
               "completed_shots": 100,
               "counts": {
                 "000000000000": 2,
@@ -7600,15 +7600,15 @@
               "counts_signature": "1dc6c4539485dcc90e408dd35b42c641248557a1380c995eb341ab1f8303ee1a"
             },
             {
-              "seconds": 0.012995299999602139,
+              "seconds": 0.013163199997507036,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "f993e3413e7cdb5285dd3a3aa741868cd5bd0b5afbcb2044ef94a062cd2eb46c",
+              "stdout_sha256": "dbf3029f22dea4808022c4b6c22ba21c17e0e12bfe5d13b9a083a262c3daefd9",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-statevector",
               "input_hash": "f8718084cefde83d387970c1467270f5761b9a6e82093859eef8cd437fc4eb90",
-              "plan_hash": "ae72ddc86d6d82c5b7d983092414d0df25257284b0dff784c73a6d3e0332b95f",
+              "plan_hash": "927f2549c8ce25d2603aeb437008be578ee3cfb8fe617395586a603dec2feda1",
               "completed_shots": 100,
               "counts": {
                 "000000000000": 2,
@@ -7723,34 +7723,34 @@
         "warmup": {
           "gpu": {
             "ok": true,
-            "seconds": 1.1486411000369117,
+            "seconds": 1.0878218999132514,
             "selected_backend": "local-gpu-statevector"
           },
           "cpu": {
             "ok": true,
-            "seconds": 0.023991300025954843,
+            "seconds": 0.02568970003630966,
             "selected_backend": "local-statevector"
           }
         },
         "gpu": {
           "samples": 1,
           "samples_seconds": [
-            1.049782200017944
+            1.099826000048779
           ],
-          "p50_seconds": 1.049782200017944,
-          "p95_seconds": 1.049782200017944,
-          "min_seconds": 1.049782200017944,
-          "max_seconds": 1.049782200017944
+          "p50_seconds": 1.099826000048779,
+          "p95_seconds": 1.099826000048779,
+          "min_seconds": 1.099826000048779,
+          "max_seconds": 1.099826000048779
         },
         "cpu_companion": {
           "samples": 1,
           "samples_seconds": [
-            0.02071569999679923
+            0.02072009991388768
           ],
-          "p50_seconds": 0.02071569999679923,
-          "p95_seconds": 0.02071569999679923,
-          "min_seconds": 0.02071569999679923,
-          "max_seconds": 0.02071569999679923
+          "p50_seconds": 0.02072009991388768,
+          "p95_seconds": 0.02072009991388768,
+          "min_seconds": 0.02072009991388768,
+          "max_seconds": 0.02072009991388768
         },
         "gpu_selected_backend": [
           "local-gpu-statevector"
@@ -7762,15 +7762,15 @@
         "samples": {
           "gpu": [
             {
-              "seconds": 1.049782200017944,
+              "seconds": 1.099826000048779,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "7caf04d8c830a979b592f12187110adcd8c8ad0ebe953b003336677a04fa5911",
+              "stdout_sha256": "ff0c52694ef1aa0351add753af94b63cd0debdcfc6cc4f1b35ffd2343d78c334",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-gpu-statevector",
               "input_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
-              "plan_hash": "4451f3737d33cce697de48d44f1287777d259f0a89f83387de5abc6091a13386",
+              "plan_hash": "6ea466139831c62b3cacdc241f0452f59dc6603fdc4b9ad35c671c801cfa81fb",
               "completed_shots": 100,
               "counts": {
                 "0000000000000000": 49,
@@ -7811,15 +7811,15 @@
           ],
           "cpu": [
             {
-              "seconds": 0.02071569999679923,
+              "seconds": 0.02072009991388768,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "11f663f8709407e95fe16ac4e2bb57ff4f097c8f1a324ac23bf658376713094a",
+              "stdout_sha256": "1d32c747c03b453ad082fb1c68d5861d68eedfefc687411d1d798419474c1db3",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-statevector",
               "input_hash": "889ec8f56c8aab62b9dcee8575a1361097e7fe1f776318b0c5f040da25fb8d10",
-              "plan_hash": "2dd722c2c8fed03675f79b1d5adb472e7c87bacc6442fc6323dc3c74be1eb84f",
+              "plan_hash": "95ec445fd8c739cf2c33614716a71dd04972383e02de878763dc7dfaca56b845",
               "completed_shots": 100,
               "counts": {
                 "0000000000000000": 32,
@@ -7883,34 +7883,34 @@
         "warmup": {
           "gpu": {
             "ok": true,
-            "seconds": 1.1694105999777094,
+            "seconds": 1.2014933000318706,
             "selected_backend": "local-gpu-statevector"
           },
           "cpu": {
             "ok": true,
-            "seconds": 0.18767780001508072,
+            "seconds": 0.19897010002750903,
             "selected_backend": "local-statevector"
           }
         },
         "gpu": {
           "samples": 1,
           "samples_seconds": [
-            1.166899600008037
+            1.2623644000850618
           ],
-          "p50_seconds": 1.166899600008037,
-          "p95_seconds": 1.166899600008037,
-          "min_seconds": 1.166899600008037,
-          "max_seconds": 1.166899600008037
+          "p50_seconds": 1.2623644000850618,
+          "p95_seconds": 1.2623644000850618,
+          "min_seconds": 1.2623644000850618,
+          "max_seconds": 1.2623644000850618
         },
         "cpu_companion": {
           "samples": 1,
           "samples_seconds": [
-            0.1907190000056289
+            0.21006409998517483
           ],
-          "p50_seconds": 0.1907190000056289,
-          "p95_seconds": 0.1907190000056289,
-          "min_seconds": 0.1907190000056289,
-          "max_seconds": 0.1907190000056289
+          "p50_seconds": 0.21006409998517483,
+          "p95_seconds": 0.21006409998517483,
+          "min_seconds": 0.21006409998517483,
+          "max_seconds": 0.21006409998517483
         },
         "gpu_selected_backend": [
           "local-gpu-statevector"
@@ -7922,15 +7922,15 @@
         "samples": {
           "gpu": [
             {
-              "seconds": 1.166899600008037,
+              "seconds": 1.2623644000850618,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "bcd83ca25e4d70d999cece02cdb35555c3b2f31bd5e98f4107f5c8806cf4d288",
+              "stdout_sha256": "1f049af82f8651c5ce0737d7354be37a98cb1f73d02de53224670c6664dcbf25",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-gpu-statevector",
               "input_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
-              "plan_hash": "3f54c36273bf4594ce34a48d52a7036f4583823a64df97d761f60f9a469d340d",
+              "plan_hash": "0c077f9854f2583a91baadabdb055e4f4023f59b028f972553d2b730ab134bc1",
               "completed_shots": 100,
               "counts": {
                 "00000000000000000000": 40,
@@ -7982,15 +7982,15 @@
           ],
           "cpu": [
             {
-              "seconds": 0.1907190000056289,
+              "seconds": 0.21006409998517483,
               "exit_code": 0,
               "timed_out": false,
-              "stdout_sha256": "327322a5a883cc7a6d52100d58de71a2305b9da5e07229c763d6fc570d516943",
+              "stdout_sha256": "0e84ff9706e2e2db045eb786e7054e111dcff38674c04e569b40e353a6867381",
               "stderr_tail": "",
               "ok": true,
               "selected_backend": "local-statevector",
               "input_hash": "f9655c3ad20215ecae9ab908400fb99cd4da0e435890cff0ae535b5895ecff3f",
-              "plan_hash": "9ef82dd2d66c5044d34bef5c73590108254c6570db7ddbb5cd1e64af3b93debc",
+              "plan_hash": "c5fd6690161264ad5ff969b08bee63f35df8ac4ccb5b1fbba82db666df25cf30",
               "completed_shots": 100,
               "counts": {
                 "00000000000000000000": 27,
@@ -8062,11 +8062,11 @@
           "code": "QRT-E-BACKEND-UNAVAILABLE",
           "details": {
             "objective": "balanced",
-            "rejected": "local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: estimated memory 1409286144 bytes exceeds policy budget 536870912; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23",
+            "rejected": "local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: estimated memory 1409286144 bytes exceeds policy budget 536870912; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23",
             "scope": "any"
           },
           "kind": "backend_unavailable",
-          "message": "no eligible backend for this request (local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-gpu-statevector: estimated memory 1409286144 bytes exceeds policy budget 536870912; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23)"
+          "message": "no eligible backend for this request (local-aer-mps: advanced simulator requires explicit backend selection or allow_external_engines policy opt-in; local-aer-noise: 24 qubits exceed backend limit 20; local-aer-statevector: 24 qubits exceed backend limit 20; local-cudaq: backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux); local-gpu-statevector: estimated memory 1409286144 bytes exceeds policy budget 536870912; local-stabilizer: gate rz is not supported by backend local-stabilizer; local-statevector: 24 qubits exceed backend limit 23)"
         }
       }
     ],
@@ -8074,28 +8074,28 @@
   },
   "historical_guard": {
     "before": {
-      "artifacts/benchmarks/raw/gpu_v2.json": "cd4d7b2c4498cd63a28f62e45ea491b75250228fef2c086f6dab6b8e96166cfd",
+      "artifacts/benchmarks/raw/gpu_v2.json": "53e473c9505dcc0f5117c61f8f562ca475a4c5fad29644e3e67df58c496ee2ad",
       "artifacts/benchmarks/raw/quick.json": "5dd42158a03d7d6005af46763f4a757650d224c8353863f5600a95e5561d2309",
       "artifacts/benchmarks/summary/quick.json": "5dd42158a03d7d6005af46763f4a757650d224c8353863f5600a95e5561d2309",
-      "artifacts/benchmarks/summary/gpu_v2.json": "cd4d7b2c4498cd63a28f62e45ea491b75250228fef2c086f6dab6b8e96166cfd",
-      "artifacts/benchmarks/final_v2/summary/final_summary.json": "b6a54f8ab14827fd89e4f3ffe2ea0001f465f0596818149c7a4246305889ae9a",
-      "artifacts/reports/e05_final_benchmarks.json": "8af739d2914b691fdfa4a2824a403d2dd15f97033283a27458e22212ccf95a8c",
-      "docs/reports/FINAL_BENCHMARKS.md": "5120453b93c67f5c394315ab84bd5261953d64f2d5831ddeb05f4821f98405aa",
+      "artifacts/benchmarks/summary/gpu_v2.json": "53e473c9505dcc0f5117c61f8f562ca475a4c5fad29644e3e67df58c496ee2ad",
+      "artifacts/benchmarks/final_v2/summary/final_summary.json": "e80be88918a31150cc6341dee963898c2bf4f3f2c1db6321a82afb1dec16df25",
+      "artifacts/reports/e05_final_benchmarks.json": "1074ea94bda68e887959facdaa08a4a858e432245ab92bfa9be62157f92eaf6e",
+      "docs/reports/FINAL_BENCHMARKS.md": "d62f77f4a6ca0ee7c402e6501c5de382ff7ae0b6ed9a4dbe3252db6dd884605b",
       "docs/reports/BASELINE.md": "d1693299d0b8710c6c73d5fe264686019bb19df26599329f611872f2b516eaa3"
     },
     "after": {
-      "artifacts/benchmarks/raw/gpu_v2.json": "cd4d7b2c4498cd63a28f62e45ea491b75250228fef2c086f6dab6b8e96166cfd",
+      "artifacts/benchmarks/raw/gpu_v2.json": "53e473c9505dcc0f5117c61f8f562ca475a4c5fad29644e3e67df58c496ee2ad",
       "artifacts/benchmarks/raw/quick.json": "5dd42158a03d7d6005af46763f4a757650d224c8353863f5600a95e5561d2309",
       "artifacts/benchmarks/summary/quick.json": "5dd42158a03d7d6005af46763f4a757650d224c8353863f5600a95e5561d2309",
-      "artifacts/benchmarks/summary/gpu_v2.json": "cd4d7b2c4498cd63a28f62e45ea491b75250228fef2c086f6dab6b8e96166cfd",
-      "artifacts/benchmarks/final_v2/summary/final_summary.json": "b6a54f8ab14827fd89e4f3ffe2ea0001f465f0596818149c7a4246305889ae9a",
-      "artifacts/reports/e05_final_benchmarks.json": "8af739d2914b691fdfa4a2824a403d2dd15f97033283a27458e22212ccf95a8c",
-      "docs/reports/FINAL_BENCHMARKS.md": "5120453b93c67f5c394315ab84bd5261953d64f2d5831ddeb05f4821f98405aa",
+      "artifacts/benchmarks/summary/gpu_v2.json": "53e473c9505dcc0f5117c61f8f562ca475a4c5fad29644e3e67df58c496ee2ad",
+      "artifacts/benchmarks/final_v2/summary/final_summary.json": "e80be88918a31150cc6341dee963898c2bf4f3f2c1db6321a82afb1dec16df25",
+      "artifacts/reports/e05_final_benchmarks.json": "1074ea94bda68e887959facdaa08a4a858e432245ab92bfa9be62157f92eaf6e",
+      "docs/reports/FINAL_BENCHMARKS.md": "d62f77f4a6ca0ee7c402e6501c5de382ff7ae0b6ed9a4dbe3252db6dd884605b",
       "docs/reports/BASELINE.md": "d1693299d0b8710c6c73d5fe264686019bb19df26599329f611872f2b516eaa3"
     },
     "unchanged": true
   },
-  "duration_seconds": 23.928,
+  "duration_seconds": 23.561,
   "checks": {
     "cold_cli_counts_valid_and_deterministic": true,
     "cold_cli_24q_typed_refusal": true,
@@ -8117,181 +8117,181 @@
   "summary_metrics": {
     "cold_cli": {
       "layered_8q": {
-        "p50_seconds": 0.01297139999223873,
-        "p95_seconds": 0.015245199960190803,
+        "p50_seconds": 0.013703300035558641,
+        "p95_seconds": 0.014134599943645298,
         "samples": 5
       },
       "layered_12q": {
-        "p50_seconds": 0.016505900013726205,
-        "p95_seconds": 0.017879099992569536,
+        "p50_seconds": 0.014105600072070956,
+        "p95_seconds": 0.018916600034572184,
         "samples": 5
       },
       "layered_16q": {
-        "p50_seconds": 0.02380200003972277,
-        "p95_seconds": 0.02615500002866611,
+        "p50_seconds": 0.022763799992389977,
+        "p95_seconds": 0.0230049000820145,
         "samples": 3
       },
       "layered_20q": {
-        "p50_seconds": 0.20820004999404773,
-        "p95_seconds": 0.21109070000238717,
+        "p50_seconds": 0.1888658499228768,
+        "p95_seconds": 0.19722849992103875,
         "samples": 2
       },
       "layered_23q": {
-        "p50_seconds": 0.8587052999646403,
-        "p95_seconds": 0.8587052999646403,
+        "p50_seconds": 0.8589186000172049,
+        "p95_seconds": 0.8589186000172049,
         "samples": 1
       },
       "layered_24q": {
-        "p50_seconds": 0.010717700002714992,
-        "p95_seconds": 0.010717700002714992,
+        "p50_seconds": 0.009206900023855269,
+        "p95_seconds": 0.009206900023855269,
         "samples": 1
       }
     },
     "cli_startup": {
       "samples": 8,
       "samples_seconds": [
-        0.011430400016251951,
-        0.009278199984692037,
-        0.010249199985992163,
-        0.008819900045637041,
-        0.008172900008503348,
-        0.008660599996801466,
-        0.00724649999756366,
-        0.007433999970089644
+        0.008160199970006943,
+        0.00823350006248802,
+        0.008496199967339635,
+        0.009130800026468933,
+        0.007622199947945774,
+        0.007558699930086732,
+        0.00931630004197359,
+        0.010263600037433207
       ],
-      "p50_seconds": 0.008740250021219254,
-      "p95_seconds": 0.011430400016251951,
-      "min_seconds": 0.00724649999756366,
-      "max_seconds": 0.011430400016251951
+      "p50_seconds": 0.008364850014913827,
+      "p95_seconds": 0.010263600037433207,
+      "min_seconds": 0.007558699930086732,
+      "max_seconds": 0.010263600037433207
     },
     "warm_inprocess": {
       "statevector_prepare_4q": {
-        "median_seconds": 7e-06,
-        "p95_seconds": 1.03e-05
+        "median_seconds": 1.2e-05,
+        "p95_seconds": 3.5e-05
       },
       "statevector_sample_4q": {
-        "median_seconds": 1.93e-05,
-        "p95_seconds": 2.04e-05
+        "median_seconds": 3.29e-05,
+        "p95_seconds": 3.58e-05
       },
       "statevector_prepare_8q": {
-        "median_seconds": 4.16e-05,
-        "p95_seconds": 4.17e-05
+        "median_seconds": 4.12e-05,
+        "p95_seconds": 8.7e-05
       },
       "statevector_sample_8q": {
-        "median_seconds": 0.0001057,
-        "p95_seconds": 0.0001127
+        "median_seconds": 9.92e-05,
+        "p95_seconds": 0.0001181
       },
       "statevector_prepare_12q": {
-        "median_seconds": 0.0007378,
-        "p95_seconds": 0.0007778
+        "median_seconds": 0.00077425,
+        "p95_seconds": 0.001236
       },
       "statevector_sample_12q": {
-        "median_seconds": 0.0016334,
-        "p95_seconds": 0.0016725
+        "median_seconds": 0.0016107,
+        "p95_seconds": 0.0016265
       },
       "statevector_prepare_16q": {
-        "median_seconds": 0.0080996,
-        "p95_seconds": 0.0082203
+        "median_seconds": 0.0081011,
+        "p95_seconds": 0.0081494
       },
       "statevector_sample_16q": {
-        "median_seconds": 0.0102305,
-        "p95_seconds": 0.0115936
+        "median_seconds": 0.0103364,
+        "p95_seconds": 0.0105825
       },
       "stabilizer_ghz_16q": {
-        "median_seconds": 3.13e-05,
-        "p95_seconds": 3.53e-05
+        "median_seconds": 3.08e-05,
+        "p95_seconds": 3.18e-05
       },
       "stabilizer_ghz_32q": {
-        "median_seconds": 9.08e-05,
-        "p95_seconds": 9.15e-05
+        "median_seconds": 9.37e-05,
+        "p95_seconds": 0.0001609
       },
       "stabilizer_ghz_64q": {
-        "median_seconds": 0.0002988,
-        "p95_seconds": 0.0003016
+        "median_seconds": 0.0004136,
+        "p95_seconds": 0.0004936
       },
       "stabilizer_ghz_100q": {
-        "median_seconds": 0.0008589,
-        "p95_seconds": 0.000866
+        "median_seconds": 0.0008526,
+        "p95_seconds": 0.0008568
       },
       "end_to_end_bell_run": {
-        "median_seconds": 0.0003036,
-        "p95_seconds": 0.0004128
+        "median_seconds": 0.00027479999999999996,
+        "p95_seconds": 0.0003811
       },
       "planner_20_plans": {
-        "median_seconds": 0.0006683,
-        "p95_seconds": 0.0007146
+        "median_seconds": 0.0007358,
+        "p95_seconds": 0.0010097
       },
       "adaptive_expectation_z": {
-        "median_seconds": 0.00028175,
-        "p95_seconds": 0.0003719
+        "median_seconds": 0.00026275,
+        "p95_seconds": 0.0003602
       }
     },
     "kernel_modes": {
-      "20q_1q_scalar": 1.8589,
-      "20q_1q_sse2": 0.7357,
-      "20q_1q_avx2": 0.8486,
-      "20q_1q_asm_sse2": 1.1495,
-      "20q_1q_optimized": 0.7388,
-      "20q_2q_scalar": 1.529,
-      "20q_2q_sse2": 1.5251,
-      "20q_2q_avx2": 1.524,
-      "20q_2q_asm_sse2": 1.5276,
-      "20q_2q_optimized": 1.5388000000000002,
-      "24q_1q_scalar": 31.0591,
-      "24q_1q_sse2": 14.468200000000001,
-      "24q_1q_avx2": 13.0837,
-      "24q_1q_asm_sse2": 23.502499999999998,
-      "24q_1q_optimized": 16.7993,
-      "24q_2q_scalar": 27.948500000000003,
-      "24q_2q_sse2": 27.633000000000003,
-      "24q_2q_avx2": 27.1205,
-      "24q_2q_asm_sse2": 26.5384,
-      "24q_2q_optimized": 27.435100000000002
+      "20q_1q_scalar": 1.8469,
+      "20q_1q_sse2": 0.7895000000000001,
+      "20q_1q_avx2": 0.7515,
+      "20q_1q_asm_sse2": 1.6084999999999998,
+      "20q_1q_optimized": 0.7433,
+      "20q_2q_scalar": 1.5211000000000001,
+      "20q_2q_sse2": 1.9842000000000002,
+      "20q_2q_avx2": 1.7308,
+      "20q_2q_asm_sse2": 1.5250000000000001,
+      "20q_2q_optimized": 1.5368000000000002,
+      "24q_1q_scalar": 31.0502,
+      "24q_1q_sse2": 14.2318,
+      "24q_1q_avx2": 14.7424,
+      "24q_1q_asm_sse2": 20.722,
+      "24q_1q_optimized": 12.3605,
+      "24q_2q_scalar": 26.8417,
+      "24q_2q_sse2": 25.6801,
+      "24q_2q_avx2": 26.6494,
+      "24q_2q_asm_sse2": 25.9173,
+      "24q_2q_optimized": 27.2003
     },
     "planner": {
       "layered_8q": {
-        "p50_seconds": 0.012191299989353865,
-        "p95_seconds": 0.013891099952161312
+        "p50_seconds": 0.011568799964152277,
+        "p95_seconds": 0.011880600010044873
       },
       "planner_bell_2q": {
-        "p50_seconds": 0.010766500025056303,
-        "p95_seconds": 0.012351299985311925
+        "p50_seconds": 0.009506199974566698,
+        "p95_seconds": 0.010410699993371964
       }
     },
     "service": {
       "samples": 5,
       "samples_seconds": [
-        0.015597900026477873,
-        0.03106950002256781,
-        0.04640519997337833,
-        0.02083130000391975,
-        0.0412967000156641
+        0.061619199928827584,
+        0.062302200007252395,
+        0.0465208999812603,
+        0.015455399989150465,
+        0.014759899931959808
       ],
-      "p50_seconds": 0.03106950002256781,
-      "p95_seconds": 0.04640519997337833,
-      "min_seconds": 0.015597900026477873,
-      "max_seconds": 0.04640519997337833
+      "p50_seconds": 0.0465208999812603,
+      "p95_seconds": 0.062302200007252395,
+      "min_seconds": 0.014759899931959808,
+      "max_seconds": 0.062302200007252395
     },
     "gpu_bridge": {
       "layered_8q": {
-        "gpu_p50_seconds": 1.1539073500025552,
-        "gpu_p95_seconds": 1.1539641999988817,
-        "cpu_companion_p50_seconds": 0.013317150034708902
+        "gpu_p50_seconds": 1.096498100028839,
+        "gpu_p95_seconds": 1.1201034999685362,
+        "cpu_companion_p50_seconds": 0.011682250071316957
       },
       "layered_12q": {
-        "gpu_p50_seconds": 1.158627249969868,
-        "gpu_p95_seconds": 1.1649156999774277,
-        "cpu_companion_p50_seconds": 0.012859499984188005
+        "gpu_p50_seconds": 1.1475828000111505,
+        "gpu_p95_seconds": 1.1513473000377417,
+        "cpu_companion_p50_seconds": 0.014540700009092689
       },
       "layered_16q": {
-        "gpu_p50_seconds": 1.049782200017944,
-        "gpu_p95_seconds": 1.049782200017944,
-        "cpu_companion_p50_seconds": 0.02071569999679923
+        "gpu_p50_seconds": 1.099826000048779,
+        "gpu_p95_seconds": 1.099826000048779,
+        "cpu_companion_p50_seconds": 0.02072009991388768
       },
       "layered_20q": {
-        "gpu_p50_seconds": 1.166899600008037,
-        "gpu_p95_seconds": 1.166899600008037,
-        "cpu_companion_p50_seconds": 0.1907190000056289
+        "gpu_p50_seconds": 1.2623644000850618,
+        "gpu_p95_seconds": 1.2623644000850618,
+        "cpu_companion_p50_seconds": 0.21006409998517483
       }
     }
   },

@@ -1,0 +1,47 @@
+{
+  "schema": "qrt-hr27-scenarios/1",
+  "status": "PASS",
+  "seed": 20261128,
+  "scenario_count": 1000,
+  "categories": {
+    "feasible": 700,
+    "exact-oracle": 150,
+    "infeasible": 80,
+    "stale-drift": 40,
+    "fault": 30
+  },
+  "latency_ms": {
+    "feasible": {
+      "count": 700,
+      "p50": 21.799,
+      "p95": 24.791
+    },
+    "exact-oracle": {
+      "count": 150,
+      "p50": 21.988,
+      "p95": 24.518
+    },
+    "infeasible": {
+      "count": 80,
+      "p50": 18.178,
+      "p95": 20.104
+    },
+    "stale-drift": {
+      "count": 40,
+      "p50": 3090.027,
+      "p95": 3150.094
+    },
+    "fault": {
+      "count": 30,
+      "p50": 16.334,
+      "p95": 17.964
+    }
+  },
+  "failures": [],
+  "failure_count": 0,
+  "provider_trace_label": "synthetic_replay_offline_fixture_not_live",
+  "network_used": false,
+  "credentials_read": false,
+  "live_provider_calls": false,
+  "generated_utc": "2026-12-03T09:13:12Z"
+}

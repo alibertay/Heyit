@@ -76,7 +76,7 @@ pub use aggregation::{
 };
 pub use allocation::{
     solve_allocation, AllocationBackend, AllocationObjective, AllocationRequest,
-    AllocationSolution, OptimalityDisclosure, OptimalityStatus,
+    AllocationSolution, AllocationWeights, OptimalityDisclosure, OptimalityStatus,
 };
 pub use analyze::{analyze, Analysis};
 pub use backend::{

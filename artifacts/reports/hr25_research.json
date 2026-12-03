@@ -1,6 +1,6 @@
 {
   "schema": "qrt-research/hr25-research-evidence/1",
-  "generated_utc": "2026-12-01T21:01:55Z",
+  "generated_utc": "2026-12-03T07:55:27Z",
   "checks": {
     "focused_tests_pass": true,
     "zero_invariant_violations": true,
@@ -17,8 +17,8 @@
       "command": "cargo test -p qrt-engine adaptive_research::tests",
       "exit_code": 0,
       "status": "pass",
-      "stdout_tail": "e_deterministic ... ok\ntest adaptive_research::tests::hybrid_vqe_qaoa_dag_boundaries_are_reused_and_never_split ... ok\ntest adaptive_research::tests::frozen_holdout_comparison_records_decisions_without_holdout_tuning ... ok\ntest adaptive_research::tests::actual_local_workloads_supply_the_comparison_measurements ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 215 filtered out; finished in 0.10s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
-      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_engine-bc6dbe3c380b8cfa.exe)\n     Running tests\\hr2_auto_engines.rs (target\\debug\\deps\\hr2_auto_engines-5ded916e0e7afd7a.exe)\n     Running tests\\hr2_calibration.rs (target\\debug\\deps\\hr2_calibration-1d3a7993d5236cfd.exe)\n     Running tests\\hr2_compile.rs (target\\debug\\deps\\hr2_compile-6457c02769622675.exe)\n     Running tests\\hr2_discovery.rs (target\\debug\\deps\\hr2_discovery-699a6fd1cb027387.exe)\n     Running tests\\hr2_durable.rs (target\\debug\\deps\\hr2_durable-ece7641b42eff9f2.exe)\n     Running tests\\hr2_graph.rs (target\\debug\\deps\\hr2_graph-552c194a51dc4c22.exe)\n     Running tests\\hr2_learning.rs (target\\debug\\deps\\hr2_learning-2177c44fac569636.exe)\n     Running tests\\hr2_parallel.rs (target\\debug\\deps\\hr2_parallel-cef8df7ff2b255e9.exe)\n     Running tests\\hr2_planner.rs (target\\debug\\deps\\hr2_planner-ab3228811e02dcca.exe)\n     Running tests\\hr2_provider_children.rs (target\\debug\\deps\\hr2_provider_children-51f61006aab5ce5c.exe)\n     Running tests\\hr2_quality.rs (target\\debug\\deps\\hr2_quality-b52ed29c93357c08.exe)\n     Running tests\\hr2_statistics.rs (target\\debug\\deps\\hr2_statistics-df7cea0ce9e7537d.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-b9a33e1e2d14c9cd.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-44a96e908cede058.exe)\n"
+      "stdout_tail": " 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s\n\n",
+      "stderr_tail": "alibration.rs (target\\debug\\deps\\hr2_calibration-1d3a7993d5236cfd.exe)\n     Running tests\\hr2_compile.rs (target\\debug\\deps\\hr2_compile-6457c02769622675.exe)\n     Running tests\\hr2_discovery.rs (target\\debug\\deps\\hr2_discovery-699a6fd1cb027387.exe)\n     Running tests\\hr2_durable.rs (target\\debug\\deps\\hr2_durable-ece7641b42eff9f2.exe)\n     Running tests\\hr2_graph.rs (target\\debug\\deps\\hr2_graph-552c194a51dc4c22.exe)\n     Running tests\\hr2_learning.rs (target\\debug\\deps\\hr2_learning-2177c44fac569636.exe)\n     Running tests\\hr2_parallel.rs (target\\debug\\deps\\hr2_parallel-cef8df7ff2b255e9.exe)\n     Running tests\\hr2_planner.rs (target\\debug\\deps\\hr2_planner-ab3228811e02dcca.exe)\n     Running tests\\hr2_provider_children.rs (target\\debug\\deps\\hr2_provider_children-51f61006aab5ce5c.exe)\n     Running tests\\hr2_quality.rs (target\\debug\\deps\\hr2_quality-b52ed29c93357c08.exe)\n     Running tests\\hr2_statistics.rs (target\\debug\\deps\\hr2_statistics-df7cea0ce9e7537d.exe)\n     Running tests\\hr319_graph_oracle.rs (target\\debug\\deps\\hr319_graph_oracle-daab10cd06a72735.exe)\n     Running tests\\hr320_graph_coverage.rs (target\\debug\\deps\\hr320_graph_coverage-2156c02e13d1c0ac.exe)\n     Running tests\\hr3_admission.rs (target\\debug\\deps\\hr3_admission-79f0c39196b185b1.exe)\n     Running tests\\hr3_contract.rs (target\\debug\\deps\\hr3_contract-06ceb10e741c5c2f.exe)\n     Running tests\\hr3_lifecycle.rs (target\\debug\\deps\\hr3_lifecycle-acddec29352606d4.exe)\n     Running tests\\hr3_materialize.rs (target\\debug\\deps\\hr3_materialize-ded3d0182ae73f45.exe)\n     Running tests\\hr3_optimizer.rs (target\\debug\\deps\\hr3_optimizer-1fbcf112bccb033d.exe)\n     Running tests\\hr3_quality.rs (target\\debug\\deps\\hr3_quality-75f950ef9d5bf75d.exe)\n     Running tests\\hr3_science.rs (target\\debug\\deps\\hr3_science-6f6c495af3dc2564.exe)\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-b9a33e1e2d14c9cd.exe)\n     Running tests\\split_runtime.rs (target\\debug\\deps\\split_runtime-44a96e908cede058.exe)\n"
     }
   ],
   "replay_comparison": {
@@ -115,7 +115,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.003099833333333333,
+        "mean_latency_seconds": 0.0036653666666666674,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -126,7 +126,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.003099833333333333,
+        "mean_latency_seconds": 0.0036653666666666674,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -137,7 +137,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.003099833333333333,
+        "mean_latency_seconds": 0.0036653666666666674,
         "mean_regret": 0.050000000000000044,
         "mean_reward": 0.5,
         "promotion": "INCONCLUSIVE",
@@ -148,7 +148,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.00278985,
+        "mean_latency_seconds": 0.0032988299999999996,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "INCONCLUSIVE",
@@ -159,7 +159,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.00278985,
+        "mean_latency_seconds": 0.0032988299999999996,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "BASELINE_RETAINED",
@@ -170,7 +170,7 @@
       {
         "invariant_violations": 0,
         "mean_cost_microusd": 0.0,
-        "mean_latency_seconds": 0.00278985,
+        "mean_latency_seconds": 0.0032988299999999996,
         "mean_regret": 0.0,
         "mean_reward": 0.5499999999999999,
         "promotion": "INCONCLUSIVE",

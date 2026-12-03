@@ -946,8 +946,8 @@ pub fn estimate_weighted_observable(
             .ok_or_else(|| RuntimeError::invalid("stratified shot count overflow"))?;
     }
     validate_weights(&request.target_weights, &stratum_keys, "target")?;
-    let k = request.strata.len() as f64;
-    let delta = (1.0 - request.confidence) / k;
+    let alpha = 1.0 - request.confidence;
+    let stratum_alpha = qrt_core::inference::bonferroni_alpha(alpha, request.strata.len())?;
     let mut value = 0.0f64;
     let mut sampling_half_width = 0.0f64;
     let mut bias_total = 0.0f64;
@@ -957,9 +957,8 @@ pub fn estimate_weighted_observable(
         let id = stratum.identity.stratum_id();
         let weight = request.target_weights.get(&id).copied().unwrap_or(0.0);
         let mean = stratum_mean(stratum, &request.observable);
-        let n = stratum.counts.shots as f64;
-        let epsilon = range * (2.0 / delta).ln() / (2.0 * n);
-        let epsilon = epsilon.sqrt();
+        let epsilon =
+            qrt_core::inference::hoeffding_half_width(range, stratum.counts.shots, stratum_alpha)?;
         let plugin = stratum_plugin_variance(stratum, &request.observable, mean);
         value += weight * mean;
         sampling_half_width += weight.abs() * epsilon;

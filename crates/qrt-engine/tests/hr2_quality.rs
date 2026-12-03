@@ -39,7 +39,7 @@ fn run_counts(runtime: &QrtRuntime, shots: u64) -> qrt_core::ExecutionOutcome {
 }
 
 #[test]
-fn exact_local_quality_has_zero_numerical_error_and_separate_sampling() {
+fn exact_local_quality_has_declared_numerical_tolerance_and_separate_sampling() {
     let limits = Limits::default();
     let runtime = local_runtime(limits);
     let outcome = run_counts(&runtime, 400);
@@ -53,13 +53,17 @@ fn exact_local_quality_has_zero_numerical_error_and_separate_sampling() {
     let evidence =
         qrt_engine::evidence_for(&caps, &analysis, &outcome, 0.95, qrt_engine::now_unix());
     evidence.validate().unwrap();
-    assert_eq!(evidence.numerical_error, Some(0.0));
+    assert_eq!(evidence.numerical_error, Some(1e-12));
     assert!(evidence.sampling_half_width.unwrap() > 0.0);
     assert_eq!(evidence.systematic_bias, Some(0.0));
-    assert!(evidence.hard_bound);
+    assert!(!evidence.hard_bound);
     assert!(evidence.total_error_bound.unwrap() > evidence.sampling_half_width.unwrap() - 1e-12);
     assert_eq!(evidence.evidence_class, "measured_local");
     assert!(evidence.calibration_age_seconds.is_some());
+    assert!(evidence
+        .notes
+        .iter()
+        .any(|note| note.contains("not a proven hard upper bound")));
 }
 
 #[test]

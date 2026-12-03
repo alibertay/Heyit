@@ -15,9 +15,9 @@ a release state. No provider, QPU, cloud or paid resource was used.
 | GPU | NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 610.91 |
 | Rust | rustc 1.85.0 (4d91de4e4 2025-02-17) |
 | Python | 3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)] |
-| Git commit | `da7d6cdc074d40e74d21b1a3ffc43c563472fdca` (uncommitted working tree) |
-| Code tree hash | `31b02473e334ded51376c654c6529775d6db71e9db201ae1cbae9ad1c8030783` |
-| Full source tree hash | `6b41616c9dc0c8bd7e3c8e594cc532c1cbd2fc59cdad723183238d3b516df3d4` |
+| Git commit | `97805c663f9486b7d0cbfa73179c23ec2dc7e4e3` (uncommitted working tree) |
+| Code tree hash | `b18932ec7aa70e2c66e3b741d371217c9c8b410e68577761432e8ffd55cef2bd` |
+| Full source tree hash | `f3eb5a73b6ccd51924695982c9a2e7643727469d238d0e06f47c2ea2925a42bb` |
 | Package versions | numpy=2.2.6, psutil=7.2.2 |
 
 Historical v1 evidence was copied once to `artifacts/benchmarks/final_v2/historical/`
@@ -58,10 +58,10 @@ Adaptive protocol confidence: 0.95 with epsilon 0.3 and max_shots 512; 99% Wilso
 | Independent oracle (NumPy/Qiskit/Stim/Aer) | 2000 unitary, 1000 Clifford, 200 dynamic; max NumPy L2 1.369e-15 | `raw/oracle_v2.json` |
 | Seeded planner scenarios | 1000 cases ({'feasible': 700, 'exact-oracle': 150, 'infeasible': 80, 'stale-drift': 40, 'fault': 30}), failures 0 | `raw/hr27_planner_scenarios.json` |
 | CUDA-Q local targets | status SKIPPED_ENV; targets []; p50 [] | `raw/hr27_cudaq.json` |
-| Planner cache regression addressed | p50 reduction 0.813295115993392 (cache `raw/hr10_plan_cache.json`); cache-off routing overhead is retained as measured |
+| Planner cache regression addressed | p50 reduction 0.726709996904983 (cache `raw/hr10_plan_cache.json`); cache-off routing overhead is retained as measured |
 | CPU dispatch scalar/SSE2/AVX2/ASM | differential pass, max error 1.110e-16 | `raw/cpu_dispatch.json` |
 | CPU thread scaling | 40 serial/parallel rows, checksum consistent=True | `raw/cpu_scaling.json` |
-| Stabilizer 100/500/1000q | pass=True; 1000q median 528.51 ms | `raw/stabilizer.json` |
+| Stabilizer 100/500/1000q | pass=True; 1000q median 553.27 ms | `raw/stabilizer.json` |
 | Real local GPU parity | 21 cases, max L2 4.967e-16, device GPU device=NVIDIA GeForce RTX 4060 Laptop GPU | `raw/gpu.json` |
 | Distributed two-process TLS | 10 checks, topology loopback two workers, physical multi-host=False | `raw/distributed_tls.json` |
 | Distributed CPU/GPU routing | PASS; phase L2 8.327e-17 | `raw/distributed_gpu.json` |
@@ -75,92 +75,92 @@ Adaptive protocol confidence: 0.95 with epsilon 0.3 and max_shots 512; 99% Wilso
 
 | Workload | Median | p95 |
 |---|---:|---:|
-| statevector_prepare_4q | 12.1 us | 18.3 us |
-| statevector_sample_4q | 38.5 us | 50.7 us |
-| statevector_prepare_8q | 72.8 us | 72.9 us |
-| statevector_sample_8q | 94.2 us | 108.1 us |
-| statevector_prepare_12q | 756.4 us | 760.7 us |
-| statevector_sample_12q | 1.702 ms | 3.232 ms |
-| statevector_prepare_16q | 7.973 ms | 8.181 ms |
-| statevector_sample_16q | 10.269 ms | 11.869 ms |
-| statevector_prepare_20q | 181.240 ms | 186.914 ms |
-| statevector_sample_20q | 185.249 ms | 194.837 ms |
-| stabilizer_ghz_16q | 30.8 us | 33.3 us |
-| stabilizer_ghz_32q | 90.3 us | 95.0 us |
-| stabilizer_ghz_64q | 296.2 us | 302.1 us |
-| stabilizer_ghz_100q | 849.5 us | 892.5 us |
-| stabilizer_ghz_128q | 1.371 ms | 1.388 ms |
-| end_to_end_bell_run | 283.2 us | 371.3 us |
-| planner_20_plans | 681.8 us | 684.5 us |
-| adaptive_expectation_z | 348.2 us | 490.6 us |
+| statevector_prepare_4q | 7.0 us | 11.0 us |
+| statevector_sample_4q | 19.8 us | 22.1 us |
+| statevector_prepare_8q | 41.4 us | 41.6 us |
+| statevector_sample_8q | 97.6 us | 109.8 us |
+| statevector_prepare_12q | 778.7 us | 809.6 us |
+| statevector_sample_12q | 1.703 ms | 1.718 ms |
+| statevector_prepare_16q | 8.160 ms | 8.373 ms |
+| statevector_sample_16q | 10.536 ms | 12.855 ms |
+| statevector_prepare_20q | 190.523 ms | 193.811 ms |
+| statevector_sample_20q | 194.982 ms | 228.721 ms |
+| stabilizer_ghz_16q | 31.2 us | 32.7 us |
+| stabilizer_ghz_32q | 89.2 us | 89.8 us |
+| stabilizer_ghz_64q | 298.7 us | 300.2 us |
+| stabilizer_ghz_100q | 848.4 us | 1.308 ms |
+| stabilizer_ghz_128q | 1.354 ms | 1.458 ms |
+| end_to_end_bell_run | 366.1 us | 466.3 us |
+| planner_20_plans | 716.7 us | 824.0 us |
+| adaptive_expectation_z | 297.4 us | 350.1 us |
 
 Kernel-mode comparison (single thread, release example; median of 7 timed calls):
 
 | Qubits | Gate | Kernel | Median |
 |---:|---|---|---:|
-| 20 | 1q | scalar | 1.839 ms |
-| 20 | 1q | sse2 | 0.795 ms |
-| 20 | 1q | avx2 | 0.899 ms |
-| 20 | 1q | asm_sse2 | 1.156 ms |
-| 20 | 2q | scalar | 1.558 ms |
-| 20 | 2q | sse2 | 1.548 ms |
-| 20 | 2q | avx2 | 1.590 ms |
-| 20 | 2q | asm_sse2 | 1.520 ms |
-| 24 | 1q | scalar | 30.959 ms |
-| 24 | 1q | sse2 | 12.495 ms |
-| 24 | 1q | avx2 | 13.470 ms |
-| 24 | 1q | asm_sse2 | 21.104 ms |
-| 24 | 2q | scalar | 26.363 ms |
-| 24 | 2q | sse2 | 27.671 ms |
-| 24 | 2q | avx2 | 26.497 ms |
-| 24 | 2q | asm_sse2 | 26.370 ms |
+| 20 | 1q | scalar | 1.841 ms |
+| 20 | 1q | sse2 | 0.807 ms |
+| 20 | 1q | avx2 | 0.827 ms |
+| 20 | 1q | asm_sse2 | 1.134 ms |
+| 20 | 2q | scalar | 1.534 ms |
+| 20 | 2q | sse2 | 2.651 ms |
+| 20 | 2q | avx2 | 1.555 ms |
+| 20 | 2q | asm_sse2 | 1.678 ms |
+| 24 | 1q | scalar | 32.394 ms |
+| 24 | 1q | sse2 | 13.527 ms |
+| 24 | 1q | avx2 | 15.593 ms |
+| 24 | 1q | asm_sse2 | 23.370 ms |
+| 24 | 2q | scalar | 28.672 ms |
+| 24 | 2q | sse2 | 30.117 ms |
+| 24 | 2q | avx2 | 29.468 ms |
+| 24 | 2q | asm_sse2 | 30.056 ms |
 
 ## Competitive observations (same source semantics, different timing scope)
 
 | Qubits | QRT median | Aer median | QRT/Aer |
 |---:|---:|---:|---:|
-| 8 | 12.215 ms | 5.201 ms | 2.348x |
-| 12 | 17.710 ms | 10.062 ms | 1.760x |
-| 16 | 29.337 ms | 9.648 ms | 3.041x |
-| 20 | 213.180 ms | 40.975 ms | 5.203x |
+| 8 | 12.555 ms | 5.106 ms | 2.459x |
+| 12 | 19.055 ms | 9.903 ms | 1.924x |
+| 16 | 37.638 ms | 9.358 ms | 4.022x |
+| 20 | 219.092 ms | 34.094 ms | 6.426x |
 
 | Qubits | QRT stabilizer median | Stim median | QRT/Stim |
 |---:|---:|---:|---:|
-| 16 | 14.139 ms | 19.3 us | 732.6x |
-| 32 | 11.289 ms | 17.8 us | 634.2x |
-| 64 | 11.878 ms | 15.0 us | 791.9x |
-| 100 | 15.102 ms | 22.6 us | 668.2x |
+| 16 | 12.480 ms | 15.4 us | 810.4x |
+| 32 | 10.822 ms | 13.9 us | 778.6x |
+| 64 | 12.877 ms | 24.6 us | 523.4x |
+| 100 | 13.074 ms | 22.7 us | 576.0x |
 
 ## CPU vs actual local GPU (end-to-end CLI bridge)
 
 | Qubits | CPU median | GPU median | GPU speedup |
 |---:|---:|---:|---:|
-| 8 | 13.176 ms | 1.1062 s | 0.01x |
-| 12 | 13.612 ms | 1.1732 s | 0.01x |
-| 16 | 21.449 ms | 1.1459 s | 0.02x |
-| 20 | 190.839 ms | 1.2227 s | 0.16x |
+| 8 | 12.355 ms | 1.1958 s | 0.01x |
+| 12 | 14.933 ms | 1.2512 s | 0.01x |
+| 16 | 21.066 ms | 1.1865 s | 0.02x |
+| 20 | 224.025 ms | 1.3113 s | 0.17x |
 
 ## Historical baseline comparison (v1 quick -> current full)
 
 | Workload | v1 median | Current median | Ratio | Class |
 |---|---:|---:|---:|---|
-| statevector_prepare_4q | 6.8 us | 12.1 us | 1.772x | regression |
-| statevector_sample_4q | 26.0 us | 38.5 us | 1.481x | regression |
-| statevector_prepare_8q | 66.3 us | 72.8 us | 1.098x | stable |
-| statevector_sample_8q | 123.9 us | 94.2 us | 0.760x | improvement |
-| statevector_prepare_12q | 1.437 ms | 756.4 us | 0.526x | improvement |
-| statevector_sample_12q | 2.263 ms | 1.702 ms | 0.752x | improvement |
-| statevector_prepare_16q | 16.661 ms | 7.973 ms | 0.479x | improvement |
-| statevector_sample_16q | 18.921 ms | 10.269 ms | 0.543x | improvement |
-| stabilizer_ghz_16q | 342.9 us | 30.8 us | 0.090x | improvement |
-| stabilizer_ghz_32q | 1.644 ms | 90.3 us | 0.055x | improvement |
-| stabilizer_ghz_64q | 9.052 ms | 296.2 us | 0.033x | improvement |
-| stabilizer_ghz_100q | 37.627 ms | 849.5 us | 0.023x | improvement |
-| end_to_end_bell_run | 241.6 us | 283.2 us | 1.172x | regression |
-| planner_20_plans | 259.1 us | 681.8 us | 2.631x | regression |
-| adaptive_expectation_z | 146.3 us | 348.2 us | 2.379x | regression |
+| statevector_prepare_4q | 6.8 us | 7.0 us | 1.029x | stable |
+| statevector_sample_4q | 26.0 us | 19.8 us | 0.762x | improvement |
+| statevector_prepare_8q | 66.3 us | 41.4 us | 0.624x | improvement |
+| statevector_sample_8q | 123.9 us | 97.6 us | 0.788x | improvement |
+| statevector_prepare_12q | 1.437 ms | 778.7 us | 0.542x | improvement |
+| statevector_sample_12q | 2.263 ms | 1.703 ms | 0.752x | improvement |
+| statevector_prepare_16q | 16.661 ms | 8.160 ms | 0.490x | improvement |
+| statevector_sample_16q | 18.921 ms | 10.536 ms | 0.557x | improvement |
+| stabilizer_ghz_16q | 342.9 us | 31.2 us | 0.091x | improvement |
+| stabilizer_ghz_32q | 1.644 ms | 89.2 us | 0.054x | improvement |
+| stabilizer_ghz_64q | 9.052 ms | 298.7 us | 0.033x | improvement |
+| stabilizer_ghz_100q | 37.627 ms | 848.4 us | 0.023x | improvement |
+| end_to_end_bell_run | 241.6 us | 366.1 us | 1.515x | regression |
+| planner_20_plans | 259.1 us | 716.7 us | 2.766x | regression |
+| adaptive_expectation_z | 146.3 us | 297.4 us | 2.032x | regression |
 
-Regressions above the predeclared 1.10x threshold: 5.
+Regressions above the predeclared 1.10x threshold: 3.
 
 ## Threshold validation
 
@@ -175,7 +175,7 @@ Regressions above the predeclared 1.10x threshold: 5.
 | planner-cache-addressed-regression | PASS | `{"checks": {"adaptive_not_regressed_gt_10pct": true, "bell_not_regressed_gt_10pct": true, "cache_bytes_bounded": true, "cache_entries_bounded": true, "cache_on_hits_positive": true, "cache_on_misses_bounded": true, "c...` |
 | cpu-dispatch-differential | PASS | `{"cases": 232, "limit": 1e-12, "max_abs_error": 1.1102230246251565e-16, "pass": true}` |
 | cpu-scaling-parity | PASS | `{"checksum_consistent_across_threads": true, "pass": true, "rows": 40}` |
-| stabilizer-tractable-large | PASS | `{"latency_limit_ms": 1500.0, "median_ms_1000q": 528.5135, "pass": true, "peak_rss_1000q": 5410816, "qubits_present": [100, 500, 1000], "required_qubits": [100, 500, 1000], "rss_limit": 67108864}` |
+| stabilizer-tractable-large | PASS | `{"latency_limit_ms": 1500.0, "median_ms_1000q": 553.2717, "pass": true, "peak_rss_1000q": 5414912, "qubits_present": [100, 500, 1000], "required_qubits": [100, 500, 1000], "rss_limit": 67108864}` |
 | gpu-real-parity | PASS | `{"cases": 21, "device_note": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU", "max_component_error": 2.220446049250313e-16, "max_phase_l2": 4.967249742063608e-16, "passed": true}` |
 | distributed-two-process-tls | PASS | `{"physical_multi_host": false, "results": 10, "topology": "two loopback worker OS processes over TLS/mTLS; coordinator separate process/state"}` |
 | distributed-gpu-routing | PASS | `{"gpu_available": true, "phase_l2": 8.326672684688674e-17, "status": "PASS"}` |
@@ -184,64 +184,62 @@ Regressions above the predeclared 1.10x threshold: 5.
 | qir-subset | PASS | `{"checks": ["pyqir-ll-bc-parity", "unsupported-intrinsic-rejected", "malformed-rejected", "control-flow-rejected", "dynamic-allocation-rejected"], "failures": []}` |
 | advanced-aer-noise-mps | PASS | `{"checks": ["ideal-baseline", "depolarizing-noise", "bit-flip-analytic", "mps-ghz", "explicit-opt-in", "auto-does-not-select-advanced", "invalid-noise-model-rejected"], "failures": []}` |
 | adaptive-coverage-and-proxy | PASS | `{"coverage_floor": 0.9955, "coverage_limit": 0.92, "noise_proxy_delta": 0.0017999999999999128, "noise_proxy_tolerance": 0.02}` |
-| docs-commands-clean-env | PASS | `{"duration_seconds": 30.17, "failures": []}` |
+| docs-commands-clean-env | PASS | `{"duration_seconds": 29.84, "failures": []}` |
 | e2e-security-quality-steps | PASS | `{"e2e-test_api_parity": "PASS", "e2e-test_cli": "PASS", "e2e-test_http": "PASS", "e2e-test_workers": "PASS", "quality-clippy": "PASS", "quality-fmt": "PASS", "quality-no-default-features": "PASS", "quality-python-chec...` |
 
 ## Negative, inconclusive and honest observations
 
-- QRT release CLI is slower than in-process Qiskit Aer on 8q (2.35x), 12q (1.76x), 16q (3.04x), 20q (5.20x); timing scopes differ (CLI startup included).
-- QRT stabilizer sampling is slower than in-process Stim on 16q (732.6x), 32q (634.2x), 64q (791.9x), 100q (668.2x); this is retained as negative evidence and no Stim-parity claim is made.
-- The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.16x); bridge startup/transfer dominates small circuits.
+- QRT release CLI is slower than in-process Qiskit Aer on 8q (2.46x), 12q (1.92x), 16q (4.02x), 20q (6.43x); timing scopes differ (CLI startup included).
+- QRT stabilizer sampling is slower than in-process Stim on 16q (810.4x), 32q (778.6x), 64q (523.4x), 100q (576.0x); this is retained as negative evidence and no Stim-parity claim is made.
+- The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.17x); bridge startup/transfer dominates small circuits.
 - Adaptive cost-model holdout interval coverage is 0.9090909090909091; below nominal 0.95, so it is a relative local estimator, not a hard guarantee.
 - Variance-aware adaptive allocation remains feature-flagged because the measured held-out improvement did not meet the predeclared >=10% promotion gate.
 - Online bandit evidence is synthetic offline replay only; the path remains disabled by default.
-- Historical median regression: `statevector_prepare_4q` 1.772x slower than v1.
-- Historical median regression: `statevector_sample_4q` 1.481x slower than v1.
-- Historical median regression: `end_to_end_bell_run` 1.172x slower than v1.
-- Historical median regression: `planner_20_plans` 2.631x slower than v1.
-- Historical median regression: `adaptive_expectation_z` 2.379x slower than v1.
+- Historical median regression: `end_to_end_bell_run` 1.515x slower than v1.
+- Historical median regression: `planner_20_plans` 2.766x slower than v1.
+- Historical median regression: `adaptive_expectation_z` 2.032x slower than v1.
 
 ## Component commands and status
 
 | Step | Status | Exit | Seconds | Log |
 |---|---|---:|---:|---|
 | build-release-cli | PASS | 0 | 0.2 | `artifacts\benchmarks\final_v2\logs\build-release-cli.log` |
-| build-release-qrtd | PASS | 0 | 88.0 | `artifacts\benchmarks\final_v2\logs\build-release-qrtd.log` |
+| build-release-qrtd | PASS | 0 | 0.2 | `artifacts\benchmarks\final_v2\logs\build-release-qrtd.log` |
 | build-release-examples | PASS | 0 | 0.1 | `artifacts\benchmarks\final_v2\logs\build-release-examples.log` |
 | build-debug-cli | PASS | 0 | 0.2 | `artifacts\benchmarks\final_v2\logs\build-debug-cli.log` |
-| build-debug-qrtd | PASS | 0 | 5.5 | `artifacts\benchmarks\final_v2\logs\build-debug-qrtd.log` |
+| build-debug-qrtd | PASS | 0 | 3.2 | `artifacts\benchmarks\final_v2\logs\build-debug-qrtd.log` |
 | build-debug-examples | PASS | 0 | 0.9 | `artifacts\benchmarks\final_v2\logs\build-debug-examples.log` |
 | cpu-dispatch | PASS | 0 | 1.7 | `artifacts\benchmarks\final_v2\logs\cpu-dispatch.log` |
-| cpu-scaling | PASS | 0 | 5.3 | `artifacts\benchmarks\final_v2\logs\cpu-scaling.log` |
-| stabilizer | PASS | 0 | 5.1 | `artifacts\benchmarks\final_v2\logs\stabilizer.log` |
-| competitive-cpu | PASS | 0 | 9.3 | `artifacts\benchmarks\final_v2\logs\competitive-cpu.log` |
+| cpu-scaling | PASS | 0 | 5.4 | `artifacts\benchmarks\final_v2\logs\cpu-scaling.log` |
+| stabilizer | PASS | 0 | 5.5 | `artifacts\benchmarks\final_v2\logs\stabilizer.log` |
+| competitive-cpu | PASS | 0 | 9.6 | `artifacts\benchmarks\final_v2\logs\competitive-cpu.log` |
 | cli-full-suite | PASS | 0 | 2.1 | `artifacts\benchmarks\final_v2\logs\cli-full-suite.log` |
-| gpu | PASS | 0 | 54.7 | `artifacts\benchmarks\final_v2\logs\gpu.log` |
-| distributed-tls | PASS | 0 | 7.5 | `artifacts\benchmarks\final_v2\logs\distributed-tls.log` |
-| distributed-gpu-routing | PASS | 0 | 4.5 | `artifacts\benchmarks\final_v2\logs\distributed-gpu-routing.log` |
-| distributed-fault-injection | PASS | 0 | 48.4 | `artifacts\benchmarks\final_v2\logs\distributed-fault-injection.log` |
-| providers-offline | PASS | 0 | 32.1 | `artifacts\benchmarks\final_v2\logs\providers-offline.log` |
-| providers-egress-trap | PASS | 0 | 11.0 | `artifacts\benchmarks\final_v2\logs\providers-egress-trap.log` |
-| qir | PASS | 0 | 2.5 | `artifacts\benchmarks\final_v2\logs\qir.log` |
-| advanced-sim | PASS | 0 | 4.2 | `artifacts\benchmarks\final_v2\logs\advanced-sim.log` |
-| adaptive-cost-traces | PASS | 0 | 21.2 | `artifacts\benchmarks\final_v2\logs\adaptive-cost-traces.log` |
-| adaptive-research | PASS | 0 | 42.6 | `artifacts\benchmarks\final_v2\logs\adaptive-research.log` |
-| oracle-full | PASS | 0 | 4.2 | `artifacts\benchmarks\final_v2\logs\oracle-full.log` |
-| planner-scenarios | PASS | 0 | 144.2 | `artifacts\benchmarks\final_v2\logs\planner-scenarios.log` |
+| gpu | PASS | 0 | 58.6 | `artifacts\benchmarks\final_v2\logs\gpu.log` |
+| distributed-tls | PASS | 0 | 7.7 | `artifacts\benchmarks\final_v2\logs\distributed-tls.log` |
+| distributed-gpu-routing | PASS | 0 | 1.9 | `artifacts\benchmarks\final_v2\logs\distributed-gpu-routing.log` |
+| distributed-fault-injection | PASS | 0 | 37.7 | `artifacts\benchmarks\final_v2\logs\distributed-fault-injection.log` |
+| providers-offline | PASS | 0 | 35.7 | `artifacts\benchmarks\final_v2\logs\providers-offline.log` |
+| providers-egress-trap | PASS | 0 | 12.4 | `artifacts\benchmarks\final_v2\logs\providers-egress-trap.log` |
+| qir | PASS | 0 | 2.6 | `artifacts\benchmarks\final_v2\logs\qir.log` |
+| advanced-sim | PASS | 0 | 4.6 | `artifacts\benchmarks\final_v2\logs\advanced-sim.log` |
+| adaptive-cost-traces | PASS | 0 | 23.8 | `artifacts\benchmarks\final_v2\logs\adaptive-cost-traces.log` |
+| adaptive-research | PASS | 0 | 23.6 | `artifacts\benchmarks\final_v2\logs\adaptive-research.log` |
+| oracle-full | PASS | 0 | 4.6 | `artifacts\benchmarks\final_v2\logs\oracle-full.log` |
+| planner-scenarios | PASS | 0 | 154.5 | `artifacts\benchmarks\final_v2\logs\planner-scenarios.log` |
 | cudaq-optional | PASS | 0 | 0.1 | `artifacts\benchmarks\final_v2\logs\cudaq-optional.log` |
-| planner-cache | PASS | 0 | 74.8 | `artifacts\benchmarks\final_v2\logs\planner-cache.log` |
+| planner-cache | PASS | 0 | 0.5 | `artifacts\benchmarks\final_v2\logs\planner-cache.log` |
 | e2e-test_cli | PASS | 0 | 0.6 | `artifacts\benchmarks\final_v2\logs\e2e-test_cli.log` |
-| e2e-test_http | PASS | 0 | 1.0 | `artifacts\benchmarks\final_v2\logs\e2e-test_http.log` |
-| e2e-test_workers | PASS | 0 | 2.2 | `artifacts\benchmarks\final_v2\logs\e2e-test_workers.log` |
-| e2e-test_api_parity | PASS | 0 | 1.6 | `artifacts\benchmarks\final_v2\logs\e2e-test_api_parity.log` |
+| e2e-test_http | PASS | 0 | 0.5 | `artifacts\benchmarks\final_v2\logs\e2e-test_http.log` |
+| e2e-test_workers | PASS | 0 | 2.3 | `artifacts\benchmarks\final_v2\logs\e2e-test_workers.log` |
+| e2e-test_api_parity | PASS | 0 | 1.2 | `artifacts\benchmarks\final_v2\logs\e2e-test_api_parity.log` |
 | security-suite | PASS | 0 | 1.3 | `artifacts\benchmarks\final_v2\logs\security-suite.log` |
-| security-fuzz | PASS | 0 | 10.6 | `artifacts\benchmarks\final_v2\logs\security-fuzz.log` |
-| docs-check | PASS | 0 | 30.3 | `artifacts\benchmarks\final_v2\logs\docs-check.log` |
-| quality-fmt | PASS | 0 | 0.9 | `artifacts\benchmarks\final_v2\logs\quality-fmt.log` |
-| quality-workspace-tests | PASS | 0 | 363.9 | `artifacts\benchmarks\final_v2\logs\quality-workspace-tests.log` |
-| quality-clippy | PASS | 0 | 9.7 | `artifacts\benchmarks\final_v2\logs\quality-clippy.log` |
-| quality-python-check | PASS | 0 | 3.1 | `artifacts\benchmarks\final_v2\logs\quality-python-check.log` |
-| quality-no-default-features | PASS | 0 | 3.2 | `artifacts\benchmarks\final_v2\logs\quality-no-default-features.log` |
+| security-fuzz | PASS | 0 | 11.2 | `artifacts\benchmarks\final_v2\logs\security-fuzz.log` |
+| docs-check | PASS | 0 | 30.0 | `artifacts\benchmarks\final_v2\logs\docs-check.log` |
+| quality-fmt | PASS | 0 | 1.0 | `artifacts\benchmarks\final_v2\logs\quality-fmt.log` |
+| quality-workspace-tests | PASS | 0 | 453.6 | `artifacts\benchmarks\final_v2\logs\quality-workspace-tests.log` |
+| quality-clippy | PASS | 0 | 0.4 | `artifacts\benchmarks\final_v2\logs\quality-clippy.log` |
+| quality-python-check | PASS | 0 | 0.2 | `artifacts\benchmarks\final_v2\logs\quality-python-check.log` |
+| quality-no-default-features | PASS | 0 | 3.3 | `artifacts\benchmarks\final_v2\logs\quality-no-default-features.log` |
 
 ## Limitations
 

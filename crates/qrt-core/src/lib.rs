@@ -7,6 +7,7 @@ pub mod circuit;
 pub mod error;
 pub mod expr;
 pub mod hash;
+pub mod inference;
 pub mod limits;
 pub mod observable;
 pub mod qasm;

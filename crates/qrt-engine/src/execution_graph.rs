@@ -174,6 +174,14 @@ pub enum GraphAggregationPlan {
     ExplicitMixture {
         fixed_weights: BTreeMap<String, f64>,
     },
+    /// Automatic separate-strata mode: no mixture estimand is declared; each
+    /// physical/noise stratum is reported independently.
+    SeparateStrata {
+        #[serde(default)]
+        allocation_weights: BTreeMap<String, f64>,
+        #[serde(default)]
+        parity_qubits: Vec<usize>,
+    },
     SeparateValidation {
         tolerance: f64,
         confidence: f64,
@@ -186,6 +194,8 @@ pub enum GraphAggregationPlan {
         pilot_shots: u64,
         max_shots: u64,
         max_batches: usize,
+        #[serde(default)]
+        candidate_pool: Vec<String>,
     },
     TypedWorkflow {
         stages: Vec<usize>,
@@ -334,6 +344,7 @@ impl ExecutionGraph {
             self.aggregation,
             GraphAggregationPlan::EquivalentPool { .. }
                 | GraphAggregationPlan::ExplicitMixture { .. }
+                | GraphAggregationPlan::SeparateStrata { .. }
                 | GraphAggregationPlan::SeparateValidation { .. }
                 | GraphAggregationPlan::OrderedFailover { .. }
                 | GraphAggregationPlan::TypedWorkflow { .. }
@@ -469,9 +480,14 @@ pub struct RedundantValidationReport {
     pub confidence: f64,
     pub observable: String,
     pub comparisons: Vec<ValidationComparison>,
+    /// Three-way verdict: AGREE / DISAGREE / INCONCLUSIVE.
+    #[serde(default)]
+    pub verdict: String,
     pub agreement: bool,
     pub discrepancy: bool,
     pub separate_strata: bool,
+    #[serde(default)]
+    pub alpha_per_comparison: f64,
     pub assumptions: Vec<String>,
 }
 
@@ -483,8 +499,35 @@ pub struct ValidationComparison {
     pub left_mean: f64,
     pub right_mean: f64,
     pub difference: f64,
+    pub difference_lower: f64,
+    pub difference_upper: f64,
     pub combined_half_width: f64,
+    /// True only when the entire difference interval lies inside [-tol, tol].
     pub within_tolerance: bool,
+    #[serde(default)]
+    pub verdict: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SeparateStratumSummary {
+    pub node_id: String,
+    pub backend: String,
+    pub device: String,
+    pub noise_semantics: String,
+    pub calibration_epoch: Option<String>,
+    pub shots: u64,
+    pub mean_parity: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SeparateStrataReport {
+    pub schema_version: u32,
+    pub observable: String,
+    pub strata: Vec<SeparateStratumSummary>,
+    pub mixture_declared: bool,
+    pub assumptions: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -514,6 +557,20 @@ pub struct AdaptiveGraphReport {
     pub target_met: bool,
     pub stop_reason: String,
     pub batches: Vec<AdaptiveGraphBatch>,
+    #[serde(default)]
+    pub method: String,
+    #[serde(default)]
+    pub alpha_spent: f64,
+    #[serde(default)]
+    pub looks: usize,
+    #[serde(default)]
+    pub selected_target: Option<String>,
+    #[serde(default)]
+    pub candidate_pool: Vec<String>,
+    #[serde(default)]
+    pub unselected_nodes: Vec<String>,
+    #[serde(default)]
+    pub plan_revision: u32,
     pub assumptions: Vec<String>,
 }
 
@@ -564,6 +621,9 @@ pub enum GraphOutcome {
     ExplicitMixture {
         mixture: Box<MixtureEstimate>,
     },
+    SeparateStrata {
+        report: Box<SeparateStrataReport>,
+    },
     RedundantValidation {
         report: Box<RedundantValidationReport>,
     },
@@ -576,6 +636,16 @@ pub enum GraphOutcome {
     Failover {
         report: Box<FailoverGraphReport>,
     },
+    Cancelled {
+        planned_nodes: usize,
+        observed_shots: u64,
+        reason: String,
+    },
+    Partial {
+        completed_nodes: usize,
+        planned_nodes: usize,
+        reason: String,
+    },
 }
 
 impl GraphOutcome {
@@ -584,10 +654,13 @@ impl GraphOutcome {
             Self::Single { .. } => "single",
             Self::EquivalentCounts { .. } => "equivalent_counts",
             Self::ExplicitMixture { .. } => "explicit_mixture",
+            Self::SeparateStrata { .. } => "separate_strata",
             Self::RedundantValidation { .. } => "redundant_validation",
             Self::Adaptive { .. } => "adaptive",
             Self::Hybrid { .. } => "hybrid",
             Self::Failover { .. } => "failover",
+            Self::Cancelled { .. } => "cancelled",
+            Self::Partial { .. } => "partial",
         }
     }
 }
@@ -642,6 +715,9 @@ struct Candidate {
     logical_to_physical: Vec<usize>,
     physical_to_logical: Vec<usize>,
     compile_steps: Vec<String>,
+    quality_error: Option<f64>,
+    quality_confidence: Option<f64>,
+    quality_provenance: String,
 }
 
 fn now_micros() -> u64 {
@@ -748,6 +824,8 @@ fn probe_candidate(
                     "candidate-specific compilation is not reproducible at graph planning",
                 ));
             }
+            let analysis = crate::analyze::analyze(circuit, limits)?;
+            let features = caps.candidate_features(&analysis);
             let mut target = GraphTarget::from_capabilities(caps, method);
             target.fixture_path = fixture_path;
             Ok(Some(Candidate {
@@ -758,6 +836,9 @@ fn probe_candidate(
                 logical_to_physical: lowered.logical_to_physical,
                 physical_to_logical: lowered.physical_to_logical,
                 compile_steps: lowered.steps,
+                quality_error: features.upper_abs_error,
+                quality_confidence: features.quality_confidence,
+                quality_provenance: features.evidence_provenance,
             }))
         }
         Err(error)
@@ -769,6 +850,9 @@ fn probe_candidate(
                     | qrt_core::ErrorKind::Budget
             ) =>
         {
+            if std::env::var_os("QRT_HR3_DEBUG_GRAPH").is_some() {
+                eprintln!("probe {backend_id} rejected: {error:?}");
+            }
             Ok(None)
         }
         Err(error) => Err(error),
@@ -832,6 +916,15 @@ fn allocation_backend(candidate: &Candidate, requested_shots: u64) -> Allocation
     backend.concurrent_slots = backend.concurrent_slots.max(1);
     backend.min_shots = 1;
     backend.max_shots_per_job = backend.max_shots_per_job.max(1);
+    backend.resource_key = candidate.target.resource_key();
+    backend.quality_error = candidate.quality_error;
+    backend.quality_confidence = candidate.quality_confidence;
+    backend.quality_provenance = candidate.quality_provenance.clone();
+    if candidate.target.result_semantics == "counts/z-basis" {
+        // Worst-case per-shot variance proxy for a bounded +/-1 observable.
+        // This is an allocation input, not a claim that the target is unbiased.
+        backend.uncertainty_per_shot = Some(1.0);
+    }
     backend
 }
 
@@ -858,50 +951,6 @@ fn equal_shares(candidates: &[Candidate], total: u64) -> Result<Vec<u64>> {
         shares.push(share);
     }
     Ok(shares)
-}
-
-fn weighted_shares(
-    candidates: &[Candidate],
-    weights: &BTreeMap<String, f64>,
-    total: u64,
-) -> Result<Vec<u64>> {
-    if candidates.is_empty() {
-        return Err(RuntimeError::backend_unavailable(
-            "no eligible graph targets",
-        ));
-    }
-    let mut raw = Vec::with_capacity(candidates.len());
-    let mut assigned = 0u64;
-    for candidate in candidates {
-        let weight = weights
-            .get(&candidate.target.engine)
-            .copied()
-            .unwrap_or(0.0);
-        if weight <= 0.0 {
-            return Err(RuntimeError::invalid(format!(
-                "fixed mixture weight for '{}' must be positive",
-                candidate.target.engine
-            )));
-        }
-        let share = (total as f64 * weight).floor() as u64;
-        let share = share.max(1);
-        raw.push(share);
-        assigned = assigned.saturating_add(share);
-    }
-    if assigned > total {
-        return Err(RuntimeError::budget(
-            "fixed mixture weights cannot be represented with positive integer shots",
-        ));
-    }
-    let mut remainder = total - assigned;
-    let mut index = 0usize;
-    let width = raw.len();
-    while remainder > 0 {
-        raw[index % width] += 1;
-        remainder -= 1;
-        index += 1;
-    }
-    Ok(raw)
 }
 
 fn selected_candidates(
@@ -933,19 +982,39 @@ fn selected_candidates(
     Ok((kept, min, max))
 }
 
-fn solver_allocation(
+fn graph_allocation_objective(request: &ExecutionRequest) -> Result<AllocationObjective> {
+    Ok(match request.policy.objective {
+        crate::request::PlanObjective::MinCost => AllocationObjective::MinCost,
+        crate::request::PlanObjective::MaxPerformance | crate::request::PlanObjective::MinTime => {
+            AllocationObjective::MaxPerformance
+        }
+        crate::request::PlanObjective::MaxAccuracy => AllocationObjective::MaxAccuracy,
+        crate::request::PlanObjective::Balanced => AllocationObjective::Balanced,
+        crate::request::PlanObjective::Custom => {
+            let weights = request.policy.normalized_weights()?;
+            AllocationObjective::Custom {
+                weights: crate::allocation::AllocationWeights::new(
+                    weights.cost,
+                    weights.time,
+                    weights.quality,
+                )?,
+            }
+        }
+    })
+}
+
+fn solver_allocation_with_objective(
     candidates: &[Candidate],
     total: u64,
     request: &ExecutionRequest,
+    min_distinct_targets: usize,
+    max_distinct_targets: Option<usize>,
+    objective: AllocationObjective,
 ) -> Result<Option<AllocationSolution>> {
     let backends = candidates
         .iter()
         .map(|candidate| allocation_backend(candidate, total))
         .collect::<Vec<_>>();
-    let objective = match request.policy.objective {
-        crate::request::PlanObjective::MinCost => AllocationObjective::MinCost,
-        _ => AllocationObjective::MinMakespan,
-    };
     let allocation_request = AllocationRequest {
         total_shots: total,
         objective,
@@ -956,6 +1025,8 @@ fn solver_allocation(
             .map(|seconds| seconds as f64),
         max_total_cost_microusd: request.policy.max_provider_cost_microusd,
         max_jobs: None,
+        min_distinct_targets,
+        max_distinct_targets,
     };
     match solve_allocation(&allocation_request, &backends) {
         Ok(solution) => Ok(Some(solution)),
@@ -971,6 +1042,23 @@ fn solver_allocation(
         }
         Err(error) => Err(error),
     }
+}
+
+fn solver_allocation(
+    candidates: &[Candidate],
+    total: u64,
+    request: &ExecutionRequest,
+    min_distinct_targets: usize,
+    max_distinct_targets: Option<usize>,
+) -> Result<Option<AllocationSolution>> {
+    solver_allocation_with_objective(
+        candidates,
+        total,
+        request,
+        min_distinct_targets,
+        max_distinct_targets,
+        graph_allocation_objective(request)?,
+    )
 }
 
 fn node_from_candidate(
@@ -1137,6 +1225,8 @@ pub fn plan_execution_graph(
                 "single graph compile differs from the planner's candidate-specific compile",
             ));
         }
+        let analysis = crate::analyze::analyze(&base_bound, limits)?;
+        let features = caps.candidate_features(&analysis);
         let candidate = Candidate {
             target: target.clone(),
             caps: caps.clone(),
@@ -1145,6 +1235,9 @@ pub fn plan_execution_graph(
             logical_to_physical: lowered.logical_to_physical,
             physical_to_logical: lowered.physical_to_logical,
             compile_steps: lowered.steps,
+            quality_error: features.upper_abs_error,
+            quality_confidence: features.quality_confidence,
+            quality_provenance: features.evidence_provenance,
         };
         let node = node_from_candidate(
             &candidate,
@@ -1286,59 +1379,122 @@ fn plan_split_graph(
         now_unix,
         true,
     )?;
-    let (candidates, min, max) = selected_candidates(candidates, &request.graph, 2)?;
-    let solution = solver_allocation(&candidates, total, request)?;
-    let (chosen, shares) = match solution {
-        Some(solution) if solution.allocations.len() >= min => {
-            let mut chosen = Vec::new();
-            let mut shares = Vec::new();
-            for slice in &solution.allocations {
-                if let Some(candidate) = candidates
-                    .iter()
-                    .find(|candidate| candidate.target.engine == slice.backend)
-                {
-                    chosen.push(candidate.clone());
-                    shares.push(slice.shots);
-                }
-            }
-            (chosen, shares)
-        }
-        _ => {
-            let chosen = candidates
-                .iter()
-                .take(min.max(2))
-                .cloned()
-                .collect::<Vec<_>>();
-            let shares = equal_shares(&chosen, total)?;
-            (chosen, shares)
-        }
-    };
-    if chosen.len() < min {
+    if candidates.is_empty() {
         return Err(RuntimeError::backend_unavailable(
-            "automatic split could not satisfy the minimum distinct target count",
+            "no eligible target satisfies the automatic split constraints",
+        )
+        .with_detail("code", "ALL_INFEASIBLE"));
+    }
+    let min = request.graph.min_distinct_targets.unwrap_or(1).max(1);
+    let max = request
+        .graph
+        .max_distinct_targets
+        .unwrap_or(candidates.len())
+        .max(min)
+        .min(candidates.len());
+    if min > candidates.len() {
+        return Err(RuntimeError::backend_unavailable(format!(
+            "graph requires {min} distinct targets but only {} are eligible",
+            candidates.len()
+        ))
+        .with_detail("code", "MIN_DISTINCT_UNSATISFIED"));
+    }
+    let Some(solution) = solver_allocation(&candidates, total, request, min, Some(max))? else {
+        return Err(RuntimeError::backend_unavailable(
+            "no feasible automatic split allocation satisfies the declared hard constraints",
+        )
+        .with_detail("code", "ALL_INFEASIBLE"));
+    };
+    if solution.allocations.len() < min {
+        return Err(RuntimeError::backend_unavailable(
+            "automatic split solver returned fewer distinct targets than the hard minimum",
         )
         .with_detail("code", "MIN_DISTINCT_UNSATISFIED"));
     }
+    if solution.allocations.len() > max {
+        return Err(RuntimeError::backend_unavailable(
+            "automatic split solver returned more distinct targets than the hard maximum",
+        )
+        .with_detail("code", "MAX_DISTINCT_EXCEEDED"));
+    }
+    if solution.total_shots != total {
+        return Err(RuntimeError::internal(
+            "automatic split solver did not conserve the requested shot total",
+        ));
+    }
+    let mut chosen = Vec::new();
+    let mut shares = Vec::new();
+    for slice in &solution.allocations {
+        let candidate = candidates
+            .iter()
+            .find(|candidate| candidate.target.engine == slice.backend)
+            .ok_or_else(|| RuntimeError::internal("solver returned an unknown graph candidate"))?;
+        let quote = allocation_backend(candidate, slice.shots).quote(slice.shots)?;
+        if quote.cost_microusd != slice.cost_microusd {
+            return Err(RuntimeError::internal(
+                "solver slice cost does not match the independent per-slice quote",
+            ));
+        }
+        chosen.push(candidate.clone());
+        shares.push(slice.shots);
+    }
     let mut nodes = Vec::new();
     let mut trace = Vec::new();
+    let single_feasible = chosen.len() == 1;
     for (ordinal, (candidate, shots)) in chosen.iter().zip(shares.iter()).enumerate() {
-        nodes.push(node_from_candidate(
+        let role = if single_feasible {
+            GraphNodeRole::Primary
+        } else {
+            GraphNodeRole::Split
+        };
+        let mut node = node_from_candidate(
             candidate,
             ordinal,
-            GraphNodeRole::Split,
-            "split",
+            role,
+            if single_feasible { "single" } else { "split" },
             *shots,
-            derive_seed(seed, ordinal, "split"),
+            derive_seed(
+                seed,
+                ordinal,
+                if single_feasible { "primary" } else { "split" },
+            ),
             Vec::new(),
             &request.bindings,
             None,
             true,
-        ));
+        );
+        node.estimated_cost_microusd = Some(
+            allocation_backend(candidate, *shots)
+                .quote(*shots)?
+                .cost_microusd,
+        );
+        nodes.push(node);
         trace.push(format!(
-            "SPLIT child {} -> {} engine={} device={} shots={shots}",
-            ordinal, candidate.target.engine, candidate.target.engine, candidate.target.device
+            "SPLIT child {} -> {} engine={} device={} shots={shots} repriced={}",
+            ordinal,
+            candidate.target.engine,
+            candidate.target.engine,
+            candidate.target.device,
+            allocation_backend(candidate, *shots)
+                .quote(*shots)?
+                .cost_microusd
         ));
     }
+    if single_feasible {
+        trace.push(
+            "SPLIT_SINGLE_FEASIBLE: no explicit minimum distinct target was requested and one feasible target is optimal under the declared objective"
+                .to_string(),
+        );
+    }
+    trace.push(format!(
+        "allocation solver status={:?} objective={} cost={} makespan={:.6} distinct={} note={}",
+        solution.optimality.status,
+        solution.objective_semantics,
+        solution.total_cost_microusd,
+        solution.makespan_seconds,
+        solution.distinct_targets,
+        solution.optimality.note
+    ));
     let target = TargetIdentity {
         backend_id: "equivalent-ideal-pool".to_string(),
         device_id: None,
@@ -1347,15 +1503,6 @@ fn plan_split_graph(
         calibration_epoch: None,
         evidence_class: "measured_local".to_string(),
     };
-    if let Some(solution) = solver_allocation(&candidates, total, request)? {
-        trace.push(format!(
-            "allocation solver status={:?} cost={} makespan={:.6} note={}",
-            solution.optimality.status,
-            solution.total_cost_microusd,
-            solution.makespan_seconds,
-            solution.optimality.note
-        ));
-    }
     let reserved: u64 = shares.iter().sum();
     let mut graph = build_graph(
         AllocationPolicy::Split,
@@ -1388,12 +1535,6 @@ fn plan_noise_aware_graph(
     seed: u64,
 ) -> Result<ExecutionGraph> {
     let total = total_requested(request);
-    if request.graph.mixture_weights.is_empty() {
-        return Err(RuntimeError::invalid(
-            "noise-aware split requires explicit fixed mixture weights",
-        )
-        .with_detail("code", "MIXTURE_WEIGHTS_REQUIRED"));
-    }
     let all = collect_candidates(
         planner,
         registry,
@@ -1405,57 +1546,107 @@ fn plan_noise_aware_graph(
         now_unix,
         false,
     )?;
-    let mut candidates = all
-        .into_iter()
-        .filter(|candidate| {
-            request
-                .graph
-                .mixture_weights
-                .contains_key(&candidate.target.engine)
-        })
-        .collect::<Vec<_>>();
+    if all.is_empty() {
+        return Err(RuntimeError::backend_unavailable(
+            "no eligible target exists for noise-aware allocation",
+        )
+        .with_detail("code", "ALL_INFEASIBLE"));
+    }
+    let fixed = !request.graph.mixture_weights.is_empty();
+    let mut candidates = if fixed {
+        let mut chosen = Vec::new();
+        for engine in request.graph.mixture_weights.keys() {
+            let candidate = all
+                .iter()
+                .find(|candidate| &candidate.target.engine == engine)
+                .ok_or_else(|| {
+                    RuntimeError::backend_unavailable(format!(
+                        "fixed mixture weight names '{engine}', which is not an eligible stratum"
+                    ))
+                    .with_detail("code", "MIXTURE_STRATUM_UNAVAILABLE")
+                })?;
+            chosen.push(candidate.clone());
+        }
+        chosen
+    } else {
+        all
+    };
     candidates.sort_by(|left, right| left.target.engine.cmp(&right.target.engine));
-    let (candidates, min, max) = selected_candidates(candidates, &request.graph, 2)?;
-    if candidates.len() < 2 {
+    let min = request.graph.min_distinct_targets.unwrap_or(2).max(1);
+    let max = request
+        .graph
+        .max_distinct_targets
+        .unwrap_or(candidates.len())
+        .max(min)
+        .min(candidates.len());
+    if candidates.len() < min || candidates.len() < 2 {
         return Err(RuntimeError::backend_unavailable(
             "noise-aware split requires at least two distinct eligible strata",
         )
         .with_detail("code", "MIN_DISTINCT_UNSATISFIED"));
     }
-    let weight_sum: f64 = candidates
-        .iter()
-        .map(|candidate| {
-            request
-                .graph
-                .mixture_weights
-                .get(&candidate.target.engine)
-                .copied()
-                .unwrap_or(0.0)
-        })
-        .sum();
-    let weights = request
-        .graph
-        .mixture_weights
-        .iter()
-        .filter(|(engine, _)| {
-            candidates
-                .iter()
-                .any(|candidate| &candidate.target.engine == *engine)
-        })
-        .map(|(engine, weight)| (engine.clone(), weight / weight_sum))
-        .collect::<BTreeMap<_, _>>();
-    let shares = weighted_shares(&candidates, &weights, total)?;
-    let mut nodes = Vec::new();
-    let mut trace = vec![format!(
-        "NOISE_AWARE fixed target weights {:?} over strata {:?}",
-        weights,
+    let allocation_weights = if fixed {
+        request.graph.mixture_weights.clone()
+    } else {
+        let weight = 1.0 / candidates.len() as f64;
         candidates
             .iter()
+            .map(|candidate| (candidate.target.engine.clone(), weight))
+            .collect()
+    };
+    let objective = AllocationObjective::MinVariance {
+        target_weights: allocation_weights.clone(),
+    };
+    let Some(solution) =
+        solver_allocation_with_objective(&candidates, total, request, min, Some(max), objective)?
+    else {
+        return Err(RuntimeError::backend_unavailable(
+            "no feasible noise-aware shot allocation satisfies fixed weights and hard constraints",
+        )
+        .with_detail("code", "ALL_INFEASIBLE"));
+    };
+    if fixed {
+        for (engine, weight) in &request.graph.mixture_weights {
+            if *weight > 0.0
+                && !solution
+                    .allocations
+                    .iter()
+                    .any(|slice| &slice.backend == engine && slice.shots > 0)
+            {
+                return Err(RuntimeError::backend_unavailable(
+                    "a positive-weight fixed stratum disappeared from the allocation",
+                )
+                .with_detail("code", "MIXTURE_STRATUM_MISSING"));
+            }
+        }
+    }
+    let mut selected = Vec::new();
+    let mut shares = Vec::new();
+    for slice in &solution.allocations {
+        let candidate = candidates
+            .iter()
+            .find(|candidate| candidate.target.engine == slice.backend)
+            .ok_or_else(|| RuntimeError::internal("solver returned unknown noise stratum"))?;
+        selected.push(candidate.clone());
+        shares.push(slice.shots);
+    }
+    let mut nodes = Vec::new();
+    let mut trace = vec![format!(
+        "NOISE_AWARE {} strata={:?} solver={} objective={}",
+        if fixed {
+            "fixed weights (immutable)"
+        } else {
+            "automatic separate strata (allocation weights only, no mixture estimand)"
+        },
+        selected
+            .iter()
             .map(|candidate| candidate.target.engine.clone())
-            .collect::<Vec<_>>()
+            .collect::<Vec<_>>(),
+        solution.optimality.status as u8,
+        solution.objective_semantics
     )];
-    for (ordinal, (candidate, shots)) in candidates.iter().zip(shares.iter()).enumerate() {
-        nodes.push(node_from_candidate(
+    for (ordinal, (candidate, shots)) in selected.iter().zip(shares.iter()).enumerate() {
+        let mut node = node_from_candidate(
             candidate,
             ordinal,
             GraphNodeRole::Stratum,
@@ -1466,40 +1657,75 @@ fn plan_noise_aware_graph(
             &request.bindings,
             None,
             true,
-        ));
+        );
+        node.estimated_cost_microusd = Some(
+            allocation_backend(candidate, *shots)
+                .quote(*shots)?
+                .cost_microusd,
+        );
+        nodes.push(node);
         trace.push(format!(
-            "STRATUM {} engine={} noise={} shots={shots} weight={:.6}",
+            "STRATUM {} engine={} device={} noise={} shots={shots} weight={:.6}",
             ordinal,
             candidate.target.engine,
+            candidate.target.device,
             candidate.target.noise_semantics,
-            weights
+            request
+                .graph
+                .mixture_weights
                 .get(&candidate.target.engine)
                 .copied()
-                .unwrap_or(0.0)
+                .unwrap_or(f64::NAN)
         ));
     }
     let reserved: u64 = shares.iter().sum();
+    let parity = if request.graph.adaptive_parity_qubits.is_empty() {
+        vec![0usize]
+    } else {
+        request.graph.adaptive_parity_qubits.clone()
+    };
+    if parity.iter().any(|qubit| *qubit >= circuit.clbits) {
+        return Err(RuntimeError::invalid(
+            "noise-aware parity qubit is outside the measured bits",
+        ));
+    }
+    let aggregation = if fixed {
+        GraphAggregationPlan::ExplicitMixture {
+            fixed_weights: request.graph.mixture_weights.clone(),
+        }
+    } else {
+        GraphAggregationPlan::SeparateStrata {
+            allocation_weights,
+            parity_qubits: parity,
+        }
+    };
     let mut graph = build_graph(
         AllocationPolicy::NoiseAwareSplit,
         circuit,
         bound_circuit,
         request,
         nodes,
-        GraphAggregationPlan::ExplicitMixture {
-            fixed_weights: weights,
-        },
+        aggregation,
         min,
         max,
         reserved,
         now_unix,
         trace,
     )?;
-    graph.assumptions.push(
-        "fixed weights are declared before sampling; observed shot shares may differ".to_string(),
-    );
+    if fixed {
+        graph.assumptions.push(
+            "fixed weights are declared before sampling and are never renormalized after a stratum failure"
+                .to_string(),
+        );
+    } else {
+        graph.assumptions.push(
+            "automatic separate-strata mode reports each stratum independently; equal allocation weights are not a mixture estimand"
+                .to_string(),
+        );
+    }
     graph
         .assumptions
-        .push("a heterogeneous mixture is not ideal truth and no fidelity is inferred".to_string());
+        .push("a heterogeneous result is not ideal truth and no fidelity is inferred".to_string());
     Ok(with_snapshot_fingerprint(graph, registry))
 }
 
@@ -1556,7 +1782,7 @@ fn plan_redundant_graph(
         chosen.len()
     )];
     for (ordinal, (candidate, shots)) in chosen.iter().zip(shares.iter()).enumerate() {
-        nodes.push(node_from_candidate(
+        let mut node = node_from_candidate(
             candidate,
             ordinal,
             GraphNodeRole::Validation,
@@ -1567,7 +1793,13 @@ fn plan_redundant_graph(
             &request.bindings,
             None,
             true,
-        ));
+        );
+        node.estimated_cost_microusd = Some(
+            allocation_backend(candidate, *shots)
+                .quote(*shots)?
+                .cost_microusd,
+        );
+        nodes.push(node);
         trace.push(format!(
             "VALIDATION child {} engine={} shots={shots}",
             ordinal, candidate.target.engine
@@ -1619,11 +1851,26 @@ fn plan_adaptive_graph(
         now_unix,
         false,
     )?;
-    let (candidates, min, max) = selected_candidates(candidates, &request.graph, 1)?;
-    let candidate = candidates
-        .into_iter()
-        .next()
-        .ok_or_else(|| RuntimeError::backend_unavailable("no adaptive target is eligible"))?;
+    if candidates.is_empty() {
+        return Err(RuntimeError::backend_unavailable(
+            "no adaptive target is eligible",
+        ));
+    }
+    let min = request.graph.min_distinct_targets.unwrap_or(1).max(1);
+    let max = request
+        .graph
+        .max_distinct_targets
+        .unwrap_or(candidates.len())
+        .max(min)
+        .min(candidates.len());
+    let pool_size = max.min(4).max(min);
+    if pool_size < min {
+        return Err(RuntimeError::backend_unavailable(
+            "adaptive pilot candidate pool cannot satisfy the minimum distinct target count",
+        )
+        .with_detail("code", "MIN_DISTINCT_UNSATISFIED"));
+    }
+    let pool = candidates.into_iter().take(pool_size).collect::<Vec<_>>();
     let epsilon = request.graph.adaptive_epsilon.unwrap_or(0.05);
     let confidence = request.graph.adaptive_confidence.unwrap_or(0.95);
     let max_shots = request
@@ -1639,8 +1886,17 @@ fn plan_adaptive_graph(
         .min(max_shots / 2)
         .max(1);
     let max_batches = request.graph.adaptive_max_batches.unwrap_or(8).max(2);
-    let pilot_shots = min_shots.min(max_shots / 4).max(1);
-    let production_budget = max_shots - pilot_shots;
+    let pilot_each = (min_shots / pool.len() as u64)
+        .min(max_shots / (4 * pool.len() as u64))
+        .max(1);
+    let pilot_total = pilot_each.saturating_mul(pool.len() as u64);
+    let production_budget = max_shots.saturating_sub(pilot_total);
+    if production_budget == 0 {
+        return Err(RuntimeError::budget(
+            "adaptive max_shots is too small for a pilot plus production batch",
+        )
+        .with_detail("code", "ADAPTIVE_BUDGET_TOO_SMALL"));
+    }
     let batch_shots = (production_budget / max_batches as u64).max(1);
     let parity = if request.graph.adaptive_parity_qubits.is_empty() {
         vec![0usize]
@@ -1653,55 +1909,77 @@ fn plan_adaptive_graph(
         ));
     }
     let mut nodes = Vec::new();
+    let mut pilot_ids = Vec::new();
     let mut trace = vec![format!(
-        "ADAPTIVE pilot={pilot_shots} batch={batch_shots} max_batches={max_batches} max_shots={max_shots} epsilon={epsilon} confidence={confidence}"
+        "ADAPTIVE pilot_each={pilot_each} batch={batch_shots} max_batches={max_batches} max_shots={max_shots} epsilon={epsilon} confidence={confidence} pool={:?}",
+        pool.iter()
+            .map(|candidate| candidate.target.engine.clone())
+            .collect::<Vec<_>>()
     )];
-    nodes.push(node_from_candidate(
-        &candidate,
-        0,
-        GraphNodeRole::Pilot,
-        "adaptive-pilot",
-        pilot_shots,
-        derive_seed(seed, 0, "pilot"),
-        Vec::new(),
-        &request.bindings,
-        None,
-        true,
-    ));
-    trace.push(format!(
-        "ADAPTIVE pilot engine={} shots={pilot_shots} excluded_from_inference=true",
-        candidate.target.engine
-    ));
-    let mut reserved = pilot_shots;
-    let mut previous = String::new();
-    for batch in 0..max_batches {
-        let shots = if batch as u64 + 1 == max_batches as u64 {
-            max_shots.saturating_sub(reserved).max(1)
-        } else {
-            batch_shots
-        };
-        if reserved.saturating_add(shots) > max_shots {
-            break;
-        }
-        let node = node_from_candidate(
-            &candidate,
-            batch + 1,
-            GraphNodeRole::Production,
-            "adaptive-production",
-            shots,
-            derive_seed(seed, batch + 1, "production"),
-            if previous.is_empty() {
-                Vec::new()
-            } else {
-                vec![previous.clone()]
-            },
+    for (ordinal, candidate) in pool.iter().enumerate() {
+        let mut node = node_from_candidate(
+            candidate,
+            ordinal,
+            GraphNodeRole::Pilot,
+            "adaptive-pilot",
+            pilot_each,
+            derive_seed(seed, ordinal, "pilot"),
+            Vec::new(),
             &request.bindings,
             None,
             true,
         );
-        previous = node.node_id.clone();
-        reserved = reserved.saturating_add(shots);
+        node.estimated_cost_microusd = Some(
+            allocation_backend(candidate, pilot_each)
+                .quote(pilot_each)?
+                .cost_microusd,
+        );
+        pilot_ids.push(node.node_id.clone());
+        trace.push(format!(
+            "ADAPTIVE pilot engine={} shots={pilot_each} excluded_from_inference=true",
+            candidate.target.engine
+        ));
         nodes.push(node);
+    }
+    let mut ordinal = nodes.len();
+    let mut reserved = pilot_total;
+    for candidate in &pool {
+        let mut previous: Vec<String> = pilot_ids.clone();
+        for batch in 0..max_batches {
+            let shots = if batch as u64 + 1 == max_batches as u64 {
+                production_budget.saturating_sub(batch_shots * (max_batches as u64 - 1))
+            } else {
+                batch_shots
+            };
+            if shots == 0 {
+                break;
+            }
+            let mut node = node_from_candidate(
+                candidate,
+                ordinal,
+                GraphNodeRole::Production,
+                "adaptive-production",
+                shots,
+                derive_seed(seed, ordinal, "production"),
+                previous.clone(),
+                &request.bindings,
+                None,
+                true,
+            );
+            node.estimated_cost_microusd = Some(
+                allocation_backend(candidate, shots)
+                    .quote(shots)?
+                    .cost_microusd,
+            );
+            previous = vec![node.node_id.clone()];
+            reserved = reserved.saturating_add(shots);
+            ordinal += 1;
+            nodes.push(node);
+        }
+        trace.push(format!(
+            "ADAPTIVE preplanned production chain engine={} batches={max_batches}; only the pilot-selected chain will be dispatched",
+            candidate.target.engine
+        ));
     }
     let graph = build_graph(
         AllocationPolicy::Adaptive,
@@ -1713,9 +1991,13 @@ fn plan_adaptive_graph(
             epsilon,
             confidence,
             parity_qubits: parity,
-            pilot_shots,
-            max_shots: reserved,
+            pilot_shots: pilot_total,
+            max_shots,
             max_batches,
+            candidate_pool: pool
+                .iter()
+                .map(|candidate| candidate.target.engine.clone())
+                .collect(),
         },
         min,
         max,
@@ -1723,7 +2005,83 @@ fn plan_adaptive_graph(
         now_unix,
         trace,
     )?;
+    let mut graph = graph;
+    graph.assumptions.push(
+        "preplanned unselected production chains are never dispatched; their shots are reserved only as possible alternatives"
+            .to_string(),
+    );
     Ok(with_snapshot_fingerprint(graph, registry))
+}
+
+fn ordered_hybrid_stages(stages: &[HybridStageSpec]) -> Result<Vec<HybridStageSpec>> {
+    if stages.is_empty() {
+        return Err(RuntimeError::invalid(
+            "hybrid workflow has no declared stages",
+        ));
+    }
+    let mut by_id = BTreeMap::new();
+    for stage in stages {
+        if by_id.insert(stage.id, stage.clone()).is_some() {
+            return Err(RuntimeError::invalid(format!(
+                "hybrid workflow has duplicate stage id {}",
+                stage.id
+            ))
+            .with_detail("code", "DUPLICATE_STAGE"));
+        }
+        if stage.depends_on.contains(&stage.id) {
+            return Err(RuntimeError::invalid(format!(
+                "hybrid stage {} depends on itself",
+                stage.id
+            )));
+        }
+        for dep in &stage.depends_on {
+            if !stages.iter().any(|candidate| candidate.id == *dep) {
+                return Err(RuntimeError::invalid(format!(
+                    "hybrid stage {} depends on missing stage {dep}",
+                    stage.id
+                ))
+                .with_detail("code", "MISSING_STAGE_DEPENDENCY"));
+            }
+        }
+    }
+    let mut indegree: BTreeMap<usize, usize> = stages
+        .iter()
+        .map(|stage| (stage.id, stage.depends_on.len()))
+        .collect();
+    let mut ready: Vec<usize> = indegree
+        .iter()
+        .filter(|(_, degree)| **degree == 0)
+        .map(|(id, _)| *id)
+        .collect();
+    ready.sort_unstable();
+    let mut ordered = Vec::with_capacity(stages.len());
+    while let Some(id) = ready.first().copied() {
+        ready.remove(0);
+        let stage = by_id
+            .get(&id)
+            .cloned()
+            .ok_or_else(|| RuntimeError::internal("hybrid stage disappeared"))?;
+        ordered.push(stage);
+        for candidate in stages.iter().filter(|candidate| candidate.id != id) {
+            if candidate.depends_on.contains(&id) {
+                let degree = indegree
+                    .get_mut(&candidate.id)
+                    .ok_or_else(|| RuntimeError::internal("hybrid indegree disappeared"))?;
+                *degree = degree.saturating_sub(1);
+                if *degree == 0 {
+                    ready.push(candidate.id);
+                }
+            }
+        }
+        ready.sort_unstable();
+    }
+    if ordered.len() != stages.len() {
+        return Err(
+            RuntimeError::invalid("hybrid workflow dependencies contain a cycle")
+                .with_detail("code", "STAGE_CYCLE"),
+        );
+    }
+    Ok(ordered)
 }
 
 fn plan_hybrid_graph(
@@ -1737,23 +2095,6 @@ fn plan_hybrid_graph(
     seed: u64,
 ) -> Result<ExecutionGraph> {
     let total = total_requested(request);
-    let probe_circuit = bound_circuit;
-    let candidates = collect_candidates(
-        planner,
-        registry,
-        limits,
-        probe_circuit,
-        request,
-        total,
-        seed,
-        now_unix,
-        false,
-    )?;
-    let (candidates, min, max) = selected_candidates(candidates, &request.graph, 1)?;
-    let candidate = candidates
-        .into_iter()
-        .next()
-        .ok_or_else(|| RuntimeError::backend_unavailable("no hybrid target is eligible"))?;
     let stages = if request.graph.hybrid_stages.is_empty() {
         vec![HybridStageSpec {
             id: 0,
@@ -1761,28 +2102,62 @@ fn plan_hybrid_graph(
             bindings: request.bindings.clone(),
             shots: Some(total),
             label: "quantum".to_string(),
+            classical: None,
         }]
     } else {
         request.graph.hybrid_stages.clone()
     };
-    let mut ordered = stages.clone();
-    ordered.sort_by_key(|stage| stage.id);
+    let ordered = ordered_hybrid_stages(&stages)?;
     let mut nodes = Vec::new();
     let mut stage_nodes: BTreeMap<usize, String> = BTreeMap::new();
     let mut trace = vec![format!(
-        "HYBRID typed stages={} engine={}",
+        "HYBRID typed stages={} topological_order={:?}",
         ordered.len(),
-        candidate.target.engine
+        ordered.iter().map(|stage| stage.id).collect::<Vec<_>>()
     )];
     let mut reserved = 0u64;
     for (ordinal, stage) in ordered.iter().enumerate() {
-        let shots = stage.shots.unwrap_or(total);
+        if let Some(classical) = &stage.classical {
+            return Err(RuntimeError::unsupported(
+                "classical stage callbacks are not executed through the graph workflow path; use the bounded adaptive workflow module",
+            )
+            .with_detail("code", "CLASSICAL_STAGE_UNSUPPORTED")
+            .with_detail("operator", classical.as_str()));
+        }
+        let stage_circuit = circuit.bind(&stage.bindings)?;
+        let mut stage_request = request.clone();
+        stage_request.bindings = stage.bindings.clone();
+        let stage_candidates = collect_candidates(
+            planner,
+            registry,
+            limits,
+            &stage_circuit,
+            &stage_request,
+            total,
+            seed,
+            now_unix,
+            false,
+        )?;
+        let candidate = stage_candidates.into_iter().next().ok_or_else(|| {
+            RuntimeError::backend_unavailable(format!(
+                "no target is eligible for hybrid stage {}",
+                stage.id
+            ))
+        })?;
+        let shots = stage.shots.unwrap_or(total).max(1);
         let depends_on = stage
             .depends_on
             .iter()
-            .filter_map(|dep| stage_nodes.get(dep).cloned())
-            .collect::<Vec<_>>();
-        let node = node_from_candidate(
+            .map(|dep| {
+                stage_nodes.get(dep).cloned().ok_or_else(|| {
+                    RuntimeError::invalid(format!(
+                        "hybrid stage {} dependency {dep} was not committed",
+                        stage.id
+                    ))
+                })
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let mut node = node_from_candidate(
             &candidate,
             ordinal,
             GraphNodeRole::Stage,
@@ -1794,11 +2169,16 @@ fn plan_hybrid_graph(
             None,
             true,
         );
+        node.estimated_cost_microusd = Some(
+            allocation_backend(&candidate, shots)
+                .quote(shots)?
+                .cost_microusd,
+        );
         stage_nodes.insert(stage.id, node.node_id.clone());
         reserved = reserved.saturating_add(shots);
         trace.push(format!(
-            "STAGE {} label='{}' shots={shots} depends_on={:?}",
-            stage.id, stage.label, stage.depends_on
+            "STAGE {} label='{}' engine={} shots={shots} compiled={} depends_on={:?}",
+            stage.id, stage.label, candidate.target.engine, node.compiled_hash, stage.depends_on
         ));
         nodes.push(node);
     }
@@ -1817,8 +2197,8 @@ fn plan_hybrid_graph(
         GraphAggregationPlan::TypedWorkflow {
             stages: ordered.iter().map(|stage| stage.id).collect(),
         },
-        min,
-        max,
+        1,
+        ordered.len().max(1),
         reserved,
         now_unix,
         trace,
@@ -1883,7 +2263,7 @@ fn plan_failover_graph(
         .first()
         .ok_or_else(|| RuntimeError::backend_unavailable("no failover primary"))?;
     let alternatives = ordered.iter().skip(1).cloned().collect::<Vec<_>>();
-    let mut nodes = vec![node_from_candidate(
+    let mut primary_node_value = node_from_candidate(
         primary,
         0,
         GraphNodeRole::Primary,
@@ -1894,11 +2274,17 @@ fn plan_failover_graph(
         &request.bindings,
         None,
         true,
-    )];
-    let primary_node = nodes[0].node_id.clone();
+    );
+    primary_node_value.estimated_cost_microusd = Some(
+        allocation_backend(primary, total)
+            .quote(total)?
+            .cost_microusd,
+    );
+    let primary_node = primary_node_value.node_id.clone();
+    let mut nodes = vec![primary_node_value];
     let mut alternative_ids = Vec::new();
     for (ordinal, alternative) in alternatives.iter().enumerate() {
-        let node = node_from_candidate(
+        let mut node = node_from_candidate(
             alternative,
             ordinal + 1,
             GraphNodeRole::Fallback,
@@ -1909,6 +2295,11 @@ fn plan_failover_graph(
             &request.bindings,
             Some(primary_node.clone()),
             true,
+        );
+        node.estimated_cost_microusd = Some(
+            allocation_backend(alternative, total)
+                .quote(total)?
+                .cost_microusd,
         );
         alternative_ids.push(node.node_id.clone());
         nodes.push(node);
@@ -2041,7 +2432,10 @@ fn execute_node(
             circuit.bind(&node.bindings)?
         };
         bound.validate(&qrt_core::Limits::default())?;
-        let child = node_request(node, request);
+        let mut child = node_request(node, request);
+        // The bound circuit already contains the stage/child parameter values;
+        // re-supplying them would be a duplicate binding, not a second stage.
+        child.bindings.clear();
         let prepared = runtime.prepare_job(&bound, &child)?;
         let target = node
             .target
@@ -2136,6 +2530,29 @@ fn execute_node(
     }
     result.finished_unix_micros = now_micros();
     result
+}
+
+fn skipped_alternative_result(node: &GraphNode, reason: &str) -> GraphNodeResult {
+    let now = now_micros();
+    GraphNodeResult {
+        node_id: node.node_id.clone(),
+        ordinal: node.ordinal,
+        role: node.role,
+        target: node.target.clone(),
+        attempt_id: node.attempt_id.clone(),
+        seed: node.seed,
+        shots_requested: node.shots,
+        shots_observed: 0,
+        status: "skipped_adaptive".to_string(),
+        started_unix_micros: now,
+        finished_unix_micros: now,
+        error_code: Some("UNSELECTED_ALTERNATIVE".to_string()),
+        error_message: Some(reason.to_string()),
+        outcome: None,
+        fallback_of: node.fallback_of.clone(),
+        quality: None,
+        child_job_id: None,
+    }
 }
 
 fn execute_parallel_batch(
@@ -2280,6 +2697,53 @@ fn mixture_identity(
     stratum_for_result(graph, request, result, target.as_target_identity())
 }
 
+fn aggregate_separate_strata(
+    results: &[GraphNodeResult],
+    parity: &[usize],
+) -> Result<GraphOutcome> {
+    let mut strata = Vec::new();
+    for result in results
+        .iter()
+        .filter(|result| result.role == GraphNodeRole::Stratum && result.succeeded())
+    {
+        let counts = result
+            .counts()
+            .ok_or_else(|| RuntimeError::internal("separate stratum has no counts"))?;
+        let target = result
+            .target
+            .as_ref()
+            .ok_or_else(|| RuntimeError::internal("separate stratum has no target"))?;
+        strata.push(SeparateStratumSummary {
+            node_id: result.node_id.clone(),
+            backend: target.engine.clone(),
+            device: target.device.clone(),
+            noise_semantics: target.noise_semantics.clone(),
+            calibration_epoch: target.calibration_epoch.clone(),
+            shots: counts.shots,
+            mean_parity: counts_parity_mean(counts, parity)?,
+        });
+    }
+    if strata.is_empty() {
+        return Err(RuntimeError::invalid(
+            "no separate stratum completed; no pooled mixture is inferred",
+        )
+        .with_detail("code", "PARTIAL_BATCH"));
+    }
+    Ok(GraphOutcome::SeparateStrata {
+        report: Box::new(SeparateStrataReport {
+            schema_version: GRAPH_AGGREGATION_VERSION,
+            observable: format!("z-parity{parity:?}"),
+            strata,
+            mixture_declared: false,
+            assumptions: vec![
+                "each stratum is reported independently; no cross-stratum pooling occurred"
+                    .to_string(),
+                "an automatic allocation weight is not a declared mixture estimand".to_string(),
+            ],
+        }),
+    })
+}
+
 fn aggregate_mixture(
     graph: &ExecutionGraph,
     request: &ExecutionRequest,
@@ -2358,8 +2822,13 @@ fn aggregate_redundant(
         .with_detail("code", "PARTIAL_BATCH"));
     }
     let alpha = (1.0 - confidence).max(1e-12);
+    let comparison_count = validation.len() * (validation.len() - 1) / 2;
+    let alpha_per_comparison =
+        qrt_core::inference::bonferroni_alpha(alpha, comparison_count.max(1))?;
+    let alpha_per_side = alpha_per_comparison / 2.0;
     let mut comparisons = Vec::new();
-    let mut agreement = true;
+    let mut all_agree = true;
+    let mut any_disagree = false;
     for left_index in 0..validation.len() {
         for right_index in left_index + 1..validation.len() {
             let left = validation[left_index];
@@ -2373,24 +2842,39 @@ fn aggregate_redundant(
             let left_mean = counts_parity_mean(left_counts, parity)?;
             let right_mean = counts_parity_mean(right_counts, parity)?;
             let left_half =
-                (2.0 * (2.0 / alpha).ln() / (2.0 * left_counts.shots.max(1) as f64)).sqrt();
+                qrt_core::inference::parity_half_width(left_counts.shots, alpha_per_side)?;
             let right_half =
-                (2.0 * (2.0 / alpha).ln() / (2.0 * right_counts.shots.max(1) as f64)).sqrt();
+                qrt_core::inference::parity_half_width(right_counts.shots, alpha_per_side)?;
             let half = left_half + right_half;
             let difference = left_mean - right_mean;
-            let within = difference.abs() <= tolerance + half;
-            agreement &= within;
+            let lower = difference - half;
+            let upper = difference + half;
+            let verdict = qrt_core::inference::difference_verdict(difference, half, tolerance)?;
+            let agree = verdict == "AGREE";
+            let disagree = verdict == "DISAGREE";
+            all_agree &= agree;
+            any_disagree |= disagree;
             comparisons.push(ValidationComparison {
                 left: left.node_id.clone(),
                 right: right.node_id.clone(),
                 left_mean,
                 right_mean,
                 difference,
+                difference_lower: lower,
+                difference_upper: upper,
                 combined_half_width: half,
-                within_tolerance: within,
+                within_tolerance: agree,
+                verdict: verdict.to_string(),
             });
         }
     }
+    let verdict = if any_disagree {
+        "DISAGREE"
+    } else if all_agree {
+        "AGREE"
+    } else {
+        "INCONCLUSIVE"
+    };
     Ok(GraphOutcome::RedundantValidation {
         report: Box::new(RedundantValidationReport {
             schema_version: GRAPH_AGGREGATION_VERSION,
@@ -2398,12 +2882,16 @@ fn aggregate_redundant(
             confidence,
             observable: format!("z-parity{parity:?}"),
             comparisons,
-            agreement,
-            discrepancy: !agreement,
+            verdict: verdict.to_string(),
+            agreement: verdict == "AGREE",
+            discrepancy: verdict == "DISAGREE",
             separate_strata: true,
+            alpha_per_comparison,
             assumptions: vec![
                 "children are independent whole-circuit executions".to_string(),
-                "the discrepancy interval is a conservative bounded-observation union bound"
+                "each pairwise difference uses a simultaneous bounded-observation interval with Bonferroni alpha allocation across comparisons"
+                    .to_string(),
+                "AGREE requires the entire difference interval inside the tolerance band; failure to reject is not equivalence"
                     .to_string(),
                 "agreement does not prove equal distributions, state fidelity or hardware correctness"
                     .to_string(),
@@ -2412,14 +2900,17 @@ fn aggregate_redundant(
     })
 }
 
+#[allow(clippy::too_many_arguments)]
 fn adaptive_report(
-    _graph: &ExecutionGraph,
+    graph: &ExecutionGraph,
     results: &[GraphNodeResult],
     epsilon: f64,
     confidence: f64,
     parity: &[usize],
     _pilot_shots: u64,
     max_shots: u64,
+    selected_target: Option<&str>,
+    unselected_nodes: &[String],
 ) -> Result<GraphOutcome> {
     let mut batches = Vec::new();
     let mut pilot = 0u64;
@@ -2430,11 +2921,12 @@ fn adaptive_report(
     let mut target_met = false;
     let mut stop_reason = "max_shots_reached".to_string();
     let alpha = (1.0 - confidence).max(1e-12);
+    let mut looks = 0usize;
     for result in results.iter().filter(|result| {
         matches!(
             result.role,
             GraphNodeRole::Pilot | GraphNodeRole::Production
-        )
+        ) && result.status != "skipped_adaptive"
     }) {
         if !result.succeeded() {
             break;
@@ -2448,7 +2940,9 @@ fn adaptive_report(
             weighted_sum += mean * counts.shots as f64;
             production = production.saturating_add(counts.shots);
             value = weighted_sum / production.max(1) as f64;
-            half_width = (2.0 * (2.0 / alpha).ln() / (2.0 * production.max(1) as f64)).sqrt();
+            looks += 1;
+            let look_alpha = qrt_core::inference::alpha_spending_alpha(alpha, looks)?;
+            half_width = qrt_core::inference::parity_half_width(production, look_alpha)?;
             if half_width <= epsilon {
                 target_met = true;
                 stop_reason = "target_met".to_string();
@@ -2474,9 +2968,20 @@ fn adaptive_report(
         );
     }
     let executed = pilot.saturating_add(production);
-    if !target_met && executed >= max_shots {
-        stop_reason = "target_unmet".to_string();
+    if !target_met {
+        stop_reason = if executed >= max_shots {
+            "target_unmet".to_string()
+        } else {
+            "future_batches_exhausted".to_string()
+        };
     }
+    let alpha_spent = qrt_core::inference::alpha_spending_cumulative(alpha, looks)?;
+    let candidate_pool = graph
+        .quantum_nodes()
+        .filter_map(|node| node.target.as_ref().map(|target| target.engine.clone()))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect::<Vec<_>>();
     Ok(GraphOutcome::Adaptive {
         report: Box::new(AdaptiveGraphReport {
             schema_version: GRAPH_AGGREGATION_VERSION,
@@ -2493,12 +2998,20 @@ fn adaptive_report(
             target_met,
             stop_reason,
             batches,
+            method: "hoeffding_alpha_spending_p_series".to_string(),
+            alpha_spent,
+            looks,
+            selected_target: selected_target.map(str::to_string),
+            candidate_pool,
+            unselected_nodes: unselected_nodes.to_vec(),
+            plan_revision: 2,
             assumptions: vec![
                 "pilot samples are excluded from the inference estimate".to_string(),
                 "production batches are independent bounded parity observations".to_string(),
-                "the half-width is a conservative Hoeffding bound for the declared confidence"
+                "the half-width uses a predeclared p-series alpha-spending schedule; the cumulative alpha never exceeds the requested confidence budget"
                     .to_string(),
-                "future-only replanning: no executed child is reallocated".to_string(),
+                "only future batches are added after the pilot; executed children are never reallocated"
+                    .to_string(),
             ],
         }),
     })
@@ -2706,10 +3219,15 @@ fn execute_graph_inner(
             max_shots,
             ..
         } => {
-            for node in &graph.nodes {
-                if node.role == GraphNodeRole::Checkpoint {
-                    continue;
-                }
+            // 1. Execute every pilot node that is not already completed. Pilots
+            // are independent across candidate targets and are not used in the
+            // final interval.
+            let pilot_nodes = graph
+                .nodes
+                .iter()
+                .filter(|node| node.role == GraphNodeRole::Pilot)
+                .collect::<Vec<_>>();
+            for node in &pilot_nodes {
                 if completed.contains(&node.node_id) {
                     continue;
                 }
@@ -2718,42 +3236,157 @@ fn execute_graph_inner(
                     break;
                 }
                 let result = execute_node(runtime, circuit, request, node, cancel);
-                let stop = if result.succeeded() {
-                    match &result.outcome {
-                        Some(ExecutionOutcome {
-                            result: ExecutionResult::Counts { counts },
-                            ..
-                        }) => {
-                            let mut production = 0u64;
-                            for previous in results.iter().filter(|previous: &&GraphNodeResult| {
-                                previous.role == GraphNodeRole::Production && previous.succeeded()
-                            }) {
-                                production = production.saturating_add(previous.shots_observed);
-                            }
-                            production = production.saturating_add(
-                                if result.role == GraphNodeRole::Production {
-                                    counts.shots
-                                } else {
-                                    0
-                                },
-                            );
-                            let half = (2.0 * (2.0 / (1.0 - confidence).max(1e-12)).ln()
-                                / (2.0 * production.max(1) as f64))
-                                .sqrt();
-                            production > 0 && half <= *epsilon
-                        }
-                        _ => false,
-                    }
-                } else {
-                    false
-                };
                 persist_child(persistence, &result, runtime.clock().now_unix())?;
                 if result.succeeded() {
                     completed.insert(result.node_id.clone());
+                } else {
+                    partial = true;
                 }
                 results.push(result);
-                if stop {
+            }
+            if cancelled {
+                let outcome = adaptive_report(
+                    graph,
+                    &results,
+                    *epsilon,
+                    *confidence,
+                    parity_qubits,
+                    *pilot_shots,
+                    *max_shots,
+                    None,
+                    &[],
+                )?;
+                return finalize_graph_execution(graph, results, outcome, partial, cancelled);
+            }
+            // 2. Select the production target from pilot outcomes. The chosen
+            // statistic is the variance proxy `1 - mean^2` for +/-1 parity:
+            // the target with the smallest observed variance is preferred,
+            // with a deterministic engine-id tie break.
+            let mut pilot_stats: BTreeMap<String, (f64, u64)> = BTreeMap::new();
+            for result in results
+                .iter()
+                .filter(|result| result.role == GraphNodeRole::Pilot && result.succeeded())
+            {
+                let Some(target) = result.target.as_ref() else {
+                    continue;
+                };
+                let counts = result
+                    .counts()
+                    .ok_or_else(|| RuntimeError::internal("adaptive pilot has no counts"))?;
+                let mean = counts_parity_mean(counts, parity_qubits)?;
+                let entry = pilot_stats.entry(target.engine.clone()).or_insert((0.0, 0));
+                entry.0 += mean * counts.shots as f64;
+                entry.1 = entry.1.saturating_add(counts.shots);
+            }
+            let selected_engine = pilot_stats
+                .iter()
+                .map(|(engine, (sum, shots))| {
+                    let mean = sum / (*shots).max(1) as f64;
+                    let variance_proxy = (1.0 - mean * mean).max(0.0);
+                    (engine.clone(), variance_proxy)
+                })
+                .min_by(|left, right| {
+                    left.1
+                        .partial_cmp(&right.1)
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                        .then_with(|| left.0.cmp(&right.0))
+                })
+                .map(|(engine, _)| engine)
+                .ok_or_else(|| {
+                    RuntimeError::backend_unavailable(
+                        "no adaptive pilot completed; cannot select a production target",
+                    )
+                    .with_detail("code", "PARTIAL_BATCH")
+                })?;
+            let production_nodes = graph
+                .nodes
+                .iter()
+                .filter(|node| node.role == GraphNodeRole::Production)
+                .collect::<Vec<_>>();
+            let selected_nodes = production_nodes
+                .iter()
+                .filter(|node| {
+                    node.target
+                        .as_ref()
+                        .map(|target| target.engine == selected_engine)
+                        .unwrap_or(false)
+                })
+                .copied()
+                .collect::<Vec<_>>();
+            let unselected = production_nodes
+                .iter()
+                .filter(|node| {
+                    node.target
+                        .as_ref()
+                        .map(|target| target.engine != selected_engine)
+                        .unwrap_or(true)
+                })
+                .copied()
+                .collect::<Vec<_>>();
+            if selected_nodes.is_empty() {
+                return Err(RuntimeError::internal(
+                    "adaptive selected target has no preplanned production chain",
+                ));
+            }
+            let mut unselected_ids = Vec::new();
+            for node in &unselected {
+                let result = skipped_alternative_result(
+                    node,
+                    "adaptive pilot selected a different production target",
+                );
+                persist_child(persistence, &result, runtime.clock().now_unix())?;
+                unselected_ids.push(node.node_id.clone());
+                results.push(result);
+            }
+            // 3. Execute only the selected chain, stopping after a valid
+            // alpha-spending interval reaches the requested epsilon.
+            let mut production = 0u64;
+            let mut look = 0usize;
+            let alpha = (1.0 - confidence).max(1e-12);
+            for node in &selected_nodes {
+                if completed.contains(&node.node_id) {
+                    if let Some(existing) =
+                        results.iter().find(|result| result.node_id == node.node_id)
+                    {
+                        if existing.succeeded() {
+                            if let Some(counts) = existing.counts() {
+                                let _mean = counts_parity_mean(counts, parity_qubits)?;
+                                production = production.saturating_add(counts.shots);
+                                look += 1;
+                            }
+                        }
+                    }
+                    continue;
+                }
+                if cancel.is_cancelled() {
+                    cancelled = true;
                     break;
+                }
+                let result = execute_node(runtime, circuit, request, node, cancel);
+                persist_child(persistence, &result, runtime.clock().now_unix())?;
+                let succeeded = result.succeeded();
+                if succeeded {
+                    completed.insert(result.node_id.clone());
+                    let counts = result
+                        .counts()
+                        .ok_or_else(|| RuntimeError::internal("adaptive batch has no counts"))?;
+                    let _mean = counts_parity_mean(counts, parity_qubits)?;
+                    production = production.saturating_add(counts.shots);
+                    look += 1;
+                }
+                results.push(result);
+                if !succeeded {
+                    partial = true;
+                    break;
+                }
+                if production > 0 {
+                    let half_width = qrt_core::inference::parity_half_width(
+                        production,
+                        qrt_core::inference::alpha_spending_alpha(alpha, look)?,
+                    )?;
+                    if half_width <= *epsilon {
+                        break;
+                    }
                 }
             }
             let outcome = adaptive_report(
@@ -2764,6 +3397,8 @@ fn execute_graph_inner(
                 parity_qubits,
                 *pilot_shots,
                 *max_shots,
+                Some(selected_engine.as_str()),
+                &unselected_ids,
             )?;
             return finalize_graph_execution(graph, results, outcome, partial, cancelled);
         }
@@ -2895,12 +3530,31 @@ fn execute_graph_inner(
             break;
         }
     }
+    if cancelled && !results.iter().any(GraphNodeResult::succeeded) {
+        let outcome = GraphOutcome::Cancelled {
+            planned_nodes: graph.nodes.len(),
+            observed_shots: results.iter().map(|result| result.shots_observed).sum(),
+            reason: "cancellation was observed before any child completed".to_string(),
+        };
+        return finalize_graph_execution(graph, results, outcome, true, true);
+    }
+    if partial && results.iter().filter(|result| result.succeeded()).count() == 0 {
+        let outcome = GraphOutcome::Partial {
+            completed_nodes: 0,
+            planned_nodes: graph.nodes.len(),
+            reason: "no child completed; no scientific result is fabricated".to_string(),
+        };
+        return finalize_graph_execution(graph, results, outcome, true, cancelled);
+    }
     let outcome = match &graph.aggregation {
         GraphAggregationPlan::EquivalentPool { target } => {
             aggregate_split(graph, request, &results, target.clone())?
         }
         GraphAggregationPlan::ExplicitMixture { .. } => {
             aggregate_mixture(graph, request, &results)?
+        }
+        GraphAggregationPlan::SeparateStrata { parity_qubits, .. } => {
+            aggregate_separate_strata(&results, parity_qubits)?
         }
         GraphAggregationPlan::SeparateValidation {
             tolerance,
@@ -2925,24 +3579,36 @@ fn finalize_graph_execution(
 ) -> Result<GraphExecution> {
     let graph_hash = graph.hash()?;
     let observed_shots = results.iter().map(|result| result.shots_observed).sum();
-    let estimated_cost = results
+    let planned_costs = graph
+        .quantum_nodes()
+        .map(|node| node.estimated_cost_microusd)
+        .collect::<Vec<_>>();
+    let estimated_cost = if planned_costs.iter().any(Option::is_none) {
+        None
+    } else {
+        planned_costs
+            .into_iter()
+            .flatten()
+            .try_fold(0u64, |total, cost| total.checked_add(cost))
+    };
+    let successful_costs = results
         .iter()
-        .filter_map(|result| {
-            result
-                .outcome
-                .as_ref()
-                .and_then(|outcome| outcome.provenance.estimated_cost_microusd)
-        })
-        .try_fold(0u64, |total, cost| total.checked_add(cost));
-    let actual_cost = results
-        .iter()
-        .filter_map(|result| {
+        .filter(|result| result.succeeded())
+        .map(|result| {
             result
                 .outcome
                 .as_ref()
                 .and_then(|outcome| outcome.provenance.actual_cost_microusd)
         })
-        .try_fold(0u64, |total, cost| total.checked_add(cost));
+        .collect::<Vec<_>>();
+    let actual_cost = if successful_costs.iter().any(Option::is_none) {
+        None
+    } else {
+        successful_costs
+            .into_iter()
+            .flatten()
+            .try_fold(0u64, |total, cost| total.checked_add(cost))
+    };
     let distinct_targets = results
         .iter()
         .filter_map(|result| {
@@ -3091,24 +3757,39 @@ pub fn revalidate_execution_graph_against_hash(
         ));
     }
     let current = runtime.registry().capabilities_fingerprint();
-    if !graph.snapshot_fingerprint.is_empty() && graph.snapshot_fingerprint != current {
+    if graph.mode != AllocationPolicy::Failover
+        && !graph.snapshot_fingerprint.is_empty()
+        && graph.snapshot_fingerprint != current
+    {
         return Err(RuntimeError::backend_unavailable(
             "capability snapshots changed since the execution graph was frozen; plan again",
         )
         .with_detail("code", "PLAN_SNAPSHOT_CHANGED"));
     }
+
     for node in graph.quantum_nodes() {
         let target = node
             .target
             .as_ref()
             .ok_or_else(|| RuntimeError::internal("quantum node has no target"))?;
-        let backend = runtime.registry().get(&target.engine).ok_or_else(|| {
-            RuntimeError::backend_unavailable(format!(
-                "graph target '{}' is no longer registered",
-                target.engine
-            ))
-        })?;
+        let backend = match runtime.registry().get(&target.engine) {
+            Some(backend) => backend,
+            None if node.role == GraphNodeRole::Fallback => {
+                // A failover alternative that is unavailable before dispatch
+                // must not invalidate an executable primary.
+                continue;
+            }
+            None => {
+                return Err(RuntimeError::backend_unavailable(format!(
+                    "graph target '{}' is no longer registered",
+                    target.engine
+                )))
+            }
+        };
         if !backend.availability().available {
+            if node.role == GraphNodeRole::Fallback {
+                continue;
+            }
             return Err(RuntimeError::backend_unavailable(format!(
                 "graph target '{}' is not currently available",
                 target.engine
@@ -3116,12 +3797,18 @@ pub fn revalidate_execution_graph_against_hash(
             .with_detail("code", "TARGET_UNAVAILABLE"));
         }
         let caps = backend.capabilities();
-        let mut current_target =
-            GraphTarget::from_capabilities(caps, plan_method_for_node(node, caps)?);
+        let mut current_target = match plan_method_for_node(node, caps) {
+            Ok(method) => GraphTarget::from_capabilities(caps, method),
+            Err(_) if node.role == GraphNodeRole::Fallback => continue,
+            Err(error) => return Err(error),
+        };
         current_target.fixture_path = backend
             .provider_snapshot_path()
             .map(|path| path.to_string_lossy().to_string());
         if current_target != *target {
+            if node.role == GraphNodeRole::Fallback {
+                continue;
+            }
             return Err(RuntimeError::backend_unavailable(format!(
                 "graph target identity for '{}' changed since planning",
                 target.engine
@@ -3129,6 +3816,9 @@ pub fn revalidate_execution_graph_against_hash(
             .with_detail("code", "TARGET_IDENTITY_CHANGED"));
         }
         if caps.is_stale(runtime.clock().now_unix()) {
+            if node.role == GraphNodeRole::Fallback {
+                continue;
+            }
             return Err(RuntimeError::backend_unavailable(format!(
                 "capability snapshot for '{}' is stale",
                 target.engine

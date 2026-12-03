@@ -1,7 +1,7 @@
 {
   "schema": "qrt-hr28-public-scan/1",
   "status": "PASS",
-  "generated_utc": "2026-12-01T21:17:27Z",
+  "generated_utc": "2026-12-03T07:56:23Z",
   "new_curated_files_scanned": [
     "README.md",
     "LICENSE",
@@ -523,14 +523,6 @@
     {
       "kind": "personal_path",
       "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/adaptive-research.log",
-      "line": 1,
-      "sample": "Compiling qrt-engine v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-engine)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
       "file": "artifacts/benchmarks/final_v2/logs/build-debug-examples.log",
       "line": 1,
       "sample": "Compiling qrt-sim v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-sim)",
@@ -540,14 +532,6 @@
       "kind": "personal_path",
       "pattern": "windows-user-path",
       "file": "artifacts/benchmarks/final_v2/logs/build-debug-qrtd.log",
-      "line": 1,
-      "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/build-release-qrtd.log",
       "line": 1,
       "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
       "classification": "historical_tracked"
@@ -627,30 +611,6 @@
     {
       "kind": "personal_path",
       "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-clippy.log",
-      "line": 1,
-      "sample": "Checking qrt-engine v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-engine)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-clippy.log",
-      "line": 2,
-      "sample": "Checking qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-clippy.log",
-      "line": 3,
-      "sample": "Checking qrt-cli v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-cli)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
       "file": "artifacts/benchmarks/final_v2/logs/quality-no-default-features.log",
       "line": 1,
       "sample": "Compiling qrt-sim v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-sim)",
@@ -659,22 +619,6 @@
     {
       "kind": "personal_path",
       "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-python-check.log",
-      "line": 1,
-      "sample": "Checking qrt-engine v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-engine)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-python-check.log",
-      "line": 2,
-      "sample": "Checking qrt-python v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-python)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
       "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
       "line": 1,
       "sample": "Compiling qrt-sim v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-sim)",
@@ -685,31 +629,7 @@
       "pattern": "windows-user-path",
       "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
       "line": 2,
-      "sample": "Compiling qrt-engine v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-engine)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
-      "line": 3,
       "sample": "Compiling qrt-distributed v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-distributed)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
-      "line": 4,
-      "sample": "Compiling qrt-python v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-python)",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path",
-      "file": "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
-      "line": 5,
-      "sample": "Compiling qrt-cli v0.1.0 (C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\crates\\qrt-cli)",
       "classification": "historical_tracked"
     },
     {
@@ -947,16 +867,8 @@
     {
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
-      "file": "artifacts/benchmarks/final_v2/raw/distributed_gpu.json",
-      "line": 27,
-      "sample": "\"   Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
       "file": "artifacts/benchmarks/final_v2/raw/docs_check.json",
-      "line": 1764,
+      "line": 1749,
       "sample": "\"stderr_tail\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe: No module named mypy\\n\",",
       "classification": "historical_tracked"
     },
@@ -974,14 +886,6 @@
       "file": "artifacts/reports/cpu_dispatch.json",
       "line": 33,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\cpu_bench.exe\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/distributed_gpu_routing.json",
-      "line": 27,
-      "sample": "\"   Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
       "classification": "historical_tracked"
     },
     {
@@ -1006,6 +910,14 @@
       "file": "artifacts/reports/e01_api_parity.json",
       "line": 24,
       "sample": "\"binary\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/e03_docs_check.json",
+      "line": 1737,
+      "sample": "\"stderr_tail\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe: No module named mypy\\n\",",
       "classification": "historical_tracked"
     },
     {
@@ -1181,14 +1093,6 @@
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 528,
-      "sample": "\"sample\": \"Compiling qrt-engine v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-engine)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 536,
       "sample": "\"sample\": \"Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\",",
       "classification": "historical_tracked"
     },
@@ -1196,7 +1100,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 544,
+      "line": 536,
       "sample": "\"sample\": \"Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
       "classification": "historical_tracked"
     },
@@ -1205,14 +1109,6 @@
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 552,
-      "sample": "\"sample\": \"Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 568,
       "sample": "\"sample\": \"evidence: C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\distributed_fault_injection.json\",",
       "classification": "historical_tracked"
     },
@@ -1220,7 +1116,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 576,
+      "line": 560,
       "sample": "\"sample\": \"evidence: C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\distributed_gpu_routing.json\",",
       "classification": "historical_tracked"
     },
@@ -1228,7 +1124,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 584,
+      "line": 568,
       "sample": "\"sample\": \"evidence: C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\distributed_tls_topology.json\",",
       "classification": "historical_tracked"
     },
@@ -1236,7 +1132,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 616,
+      "line": 600,
       "sample": "\"sample\": \"test_http_provider_status_and_offline_run (__main__.Q17IntegrationTests.test_http_provider_status_and_offline_run) ... C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Progr",
       "classification": "historical_tracked"
     },
@@ -1244,7 +1140,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 624,
+      "line": 608,
       "sample": "\"sample\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\unittest\\\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='",
       "classification": "historical_tracked"
     },
@@ -1252,71 +1148,23 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 616,
+      "sample": "\"sample\": \"Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 624,
+      "sample": "\"sample\": \"Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
       "line": 632,
-      "sample": "\"sample\": \"Checking qrt-engine v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-engine)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 640,
-      "sample": "\"sample\": \"Checking qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 648,
-      "sample": "\"sample\": \"Checking qrt-cli v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-cli)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 656,
-      "sample": "\"sample\": \"Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 664,
-      "sample": "\"sample\": \"Checking qrt-engine v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-engine)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 672,
-      "sample": "\"sample\": \"Checking qrt-python v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-python)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 680,
-      "sample": "\"sample\": \"Compiling qrt-sim v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-sim)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 688,
-      "sample": "\"sample\": \"Compiling qrt-engine v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-engine)\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 696,
       "sample": "\"sample\": \"Compiling qrt-distributed v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-distributed)\",",
       "classification": "historical_tracked"
     },
@@ -1324,8 +1172,72 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 640,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 648,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 656,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 664,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 672,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 680,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 688,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 696,
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "personal_path",
+      "pattern": "windows-user-path-double",
+      "file": "artifacts/reports/hr28_public_scan.json",
       "line": 704,
-      "sample": "\"sample\": \"Compiling qrt-python v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-python)\",",
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
       "classification": "historical_tracked"
     },
     {
@@ -1333,7 +1245,7 @@
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 712,
-      "sample": "\"sample\": \"Compiling qrt-cli v0.1.0 (C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\crates\\\\qrt-cli)\",",
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
       "classification": "historical_tracked"
     },
     {
@@ -1389,7 +1301,7 @@
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 768,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\stabilizer_bench.exe --qubits 100 --shots 20 --repeats 3 --seed 42\",",
       "classification": "historical_tracked"
     },
     {
@@ -1397,7 +1309,7 @@
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 776,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\stabilizer_bench.exe --qubits 500 --shots 20 --repeats 3 --seed 42\",",
       "classification": "historical_tracked"
     },
     {
@@ -1405,7 +1317,7 @@
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 784,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
+      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\stabilizer_bench.exe --qubits 1000 --shots 20 --repeats 3 --seed 42\",",
       "classification": "historical_tracked"
     },
     {
@@ -1420,87 +1332,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 800,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 808,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 816,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 824,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 832,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 840,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 848,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\stabilizer_bench.exe --qubits 100 --shots 20 --repeats 3 --seed 42\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 856,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\stabilizer_bench.exe --qubits 500 --shots 20 --repeats 3 --seed 42\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 864,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\examples\\\\stabilizer_bench.exe --qubits 1000 --shots 20 --repeats 3 --seed 42\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 872,
-      "sample": "\"sample\": \"RUN C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\release\\\\qrt.exe --json --no-store run C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-run",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "personal_path",
-      "pattern": "windows-user-path-double",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1152,
+      "line": 1064,
       "sample": "\"sample\": \"test_http_provider_status_and_offline_run (__main__.Q17IntegrationTests.test_http_provider_status_and_offline_run) ... C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Progr",
       "classification": "historical_tracked"
     },
@@ -1508,7 +1340,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1160,
+      "line": 1072,
       "sample": "\"sample\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\unittest\\\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='",
       "classification": "historical_tracked"
     },
@@ -1516,7 +1348,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1168,
+      "line": 1080,
       "sample": "\"sample\": \"test_cli_ibm_submit_poll_result_and_active_cancel (__main__.CliLifecycleTests.test_cli_ibm_submit_poll_result_and_active_cancel) ... C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData",
       "classification": "historical_tracked"
     },
@@ -1524,8 +1356,344 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1176,
+      "line": 1088,
       "sample": "\"sample\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\unittest\\\\case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1365,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1368,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1373,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1376,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1381,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1384,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1389,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1392,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1397,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1400,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1405,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1408,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1413,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1416,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1421,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1424,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1429,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1432,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1437,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1440,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1445,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1448,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1453,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1456,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1461,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1464,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1469,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1472,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1477,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1480,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1485,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1488,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receip",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1493,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1496,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1501,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1504,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1509,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1512,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1517,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1520,
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1525,
+      "sample": "\"pattern\": \"provider-receipt\",",
+      "classification": "historical_tracked"
+    },
+    {
+      "kind": "secret_reference",
+      "pattern": "provider-receipt",
+      "file": "artifacts/reports/hr28_public_scan.json",
+      "line": 1528,
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1541,7 +1709,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1536,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1557,7 +1725,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1544,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1573,7 +1741,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1552,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": re.compile(r\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider[_-]?receipt\\\\\\\\\\",
       "classification": "historical_tracked"
     },
     {
@@ -1589,7 +1757,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1560,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1605,7 +1773,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1568,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1621,7 +1789,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1576,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1637,7 +1805,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1584,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
+      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\": re.compile(r\\\\\\\\\\\\\\\"provider[_-]?receipt\\\\\\\\\\\\\\\", re.IGNORECASE),\\\\\\\",\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1653,7 +1821,7 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1592,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
+      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
       "classification": "historical_tracked"
     },
     {
@@ -1669,1846 +1837,6 @@
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
       "line": 1600,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1605,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1608,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1613,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1616,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1621,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1624,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1629,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1632,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1637,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1640,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1645,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1648,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1653,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1656,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1661,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1664,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1669,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1672,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1677,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1680,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1685,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1688,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1693,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1696,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1701,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1704,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1709,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1712,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1717,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1720,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1725,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1728,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1733,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1736,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1741,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1744,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1749,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1752,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1757,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1760,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1765,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1768,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1773,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1776,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1781,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1789,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1792,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1797,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1800,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1805,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1808,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1813,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1816,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1821,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1824,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1829,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1832,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1837,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1840,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1845,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1848,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1853,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1856,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1861,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1864,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1869,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1872,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1877,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1880,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1885,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1888,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1893,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1896,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1901,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1904,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1909,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1912,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1917,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1920,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1925,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1928,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1933,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1936,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1941,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1944,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1949,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1952,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1957,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1960,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1965,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1968,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1973,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1976,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1981,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1984,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1989,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1992,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 1997,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2000,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2005,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2008,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2013,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2016,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2021,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2024,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2029,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2032,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2037,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2040,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2045,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2048,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2053,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2056,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2061,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2064,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2069,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2072,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2077,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2080,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2085,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2088,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2093,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2096,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2101,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2104,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2109,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2112,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2117,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2120,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2125,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2128,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2133,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2136,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2141,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2144,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2149,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2152,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2157,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2160,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2165,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2168,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2173,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2176,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2181,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2184,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2189,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2192,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2197,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2200,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2205,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2208,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2213,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2216,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2221,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2224,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2229,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2232,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2237,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2240,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2245,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2248,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2253,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2256,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2261,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2264,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2269,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2272,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2277,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2280,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2285,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2293,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2296,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2301,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2304,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2309,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2312,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2317,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2320,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2325,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2328,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2333,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2336,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2341,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2344,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2349,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2352,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\",\\\\\\\"",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2357,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2360,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2365,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2368,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2373,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2376,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2381,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2384,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2389,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2392,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2397,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2400,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2405,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2408,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2413,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2416,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receip",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2421,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2424,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2429,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2432,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2437,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2440,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2445,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2448,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"pattern\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\",\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2453,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2456,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2461,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2464,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2469,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2472,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2477,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2480,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"sample\\\\\\\\\\\\\\\": \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": re.compile(r\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"provider[_-]?receipt\\\\\\\\\\",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2485,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2488,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2493,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2496,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"pattern\\\\\\\": \\\\\\\"provider-receipt\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2501,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2504,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2509,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2512,
-      "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"sample\\\\\\\": \\\\\\\"\\\\\\\\\\\\\\\"provider-receipt\\\\\\\\\\\\\\\": re.compile(r\\\\\\\\\\\\\\\"provider[_-]?receipt\\\\\\\\\\\\\\\", re.IGNORECASE),\\\\\\\",\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2517,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2520,
-      "sample": "\"sample\": \"\\\"pattern\\\": \\\"provider-receipt\\\",\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2525,
-      "sample": "\"pattern\": \"provider-receipt\",",
-      "classification": "historical_tracked"
-    },
-    {
-      "kind": "secret_reference",
-      "pattern": "provider-receipt",
-      "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 2528,
       "sample": "\"sample\": \"\\\"sample\\\": \\\"\\\\\\\"provider-receipt\\\\\\\": re.compile(r\\\\\\\"provider[_-]?receipt\\\\\\\", re.IGNORECASE),\\\",\",",
       "classification": "historical_tracked"
     },
@@ -3516,7 +1844,7 @@
       "kind": "secret_reference",
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 3525,
+      "line": 2597,
       "sample": "\"pattern\": \"provider-receipt\",",
       "classification": "historical_tracked"
     },
@@ -3524,7 +1852,7 @@
       "kind": "secret_reference",
       "pattern": "provider-receipt",
       "file": "artifacts/reports/hr28_public_scan.json",
-      "line": 3528,
+      "line": 2600,
       "sample": "\"sample\": \"\\\"provider-receipt\\\": re.compile(r\\\"provider[_-]?receipt\\\", re.IGNORECASE),\",",
       "classification": "historical_tracked"
     },
@@ -3772,7 +2100,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "harness/tasks_hr1.json",
-      "line": 911,
+      "line": 917,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
       "classification": "historical_tracked"
     },
@@ -3780,7 +2108,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "harness/tasks_hr1.json",
-      "line": 915,
+      "line": 921,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
       "classification": "historical_tracked"
     },
@@ -3788,7 +2116,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "harness/tasks_hr1.json",
-      "line": 919,
+      "line": 925,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
       "classification": "historical_tracked"
     },
@@ -3796,7 +2124,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "harness/tasks_hr1.json",
-      "line": 923,
+      "line": 929,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
       "classification": "historical_tracked"
     },
@@ -3804,7 +2132,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "harness/tasks_hr1.json",
-      "line": 1184,
+      "line": 1190,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
       "classification": "historical_tracked"
     },
@@ -3812,7 +2140,7 @@
       "kind": "personal_path",
       "pattern": "windows-user-path-double",
       "file": "harness/tasks_hr1.json",
-      "line": 1188,
+      "line": 1194,
       "sample": "\"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\.venv-tools\\\\Scripts\\\\python.exe\",",
       "classification": "historical_tracked"
     },
@@ -4529,7 +2857,7 @@
       "classification": "historical_tracked"
     }
   ],
-  "historical_finding_count": 560,
+  "historical_finding_count": 351,
   "historical_exposure": {
     "description": "Pre-existing tracked curated reports contain earlier workstation absolute paths. They are retained as historical evidence and are not presented as sanitized bytes.",
     "affected_files": [
@@ -4541,10 +2869,8 @@
       "artifacts/benchmarks/final_v2/historical/pre_e05_stabilizer_perf.json",
       "artifacts/benchmarks/final_v2/historical/v1_oracle_full.json",
       "artifacts/benchmarks/final_v2/historical/v1_oracle_quick.json",
-      "artifacts/benchmarks/final_v2/logs/adaptive-research.log",
       "artifacts/benchmarks/final_v2/logs/build-debug-examples.log",
       "artifacts/benchmarks/final_v2/logs/build-debug-qrtd.log",
-      "artifacts/benchmarks/final_v2/logs/build-release-qrtd.log",
       "artifacts/benchmarks/final_v2/logs/cpu-dispatch.log",
       "artifacts/benchmarks/final_v2/logs/distributed-fault-injection.log",
       "artifacts/benchmarks/final_v2/logs/distributed-gpu-routing.log",
@@ -4553,9 +2879,7 @@
       "artifacts/benchmarks/final_v2/logs/e2e-test_cli.log",
       "artifacts/benchmarks/final_v2/logs/oracle-full.log",
       "artifacts/benchmarks/final_v2/logs/providers-offline.log",
-      "artifacts/benchmarks/final_v2/logs/quality-clippy.log",
       "artifacts/benchmarks/final_v2/logs/quality-no-default-features.log",
-      "artifacts/benchmarks/final_v2/logs/quality-python-check.log",
       "artifacts/benchmarks/final_v2/logs/quality-workspace-tests.log",
       "artifacts/benchmarks/final_v2/logs/stabilizer.log",
       "artifacts/benchmarks/final_v2/raw/cli_backends.json",
@@ -4564,13 +2888,12 @@
       "artifacts/benchmarks/final_v2/raw/cli_identity.json",
       "artifacts/benchmarks/final_v2/raw/cli_version.json",
       "artifacts/benchmarks/final_v2/raw/cpu_dispatch.json",
-      "artifacts/benchmarks/final_v2/raw/distributed_gpu.json",
       "artifacts/benchmarks/final_v2/raw/docs_check.json",
       "artifacts/benchmarks/final_v2/raw/oracle_v2.json",
       "artifacts/reports/cpu_dispatch.json",
-      "artifacts/reports/distributed_gpu_routing.json",
       "artifacts/reports/doctor_v2.json",
       "artifacts/reports/e01_api_parity.json",
+      "artifacts/reports/e03_docs_check.json",
       "artifacts/reports/e04_security_audit.json",
       "artifacts/reports/e0_quality_gates.json",
       "artifacts/reports/hr12_2.log",

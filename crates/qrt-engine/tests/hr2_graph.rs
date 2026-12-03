@@ -112,7 +112,7 @@ fn redundant_validation_keeps_results_separate() {
     let limits = Limits::default();
     let runtime = runtime_with(ideal_registry(&limits), limits);
     let circuit = bell();
-    let mut request = request(AllocationPolicy::RedundantValidation, 1_000);
+    let mut request = request(AllocationPolicy::RedundantValidation, 4_000);
     request.graph.min_distinct_targets = Some(2);
     request.graph.max_distinct_targets = Some(2);
     request.graph.redundancy_tolerance = Some(0.25);

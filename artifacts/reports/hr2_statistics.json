@@ -1,7 +1,7 @@
 {
   "eligible_families": 4,
   "failures": [],
-  "generated_utc": "2026-12-01T21:25:11Z",
+  "generated_utc": "2026-12-03T10:11:43Z",
   "limitations": [
     "Finite Monte-Carlo coverage does not prove exact or universal coverage.",
     "No hardware-bias, QPU, provider or paid-resource claim is made.",
@@ -68,7 +68,7 @@
       "coverage": 1.0,
       "covered": 2000,
       "family": "fixed_mixture_three_strata",
-      "mean_half_width": 0.10940168809006008,
+      "mean_half_width": 0.15471735104347353,
       "mean_shots": 1200.0,
       "method": "independent-hoeFFding-union-bound/1",
       "nominal_confidence": 0.95,

@@ -1,22 +1,22 @@
 {
   "schema": "qrt-hr16-18-manifest/1",
-  "source_binary_sha256": "f63b0ba33d481fd80af27421fa8e2dee63f203fbb1f9420d94294a634155d5e8",
+  "source_binary_sha256": "b370eeadbccf0f1e64a8a06f032839b15a942e9ccc63ef05f0e1bbf0e77850e4",
   "artifacts": {
     "hr16_18_router_engines.json": {
-      "sha256": "84904cae4fa838d379c3aadc32d729d826c93bc4424a1303fff5c409561e624a",
-      "bytes": 36797
+      "sha256": "0fabe8f2e72d889ad2045905d1f96de7303d4835a2b58995eb9591960761c028",
+      "bytes": 37895
     },
     "hr16_policy.json": {
-      "sha256": "95d42705f4b74f3fc1e5c6b5180723a5ec800cd4ed2628c3be795cc2a8e7a883",
-      "bytes": 28985
+      "sha256": "9dd981b9cb2521baa6ca9be7b82d408bbea2f217436ad53d6fcc66711bcaeafa",
+      "bytes": 30049
     },
     "hr17_router.json": {
-      "sha256": "b4bcfaf5e430d531e1837b6a152c5e4b645be9fc76b0a30069dbece287d2bb76",
-      "bytes": 2617
+      "sha256": "4fc3680e72f1870440f8c76185134c41f91f0a492d029874f2a625aef3667bcd",
+      "bytes": 2606
     },
     "hr18_engines.json": {
-      "sha256": "4316acb8c542a1f337f61d3329b176fd6587f77edb7986391b5c7d9ddbcba0fd",
-      "bytes": 4776
+      "sha256": "7f8d62f644ef8af8637c0b199d3d86b051bd92a19e2bce4be1b2d3dc86da13a2",
+      "bytes": 4803
     }
   }
 }

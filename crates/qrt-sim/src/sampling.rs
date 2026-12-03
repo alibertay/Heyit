@@ -363,6 +363,10 @@ pub fn fixed_shot_expectation(
         shots,
         observable.terms.len(),
         "Independent shots under a single declared execution distribution; fixed sample size; weighted Pauli outcome bound.",
+    )?
+    .with_observable_range(
+        [-weight_bound, weight_bound],
+        observable.terms.iter().map(|term| term.coefficient).collect(),
     )
 }
 

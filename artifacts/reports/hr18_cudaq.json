@@ -5,7 +5,7 @@
   "bridge": "wsl2",
   "source": {
     "binary": "target\\debug\\qrt.exe",
-    "binary_sha256": "f63b0ba33d481fd80af27421fa8e2dee63f203fbb1f9420d94294a634155d5e8"
+    "binary_sha256": "b370eeadbccf0f1e64a8a06f032839b15a942e9ccc63ef05f0e1bbf0e77850e4"
   },
   "checks": [
     "feature-discovery",
@@ -41,6 +41,6 @@
   "live_provider_calls": false,
   "hardware_qpu": false,
   "claim": "Actual local CUDA-Q qpp-cpu and nvidia (RTX 4060 via WSL2) targets executed; not a hardware-QPU or provider claim.",
-  "duration_seconds": 5.59,
-  "generated_utc": "2026-12-01T21:18:47Z"
+  "duration_seconds": 5.91,
+  "generated_utc": "2026-12-03T07:51:42Z"
 }

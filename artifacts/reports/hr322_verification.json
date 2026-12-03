@@ -1,0 +1,381 @@
+{
+  "clean_room": {
+    "aer": {
+      "notes": null,
+      "ok": true,
+      "selected_backend": null
+    },
+    "all_seven_modes": {
+      "adaptive": {
+        "distinct_targets": 4,
+        "graph_hash": "15cd2b68d1529542f40611371a883c770d5d7266379aab8fdf41d7385651d502",
+        "nodes": 17,
+        "outcome_kind": "adaptive"
+      },
+      "failover": {
+        "distinct_targets": 1,
+        "graph_hash": "755974c064d1e2b9520422249f974fcb830a1754d91d5cae0955c893af09718f",
+        "nodes": 1,
+        "outcome_kind": "failover"
+      },
+      "hybrid": {
+        "distinct_targets": 1,
+        "graph_hash": "d196d56f0deee7279c548d04abbf6b1f0f7c105e57e165328b1957504d0d992f",
+        "nodes": 2,
+        "outcome_kind": "hybrid"
+      },
+      "noise_aware_split": {
+        "distinct_targets": 2,
+        "graph_hash": "8d6fb221e0dcfed47462f5cc9583b63187bbec0b1b936b55aae36ca1fe776cdb",
+        "nodes": 2,
+        "outcome_kind": "explicit_mixture"
+      },
+      "redundant_validation": {
+        "distinct_targets": 2,
+        "graph_hash": "1267e1494904a39e767b9e7f1e106402fe5c9dae4a6388ce7ebbbb05342ecf6c",
+        "nodes": 2,
+        "outcome_kind": "redundant_validation"
+      },
+      "single": {
+        "distinct_targets": 1,
+        "graph_hash": "e190cd94bcd72507af225613acfb317c9244a899e848741b4c4da98011cd25f4",
+        "nodes": 1,
+        "outcome_kind": "single"
+      },
+      "split": {
+        "distinct_targets": 2,
+        "graph_hash": "5bf44df8e0c4ed06b8fab01d4f7c7f25e8b2cc65d5722f501bde4f98707306dc",
+        "nodes": 2,
+        "outcome_kind": "equivalent_counts"
+      }
+    },
+    "artifact_sha256": "64b1eadd1e7638b696b923d43ed90a460d12ceac0088e131ff494153fcbff1ae",
+    "artifacts": {
+      "release_cli": {
+        "path": "target/release/qrt.exe",
+        "sha256": "732602ecaa48b5101df69dd404c19567b4c62fecdfd0ef21c3db178d30e098e9"
+      },
+      "wheel": {
+        "path": "dist/qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl",
+        "sha256": "cbbbc2ab9882c0ed37889374ce8cacdf526b5ec7c1751b0e13520c0bbf30b438"
+      }
+    },
+    "cudaq": {
+      "checks": [
+        "feature-discovery",
+        "bell-qpp-cpu",
+        "bell-nvidia",
+        "ghz4-qpp-cpu",
+        "supported-gates",
+        "unsupported-gate-refusal",
+        "explicit-only-routing",
+        "invalid-target-refusal"
+      ],
+      "clean_room_status": "measured",
+      "metrics": {
+        "bell_nvidia": {
+          "00": 201,
+          "11": 199
+        },
+        "bell_qpp-cpu": {
+          "00": 201,
+          "11": 199
+        },
+        "deterministic_supported_gates": {
+          "011": 64
+        },
+        "ghz4_qpp_cpu": {
+          "0000": 107,
+          "1111": 93
+        },
+        "invalid_target": "backend_unavailable",
+        "unsupported_cp": "unsupported"
+      },
+      "test_ok": true
+    },
+    "gpu": {
+      "notes": null,
+      "ok": true,
+      "selected_backend": null
+    },
+    "problems": [],
+    "status": "PASS"
+  },
+  "commands": [
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_security.py",
+      "exit_code": 0,
+      "name": "security-fault-tls-fuzz-advisory",
+      "ok": true,
+      "seconds": 141.852,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"report\": \"artifacts\\\\reports\\\\hr2_security.json\",\n  \"problems\": []\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_clean_room.py",
+      "exit_code": 0,
+      "name": "clean-room-release-wheel",
+      "ok": true,
+      "seconds": 60.118,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"report\": \"artifacts\\\\reports\\\\hr2_clean_room.json\",\n  \"problems\": []\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/hr2/hr2_docs_truth.py",
+      "exit_code": 0,
+      "name": "docs-truth",
+      "ok": true,
+      "seconds": 0.12,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"report\": \"artifacts\\\\reports\\\\hr2_docs_truth.json\",\n  \"problems\": []\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/docs/check_docs.py",
+      "exit_code": 0,
+      "name": "docs-command-checks",
+      "ok": true,
+      "seconds": 28.65,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"executed\": 56,\n  \"skipped_blocks\": 98,\n  \"failures\": [],\n  \"evidence\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\artifacts\\\\reports\\\\e03_docs_check.json\"\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/advanced/cudaq_wsl_tests.py",
+      "exit_code": 0,
+      "name": "cudaq-wsl-qpp-cpu-nvidia",
+      "ok": true,
+      "seconds": 5.897,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": [\n    \"feature-discovery\",\n    \"bell-qpp-cpu\",\n    \"bell-nvidia\",\n    \"ghz4-qpp-cpu\",\n    \"supported-gates\",\n    \"unsupported-gate-refusal\",\n    \"explicit-only-routing\",\n    \"invalid-target-refusal\"\n  ],\n  \"metrics\": {\n    \"bell_qpp-cpu\": {\n      \"00\": 201,\n      \"11\": 199\n    },\n    \"bell_nvidia\": {\n      \"00\": 201,\n      \"11\": 199\n    },\n    \"ghz4_qpp_cpu\": {\n      \"0000\": 107,\n      \"1111\": 93\n    },\n    \"deterministic_supported_gates\": {\n      \"011\": 64\n    },\n    \"unsupported_cp\": \"unsupported\",\n    \"invalid_target\": \"backend_unavailable\"\n  },\n  \"evidence\": \"artifacts\\\\reports\\\\hr18_cudaq.json\"\n}\n",
+      "timed_out": false
+    },
+    {
+      "command": "<home>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/sdk/test_sdk.py",
+      "exit_code": 0,
+      "name": "sdk-api",
+      "ok": true,
+      "seconds": 20.225,
+      "stderr_tail": "",
+      "stdout_tail": "{\"ok\": true, \"checks\": [\"sample\", \"exact_expectation\", \"adaptive_expectation\", \"fixed_expectation\", \"typed_errors\", \"parameter_binding\", \"analyze\", \"backends\", \"features-version-plan\", \"policy-file\", \"parallel-no-gil-deadlock\", \"durable-jobs-submit-wait-cancel\", \"provider-sdk-offline\", \"provider-package-import\"], \"python\": \"3.13.1\"}\n\n{\"ok\": true, \"suite\": \"provider-sdk\", \"checks\": [\"sample\", \"exact_expectation\", \"adaptive_expectation\", \"fixed_expectation\", \"typed_errors\", \"parameter_binding\", \"analyze\", \"backends\", \"features-version-plan\", \"policy-file\", \"parallel-no-gil-deadlock\", \"durable-jobs-submit-wait-cancel\", \"provider-sdk-offline\", \"provider-package-import\"], \"wheel\": \"qrt_runtime-0.1.0-cp313-cp313-win_amd64.whl\", \"wheel_sha256\": \"cbbbc2ab9882c0ed37889374ce8cacdf526b5ec7c1751b0e13520c0bbf30b438\", \"duration_seconds\": 19.58, \"live_calls_made\": false, \"network_used\": false}\n",
+      "timed_out": false
+    },
+    {
+      "command": "cargo test -p qrt-engine --test provider_lifecycle",
+      "exit_code": 0,
+      "name": "provider-lifecycle",
+      "ok": true,
+      "seconds": 150.399,
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running tests\\provider_lifecycle.rs (target\\debug\\deps\\provider_lifecycle-b9a33e1e2d14c9cd.exe)\n",
+      "stdout_tail": "\nrunning 8 tests\ntest cancellation_is_requested_but_never_treated_as_no_bill ... ok\ntest ibm_generic_run_submits_polls_results_and_late_reconcile_is_fenced ... ok\ntest ambiguous_submission_survives_restart_and_is_never_resubmitted ... ok\ntest admission_and_budget_refusals_have_no_provider_side_effects has been running for over 60 seconds\ntest braket_cancellation_uses_the_real_task_boundary_and_retains_funds has been running for over 60 seconds\ntest braket_generic_run_reports_unknown_usage_and_late_billing_incident has been running for over 60 seconds\ntest malformed_result_does_not_commit_a_job has been running for over 60 seconds\ntest split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts has been running for over 60 seconds\ntest admission_and_budget_refusals_have_no_provider_side_effects ... ok\ntest malformed_result_does_not_commit_a_job ... ok\ntest braket_generic_run_reports_unknown_usage_and_late_billing_incident ... ok\ntest braket_cancellation_uses_the_real_task_boundary_and_retains_funds ... ok\ntest split_children_use_intercepted_provider_lifecycle_and_pool_verified_counts ... ok\n\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 150.24s\n\n",
+      "timed_out": false
+    },
+    {
+      "command": "<repo>\\.venv-tools\\Scripts\\python.exe tests/providers/provider_runtime_egress_trap.py",
+      "exit_code": 0,
+      "name": "provider-runtime-egress-trap",
+      "ok": true,
+      "seconds": 22.89,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"suite\": \"provider-runtime-egress-trap\",\n  \"checks\": [\n    \"ibm-quantum-submit-zero-network\",\n    \"ibm-quantum-reconcile-zero-network\",\n    \"ibm-quantum-result-zero-network\",\n    \"ibm-quantum-cancel-zero-network\",\n    \"aws-braket-submit-zero-network\",\n    \"aws-braket-reconcile-zero-network\",\n    \"aws-braket-result-zero-network\",\n    \"aws-braket-cancel-zero-network\"\n  ],\n  \"blocked_network_attempts\": 0,\n  \"credential_values_emitted\": false,\n  \"live_calls_made\": false,\n  \"transport\": \"intercepted_offline\",\n  \"python\": \"3.13.1\"\n}\n",
+      "timed_out": false
+    }
+  ],
+  "docs": {
+    "check_artifact_sha256": "71df7efb9e4e47058575e013199b7c0cc657f687445009ef5962714040fc7d17",
+    "docs_check_ok": true,
+    "docs_truth_ok": null,
+    "truth_artifact_sha256": "8292749b2315e8590a1f065aa9da5b5978fb4d591c8485562b1f6431a3aeb72e"
+  },
+  "generated_utc": "2026-12-03T10:32:09Z",
+  "limitations": [
+    "Windows host: libFuzzer/ASAN/UBSAN and cargo-fuzz are unavailable; the bounded deterministic fuzz smoke plus static unsafe inventory are the local equivalent.",
+    "Provider paths are intercepted offline; no live credential, network or QPU call was made.",
+    "No unresolved high/critical advisory is present; moderate/unknown advisories are disclosed with a concrete toolchain constraint.",
+    "The optional Qiskit ingestion example is skipped in the isolated venv because Qiskit is not installed there; the installed wheel import and CPU SDK path are verified.",
+    "CUDA-Q was executed through the configured WSL2/Linux bridge on qpp-cpu and nvidia; this is local simulation, not a QPU or provider claim.",
+    "Remote CI was not run on this uncommitted working tree; the local equivalent is the authoritative evidence.",
+    "No package was published, tagged or uploaded.",
+    "TLS evidence is loopback multi-process, not a physical multi-host/WAN deployment",
+    "Provider paths remain intercepted offline; no live credential or QPU call was made",
+    "No claims are made about Windows/Linux distribution or public release"
+  ],
+  "ok": true,
+  "privacy_scan": {
+    "hits": [],
+    "ok": true
+  },
+  "problems": [],
+  "provider_runtime_egress_trap": {
+    "blocked_network_attempts": 0,
+    "checks": [
+      "ibm-quantum-submit-zero-network",
+      "ibm-quantum-reconcile-zero-network",
+      "ibm-quantum-result-zero-network",
+      "ibm-quantum-cancel-zero-network",
+      "aws-braket-submit-zero-network",
+      "aws-braket-reconcile-zero-network",
+      "aws-braket-result-zero-network",
+      "aws-braket-cancel-zero-network"
+    ],
+    "credential_values_emitted": false,
+    "live_calls_made": false,
+    "ok": true,
+    "python": "3.13.1",
+    "suite": "provider-runtime-egress-trap",
+    "transport": "intercepted_offline"
+  },
+  "schema": "qrt-hr322-verification/1",
+  "security": {
+    "advisories": {
+      "components_checked": 205,
+      "high_critical": [],
+      "moderate_or_unknown": [
+        {
+          "aliases": [
+            "BIT-sqlite-2026-119375",
+            "CVE-2026-119375",
+            "GHSA-72w2-rjgg-q729",
+            "RUSTSEC-2026-0502"
+          ],
+          "ecosystem": "crates.io",
+          "id": "RUSTSEC-2026-0459",
+          "modified": "2026-11-17T13:41:05.770775Z",
+          "package": "libsqlite3-sys",
+          "severity": "UNKNOWN",
+          "summary": "`libsqlite3-sys` via C SQLite CVE-2026-119375",
+          "version": "0.30.1",
+          "withdrawn": null
+        },
+        {
+          "aliases": [],
+          "ecosystem": "crates.io",
+          "id": "RUSTSEC-2025-0134",
+          "modified": "2025-12-05T19:07:59.622592Z",
+          "package": "rustls-pemfile",
+          "severity": "UNKNOWN",
+          "summary": "rustls-pemfile is unmaintained",
+          "version": "1.0.4",
+          "withdrawn": null
+        },
+        {
+          "aliases": [
+            "CVE-2026-25727",
+            "RUSTSEC-2026-0009"
+          ],
+          "ecosystem": "crates.io",
+          "id": "GHSA-r6v5-fh4h-64xc",
+          "modified": "2026-09-10T03:50:35.583241Z",
+          "package": "time",
+          "severity": "MODERATE",
+          "summary": "time vulnerable to stack exhaustion Denial of Service attack",
+          "version": "0.3.39",
+          "withdrawn": null
+        },
+        {
+          "aliases": [
+            "CVE-2026-25727",
+            "GHSA-r6v5-fh4h-64xc"
+          ],
+          "ecosystem": "crates.io",
+          "id": "RUSTSEC-2026-0009",
+          "modified": "2026-02-06T09:17:04.230802Z",
+          "package": "time",
+          "severity": "UNKNOWN",
+          "summary": "Denial of Service via Stack Exhaustion",
+          "version": "0.3.39",
+          "withdrawn": null
+        }
+      ],
+      "note": "The SQLite CVE fix requires Rust >= 1.88 (rusqlite 0.41); this host is pinned to Rust 1.85. The local store opens only application-created databases in its own state directory, so the crafted sibling-WAL attack precondition is not exposed by the product path; this remains a dependency advisory limitation, not a claim of a patched SQLite.",
+      "source": "OSV"
+    },
+    "artifact_sha256": "a104ae67b45a7cc9a543c60654da099643589a9c59fb0a14b25bc5ac8858141c",
+    "egress": {
+      "blocked_network_attempts": 0,
+      "live_calls_made": false,
+      "ok": true
+    },
+    "fuzz_status": true,
+    "problems": [],
+    "sbom": {
+      "cargo_components": 135,
+      "components": 205,
+      "license_findings": {
+        "disallowed": [],
+        "unknown_license_metadata": 70
+      },
+      "path": "artifacts/reports/sbom.cdx.json",
+      "python_components": 70,
+      "sha256": "9b5dd5dfd3601b2a74f78b363a5def552a30a4bfd10631ebdf1147cba5af8b4e"
+    },
+    "status": "PASS",
+    "tls_result_count": 10,
+    "unsafe_inventory": {
+      "allowlist": [
+        "crates/qrt-sim/src/asm_kernel.rs",
+        "crates/qrt-sim/src/complex.rs",
+        "crates/qrt-sim/src/statevector.rs"
+      ],
+      "files": [
+        "crates/qrt-sim/src/asm_kernel.rs",
+        "crates/qrt-sim/src/complex.rs",
+        "crates/qrt-sim/src/statevector.rs"
+      ],
+      "occurrences": [
+        {
+          "file": "crates/qrt-sim/src/asm_kernel.rs",
+          "line": 23,
+          "text": "unsafe extern \"C\" {"
+        },
+        {
+          "file": "crates/qrt-sim/src/asm_kernel.rs",
+          "line": 183,
+          "text": "unsafe {"
+        },
+        {
+          "file": "crates/qrt-sim/src/complex.rs",
+          "line": 135,
+          "text": "let raw = unsafe { std::slice::from_raw_parts(pair.as_ptr() as *const f64, 4) };"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 349,
+          "text": "unsafe fn apply_1q_avx2_block("
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 368,
+          "text": "unsafe fn cmul(m: (__m256d, __m256d), x: __m256d) -> __m256d {"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 408,
+          "text": "unsafe fn apply_1q_sse2_block("
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 416,
+          "text": "unsafe fn cmul(m_re: __m128d, m_im: __m128d, sign_mask: __m128d, x: __m128d) -> __m128d {"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 503,
+          "text": "unsafe { apply_1q_sse2_block(data, stride, matrix, cancel) }"
+        },
+        {
+          "file": "crates/qrt-sim/src/statevector.rs",
+          "line": 517,
+          "text": "unsafe { apply_1q_avx2_block(data, stride, matrix, cancel) }"
+        }
+      ],
+      "review": "Reviewed: SIMD AVX2/SSE2 blocks use checked strides/masks with scalar differential tests; the x86-64 assembly leaf function documents its pointer/stride contract and is parity-tested; the test-only C64 unsafe slice is layout-asserted. No new FFI is introduced by E01/E02.",
+      "unexpected": []
+    }
+  },
+  "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+  "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+  "unsafe_or_abi_unresolved": []
+}

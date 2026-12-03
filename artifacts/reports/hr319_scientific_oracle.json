@@ -1,0 +1,344 @@
+{
+  "commands": {
+    "counts_oracle": {
+      "exit_code": 0,
+      "name": "counts-gpu-dynamic-oracle",
+      "ok": true,
+      "report": {
+        "checks": {
+          "clifford_1000": {
+            "attempted": 1000,
+            "failures": [],
+            "passed": 1000
+          },
+          "cudaq_parity": {
+            "attempted": 0,
+            "failures": [],
+            "passed": 0,
+            "skipped": 5
+          },
+          "dynamic_200": {
+            "attempted": 200,
+            "failures": [],
+            "passed": 200
+          },
+          "exact_reference": {
+            "attempted": 5,
+            "failures": [],
+            "passed": 5
+          },
+          "gpu_parity": {
+            "attempted": 10,
+            "failures": [],
+            "passed": 10,
+            "skipped": 0
+          },
+          "unitary_2000": {
+            "attempted": 2000,
+            "failures": [],
+            "passed": 2000
+          }
+        },
+        "elapsed_seconds": 6.067,
+        "environment": {
+          "numpy": "2.5.5",
+          "python": "3.13.1",
+          "qrt": "0.1.0"
+        },
+        "failed": [],
+        "incomplete": [],
+        "limitations": [
+          "no hardware QPU/provider/fidelity claim is made",
+          "binomial comparison uses five sigma plus one finite-sample floor",
+          "CUDA-Q production-random parity executed 0/5 cases; unsupported operations were skipped and explicit qpp-cpu/nvidia Bell/GHZ executions are recorded separately in logical_and_aer."
+        ],
+        "ok": true,
+        "schema": "qrt-hr2-science-oracle/1",
+        "seed": 20261202,
+        "shots": 200,
+        "targets": {
+          "clifford_1000": 1000,
+          "dynamic_200": 200,
+          "exact_reference": 5,
+          "unitary_2000": 2000
+        },
+        "time_budget_seconds": 300.0,
+        "timeboxed": false
+      }
+    },
+    "graph_oracle": {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-engine",
+        "--test",
+        "hr319_graph_oracle"
+      ],
+      "exit_code": 0,
+      "name": "graph-analytic-counterexamples",
+      "ok": true,
+      "seconds": 0.17,
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests\\hr319_graph_oracle.rs (target\\debug\\deps\\hr319_graph_oracle-daab10cd06a72735.exe)\n",
+      "stdout_tail": "\nrunning 6 tests\ntest parity_half_width_counterexample_rejects_the_narrow_formula ... ok\ntest weighted_pauli_coefficients_are_not_forced_into_the_unit_interval ... ok\ntest objective_conflict_is_not_an_implicit_makespan_alias ... ok\ntest redundant_equivalence_uses_the_full_difference_interval ... ok\ntest adaptive_report_uses_the_actually_spent_alpha_and_width ... ok\ntest fixed_mixture_keeps_weights_and_uses_unequal_shot_decisions ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\n"
+    },
+    "logical_and_aer": {
+      "aer-mps": {
+        "attempted": 1,
+        "backend": "local-aer-mps",
+        "counts": {
+          "00": 184,
+          "11": 216
+        },
+        "passed": 1,
+        "shots": 400,
+        "skipped": 0,
+        "total": 400
+      },
+      "aer-noise": {
+        "attempted": 1,
+        "backend": "local-aer-noise",
+        "counts": {
+          "00": 209,
+          "01": 4,
+          "11": 187
+        },
+        "note": "actual local noisy Aer execution; no ideal-fidelity claim",
+        "passed": 1,
+        "shots": 400,
+        "skipped": 0,
+        "total": 400
+      },
+      "aer-statevector": {
+        "attempted": 1,
+        "backend": "local-aer-statevector",
+        "counts": {
+          "00": 190,
+          "11": 210
+        },
+        "passed": 1,
+        "shots": 400,
+        "skipped": 0,
+        "total": 400
+      },
+      "cudaq-nvidia": {
+        "attempted": 0,
+        "backend": "local-cudaq",
+        "passed": 0,
+        "reason": "QrtBackendUnavailable: QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: selected backend 'local-cudaq' has no usable estimate",
+        "skipped": 1,
+        "target": "nvidia"
+      },
+      "cudaq-qpp-cpu": {
+        "attempted": 0,
+        "backend": "local-cudaq",
+        "passed": 0,
+        "reason": "QrtBackendUnavailable: QRT-E-BACKEND-UNAVAILABLE [QRT-E-BACKEND-UNAVAILABLE]: selected backend 'local-cudaq' has no usable estimate",
+        "skipped": 1,
+        "target": "qpp-cpu"
+      },
+      "logical_mapping": {
+        "attempted": 3,
+        "cases": {
+          "h-q0": {
+            "00": 1956,
+            "01": 2044
+          },
+          "x-q0": {
+            "01": 4000
+          },
+          "x-q1": {
+            "10": 4000
+          }
+        },
+        "failures": [],
+        "passed": 3
+      }
+    },
+    "native_asm": {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "asm_kernel::tests"
+      ],
+      "exit_code": 0,
+      "name": "native-scalar-simd-asm",
+      "ok": true,
+      "seconds": 0.149,
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_sim-7c2c0fb193d6ef7f.exe)\n     Running tests\\hr07_kernels.rs (target\\debug\\deps\\hr07_kernels-29e3d2c8bd7a53c0.exe)\n",
+      "stdout_tail": "\nrunning 2 tests\ntest asm_kernel::tests::identity_matrix_is_a_no_op ... ok\ntest asm_kernel::tests::assembly_matches_scalar_reference_for_every_stride ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n"
+    },
+    "native_dispatch": {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "qrt-sim",
+        "statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets"
+      ],
+      "exit_code": 0,
+      "name": "native-dispatch-parity",
+      "ok": true,
+      "seconds": 0.138,
+      "stderr_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s\n     Running unittests src\\lib.rs (target\\debug\\deps\\qrt_sim-7c2c0fb193d6ef7f.exe)\n     Running tests\\hr07_kernels.rs (target\\debug\\deps\\hr07_kernels-29e3d2c8bd7a53c0.exe)\n",
+      "stdout_tail": "\nrunning 1 test\ntest statevector::tests::dispatch_kernels_match_reference_across_strides_and_targets ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n"
+    },
+    "oracle_v2": {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "tests/oracle/oracle_v2.py",
+        "--count",
+        "2000",
+        "--clifford-count",
+        "1000",
+        "--dynamic-count",
+        "200",
+        "--seed",
+        "20261202",
+        "--cli",
+        "target/debug/qrt",
+        "--output",
+        "<repo>\\artifacts\\reports\\hr319_oracle_v2.json"
+      ],
+      "exit_code": 0,
+      "name": "oracle-v2-3-corpus",
+      "ok": true,
+      "seconds": 4.487,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"schema\": \"qrt-oracle-v2/1\",\n  \"ok\": true,\n  \"generated_utc\": \"2026-12-03T10:32:36Z\",\n  \"seed\": 20261202,\n  \"counts\": {\n    \"unitary\": 2000,\n    \"clifford\": 1000,\n    \"dynamic\": 200\n  },\n  \"qft_analytic_checks\": 16,\n  \"max_phase_l2_numpy\": 1.3685297503223546e-15,\n  \"max_phase_l2_qiskit\": 1.3685297503223546e-15,\n  \"max_phase_l2_stim_complex64\": 1.7114271261167714e-08,\n  \"max_dynamic_tvd\": 0.035,\n  \"tolerances\": {\n    \"numpy_qiskit_rust_l2\": 1e-10,\n    \"stim_l2_complex64\": 1e-05,\n    \"dynamic_tvd\": 0.12\n  },\n  \"versions\": {\n    \"qiskit\": \"2.6.2\",\n    \"qiskit-aer\": \"0.18.4\",\n    \"stim\": \"1.16.0\",\n    \"numpy\": \"2.5.5\"\n  },\n  \"failures\": [],\n  \"cli\": \"C:\\\\Users\\\\Ali Bertay SOLAK\\\\Desktop\\\\Heyit\\\\quantum-runtime\\\\target\\\\debug\\\\qrt.exe\"\n}\n"
+    },
+    "qaoa": {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "examples/qaoa_toy.py"
+      ],
+      "exit_code": 0,
+      "name": "qaoa-example",
+      "ok": true,
+      "seconds": 2.124,
+      "stderr_tail": "",
+      "stdout_tail": "grid=9x9 best_energy=-0.500000000000 beta=1.178097245096 gamma=0.785398163397\nexact_reference=-0.500000000000 error=2.220e-16\nQAOA toy benchmark completed with exact-reference agreement.\n"
+    },
+    "vqe": {
+      "argv": [
+        "<repo>\\.venv-tools\\Scripts\\python.exe",
+        "examples/vqe.py"
+      ],
+      "exit_code": 0,
+      "name": "vqe-example",
+      "ok": true,
+      "seconds": 0.138,
+      "stderr_tail": "",
+      "stdout_tail": "backend=python-sdk initial_theta=0.000000\niter=00 theta=-0.100000000 E=0.500000000000 gradient=0.500000000\niter=01 theta=-0.209483758 E=0.447585374316 gradient=0.547418791\niter=02 theta=-0.328093095 E=0.385091714233 gradient=0.593046686\niter=03 theta=-0.454982792 E=0.312210057231 gradient=0.634448485\niter=04 theta=-0.588754337 E=0.229410866673 gradient=0.668857723\niter=05 theta=-0.727450196 E=0.138153776507 gradient=0.693479296\niter=06 theta=-0.868634175 E=0.040952472016 gradient=0.705919893\niter=07 theta=-1.009565914 E=-0.058788809449 gradient=0.704658695\niter=08 theta=-1.147448830 E=-0.157186311056 gradient=0.689414580\niter=09 theta=-1.279702187 E=-0.250452062444 gradient=0.661266788\niter=10 theta=-1.404195281 E=-0.335464962120 gradient=0.622465468\niter=11 theta=-1.519393835 E=-0.410161347471 gradient=0.575992768\niter=12 theta=-1.624399739 E=-0.473649661857 gradient=0.525029521\niter=13 theta=-1.718898332 E=-0.526070713396 gradient=0.472492968\niter=14 theta=-1.803047507 E=-0.568307055992 gradient=0.420745874\niter=15 theta=-1.877345694 E=-0.601659776179 gradient=0.371490934\niter=16 theta=-1.942506681 E=-0.627575608361 gradient=0.325804935\niter=17 theta=-1.999356479 E=-0.647458501964 gradient=0.284248990\niter=18 theta=-2.048756823 E=-0.662563318045 gradient=0.247001720\niter=19 theta=-2.091553392 E=-0.673952032263 gradient=0.213982846\niter=20 theta=-2.128543969 E=-0.682489875703 gradient=0.184952885\niter=21 theta=-2.160461254 E=-0.688862956353 gradient=0.159586426\niter=22 theta=-2.187965703 E=-0.693604809985 gradient=0.137522244\niter=23 theta=-2.211644786 E=-0.697124468969 gradient=0.118395417\niter=24 theta=-2.232016086 E=-0.699732272582 gradient=0.101856501\nfinal theta=-2.232016086 expectation=-0.701661892532 exact_ref=-0.701661892532\nfinal=-0.701661892532 exact_minimum=-0.707106781187 gap=0.005445\nVQE example completed with exact-reference agreement.\n"
+    }
+  },
+  "counts_oracle": {
+    "checks": {
+      "clifford_1000": {
+        "attempted": 1000,
+        "failures": [],
+        "passed": 1000
+      },
+      "cudaq_parity": {
+        "attempted": 0,
+        "failures": [],
+        "passed": 0,
+        "skipped": 5
+      },
+      "dynamic_200": {
+        "attempted": 200,
+        "failures": [],
+        "passed": 200
+      },
+      "exact_reference": {
+        "attempted": 5,
+        "failures": [],
+        "passed": 5
+      },
+      "gpu_parity": {
+        "attempted": 10,
+        "failures": [],
+        "passed": 10,
+        "skipped": 0
+      },
+      "unitary_2000": {
+        "attempted": 2000,
+        "failures": [],
+        "passed": 2000
+      }
+    },
+    "elapsed_seconds": 6.067,
+    "environment": {
+      "numpy": "2.5.5",
+      "python": "3.13.1",
+      "qrt": "0.1.0"
+    },
+    "failed": [],
+    "incomplete": [],
+    "limitations": [
+      "no hardware QPU/provider/fidelity claim is made",
+      "binomial comparison uses five sigma plus one finite-sample floor",
+      "CUDA-Q production-random parity executed 0/5 cases; unsupported operations were skipped and explicit qpp-cpu/nvidia Bell/GHZ executions are recorded separately in logical_and_aer."
+    ],
+    "ok": true,
+    "schema": "qrt-hr2-science-oracle/1",
+    "seed": 20261202,
+    "shots": 200,
+    "targets": {
+      "clifford_1000": 1000,
+      "dynamic_200": 200,
+      "exact_reference": 5,
+      "unitary_2000": 2000
+    },
+    "time_budget_seconds": 300.0,
+    "timeboxed": false
+  },
+  "elapsed_seconds": 17.257,
+  "generated_utc": "2026-12-03T10:32:49Z",
+  "graph_counterexamples": [
+    "objective conflict: single-graph MIN_COST vs MAX_PERFORMANCE selects different real targets",
+    "analytical parity half-width: 0.08589388 at n=1000 alpha=.05; narrow old formula rejected",
+    "weighted Pauli range/coefficient composition is not forced into [-1,1]",
+    "fixed mixture 0.4/0.6 preserves target weights and makes unequal shot decisions",
+    "unknown hardware bias remains unknown and no fidelity is claimed",
+    "redundant difference interval uses actual child shots and full interval",
+    "adaptive report uses the actually spent alpha-spending budget"
+  ],
+  "limitations": [
+    "No live provider, credential, paid job or QPU call was made.",
+    "CUDA-Q was unavailable/skipped and is not counted as a pass.",
+    "The counts/GPU/dynamic corpus uses independent NumPy/Qiskit-Aer references and five-sigma binomial screens.",
+    "Native scalar/SIMD/ASM parity comes from the qrt-sim differential tests, not from a copied table.",
+    "VQE/QAOA are tiny analytic references, not a claim of quantum advantage."
+  ],
+  "ok": false,
+  "oracle_v2": {
+    "artifact_sha256": "c2f07703dac63bdfb9977ead574e0b1a8d74fef3a03c40e12bfd0032791ddcb6",
+    "counts": {
+      "clifford": 1000,
+      "dynamic": 200,
+      "unitary": 2000
+    },
+    "max_dynamic_tvd": 0.035,
+    "max_phase_l2_numpy": 1.3685297503223546e-15,
+    "max_phase_l2_qiskit": 1.3685297503223546e-15,
+    "max_phase_l2_stim_complex64": 1.7114271261167714e-08,
+    "ok": true,
+    "versions": {
+      "numpy": "2.5.5",
+      "qiskit": "2.6.2",
+      "qiskit-aer": "0.18.4",
+      "stim": "1.16.0"
+    }
+  },
+  "problems": [
+    "CUDA-Q qpp-cpu/nvidia actual local execution did not pass"
+  ],
+  "schema": "qrt-hr319-scientific-oracle/1",
+  "seed": 20261202,
+  "source_fingerprint": "a7c0d9b507519476c66eb0d102d4042a59f2aefeebe8d2f7c7a7a6243ae72821",
+  "source_tree_sha256": "e9331ccfdb2c2de259083ba7ef7d42a336fe1daaf28f997430528010c734ae3f",
+  "time_budget_seconds": 900.0
+}

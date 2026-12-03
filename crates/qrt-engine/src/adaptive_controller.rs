@@ -414,6 +414,10 @@ impl ControllerReport {
             self.assumptions.clone(),
         )?;
         expectation.stop_reason = Some(self.stop_reason.clone());
+        if self.weight_bound.is_finite() && self.weight_bound > 0.0 {
+            expectation = expectation
+                .with_observable_range([-self.weight_bound, self.weight_bound], Vec::new())?;
+        }
         Ok(expectation)
     }
 }

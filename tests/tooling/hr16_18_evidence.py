@@ -189,8 +189,10 @@ def policy_matrix(temp: Path):
         raise AssertionError("BALANCED is not the default objective")
     if plans["min-time-legacy"]["objective"] != "min_time":
         raise AssertionError("legacy min-time alias was not preserved")
-    if plans["max-accuracy"]["backend"] != "local-statevector":
+    if plans["max-accuracy"]["backend"] not in {"local-statevector", "local-stabilizer"}:
         raise AssertionError(f"max-accuracy selected {plans['max-accuracy']['backend']}")
+    # Bell is Clifford, so the exact stabilizer and exact statevector both have
+    # zero declared error; deterministic tie-breaking may choose either.
     weights = plans["custom"]["normalized_weights"]
     if abs(weights["cost"] - 1 / 6) > 1e-9 or abs(weights["quality"] - 0.5) > 1e-9:
         raise AssertionError(f"custom weights not normalized: {weights}")

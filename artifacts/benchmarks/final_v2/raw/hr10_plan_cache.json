@@ -1,7 +1,7 @@
 {
  "cache_stats": {
   "after": {
-   "bytes": 14060,
+   "bytes": 16128,
    "enabled": true,
    "entries": 2,
    "evictions": 0,
@@ -40,70 +40,70 @@
  },
  "commands": {
   "build_exit_code": 0,
-  "duration_seconds": 0.46767119999276474,
+  "duration_seconds": 0.14835629996377975,
   "example_exit_code": 0,
-  "stdout_sha256": "d3bddf60d48741ff3e459d0dacf855ef55868e3777fc05b6ad322632df4decc4"
+  "stdout_sha256": "738cfab2dd7c3310a4691a6ce5373a485fd6fd6d361bc51e102407252eb407d0"
  },
  "comparisons": {
   "adaptive_e2e": {
-   "after_p50_seconds": 0.0002139,
-   "after_p95_seconds": 0.0002638,
-   "before_p50_seconds": 0.0005733,
-   "before_p95_seconds": 0.0008413,
+   "after_p50_seconds": 0.0001888,
+   "after_p95_seconds": 0.0002375,
+   "before_p50_seconds": 0.0003724,
+   "before_p95_seconds": 0.0005872,
    "name": "adaptive_e2e",
-   "p50_reduction": 0.6268969126111983,
+   "p50_reduction": 0.49301825993555315,
    "regression_gt_10pct": false
   },
   "adaptive_prepare_plan_compile_hash": {
-   "after_p50_seconds": 8.64e-05,
-   "after_p95_seconds": 0.0001067,
-   "before_p50_seconds": 0.0003467,
-   "before_p95_seconds": 0.0004475,
+   "after_p50_seconds": 5.68e-05,
+   "after_p95_seconds": 0.0001867,
+   "before_p50_seconds": 0.0001843,
+   "before_p95_seconds": 0.0003593,
    "name": "adaptive_prepare_plan_compile_hash",
-   "p50_reduction": 0.7507931929622151,
+   "p50_reduction": 0.6918068366793272,
    "regression_gt_10pct": false
   },
   "bell_e2e": {
-   "after_p50_seconds": 0.0002583,
-   "after_p95_seconds": 0.0003733,
-   "before_p50_seconds": 0.0006702,
-   "before_p95_seconds": 0.0011633,
+   "after_p50_seconds": 0.00027,
+   "after_p95_seconds": 0.0004099,
+   "before_p50_seconds": 0.0005687,
+   "before_p95_seconds": 0.0012965,
    "name": "bell_e2e",
-   "p50_reduction": 0.6145926589077888,
+   "p50_reduction": 0.5252329875153859,
    "regression_gt_10pct": false
   },
   "bell_prepare_plan_compile_hash": {
-   "after_p50_seconds": 5.97e-05,
-   "after_p95_seconds": 0.0001004,
-   "before_p50_seconds": 0.0002533,
-   "before_p95_seconds": 0.000434,
+   "after_p50_seconds": 7.17e-05,
+   "after_p95_seconds": 0.0001291,
+   "before_p50_seconds": 0.0002722,
+   "before_p95_seconds": 0.001129,
    "name": "bell_prepare_plan_compile_hash",
-   "p50_reduction": 0.7643110935649428,
+   "p50_reduction": 0.7365907421013961,
    "regression_gt_10pct": false
   },
   "planner_20_plans": {
-   "after_p50_seconds": 0.00066115,
-   "after_p95_seconds": 0.0015492,
-   "before_p50_seconds": 0.00354115,
-   "before_p95_seconds": 0.0045793,
+   "after_p50_seconds": 0.0007064,
+   "after_p95_seconds": 0.0007743,
+   "before_p50_seconds": 0.0025848,
+   "before_p95_seconds": 0.0049174,
    "name": "planner_20_plans",
-   "p50_reduction": 0.813295115993392,
+   "p50_reduction": 0.726709996904983,
    "regression_gt_10pct": false
   }
  },
- "generated_utc": "2026-12-01T14:53:02Z",
+ "generated_utc": "2026-12-03T08:58:13Z",
  "limitations": [
   "Warm in-process wall time on one uncontrolled Windows laptop; 12-15 repetitions.",
   "Peak working set is process-wide, not an isolated cache allocation measurement.",
   "Authorization, spend, tenant quota and final admission are never cached; correctness is covered by the registered Rust tests."
  ],
  "memory": {
-  "cache_bytes_after": 14060,
+  "cache_bytes_after": 16128,
   "cache_entries_after": 2,
   "max_bytes": 8388608,
   "max_entries": 128,
-  "peak_working_set_bytes": 5832704,
-  "samples": 7
+  "peak_working_set_bytes": 5898240,
+  "samples": 6
  },
  "ok": true,
  "profile_counters": {
@@ -138,7 +138,7 @@
  "residuals": [],
  "schema": "qrt-hr10-plan-cache/1",
  "source": {
-  "git_head": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+  "git_head": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
   "tree_dirty": true
  }
 }

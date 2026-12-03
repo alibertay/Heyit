@@ -1,15 +1,15 @@
 {
-  "applied_graph_hash": "f4cd551ef352693fe4c14ed7c40835844e0258e0fa6f7eb72decc8df7c85295b",
+  "applied_graph_hash": "ba3f6ba8013ed7dc96cbade3a2371f4c96c83f8e3dd66953faade4799c64c8f0",
   "drift_status": "stable",
   "families": [
     "bell-family"
   ],
-  "generated_unix": 1796160206,
-  "holdout_relative_mae": 0.098090885254543,
+  "generated_unix": 1796292465,
+  "holdout_relative_mae": 0.11407985549767158,
   "holdout_rows": 6,
   "holdout_within_50_percent": 1.0,
   "model_planner_version": "qrt-local-learning-v1",
-  "model_version": "e5174d32306799bdd3a7c4c191d81dc9c2952f1aa4b57b58253eba0f47b08d8d",
+  "model_version": "83a2e4a0a04040a4e227b579f4694657e2e8eae14b9268d9c11f62fdf294fa7f",
   "observations_ingested": 24,
   "observed_shots": 1000,
   "plan": {
@@ -17,10 +17,10 @@
     "baseline_backend": "local-statevector",
     "fallback": false,
     "family": "bell-family",
-    "model_version": "e5174d32306799bdd3a7c4c191d81dc9c2952f1aa4b57b58253eba0f47b08d8d",
+    "model_version": "83a2e4a0a04040a4e227b579f4694657e2e8eae14b9268d9c11f62fdf294fa7f",
     "predicted_backend": "local-statevector",
-    "predicted_latency_seconds": 0.0020438163265306124,
-    "reason": "learned target 'local-statevector' predicts 0.002043816s with 0.000674257s training RMSE",
+    "predicted_latency_seconds": 0.0021452222222222224,
+    "reason": "learned target 'local-statevector' predicts 0.002145222s with 0.000214522s training RMSE",
     "schema_version": 1,
     "shadow": false
   },
@@ -45,7 +45,7 @@
     "production_eligible": true,
     "synthetic_or_replay": 0
   },
-  "validation_relative_mae": 0.09237971379400273,
+  "validation_relative_mae": 0.11753191913956258,
   "validation_rows": 6,
   "validation_within_50_percent": 1.0
 }

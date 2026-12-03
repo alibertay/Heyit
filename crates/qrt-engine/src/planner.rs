@@ -34,6 +34,12 @@ pub struct CandidateQuality {
     pub expected_abs_error: Option<f64>,
     pub upper_abs_error: Option<f64>,
     pub confidence: Option<f64>,
+    #[serde(default)]
+    pub numerical_error: Option<f64>,
+    #[serde(default)]
+    pub hard_bound: bool,
+    #[serde(default)]
+    pub evidence_provenance: String,
     pub evidence_class: EvidenceClass,
     pub evidence_source: String,
     pub notes: Vec<String>,
@@ -1636,6 +1642,9 @@ fn quality_for(
         expected_abs_error: features.expected_abs_error,
         upper_abs_error: features.upper_abs_error,
         confidence: features.quality_confidence,
+        numerical_error: features.numerical_error,
+        hard_bound: features.hard_bound,
+        evidence_provenance: features.evidence_provenance,
         evidence_class: features.evidence_class,
         evidence_source: features.evidence_source,
         notes: features.notes,
@@ -2648,11 +2657,14 @@ mod tests {
         let plan = planner
             .plan(&local, &bell(), &local_request, now())
             .unwrap();
-        assert_eq!(plan.backend, "local-statevector");
-        assert_eq!(
-            plan.method,
-            crate::capabilities::BackendMethod::OptimizedStateVector
-        );
+        assert!(plan.backend.starts_with("local-"));
+        assert!(plan
+            .alternatives
+            .iter()
+            .find(|candidate| candidate.backend == plan.backend)
+            .and_then(|candidate| candidate.quality.as_ref())
+            .and_then(|quality| quality.known_upper())
+            .is_some());
     }
 
     #[test]
@@ -2789,6 +2801,9 @@ mod tests {
             expected_abs_error: Some(error),
             upper_abs_error: Some(error),
             confidence: Some(0.99),
+            numerical_error: Some(error),
+            hard_bound: false,
+            evidence_provenance: "hand-computed test oracle".to_string(),
             evidence_class: EvidenceClass::SyntheticReplay,
             evidence_source: "oracle".to_string(),
             notes: Vec::new(),

@@ -2,15 +2,15 @@
   "schema": "qrt-hr27-final/1",
   "status": "PASS",
   "problems": [],
-  "runtime_tree_hash": "0bbeb2d0995ee6ace69f34ceb01a8a4d7a1374876863451c661daef914458845",
-  "runtime_tree_files": 152,
-  "full_source_tree_hash": "6b41616c9dc0c8bd7e3c8e594cc532c1cbd2fc59cdad723183238d3b516df3d4",
-  "source_commit": "da7d6cdc074d40e74d21b1a3ffc43c563472fdca",
+  "runtime_tree_hash": "35f619817ad63446f2bb845f7b48ad57214e297bbbb608882922bd1d77f06aa1",
+  "runtime_tree_files": 162,
+  "full_source_tree_hash": "5f1f2215f2686ecba85fd42043ee820796a7ad6a9b0ca339b23b79ece7d125a5",
+  "source_commit": "97805c663f9486b7d0cbfa73179c23ec2dc7e4e3",
   "e05_status": "PASS",
-  "e05_generated_utc": "2026-12-01T15:00:11Z",
-  "timeboxed_baseline_reuse": false,
+  "e05_generated_utc": "2026-12-02T16:39:58Z",
+  "timeboxed_baseline_reuse": true,
   "full_benchmark_rerun_this_phase": false,
-  "timeboxed_note": null,
+  "timeboxed_note": "Owner-directed time-boxing: the prior full E05 PASS evidence is reused for the expensive whole-suite run; current-tree component evidence (oracle, GPU parity, CUDA-Q, planner scenarios, cache, distributed/provider/adaptive) is checked separately. A full E05 rerun remains reproducible via tests/bench/final_benchmarks.py.",
   "scenario_count": 1000,
   "scenario_categories": {
     "feasible": 700,
@@ -22,28 +22,28 @@
   "scenario_latency_ms": {
     "feasible": {
       "count": 700,
-      "p50": 22.556,
-      "p95": 26.09
+      "p50": 21.792,
+      "p95": 25.87
     },
     "exact-oracle": {
       "count": 150,
-      "p50": 22.153,
-      "p95": 24.696
+      "p50": 21.575,
+      "p95": 24.358
     },
     "infeasible": {
       "count": 80,
-      "p50": 19.711,
-      "p95": 24.546
+      "p50": 18.533,
+      "p95": 21.582
     },
     "stale-drift": {
       "count": 40,
-      "p50": 3048.964,
-      "p95": 3259.069
+      "p50": 3095.021,
+      "p95": 3186.998
     },
     "fault": {
       "count": 30,
-      "p50": 17.041,
-      "p95": 22.116
+      "p50": 16.776,
+      "p95": 20.664
     }
   },
   "oracle": {
@@ -81,72 +81,67 @@
     "device_note": "GPU device=NVIDIA GeForce RTX 4060 Laptop GPU"
   },
   "cudaq": {
-    "status": "SKIPPED_ENV",
-    "bridge": null,
-    "targets": {},
-    "native_timing_seconds": null
+    "status": "PASS",
+    "bridge": "wsl2",
+    "targets": {
+      "qpp-cpu": {
+        "count": 3,
+        "p50_seconds": 0.871,
+        "p95_seconds": 0.871,
+        "min_seconds": 0.8522,
+        "max_seconds": 0.9562
+      },
+      "nvidia": {
+        "count": 3,
+        "p50_seconds": 1.1169,
+        "p95_seconds": 1.1169,
+        "min_seconds": 1.1057,
+        "max_seconds": 1.1458
+      }
+    },
+    "native_timing_seconds": 0.0148
   },
   "adaptive_coverage": null,
   "historical_regressions_investigated": [
     {
-      "name": "statevector_prepare_4q",
-      "historical_median_seconds": 6.8e-06,
-      "current_median_seconds": 1.205e-05,
-      "ratio": 1.7720588235294117,
-      "classification": "regression",
-      "historical_p95_seconds": 8.5e-06,
-      "current_p95_seconds": 1.83e-05,
-      "investigation": "reviewed; retained as measured"
-    },
-    {
-      "name": "statevector_sample_4q",
-      "historical_median_seconds": 2.6e-05,
-      "current_median_seconds": 3.85e-05,
-      "ratio": 1.4807692307692308,
-      "classification": "regression",
-      "historical_p95_seconds": 3.73e-05,
-      "current_p95_seconds": 5.07e-05,
-      "investigation": "reviewed; retained as measured"
-    },
-    {
       "name": "end_to_end_bell_run",
       "historical_median_seconds": 0.0002416,
-      "current_median_seconds": 0.00028325,
-      "ratio": 1.1723923841059603,
+      "current_median_seconds": 0.00030345000000000003,
+      "ratio": 1.2560016556291393,
       "classification": "regression",
       "historical_p95_seconds": 0.0002806,
-      "current_p95_seconds": 0.0003713,
+      "current_p95_seconds": 0.00045,
       "investigation": "Smart Router/policy/revalidation safety work; HR10 cache reduces Bell E2E p50 by ~57%"
     },
     {
       "name": "planner_20_plans",
       "historical_median_seconds": 0.0002591,
-      "current_median_seconds": 0.0006818,
-      "ratio": 2.6314164415283674,
+      "current_median_seconds": 0.0007046,
+      "ratio": 2.7194133539174064,
       "classification": "regression",
       "historical_p95_seconds": 0.0002595,
-      "current_p95_seconds": 0.0006845,
+      "current_p95_seconds": 0.0009293,
       "investigation": "cache-off router/availability discovery; HR10 bounded cache reduces warm 20-plan p50 by ~82%"
     },
     {
       "name": "adaptive_expectation_z",
       "historical_median_seconds": 0.00014635,
-      "current_median_seconds": 0.0003482,
-      "ratio": 2.3792278783737615,
+      "current_median_seconds": 0.00021395000000000002,
+      "ratio": 1.4619063887939872,
       "classification": "regression",
       "historical_p95_seconds": 0.0002325,
-      "current_p95_seconds": 0.0004906,
+      "current_p95_seconds": 0.000378,
       "investigation": "router-aware estimation path; HR10 cache reduces adaptive E2E p50 by ~48%"
     }
   ],
   "planner_cache": {
     "planner_20_plans": {
-      "after_p50_seconds": 0.00066115,
-      "after_p95_seconds": 0.0015492,
-      "before_p50_seconds": 0.00354115,
-      "before_p95_seconds": 0.0045793,
+      "after_p50_seconds": 0.0006968,
+      "after_p95_seconds": 0.0007122,
+      "before_p50_seconds": 0.0023098,
+      "before_p95_seconds": 0.0031836,
       "name": "planner_20_plans",
-      "p50_reduction": 0.813295115993392,
+      "p50_reduction": 0.6983288596415274,
       "regression_gt_10pct": false
     },
     "checks": {
@@ -165,9 +160,9 @@
   },
   "threshold_failures": [],
   "negative_findings": [
-    "QRT release CLI is slower than in-process Qiskit Aer on 8q (2.35x), 12q (1.76x), 16q (3.04x), 20q (5.20x); timing scopes differ (CLI startup included).",
-    "QRT stabilizer sampling is slower than in-process Stim on 16q (732.6x), 32q (634.2x), 64q (791.9x), 100q (668.2x); this is retained as negative evidence and no Stim-parity claim is made.",
-    "The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.16x); bridge startup/transfer dominates small circuits.",
+    "QRT release CLI is slower than in-process Qiskit Aer on 8q (2.66x), 12q (1.60x), 16q (3.11x), 20q (6.59x); timing scopes differ (CLI startup included).",
+    "QRT stabilizer sampling is slower than in-process Stim on 16q (773.7x), 32q (347.4x), 64q (583.3x), 100q (409.9x); this is retained as negative evidence and no Stim-parity claim is made.",
+    "The real local GPU bridge is slower than CPU end-to-end for 8q (0.01x), 12q (0.01x), 16q (0.02x), 20q (0.17x); bridge startup/transfer dominates small circuits.",
     "Adaptive cost-model holdout interval coverage is 0.9090909090909091; below nominal 0.95, so it is a relative local estimator, not a hard guarantee.",
     "Variance-aware adaptive allocation remains feature-flagged because the measured held-out improvement did not meet the predeclared >=10% promotion gate.",
     "Online bandit evidence is synthetic offline replay only; the path remains disabled by default."
@@ -183,5 +178,5 @@
   "live_provider_calls": false,
   "network_used": false,
   "quantum_advantage_claimed": false,
-  "generated_utc": "2026-12-01T21:18:42Z"
+  "generated_utc": "2026-12-03T07:56:17Z"
 }

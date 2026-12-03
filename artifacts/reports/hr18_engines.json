@@ -44,7 +44,7 @@
     "cudaq_importable": true,
     "documented_install": "isolated Linux/WSL2 Python 3.11/3.12 venv plus QRT_CUDAQ_WSL_DISTRO/QRT_CUDAQ_WSL_PYTHON (the pinned Windows Python 3.13 has no wheel)",
     "evidence": "artifacts/reports/hr18_cudaq.json",
-    "evidence_sha256": "1efe67be764116bcf7cbb33d6511bd89fe1a81417e3f32134746572ab2491b18",
+    "evidence_sha256": "9d56c00611aaf7cb2bfebbbaaffa84e916a794d1de736d07ce3f58ddcc44af6b",
     "metrics": {
       "bell_nvidia": {
         "00": 201,
@@ -72,11 +72,11 @@
       "sdk-policy-plan"
     ],
     "result": {
-      "backend": "local-statevector",
+      "backend": "local-stabilizer",
       "clbits": 2,
       "counts": {
-        "00": 52,
-        "11": 48
+        "00": 50,
+        "11": 50
       },
       "measurements": [
         [
@@ -88,8 +88,9 @@
           0
         ]
       ],
-      "plan_backend": "local-statevector",
+      "plan_backend": "local-stabilizer",
       "plan_frontier": [
+        "local-stabilizer",
         "local-statevector"
       ],
       "plan_objective": "custom",
@@ -154,7 +155,7 @@
   },
   "source": {
     "binary": "target\\debug\\qrt.exe",
-    "binary_sha256": "f63b0ba33d481fd80af27421fa8e2dee63f203fbb1f9420d94294a634155d5e8"
+    "binary_sha256": "b370eeadbccf0f1e64a8a06f032839b15a942e9ccc63ef05f0e1bbf0e77850e4"
   },
   "live_calls_made": false
 }

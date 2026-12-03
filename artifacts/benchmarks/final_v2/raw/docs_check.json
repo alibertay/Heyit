@@ -20,6 +20,7 @@
     "docs/HANDOFF.md",
     "docs/HANDOFF_HR1.md",
     "docs/HANDOFF_HR2.md",
+    "docs/HANDOFF_HR3.md",
     "docs/HANDOFF_V2.md",
     "docs/HTTP_SERVICE.md",
     "docs/LIMITATIONS.md",
@@ -47,6 +48,9 @@
     "docs/reports/HR2_CERTIFICATION.md",
     "docs/reports/HR2_COMPETITIVE_RESEARCH.md",
     "docs/reports/HR2_REVIEW.md",
+    "docs/reports/HR3_CERTIFICATION.md",
+    "docs/reports/HR3_IMPLEMENTATION_REPORT.md",
+    "docs/reports/hr3_live_handoff.md",
     "docs/reports/NOISE_PROXY.md",
     "docs/reports/PLANNER_EVALUATION.md",
     "docs/reports/PROVIDERS.md",
@@ -69,6 +73,7 @@
     "docs/STATUS.md",
     "docs/STATUS_HR1.md",
     "docs/STATUS_HR2.md",
+    "docs/STATUS_HR3.md",
     "docs/STATUS_V2.md",
     "docs/TUTORIALS.md",
     "README.md"
@@ -89,7 +94,7 @@
       "exit_code": 0,
       "stdout_tail": "qrt 0.1.0\nIR 1\napi 1.0.0\ncli envelope qrt-cli/1\nhttp envelope qrt-server/1\n",
       "stderr_tail": "",
-      "duration_seconds": 0.01,
+      "duration_seconds": 0.02,
       "file": "docs/COMMANDS.md"
     },
     {
@@ -107,7 +112,7 @@
       "exit_code": 0,
       "stdout_tail": "features api=1.0.0 runtime=0.1.0 ir=1\nmethods: aer_statevector=yes cudaq=no gpu=yes mps=yes noise=yes stabilizer=yes statevector=yes\nqir: available (pinned PyQIR bridge detected; static Base-style subset only, no JIT)\nbackend local-aer-mps          available methods=aer-mps\nbackend local-aer-noise        available methods=aer-noise\nbackend local-aer-statevector  available methods=aer-statevector\nbackend local-cudaq            unavailable methods=cudaq-statevector\nbackend local-gpu-statevector  available methods=cuda-statevector\nbackend local-stabilizer       available methods=stabilizer\nbackend local-statevector      available methods=optimized-statevector\nexternal execution default: disabled\n",
       "stderr_tail": "",
-      "duration_seconds": 0.37,
+      "duration_seconds": 0.4,
       "file": "docs/COMMANDS.md"
     },
     {
@@ -132,7 +137,7 @@
       "command": "qrt plan examples/bell.qasm --shots 100 --seed 1",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "s cost=0 micro-USD\ncompilation: peephole: no changes; full connectivity: no routing required\nexpires: 2026-12-01T14:58:21Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-statevector rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-cudaq          rejected backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
+      "stdout_tail": "s cost=0 micro-USD\ncompilation: peephole: no changes; full connectivity: no routing required\nexpires: 2026-12-03T09:03:31Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-statevector rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-cudaq          rejected backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/COMMANDS.md"
@@ -141,7 +146,7 @@
       "command": "qrt run examples/bell.qasm --shots 100 --seed 1",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job: job-50d902a971da7c4f\nbackend: local-statevector (simulator)\nseed: Some(1)\nplan: cd5c541e319cd8c6778dd2c2aea5c93f13344f3d9c951e03e275c068d7d8f85c\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 100\n00 43\n11 57\n",
+      "stdout_tail": "job: job-3c23e37df3a4c50f\nbackend: local-statevector (simulator)\nseed: Some(1)\nplan: 0b33ed6cbd95ed42cedd5a50498a51036d6bbad39025b5f23f4d30379cbc226d\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 100\n00 43\n11 57\n",
       "stderr_tail": "",
       "duration_seconds": 0.04,
       "file": "docs/COMMANDS.md"
@@ -150,7 +155,7 @@
       "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(4527340729400168783)\n",
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(15288332392930733999)\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/COMMANDS.md"
@@ -159,7 +164,7 @@
       "command": "qrt jobs list --limit 5",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job-50d902a971da7c4f succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-01T14:53:21Z\n",
+      "stdout_tail": "job-3c23e37df3a4c50f succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-03T08:58:31Z\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/COMMANDS.md"
@@ -168,88 +173,88 @@
       "command": "qrt --no-store --json run examples/bell.qasm --shots 10 --seed 2 --policy examples/policy.offline.json",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "317be42f2ccc2c838fbf31f3273ea\",\"policy_schema_version\":2,\"request_fingerprint\":\"17e28bf664cbb7e31ddab6d1026cdd53440f5c234c519072108d9e9b715b4ebd\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001000336,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":2,\"snapshot_unix\":1796136801,\"strategy\":\"smart-router/1/min_time\"},\"plan_hash\":\"296885e6ab2566fcfc64efa44f0cbcf3291fa13cbe3a539d9a2abcd3bf2c781a\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "317be42f2ccc2c838fbf31f3273ea\",\"policy_schema_version\":2,\"request_fingerprint\":\"17e28bf664cbb7e31ddab6d1026cdd53440f5c234c519072108d9e9b715b4ebd\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001000336,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":2,\"snapshot_unix\":1796288311,\"strategy\":\"smart-router/1/min_time\"},\"plan_hash\":\"d91cdb13316534afef1ecdd1d697b708a436f1699aa1653e72c46669925c3c72\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.03,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation single",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "0b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"ebda2d3de5ffbf5403ee4b2c89f9042446b91b808c1f631d5cbdf15785c770b4\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":100,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001002496,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":100,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":5,\"snapshot_unix\":1796136801,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"245e8fb3149e8ff6f75490c11b1b86c87b354c81f386ad88fe214c8886088d5c\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "0b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"ebda2d3de5ffbf5403ee4b2c89f9042446b91b808c1f631d5cbdf15785c770b4\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":100,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001002496,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":100,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":5,\"snapshot_unix\":1796288311,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"83f859c69fee5bb827d19b53feab19c4fe29e73d8ffd067d6a50358c23f8bc5a\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 0.03,
+      "duration_seconds": 0.02,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation split --min-distinct-targets 2 --max-distinct-targets 2",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "idence_source\":\"local_runtime_build\",\"hard_bound\":true,\"measurements\":2,\"method\":\"optimized-statevector\",\"notes\":[\"exact f64 local arithmetic for the supported gate set\"],\"numerical_error\":0.0,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.27162030314812385,\"schema_version\":1,\"systematic_bias\":0.0,\"total_error_bound\":0.27162030314812385,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"split\",\"seed\":5861901296206339045,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796136801244181,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223201,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": " not implied\",\"numerical value is a declared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-15,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.1920645582639851,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"split\",\"seed\":5861901296206339045,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796288311842135,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-stabilizer\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-stabilizer\",\"engine\":\"local-stabilizer\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374711,\"method\":\"stabilizer\",\"noise_semantics\":\"ideal_simulation:stabilizer\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.46,
+      "duration_seconds": 0.04,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation noise_aware_split --min-distinct-targets 2 --max-distinct-targets 2 --mixture-weights local-aer-noise=0.5,local-statevector=0.5 --allow-approximation --backend-option noise_model=depolarizing",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "ence_source\":\"local_runtime_build\",\"hard_bound\":true,\"measurements\":2,\"method\":\"optimized-statevector\",\"notes\":[\"exact f64 local arithmetic for the supported gate set\"],\"numerical_error\":0.0,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.27162030314812385,\"schema_version\":1,\"systematic_bias\":0.0,\"total_error_bound\":0.27162030314812385,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stratum\",\"seed\":9091556559950642480,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796136802704898,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223202,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "ical value is a declared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-12,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.19206455826498411,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stratum\",\"seed\":9091556559950642480,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796288311883603,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374711,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.37,
+      "duration_seconds": 1.56,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation redundant_validation --min-distinct-targets 2 --max-distinct-targets 2 --redundancy-tolerance 0.25",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "e_source\":\"local_runtime_build\",\"hard_bound\":true,\"measurements\":2,\"method\":\"optimized-statevector\",\"notes\":[\"exact f64 local arithmetic for the supported gate set\"],\"numerical_error\":0.0,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.27162030314812385,\"schema_version\":1,\"systematic_bias\":0.0,\"total_error_bound\":0.27162030314812385,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"validation\",\"seed\":4187482548915908021,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796136804067535,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223204,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "l value is a declared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-12,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.19206455826498411,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"validation\",\"seed\":4187482548915908021,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796288313440770,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374713,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.42,
+      "duration_seconds": 1.5,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 200 --seed 5 --allocation adaptive --adaptive-epsilon 0.5 --adaptive-confidence 0.9 --adaptive-max-shots 200 --adaptive-max-batches 4",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "ements\":2,\"method\":\"aer-statevector\",\"notes\":[\"pinned Aer statevector f64 numerical tolerance only\",\"sampling uncertainty is separate from numerical tolerance\"],\"numerical_error\":1e-12,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.29636204749122136,\"schema_version\":1,\"systematic_bias\":null,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"production\",\"seed\":6542980553042312885,\"shots_observed\":42,\"shots_requested\":42,\"started_unix_micros\":1796136806797228,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223205,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "ared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-10,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.20955961346737226,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.20955961356737227,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"production\",\"seed\":5243116774164740662,\"shots_observed\":42,\"shots_requested\":42,\"started_unix_micros\":1796288317499053,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-gpu-statevector\",\"calibration_epoch\":\"hr04-gpu-warm-trace\",\"device\":\"cuda:default\",\"engine\":\"local-gpu-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374714,\"method\":\"cuda-statevector\",\"noise_semantics\":\"ideal_simulation:cuda-statevector\",\"provider\":\"nvidia-cupy\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_gpu_worker_snapshot\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 2.64,
+      "duration_seconds": 2.7,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation hybrid",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "rsion\":1,\"systematic_bias\":null,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stage\",\"seed\":9212274349571682525,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796136808127162,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223208,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}},{\"attempt_id\":\"att-cp-efd982452abec6a2b024\",\"finished_unix_micros\":1796136809432311,\"node_id\":\"checkpoint-1-efd982452abec6a2\",\"ordinal\":1,\"role\":\"checkpoint\",\"seed\":3774362144874493507,\"shots_observed\":0,\"shots_requested\":0,\"started_unix_micros\":1796136809432310,\"status\":\"succeeded\"}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "rror_bound\":0.13581015158406193,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stage\",\"seed\":9212274349571682525,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796288317645876,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374717,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}},{\"attempt_id\":\"att-cp-efd982452abec6a2b024\",\"finished_unix_micros\":1796288319131335,\"node_id\":\"checkpoint-1-efd982452abec6a2\",\"ordinal\":1,\"role\":\"checkpoint\",\"seed\":3774362144874493507,\"shots_observed\":0,\"shots_requested\":0,\"started_unix_micros\":1796288319131334,\"status\":\"succeeded\"}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.33,
+      "duration_seconds": 1.52,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation failover --min-distinct-targets 2 --max-distinct-targets 2",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "urements\":2,\"method\":\"aer-statevector\",\"notes\":[\"pinned Aer statevector f64 numerical tolerance only\",\"sampling uncertainty is separate from numerical tolerance\"],\"numerical_error\":1e-12,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"schema_version\":1,\"systematic_bias\":null,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"primary\",\"seed\":8235630474510971987,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796136809458309,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223209,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": " proven hard upper bound\"],\"numerical_error\":1e-11,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.13581015157406193,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.13581015158406193,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"primary\",\"seed\":8235630474510971987,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796288319160910,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374719,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.4,
+      "duration_seconds": 1.58,
       "file": "docs/COMMANDS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 10000 --seed 42",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "e4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"4a55202712969fbb64117057f25e05dcfea72d1824d3cac69791bb322815740f\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001240096,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10000,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":42,\"snapshot_unix\":1796136810,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"d7616c0d3944514f2d48e7b1b630e5e13eaec777feec8af0d6cbb1ec220de1f6\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "e4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"4a55202712969fbb64117057f25e05dcfea72d1824d3cac69791bb322815740f\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001240096,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10000,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":42,\"snapshot_unix\":1796288320,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"7b707cf104197c95252717941470bb7c2de977f2984f8cd623b5567bded68a10\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.03,
       "file": "docs/EXAMPLES.md"
     },
     {
       "command": "qrt --json --no-store plan examples/bell.qasm --shots 10000 --seed 42",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "0d46ddf5c2790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"4a55202712969fbb64117057f25e05dcfea72d1824d3cac69791bb322815740f\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001240096,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10000,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":42,\"snapshot_unix\":1796136810,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"d7616c0d3944514f2d48e7b1b630e5e13eaec777feec8af0d6cbb1ec220de1f6\",\"scope\":\"any\"},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "0d46ddf5c2790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"4a55202712969fbb64117057f25e05dcfea72d1824d3cac69791bb322815740f\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001240096,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10000,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":42,\"snapshot_unix\":1796288320,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"7b707cf104197c95252717941470bb7c2de977f2984f8cd623b5567bded68a10\",\"scope\":\"any\"},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/EXAMPLES.md"
@@ -258,34 +263,34 @@
       "command": "qrt estimate examples/bell_preparation.qasm --observable 0.5*ZZ+0.5*XX",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(9970286972431017777)\n",
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(12330801468880236352)\n",
       "stderr_tail": "",
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.03,
       "file": "docs/EXAMPLES.md"
     },
     {
       "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ --abs-error 0.02 --confidence 0.95 --max-shots 50000",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "expectation 1.000000000000 (method hoeffding_predeclared_looks_weighted_pauli, exact=false, samples=50000)\ninterval [0.984519089759, 1.000000000000] at confidence 0.950\nassumptions: Independent shots under a single declared execution distribution; union bound over 10 prespecified looks; bounded weighted Pauli outcomes in [-1, 1].\nbackend: local-statevector\nseed: Some(7070657792913411181)\n",
+      "stdout_tail": "expectation 1.000000000000 (method hoeffding_predeclared_looks_weighted_pauli, exact=false, samples=50000)\ninterval [0.984519089759, 1.000000000000] at confidence 0.950\nassumptions: Independent shots under a single declared execution distribution; union bound over 10 prespecified looks; bounded weighted Pauli outcomes in [-1, 1].\nbackend: local-statevector\nseed: Some(7629843586759060908)\n",
       "stderr_tail": "",
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.03,
       "file": "docs/EXAMPLES.md"
     },
     {
       "command": "qrt --no-store --json run examples/rotation.qasm --param theta=1.2 --shots 1000 --seed 5",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"4eaca57ac8936ceaeda1437a02abf2588f59702a66a88e7dc4a684f58d1f62bd\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65600,\"shots\":1000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001012024,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":1,\"shots_reserved\":1000,\"state_bytes\":65600,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":5,\"snapshot_unix\":1796136810,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"c3e82de3402407fdeda77a494c706905561684c1528c729e7a4f6e6f8806c320\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"4eaca57ac8936ceaeda1437a02abf2588f59702a66a88e7dc4a684f58d1f62bd\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65600,\"shots\":1000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001012024,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":1,\"shots_reserved\":1000,\"state_bytes\":65600,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":5,\"snapshot_unix\":1796288320,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"e47bc0d6f150095fd8b23fae0eff65e347f22a6a0217961c41bd7106e2866a80\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.03,
       "file": "docs/EXAMPLES.md"
     },
     {
       "command": "qrt --no-store --json run examples/teleport.qasm --shots 1000 --seed 9",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"ba1f978ff52168f6e99024b52b0edf3a3aebd8fb669c5e943cc0caeec1b2e66f\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65792,\"shots\":1000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.00103648,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":3,\"shots_reserved\":1000,\"state_bytes\":65792,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":9,\"snapshot_unix\":1796136810,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"b0c4a4110a8b9619658c34dd73e9231f1fd83aa18c1dc3e4ce025ae949d922f3\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"ba1f978ff52168f6e99024b52b0edf3a3aebd8fb669c5e943cc0caeec1b2e66f\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65792,\"shots\":1000,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.00103648,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":3,\"shots_reserved\":1000,\"state_bytes\":65792,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":9,\"snapshot_unix\":1796288320,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"319a98adcd50730de73b7c0a971aa7f346a3c6aa92613bc09f3823e81ee62517\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
       "duration_seconds": 0.03,
       "file": "docs/EXAMPLES.md"
@@ -314,7 +319,7 @@
       "exit_code": 0,
       "stdout_tail": "features api=1.0.0 runtime=0.1.0 ir=1\nmethods: aer_statevector=yes cudaq=no gpu=yes mps=yes noise=yes stabilizer=yes statevector=yes\nqir: available (pinned PyQIR bridge detected; static Base-style subset only, no JIT)\nbackend local-aer-mps          available methods=aer-mps\nbackend local-aer-noise        available methods=aer-noise\nbackend local-aer-statevector  available methods=aer-statevector\nbackend local-cudaq            unavailable methods=cudaq-statevector\nbackend local-gpu-statevector  available methods=cuda-statevector\nbackend local-stabilizer       available methods=stabilizer\nbackend local-statevector      available methods=optimized-statevector\nexternal execution default: disabled\n",
       "stderr_tail": "",
-      "duration_seconds": 0.37,
+      "duration_seconds": 0.41,
       "file": "docs/QUICKSTART.md"
     },
     {
@@ -330,7 +335,7 @@
       "command": "qrt plan examples/bell.qasm --shots 1000 --seed 42",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "s cost=0 micro-USD\ncompilation: peephole: no changes; full connectivity: no routing required\nexpires: 2026-12-01T14:58:31Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-statevector rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-cudaq          rejected backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
+      "stdout_tail": "s cost=0 micro-USD\ncompilation: peephole: no changes; full connectivity: no routing required\nexpires: 2026-12-03T09:03:41Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-statevector rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-cudaq          rejected backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/QUICKSTART.md"
@@ -339,7 +344,7 @@
       "command": "qrt run examples/bell.qasm --shots 1000 --seed 42",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job: job-b2d90eb276a36a52\nbackend: local-statevector (simulator)\nseed: Some(42)\nplan: ab3642a266dead7aa7d06deadd4f7cabb5747f4f7e72d78ce21e214e4df237c8\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 1000\n00 506\n11 494\n",
+      "stdout_tail": "job: job-a94c2fddb665054f\nbackend: local-statevector (simulator)\nseed: Some(42)\nplan: 54027ee03bbb5fadf3691f498e6ff8223612eac799330ba35cd304caa6288dab\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 1000\n00 506\n11 494\n",
       "stderr_tail": "",
       "duration_seconds": 0.04,
       "file": "docs/QUICKSTART.md"
@@ -350,7 +355,7 @@
       "exit_code": 0,
       "stdout_tail": "{\"data\":{\"api_version\":\"1.0.0\",\"cli_envelope_schema\":\"qrt-cli/1\",\"feature_schema\":\"qrt-features/1\",\"http_envelope_schema\":\"qrt-server/1\",\"ir_version\":1,\"runtime_version\":\"0.1.0\",\"schema\":\"qrt-version/1\"},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 0.02,
+      "duration_seconds": 0.01,
       "file": "docs/QUICKSTART.md"
     },
     {
@@ -366,7 +371,7 @@
       "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(12581345155562284172)\n",
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(13856401107863312482)\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/QUICKSTART.md"
@@ -377,7 +382,7 @@
       "exit_code": 0,
       "stdout_tail": "expectation 1.000000000000 (method hoeffding_predeclared_looks_weighted_pauli, exact=false, samples=2000)\ninterval [0.925968662559, 1.000000000000] at confidence 0.950\nassumptions: Independent shots under a single declared execution distribution; union bound over 6 prespecified looks; bounded weighted Pauli outcomes in [-1, 1].\nbackend: local-statevector\nseed: Some(7)\n",
       "stderr_tail": "",
-      "duration_seconds": 0.03,
+      "duration_seconds": 0.02,
       "file": "docs/QUICKSTART.md"
     },
     {
@@ -393,7 +398,7 @@
       "command": "qrt plan examples/bell.qasm --shots 1024 --seed 42",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "s cost=0 micro-USD\ncompilation: peephole: no changes; full connectivity: no routing required\nexpires: 2026-12-01T14:58:31Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-statevector rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-cudaq          rejected backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
+      "stdout_tail": "s cost=0 micro-USD\ncompilation: peephole: no changes; full connectivity: no routing required\nexpires: 2026-12-03T09:03:41Z\ncandidate local-aer-mps        rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-noise      rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-aer-statevector rejected advanced simulator requires explicit backend selection or allow_external_engines policy opt-in\ncandidate local-cudaq          rejected backend unavailable: CUDA-Q bridge is not configured; install cudaq in an isolated WSL2/Linux Python 3.11-3.12 venv and set QRT_CUDAQ_WSL_DISTRO plus QRT_CUDAQ_WSL_PYTHON (or QRT_CUDAQ_PYTHON on Linux)\ncandidate local-gpu-statevector rejected GPU statevector requires explicit backend selection, QRT_GPU_AUTO, or allow_external_engines policy opt-in\ncandidate local-stabilizer     eligible \ncandidate local-statevector    eligible\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/TUTORIALS.md"
@@ -402,7 +407,7 @@
       "command": "qrt run examples/bell.qasm --shots 1024 --seed 42",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job: job-203a9aeb9ed09ff5\nbackend: local-statevector (simulator)\nseed: Some(42)\nplan: 78287a40720a9ef758fec0ce46a07ad8b20d599566d46b03abbfda6bf5585fb3\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 1024\n00 516\n11 508\n",
+      "stdout_tail": "job: job-344621ff597b6904\nbackend: local-statevector (simulator)\nseed: Some(42)\nplan: a126c0257918bc0c06ea8eb3eb6a008fb8b7c49ad313e3e4ebcdbb13a976474f\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 1024\n00 516\n11 508\n",
       "stderr_tail": "",
       "duration_seconds": 0.03,
       "file": "docs/TUTORIALS.md"
@@ -411,7 +416,7 @@
       "command": "qrt run examples/rotation.qasm --param theta=1.2 --shots 200 --seed 5",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job: job-b1d77c7cd19272ff\nbackend: local-statevector (simulator)\nseed: Some(5)\nplan: 3177876451c6a7a50f4c5d59c2a04eaac28be1a4ad4d147bf98f1754904731c4\ninput: b166feea575243750fdbe0c8278420e30ef140074affc55188612814f20f2a77\nshots: 200\n0 145\n1 55\n",
+      "stdout_tail": "job: job-1f1823f130d52d40\nbackend: local-statevector (simulator)\nseed: Some(5)\nplan: 9b7b562550b4bb4702f1e13c3edfcbe58fd5693aacc0452f22e1b6c088115cf1\ninput: b166feea575243750fdbe0c8278420e30ef140074affc55188612814f20f2a77\nshots: 200\n0 145\n1 55\n",
       "stderr_tail": "",
       "duration_seconds": 0.03,
       "file": "docs/TUTORIALS.md"
@@ -420,7 +425,7 @@
       "command": "qrt run examples/teleport.qasm --shots 200 --seed 9",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job: job-6af8ca9f00dd4190\nbackend: local-statevector (simulator)\nseed: Some(9)\nplan: 9e4c72e0068c0b60be46a8131f58bcb349d8875d4588bc8c3bb742990fcabc67\ninput: 2b229a37383b8bdfcec02b74dcbcb1c3a1e6848b793cfcaea417c6becdfbf4fa\nshots: 200\n000 40\n001 40\n010 51\n011 46\n100 5\n101 6\n110 7\n111 5\n",
+      "stdout_tail": "job: job-4536fc3ca35c3a4e\nbackend: local-statevector (simulator)\nseed: Some(9)\nplan: 2e7cd962a93f12d54663e25af530bccedd13d5cbdeba5b3ec6271e0e1dab4ee5\ninput: 2b229a37383b8bdfcec02b74dcbcb1c3a1e6848b793cfcaea417c6becdfbf4fa\nshots: 200\n000 40\n001 40\n010 51\n011 46\n100 5\n101 6\n110 7\n111 5\n",
       "stderr_tail": "",
       "duration_seconds": 0.03,
       "file": "docs/TUTORIALS.md"
@@ -429,7 +434,7 @@
       "command": "qrt estimate examples/bell_preparation.qasm --observable ZZ",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(5981158082961931034)\n",
+      "stdout_tail": "expectation 1.000000000000 (method exact_state_vector, exact=true, samples=0)\nassumptions: Exact local state-vector computation; floating-point tolerance applies.\nbackend: local-statevector\nseed: Some(13791094607139028054)\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/TUTORIALS.md"
@@ -456,7 +461,7 @@
       "command": "qrt run examples/bell.qasm --shots 100 --seed 1",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job: job-f33137dc5e93c3c2\nbackend: local-statevector (simulator)\nseed: Some(1)\nplan: 12f9d0d50ac07be437684ce1afd53465994ef516b6ae335c99abfb8a60748626\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 100\n00 43\n11 57\n",
+      "stdout_tail": "job: job-6395ca7ddd21d8c0\nbackend: local-statevector (simulator)\nseed: Some(1)\nplan: 1b49cc00a4b51007ae0652bf7ad1a5a1d6361e01dae86609c45cadcee203ed22\ninput: fe6b092f48d7d4f591abd98b1e8cb3634604621cd3315fbf7693b2d4d8095a0f\nshots: 100\n00 43\n11 57\n",
       "stderr_tail": "",
       "duration_seconds": 0.03,
       "file": "docs/TUTORIALS.md"
@@ -465,7 +470,7 @@
       "command": "qrt jobs list --limit 5",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "job-203a9aeb9ed09ff5 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-01T14:53:31Z\njob-6af8ca9f00dd4190 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-01T14:53:31Z\njob-b1d77c7cd19272ff succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-01T14:53:31Z\njob-b2d90eb276a36a52 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-01T14:53:31Z\njob-f33137dc5e93c3c2 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-01T14:53:31Z\n",
+      "stdout_tail": "job-1f1823f130d52d40 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-03T08:58:41Z\njob-344621ff597b6904 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-03T08:58:41Z\njob-4536fc3ca35c3a4e succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-03T08:58:41Z\njob-6395ca7ddd21d8c0 succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-03T08:58:41Z\njob-a94c2fddb665054f succeeded            backend=Some(\"local-statevector\") attempts=1 result=true updated=2026-12-03T08:58:41Z\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/TUTORIALS.md"
@@ -474,7 +479,7 @@
       "command": "qrt --no-store run examples/bell_preparation.qasm --statevector --seed 3",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "backend: local-statevector (simulator)\nseed: Some(3)\nplan: cf1c4100769606632e2b7fc0374cea3459dea62691322c40ff89689a0c90ea23\ninput: 6d8332ba34d12dabae1bbd440df3da79c16a47d27be6247ffbe3b5a874590b62\nstate vector: 2 qubits, 4 amplitudes (local-only)\n",
+      "stdout_tail": "backend: local-statevector (simulator)\nseed: Some(3)\nplan: 74e9df2cf94359454c6c1eddc4457a8be56c0c71e662334e385220cd28efef9d\ninput: 6d8332ba34d12dabae1bbd440df3da79c16a47d27be6247ffbe3b5a874590b62\nstate vector: 2 qubits, 4 amplitudes (local-only)\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/TUTORIALS.md"
@@ -483,7 +488,7 @@
       "command": "qrt --json --no-store run examples/bell.qasm --shots 10 --seed 3 --max-shots 100",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"5c157074bb8369f118769a1e2d6581dd0996cb44365cf261893ed5f4be2e694e\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001000336,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":3,\"snapshot_unix\":1796136811,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"06e5a6ad26be2bc4c5012e927d6eb2f9ac23b7d976b82f4cddfe01a7aa9ad334\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "790b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"5c157074bb8369f118769a1e2d6581dd0996cb44365cf261893ed5f4be2e694e\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":10,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001000336,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":10,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":3,\"snapshot_unix\":1796288321,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"27ae8d976ade215c8c64c495b4719746fc3041b1b0ea7cf76edff31c24829f3f\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "docs/TUTORIALS.md"
@@ -494,7 +499,7 @@
       "exit_code": 0,
       "stdout_tail": "ibm-quantum  OFFLINE_CONTRACT_VERIFIED    sdk_installed=true configured=true live_configured=false credential_present=false\n  offline fixture target/device contracts verified; no account/device authentication performed\n  offline fixture: examples\\../tests/providers/fixtures/ibm_target_5q.json\n  sdk: qiskit=2.6.2, qiskit-aer=0.18.4, qiskit-ibm-runtime=0.52.1\naws-braket   OFFLINE_CONTRACT_VERIFIED    sdk_installed=true configured=true live_configured=false credential_present=false\n  offline fixture target/device contracts verified; no account/device authentication performed\n  offline fixture: examples\\../tests/providers/fixtures/braket_qpu_device.json\n  sdk: amazon-braket-default-simulator=1.43.2, amazon-braket-sdk=1.128.2, boto3=1.44.13, botocore=1.44.13\n",
       "stderr_tail": "",
-      "duration_seconds": 3.32,
+      "duration_seconds": 3.64,
       "file": "docs/TUTORIALS.md"
     },
     {
@@ -503,7 +508,7 @@
       "exit_code": 0,
       "stdout_tail": "provider plan: provider=ibm-quantum device=offline-ibm-5q-line-fixture kind=qpu execution=dry_run_no_auth_no_network\ncost: status=UNKNOWN estimated=null reservation=0 (not an invoice)\nno authentication or provider network call was made\n",
       "stderr_tail": "",
-      "duration_seconds": 2.98,
+      "duration_seconds": 3.28,
       "file": "docs/TUTORIALS.md"
     },
     {
@@ -512,14 +517,14 @@
       "exit_code": 0,
       "stdout_tail": "provider offline run: ibm-quantum device=offline-ibm-5q-line-fixture kind=qpu (local simulation, not hardware)\nshots: 100\n00 48\n11 52\n",
       "stderr_tail": "",
-      "duration_seconds": 3.07,
+      "duration_seconds": 3.35,
       "file": "docs/TUTORIALS.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation single",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "0b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"ebda2d3de5ffbf5403ee4b2c89f9042446b91b808c1f631d5cbdf15785c770b4\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":100,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001002496,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":100,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":5,\"snapshot_unix\":1796136821,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"5c98d0c44ff915365bb7381f1f36c38f34a79225996554ed6bf9af66869c17ba\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "0b0eee4d3609f3c2cb22746bb01\",\"policy_schema_version\":2,\"request_fingerprint\":\"ebda2d3de5ffbf5403ee4b2c89f9042446b91b808c1f631d5cbdf15785c770b4\",\"reservation\":{\"cost_microusd\":0,\"memory_bytes\":65664,\"shots\":100,\"wall_millis\":2},\"resource\":{\"estimated_cost_microusd\":0,\"estimated_cpu_seconds\":0.001002496,\"estimated_queue_seconds\":0.0,\"method\":\"optimized_state_vector\",\"model_version\":\"qrt-heuristic-cost-v1\",\"qubits\":2,\"shots_reserved\":100,\"state_bytes\":65664,\"tableau_bytes\":null,\"uncertainty\":\"Heuristic model, uncalibrated v1: expect up to ~3x error for CPU time; memory estimates are conservative; provider cost is taken only from the dated capability snapshot.\"},\"result_kind\":\"counts\",\"router_version\":\"smart-router/1\",\"runtime_version\":\"0.1.0\",\"schema_version\":2,\"scope\":\"any\",\"seed\":5,\"snapshot_unix\":1796288332,\"strategy\":\"smart-router/1/balanced\"},\"plan_hash\":\"7b1f9c3a4e30ef682739d363830527294d02fded393beea533ae2f99ce6d9ad3\",\"recovered_from_unknown\":false},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
       "duration_seconds": 0.02,
       "file": "README.md"
@@ -528,54 +533,54 @@
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation split --min-distinct-targets 2 --max-distinct-targets 2",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "idence_source\":\"local_runtime_build\",\"hard_bound\":true,\"measurements\":2,\"method\":\"optimized-statevector\",\"notes\":[\"exact f64 local arithmetic for the supported gate set\"],\"numerical_error\":0.0,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.27162030314812385,\"schema_version\":1,\"systematic_bias\":0.0,\"total_error_bound\":0.27162030314812385,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"split\",\"seed\":5861901296206339045,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796136821261655,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223221,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": " not implied\",\"numerical value is a declared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-15,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.1920645582639851,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"split\",\"seed\":5861901296206339045,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796288332104278,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-stabilizer\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-stabilizer\",\"engine\":\"local-stabilizer\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374732,\"method\":\"stabilizer\",\"noise_semantics\":\"ideal_simulation:stabilizer\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.37,
+      "duration_seconds": 0.03,
       "file": "README.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation noise_aware_split --min-distinct-targets 2 --max-distinct-targets 2 --mixture-weights local-aer-noise=0.5,local-statevector=0.5 --allow-approximation --backend-option noise_model=depolarizing",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "ence_source\":\"local_runtime_build\",\"hard_bound\":true,\"measurements\":2,\"method\":\"optimized-statevector\",\"notes\":[\"exact f64 local arithmetic for the supported gate set\"],\"numerical_error\":0.0,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.27162030314812385,\"schema_version\":1,\"systematic_bias\":0.0,\"total_error_bound\":0.27162030314812385,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stratum\",\"seed\":9091556559950642480,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796136822632818,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223222,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "ical value is a declared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-12,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.19206455826498411,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stratum\",\"seed\":9091556559950642480,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796288332141191,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374732,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.38,
+      "duration_seconds": 1.54,
       "file": "README.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation redundant_validation --min-distinct-targets 2 --max-distinct-targets 2 --redundancy-tolerance 0.25",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "e_source\":\"local_runtime_build\",\"hard_bound\":true,\"measurements\":2,\"method\":\"optimized-statevector\",\"notes\":[\"exact f64 local arithmetic for the supported gate set\"],\"numerical_error\":0.0,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.27162030314812385,\"schema_version\":1,\"systematic_bias\":0.0,\"total_error_bound\":0.27162030314812385,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"validation\",\"seed\":4187482548915908021,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796136824011337,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223224,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "l value is a declared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-12,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.19206455826498411,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"validation\",\"seed\":4187482548915908021,\"shots_observed\":50,\"shots_requested\":50,\"started_unix_micros\":1796288333682840,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-statevector\",\"calibration_epoch\":\"qrt-compiler-0.1.0\",\"device\":\"local-cpu\",\"engine\":\"local-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374733,\"method\":\"optimized-statevector\",\"noise_semantics\":\"ideal_simulation:optimized-statevector\",\"provider\":\"qrt\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_runtime_build\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.39,
+      "duration_seconds": 1.54,
       "file": "README.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 200 --seed 5 --allocation adaptive --adaptive-epsilon 0.5 --adaptive-confidence 0.9 --adaptive-max-shots 200 --adaptive-max-batches 4",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "ements\":2,\"method\":\"aer-statevector\",\"notes\":[\"pinned Aer statevector f64 numerical tolerance only\",\"sampling uncertainty is separate from numerical tolerance\"],\"numerical_error\":1e-12,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.29636204749122136,\"schema_version\":1,\"systematic_bias\":null,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"production\",\"seed\":6542980553042312885,\"shots_observed\":42,\"shots_requested\":42,\"started_unix_micros\":1796136826697632,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223225,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "ared f64 tolerance, not a proven hard upper bound\"],\"numerical_error\":1e-10,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.20955961346737226,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.20955961356737227,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"production\",\"seed\":5243116774164740662,\"shots_observed\":42,\"shots_requested\":42,\"started_unix_micros\":1796288337769916,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-gpu-statevector\",\"calibration_epoch\":\"hr04-gpu-warm-trace\",\"device\":\"cuda:default\",\"engine\":\"local-gpu-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374735,\"method\":\"cuda-statevector\",\"noise_semantics\":\"ideal_simulation:cuda-statevector\",\"provider\":\"nvidia-cupy\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"local_gpu_worker_snapshot\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 2.59,
+      "duration_seconds": 2.69,
       "file": "README.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation hybrid",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "rsion\":1,\"systematic_bias\":null,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stage\",\"seed\":9212274349571682525,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796136827995622,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223227,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}},{\"attempt_id\":\"att-cp-efd982452abec6a2b024\",\"finished_unix_micros\":1796136829279221,\"node_id\":\"checkpoint-1-efd982452abec6a2\",\"ordinal\":1,\"role\":\"checkpoint\",\"seed\":3774362144874493507,\"shots_observed\":0,\"shots_requested\":0,\"started_unix_micros\":1796136829279220,\"status\":\"succeeded\"}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": "rror_bound\":0.13581015158406193,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"stage\",\"seed\":9212274349571682525,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796288337912787,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374737,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}},{\"attempt_id\":\"att-cp-efd982452abec6a2b024\",\"finished_unix_micros\":1796288339421085,\"node_id\":\"checkpoint-1-efd982452abec6a2\",\"ordinal\":1,\"role\":\"checkpoint\",\"seed\":3774362144874493507,\"shots_observed\":0,\"shots_requested\":0,\"started_unix_micros\":1796288339421084,\"status\":\"succeeded\"}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.31,
+      "duration_seconds": 1.53,
       "file": "README.md"
     },
     {
       "command": "qrt --json --no-store run examples/bell.qasm --shots 100 --seed 5 --allocation failover --min-distinct-targets 2 --max-distinct-targets 2",
       "ok": true,
       "exit_code": 0,
-      "stdout_tail": "urements\":2,\"method\":\"aer-statevector\",\"notes\":[\"pinned Aer statevector f64 numerical tolerance only\",\"sampling uncertainty is separate from numerical tolerance\"],\"numerical_error\":1e-12,\"observable\":\"z-basis bitstring probability\",\"sampling_half_width\":0.1920645582639841,\"schema_version\":1,\"systematic_bias\":null,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"primary\",\"seed\":8235630474510971987,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796136829302406,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796223229,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
+      "stdout_tail": " proven hard upper bound\"],\"numerical_error\":1e-11,\"numerical_error_class\":\"not_applicable\",\"observable\":\"single z-basis bitstring probability\",\"sampling_half_width\":0.13581015157406193,\"sampling_method\":\"hoeffding_indicator_fixed_n\",\"schema_version\":2,\"systematic_bias\":0.0,\"total_error_bound\":0.13581015158406193,\"two_qubit_gates\":1,\"value_range\":[0.0,1.0]},\"role\":\"primary\",\"seed\":8235630474510971987,\"shots_observed\":100,\"shots_requested\":100,\"started_unix_micros\":1796288339446937,\"status\":\"succeeded\",\"target\":{\"backend_id\":\"local-aer-statevector\",\"calibration_epoch\":\"qiskit-aer-local-bridge\",\"device\":\"python:qiskit-aer-local-aer-statevector\",\"engine\":\"local-aer-statevector\",\"evidence_class\":\"measured_local\",\"expires_unix\":1796374739,\"method\":\"aer-statevector\",\"noise_semantics\":\"ideal_simulation:aer-statevector\",\"provider\":\"qiskit-aer\",\"region\":\"local\",\"result_semantics\":\"counts/z-basis\",\"snapshot_source\":\"qiskit_aer_local_bridge\"}}],\"schema_version\":1},\"ok\":true,\"schema\":\"qrt-cli/1\"}\n",
       "stderr_tail": "",
-      "duration_seconds": 1.42,
+      "duration_seconds": 1.51,
       "file": "README.md"
     }
   ],
@@ -933,37 +938,21 @@
     },
     {
       "file": "docs/HANDOFF_HR2.md",
-      "language": "text",
+      "language": "powershell",
       "commands": [
-        "cargo fmt --all                                                          PASS",
-        "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings PASS",
-        "cargo check -p qrt-python                                                PASS",
-        "cargo test --workspace                                                   PASS",
-        "cargo test -p qrt-engine                                                 PASS",
-        "cargo test -p qrt-sim                                                    PASS",
-        "cargo test -p qrt-engine --test hr2_discovery                            PASS (2)",
-        "cargo test -p qrt-engine --test hr2_auto_engines                         PASS (3)",
-        "cargo test -p qrt-engine --test hr2_compile                              PASS (3)",
-        "cargo test -p qrt-engine --test hr2_quality                              PASS (4)",
-        "cargo test -p qrt-engine --test hr2_calibration                          PASS (1)",
-        "cargo test -p qrt-engine --test hr2_planner                              PASS (3)",
-        "cargo test -p qrt-engine --test hr2_durable                              PASS (3)",
-        "cargo test -p qrt-engine --test hr2_parallel                             PASS (1)",
-        "cargo test -p qrt-engine --test hr2_provider_children                    PASS (3)",
-        "python tests/hr2/test_public_surfaces.py --surface all                   PASS",
-        "python tests/hr2/hr2_science_oracle.py                                   PASS",
-        "python harness/run.py validate-ledger --ledger hr2                       PASS (32 DONE / 8 TODO)",
-        "python harness/run.py report --ledger hr2                                PASS"
+        "python harness/run.py validate-ledger --ledger hr2",
+        "python harness/run.py verify --profile hr2-release",
+        "python harness/run.py report --ledger hr2"
       ]
     },
     {
-      "file": "docs/HANDOFF_HR2.md",
+      "file": "docs/HANDOFF_HR3.md",
       "language": "powershell",
       "commands": [
-        "python harness/run.py next --ledger hr2",
-        "python harness/run.py validate-ledger --ledger hr2",
-        "python harness/run.py verify --profile hr2-quick",
-        "python harness/run.py report --ledger hr2"
+        "python harness/run.py validate-ledger --ledger hr3",
+        "python harness/run.py verify --profile hr3-release",
+        "python tests/hr3/hr324_certify.py --refresh",
+        "python harness/run.py report --ledger hr3"
       ]
     },
     {
@@ -1182,22 +1171,6 @@
         "python harness/run.py task --task HR20 --ledger hr1",
         "python harness/run.py task --task HR21 --ledger hr1",
         "python harness/run.py task --task HR22 --ledger hr1"
-      ]
-    },
-    {
-      "file": "docs/reports/HR2_CERTIFICATION.md",
-      "language": "text",
-      "commands": [
-        "cargo fmt --all                                                          PASS",
-        "cargo clippy --workspace --exclude qrt-python --all-targets -- -D warnings PASS",
-        "cargo check -p qrt-python                                                PASS",
-        "cargo test --workspace                                                   PASS",
-        "cargo test -p qrt-engine                                                 PASS",
-        "cargo test -p qrt-sim                                                    PASS",
-        "python tests/hr2/test_public_surfaces.py --surface all                   PASS",
-        "python tests/hr2/hr2_science_oracle.py                                   PASS",
-        "python harness/run.py validate-ledger --ledger hr2                       PASS",
-        "python harness/run.py report --ledger hr2                                PASS"
       ]
     },
     {
@@ -1762,7 +1735,7 @@
       "exit_code": 1,
       "stdout_tail": "",
       "stderr_tail": "C:\\Users\\Ali Bertay SOLAK\\Desktop\\Heyit\\quantum-runtime\\.venv-tools\\Scripts\\python.exe: No module named mypy\n",
-      "duration_seconds": 0.04
+      "duration_seconds": 0.05
     }
   },
   "schemas": [
@@ -1796,7 +1769,7 @@
     }
   ],
   "failures": [],
-  "duration_seconds": 30.17,
+  "duration_seconds": 29.84,
   "limitations": [
     "Only blocks explicitly marked `qrt-check: run` are executed. Installation, long-running service and owner-authorized live-provider snippets are reported as skipped and are not claimed as clean-environment tested."
   ]
