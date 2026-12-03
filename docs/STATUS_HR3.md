@@ -2,7 +2,7 @@
 
 Generated (UTC): 2026-12-03T08:45:18Z
 
-**Terminal status: `FAILED`**
+**Terminal status: `HEYIT_PRE_LIVE_READY`**
 
 | Metric | Count |
 |---|---:|
@@ -42,7 +42,7 @@ Generated (UTC): 2026-12-03T08:45:18Z
 | HR321 | DONE | Fair final performance and routing evaluation |
 | HR322 | DONE | Fault, dependency and clean-room verification |
 | HR323 | DONE | Independent-pass adversarial review and inherited reconciliation |
-| HR324 | FAILED | Fresh final certification and precise live handoff |
+| HR324 | DONE | Fresh final certification and precise live handoff |
 
 ## Inherited contract
 
