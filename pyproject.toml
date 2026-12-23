@@ -3,7 +3,8 @@ requires = ["maturin>=1.7,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "qrt-runtime"
+readme = "PYPI.md"
+name = "heyit"
 version = "0.1.0"
 description = "Heyit - Smart Quantum Runtime Python SDK"
 requires-python = ">=3.9"
@@ -22,7 +23,7 @@ Repository = "https://github.com/alibertay/Heyit"
 [tool.maturin]
 manifest-path = "crates/qrt-python/Cargo.toml"
 python-source = "python"
-python-packages = ["qrt", "qrt_providers"]
+python-packages = ["heyit", "qrt", "qrt_providers"]
 module-name = "qrt._qrt"
 features = ["python"]
 strip = true

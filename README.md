@@ -5,6 +5,8 @@ Didim qorqarmusan? U didi yaq-yaq.
 
 # Heyit — Smart Quantum Runtime
 
+[Python SDK](PYPI.md) | `python -m pip install heyit`
+
 Heyit is a provider-neutral quantum execution runtime with **Smart Quantum
 Routing as its primary differentiator**. One typed request plans, authorizes and
 executes across local CPUs, the local GPU, supported local simulators, and
