@@ -13,7 +13,7 @@ QASM rewrite or database rebuild is required.
 | Lifecycle/plan/capability schemas | 1 | unchanged or additive fields |
 | Durable SQLite store | schema 1 | schema 1; existing `.qrt/jobs.sqlite` opens directly |
 | CLI JSON envelope | `qrt-cli/1` | same envelope; new `data` commands are additive |
-| Python package | `qrt-runtime` wheel | same import path `qrt`; new methods are additive |
+| Python package | `heyit` wheel | same import path `qrt`; new methods are additive |
 | QASM | v0.1 subset | superset: `cp`, general QFT helpers, bounded loops, custom gates |
 | HTTP loopback service | single-user | same default; multi-user TLS is opt-in |
 

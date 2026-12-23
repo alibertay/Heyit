@@ -643,7 +643,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "qrt-core",
@@ -660,7 +660,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -669,7 +669,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-distributed"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "qrt-core",
@@ -689,7 +689,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "qrt-core",
  "qrt-sim",
@@ -701,7 +701,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-python"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "pyo3",
  "qrt-core",
@@ -712,7 +712,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-sim"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "qrt-core",
  "serde",

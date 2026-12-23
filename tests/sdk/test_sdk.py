@@ -21,9 +21,11 @@ def source_is_newer_than_wheel(wheel: Path) -> bool:
         ROOT / "crates" / "qrt-core" / "src",
         ROOT / "crates" / "qrt-sim" / "src",
         ROOT / "crates" / "qrt-engine" / "src",
+        ROOT / "python" / "heyit",
         ROOT / "python" / "qrt",
         ROOT / "python" / "qrt_providers",
         ROOT / "pyproject.toml",
+        ROOT / "PYPI.md",
     ]
     newest = wheel.stat().st_mtime
     for root in roots:
@@ -54,8 +56,8 @@ def build_wheel() -> Path:
     if result.returncode != 0:
         print(result.stdout[-3000:])
         print(result.stderr[-3000:], file=sys.stderr)
-        raise SystemExit("maturin build failed; install maturin>=1.7 and retry")
-    wheels = sorted(DIST.glob("qrt_runtime-*.whl"), key=lambda p: p.stat().st_mtime)
+        raise SystemExit("maturin build failed; install maturin>=1.16 and retry")
+    wheels = sorted(DIST.glob("heyit-*.whl"), key=lambda p: p.stat().st_mtime)
     if not wheels:
         raise SystemExit("maturin produced no wheel")
     return wheels[-1]
@@ -63,7 +65,7 @@ def build_wheel() -> Path:
 
 def main() -> int:
     start = time.time()
-    wheels = sorted(DIST.glob("qrt_runtime-*.whl"), key=lambda p: p.stat().st_mtime)
+    wheels = sorted(DIST.glob("heyit-*.whl"), key=lambda p: p.stat().st_mtime)
     if not wheels or source_is_newer_than_wheel(wheels[-1]):
         wheel = build_wheel()
     else:

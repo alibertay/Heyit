@@ -164,6 +164,35 @@ impl PyCircuit {
         Ok(Self { inner: circuit })
     }
 
+    /// Simulate a bound, unmeasured circuit on CPU. Bit zero indexes qubit zero.
+    /// Returns owned complex amplitudes. Limited to 20 qubits for Python export.
+    fn statevector(&self, py: Python<'_>) -> PyResult<Vec<PyObject>> {
+        if self.inner.qubits > 20 {
+            return Err(QrtInvalidInput::new_err(
+                "statevector export supports at most 20 qubits",
+            ));
+        }
+        let state = py
+            .allow_threads(|| {
+                qrt_sim::unitary_state(
+                    &self.inner,
+                    qrt_sim::KernelMode::Optimized,
+                    &Limits::default(),
+                    &qrt_core::CancelToken::new(),
+                )
+            })
+            .map_err(to_py_err)?;
+        Ok(state
+            .data
+            .into_iter()
+            .map(|z| {
+                pyo3::types::PyComplex::from_doubles(py, z.re, z.im)
+                    .into_any()
+                    .unbind()
+            })
+            .collect())
+    }
+
     fn to_qasm(&self) -> PyResult<String> {
         qrt_core::qasm::export_qasm(&self.inner).map_err(to_py_err)
     }

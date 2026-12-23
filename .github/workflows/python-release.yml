@@ -1,15 +1,58 @@
-name: Build Python distributions
-on: workflow_dispatch
+name: Candidate checks
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
-  wheels:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@1.85.0
+        with:
+          components: rustfmt, clippy
+      - run: python scripts/verify_release.py
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets
+      - run: cargo test --locked --workspace
+      - name: Check CLI version
+        run: test "$(cargo run --quiet --locked -p qrt-cli -- --version)" = "qrt $(python scripts/verify_release.py)"
+      - run: python -m pip install maturin==1.16.0 twine "readme-renderer[md]"
+      - name: Render Markdown
+        run: python -c "from pathlib import Path; from readme_renderer.markdown import render; assert all(render(Path(f).read_text(encoding='utf8')) for f in ['README.md', 'PYPI.md'])"
+      - run: maturin sdist -o rc-dist
+        working-directory: .
+      - run: python -m twine check --strict "rc-dist/*"
+      - run: python scripts/verify_release.py --dist rc-dist
+      - run: python -m pip install --no-cache-dir rc-dist/*.tar.gz
+      - run: python scripts/verify_release.py --installed
+      - run: python -m pip check
+      - name: Offline bindings and provider fixture
+        run: |
+          python -m pip install qiskit==2.6.2 qiskit-ibm-runtime==0.52.1
+          QRT_PROVIDER_PYTHON="$(which python)" python tests/sdk/sdk_checks.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-source
+          path: rc-dist/*.tar.gz
+          if-no-files-found: error
+
+  wheel:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [windows-latest, ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
         python: ['3.9', '3.10', '3.11', '3.12', '3.13']
     runs-on: ${{ matrix.os }}
+    env:
+      RUSTFLAGS: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,26 +62,43 @@ jobs:
         with:
           working-directory: .
           command: build
-          args: --release --out dist -i ${{ runner.os == 'Linux' && matrix.python || 'python' }}
-          manylinux: auto
-      - name: Build source archive
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
-        uses: PyO3/maturin-action@v1
-        with:
-          working-directory: .
-          command: sdist
-          args: --out dist
-      - name: Verify package and run the documented example
-        working-directory: .
+          manylinux: '2_28'
+          rust-toolchain: '1.85.0'
+          args: --release --locked --out rc-dist -i ${{ runner.os == 'Linux' && matrix.python || 'python' }}
+      - if: runner.os == 'Linux'
         run: |
-          python -m pip install twine
-          python -m twine check --strict "dist/*"
-          python -m pip install --no-index --no-deps --find-links dist --only-binary=:all: heyit
-          python -c "import heyit, qrt; assert heyit.Runtime is qrt.Runtime"
-          python -m pip check
-          python -c "from pathlib import Path; exec(Path('PYPI.md').read_text().split('~~~python')[1].split('~~~')[0])"
+          python -m pip install auditwheel
+          auditwheel show rc-dist/*.whl
+      - if: runner.os == 'macOS'
+        run: |
+          unzip -q 'rc-dist/*.whl' -d extracted
+          find extracted -name '*.so' -exec otool -L {} +
+      - run: python scripts/test_wheel.py rc-dist
       - uses: actions/upload-artifact@v4
         with:
-          name: heyit-${{ matrix.os }}-${{ matrix.python }}
-          path: ./dist/*
+          name: candidate-${{ matrix.os }}-${{ matrix.python }}
+          path: rc-dist/*.whl
           if-no-files-found: error
+
+  validate:
+    needs: [wheel, source]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: candidate-*
+          merge-multiple: true
+          path: dist
+      - run: python -m pip install twine
+      - run: python -m twine check --strict "dist/*"
+      - run: python scripts/verify_release.py --complete --dist dist > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated
+          path: |
+            dist/
+            SHA256SUMS

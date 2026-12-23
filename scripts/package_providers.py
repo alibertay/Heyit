@@ -136,7 +136,7 @@ def main() -> int:
             checks.append("tools-python-unavailable")
 
         wheel_candidates = sorted(
-            (ROOT / "dist").glob("qrt_runtime-*.whl"), key=lambda path: path.stat().st_mtime
+            (ROOT / "dist").glob("heyit-*.whl"), key=lambda path: path.stat().st_mtime
         )
         if wheel_candidates:
             with zipfile.ZipFile(wheel_candidates[-1]) as wheel:

@@ -4,7 +4,7 @@
 Requires an installed ``qrt`` wheel and optional Qiskit:
 
     python -m maturin build --release --out dist
-    python -m pip install dist/qrt_runtime-*.whl qiskit
+    python -m pip install dist/heyit-*.whl qiskit
 
 The base wheel and CPU CLI never require Qiskit.
 """
@@ -22,7 +22,7 @@ def main() -> int:
     try:
         from qrt import Runtime, circuit_from_qiskit
     except ImportError:
-        print("The qrt wheel is not installed in this interpreter; build or install dist/qrt_runtime-*.whl.")
+        print("The qrt wheel is not installed in this interpreter; build or install dist/heyit-*.whl.")
         return 2
 
     circuit = QuantumCircuit(2, 2)

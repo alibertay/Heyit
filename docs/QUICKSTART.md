@@ -67,9 +67,9 @@ qrt estimate examples/bell_preparation.qasm --observable ZZ --abs-error 0.05 --c
 Install the wheel in an isolated environment:
 
 ```bash
-python -m pip install "maturin>=1.7,<2"
+python -m pip install "maturin>=1.16,<2"
 python -m maturin build --release --out dist
-python -m pip install --force-reinstall dist/qrt_runtime-*.whl
+python -m pip install --force-reinstall dist/heyit-*.whl
 ```
 
 Then use the same core from Python:

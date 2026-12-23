@@ -144,7 +144,7 @@ def main() -> int:
         if not release_cli.exists():
             raise SystemExit("release CLI is missing after build")
         checks.append(run("maturin-build-wheel", [sys.executable, "-m", "maturin", "build", "--release", "--out", "dist"], timeout=3600))
-        wheels = sorted((ROOT / "dist").glob("qrt_runtime-*.whl"), key=lambda path: path.stat().st_mtime)
+        wheels = sorted((ROOT / "dist").glob("heyit-*.whl"), key=lambda path: path.stat().st_mtime)
         if not wheels:
             raise SystemExit("wheel is missing after build")
         wheel = wheels[-1]

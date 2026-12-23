@@ -33,3 +33,14 @@ tmp-plan.json
 
 .venv-tools/
 
+# Local release and authentication files
+.env.*
+.pypirc
+*.pfx
+*.sqlite*
+*.ydb/
+wheelhouse/
+/rc-dist/
+*.tar.gz
+*.p12
+/secrets/

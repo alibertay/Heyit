@@ -29,9 +29,9 @@ cached. `Cargo.lock` is committed.
 ## Python wheel
 
 ```bash
-python -m pip install "maturin>=1.7,<2"
+python -m pip install "maturin>=1.16,<2"
 python -m maturin build --release --out dist
-python -m pip install dist/qrt_runtime-*.whl
+python -m pip install dist/heyit-*.whl
 python tests/sdk/test_sdk.py
 ```
 

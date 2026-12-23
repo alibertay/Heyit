@@ -36,9 +36,9 @@ target/release/qrt serve --listen 127.0.0.1:8080 --workers 2
 Python SDK:
 
 ```bash
-python -m pip install "maturin>=1.7,<2"
+python -m pip install "maturin>=1.16,<2"
 python -m maturin build --release --out dist
-python -m pip install --force-reinstall dist/qrt_runtime-*.whl
+python -m pip install --force-reinstall dist/heyit-*.whl
 python examples/vqe.py
 ```
 

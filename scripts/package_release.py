@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tomllib
 import os
 import platform
 import shutil
@@ -18,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8-sig"))["workspace"]["package"]["version"]
 RELEASE = ROOT / "artifacts" / "release"
 
 
@@ -62,8 +64,8 @@ def build_wheel() -> Path:
     if result.returncode != 0:
         print(result.stdout[-3000:])
         print(result.stderr[-3000:], file=sys.stderr)
-        raise SystemExit("maturin build failed; install maturin>=1.7")
-    wheels = sorted((ROOT / "dist").glob("qrt_runtime-*.whl"), key=lambda p: p.stat().st_mtime)
+        raise SystemExit("maturin build failed; install maturin>=1.16")
+    wheels = sorted((ROOT / "dist").glob("heyit-*.whl"), key=lambda p: p.stat().st_mtime)
     if not wheels:
         raise SystemExit("wheel missing")
     return wheels[-1]
@@ -218,7 +220,7 @@ def main() -> int:
 
 Generated (UTC): {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
 Host: {platform.system()} {platform.release()} {platform.machine()}
-Runtime: 0.1.0
+Runtime: {VERSION}
 Python: {sys.version.split()[0]}
 
 This is a local candidate artifact only. It was not published, tagged or

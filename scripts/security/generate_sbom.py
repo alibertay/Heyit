@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import tomllib
 import re
 import subprocess
 import sys
@@ -18,6 +19,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8-sig"))["workspace"]["package"]["version"]
 LOCK = ROOT / "requirements-tools.lock"
 PIN = re.compile(r"^([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+-]+)")
 
@@ -127,8 +129,8 @@ def main() -> int:
             "component": {
                 "type": "application",
                 "name": "quantum-runtime",
-                "version": "0.1.0",
-                "purl": "pkg:cargo/qrt-cli@0.1.0",
+                "version": VERSION,
+                "purl": f"pkg:cargo/qrt-cli@{VERSION}",
             },
         },
         "components": components,

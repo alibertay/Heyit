@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import io
 import json
+import tomllib
 import os
 import platform
 import re
@@ -26,13 +27,13 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8-sig"))["workspace"]["package"]["version"]
 RELEASE = ROOT / "artifacts" / "release"
 DIST = ROOT / "dist"
 REPORTS = ROOT / "artifacts" / "reports"
 TOOLS_PYTHON = ROOT / ".venv-tools" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 CLI = ROOT / "target" / "release" / ("qrt.exe" if os.name == "nt" else "qrt")
 QRTD = ROOT / "target" / "release" / ("qrtd.exe" if os.name == "nt" else "qrtd")
-VERSION = "0.1.0"
 SOURCE_NAME = f"quantum-runtime-{VERSION}"
 FIXED_TIME = 1_704_067_200  # 2024-01-01T00:00:00Z
 
@@ -115,7 +116,7 @@ def scrub_environment(extra: dict[str, str] | None = None) -> dict[str, str]:
 def tree_hash(include_docs: bool) -> tuple[str, int]:
     excluded = {".git", "target", ".venv-tools", "artifacts", "dist", ".harness", ".mypy_cache", "__pycache__", ".pytest_cache", ".qrt", "node_modules"}
     code_roots = {"crates", "python", "tests", "scripts", "harness", "examples", ".github"}
-    root_files = {"Cargo.toml", "Cargo.lock", "pyproject.toml", "rust-toolchain.toml", "requirements-tools.lock", "LICENSE", "NOTICE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "AGENTS.md"}
+    root_files = {"Cargo.toml", "Cargo.lock", "pyproject.toml", "PYPI.md", "rust-toolchain.toml", "requirements-tools.lock", "LICENSE", "NOTICE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "AGENTS.md"}
     digest = hashlib.sha256()
     count = 0
     for current, dirs, files in os.walk(ROOT):
@@ -199,8 +200,6 @@ def build_binaries_from_source(source: Path) -> dict:
 def build_wheel_from_archive(source: Path) -> dict:
     """Build the wheel from the extracted source archive, not the developer tree."""
     DIST.mkdir(parents=True, exist_ok=True)
-    for existing in DIST.glob("qrt_runtime-*.whl"):
-        existing.unlink()
     with tempfile.TemporaryDirectory(prefix="qrt-release-wheel-build-") as temp:
         temp = Path(temp)
         extract_root = temp / "src"
@@ -215,7 +214,7 @@ def build_wheel_from_archive(source: Path) -> dict:
         record = run(argv, cwd=project, env=environment, timeout=2400)
         if record["exit_code"] != 0:
             raise SystemExit(f"maturin build failed: {record['stdout'][-2000:]} {record['stderr'][-2000:]}")
-        wheels = sorted(out_dir.glob("qrt_runtime-*.whl"), key=lambda path: path.stat().st_mtime)
+        wheels = sorted(out_dir.glob("heyit-*.whl"), key=lambda path: path.stat().st_mtime)
         if not wheels:
             raise SystemExit("wheel missing after maturin build")
         staged = DIST / wheels[-1].name
@@ -228,6 +227,7 @@ def archive_sources(target: Path) -> dict:
         "Cargo.toml",
         "Cargo.lock",
         "pyproject.toml",
+        "PYPI.md",
         "rust-toolchain.toml",
         "requirements-tools.lock",
         "README.md",
@@ -634,6 +634,8 @@ def clean_source_smoke(source: Path) -> dict:
             project / "Cargo.toml",
             project / "Cargo.lock",
             project / "pyproject.toml",
+            project / "PYPI.md",
+            project / "python" / "heyit" / "__init__.py",
             project / "crates" / "qrt-cli" / "src" / "main.rs",
             project / "python" / "qrt" / "__init__.py",
             project / "LICENSE",

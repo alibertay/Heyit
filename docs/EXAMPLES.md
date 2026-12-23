@@ -123,7 +123,7 @@ hardware mixture is `sum(w_i P_i)`, not the ideal distribution.
 
 ```bash
 python -m maturin build --release --out dist
-python -m pip install dist/qrt_runtime-*.whl qiskit
+python -m pip install dist/heyit-*.whl qiskit
 python examples/qiskit_input.py
 ```
 

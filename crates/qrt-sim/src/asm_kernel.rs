@@ -21,6 +21,7 @@ mod imp {
     use super::*;
 
     unsafe extern "C" {
+        #[cfg_attr(target_vendor = "apple", link_name = "\u{1}qrt_asm_apply_1q")]
         fn qrt_asm_apply_1q(data: *mut f64, len: usize, stride: usize, m: *const f64);
     }
 

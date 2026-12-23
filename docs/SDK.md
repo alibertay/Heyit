@@ -1,13 +1,15 @@
 # Python SDK
 
-The `qrt` wheel is a PyO3 extension that calls the same Rust core as the CLI and
+The `heyit` wheel is a PyO3 extension that calls the same Rust core as the CLI and
 HTTP service. It defaults to local simulation with a zero external-spend cap.
-Product: **Heyit — Smart Quantum Runtime**; the import package remains `qrt`.
+Product: **Heyit — Smart Quantum Runtime**; import `heyit` or use the compatible `qrt` namespace.
+
+`Circuit.statevector()` accepts a fully bound unitary circuit with at most 20 qubits. It returns a new list of complex amplitudes in little-endian order and raises `QrtInvalidInput` for measurement, reset or an excessive export. A list of Python complex objects can require substantially more memory than the underlying Rust vector.
 The package ships `py.typed` and `qrt/__init__.pyi`; run your type checker against
 the installed package:
 
 ```bash
-python -m pip install dist/qrt_runtime-*.whl
+python -m pip install dist/heyit-*.whl
 python -m mypy --strict your_script.py
 ```
 
@@ -110,4 +112,3 @@ or credential read happens in these offline methods.
 noise/MPS/GPU/provider capabilities fail closed and external execution is never
 enabled by default. Feature discovery includes policy schema/objective/
 allocation/scope enumerations, but it never authorizes execution.
-

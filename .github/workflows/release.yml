@@ -1,0 +1,31 @@
+name: Owner-approved publication
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Protected environment
+        type: choice
+        options: [testpypi, pypi]
+        required: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'alibertay/Heyit'
+    uses: ./.github/workflows/python-release.yml
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.destination }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated
+      - run: sha256sum --check ../SHA256SUMS
+        working-directory: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ inputs.destination == 'pypi' && 'https://upload.pypi.org/legacy/' || 'https://test.pypi.org/legacy/' }}
+          attestations: true
