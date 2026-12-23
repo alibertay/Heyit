@@ -52,7 +52,7 @@ Use Rust 1.85 and CPython 3.13 for the reference build. Run `cargo test --worksp
 
 ## Related projects
 
-[YalqunDB](https://github.com/alibertay/YalqunDB) provides optional storage and analysis for exported states. The [joint example](examples/heyit_yalqun.py) needs both 0.1.1 candidates. Neither base package depends on the other.
+[YalqunDB](https://github.com/alibertay/YalqunDB) provides optional storage and analysis for exported states. The [joint example](examples/heyit_yalqun.py) needs both 0.1.1 candidates. Run `python examples/heyit_yalqun.py` to check Bell and GHZ states, relative phase, qubit ordering and persistent conditional values against NumPy. Neither base package depends on the other.
 
 ## License
 

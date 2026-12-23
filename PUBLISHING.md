@@ -34,3 +34,23 @@ Use a separate environment for source installation. Run `python -m pip install -
 5. Test `python -m pip install --only-binary=:all: heyit==0.1.1` in a clean environment. After both projects are available run `python -m pip install --only-binary=:all: heyit yalqun` and the joint example. With approval create a GitHub release on the same tag using the changelog and manifest.
 
 If a check fails, leave publication blocked. For already published errors issue a corrected patch release. No crates.io publication is configured.
+
+## Trusted publisher fields
+
+| Field | TestPyPI | PyPI |
+| --- | --- | --- |
+| Project | heyit | heyit |
+| Owner | alibertay | alibertay |
+| Repository | Heyit | Heyit |
+| Workflow filename | release.yml | release.yml |
+| Environment | testpypi | pypi |
+
+In GitHub Settings > Environments, create each environment and configure required reviewers and tag restrictions. In each index select Manage project > Publishing > Add a trusted publisher > GitHub. Use Account settings > Publishing for a pending publisher if no project exists there. Reviewers must verify the repository, tag, manifest and CI status before approval. A successful OIDC exchange and attestation on one index does not verify the other.
+
+## Rust verification
+
+For local development use `cargo add --path /path/to/Heyit/crates/heyit`. Run `cargo doc --no-deps -p heyit`, `cargo package --locked -p heyit` and `cargo publish --locked --dry-run -p heyit` in a clean tree. The index lookup returned 404 for heyit. This does not reserve the name.
+
+The heyit facade exposes core, engine and sim. Its doctest executes a Bell circuit. The dependency order is qrt-core, qrt-sim, qrt-engine, heyit. Their exact versions are pinned. Packaging and dry run cannot resolve the unpublished qrt-core dependency yet. Python, CLI and distributed components are separate.
+
+See [dependency review](THIRD_PARTY.md). Do not use registry installation instructions until the crates exist.

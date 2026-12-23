@@ -7,8 +7,8 @@ rust-version.workspace = true
 description = "QRT analyzer, compiler, backend registry, planner, lifecycle, durable store, adaptive execution"
 
 [dependencies]
-qrt-core = { path = "../qrt-core" }
-qrt-sim = { path = "../qrt-sim" }
+qrt-core = { path = "../qrt-core", version = "=0.1.1" }
+qrt-sim = { path = "../qrt-sim", version = "=0.1.1" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

@@ -11,9 +11,9 @@ name = "_qrt"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-qrt-core = { path = "../qrt-core" }
-qrt-sim = { path = "../qrt-sim" }
-qrt-engine = { path = "../qrt-engine" }
+qrt-core = { path = "../qrt-core", version = "=0.1.1" }
+qrt-sim = { path = "../qrt-sim", version = "=0.1.1" }
+qrt-engine = { path = "../qrt-engine", version = "=0.1.1" }
 serde_json.workspace = true
 pyo3 = { workspace = true, optional = true }
 

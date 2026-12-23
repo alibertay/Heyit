@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Heyit PyPI | Hold for hosted validation | Windows and Linux x86-64 passed. Require complete Mac coverage, artifact validation and protected approval. |
 | YalqunDB PyPI | Hold for license decision and hosted validation | Same native coverage gap. No explicit repository license was found or added. |
-| Heyit crates.io | Blocked | No crate named heyit. The qrt-core dry run passed, but qrt-engine packaging rejected unversioned path dependencies. Plan a facade and dependency publication order before offering cargo add heyit. |
+| Heyit crates.io | Blocked | The heyit facade and versioned dependencies are present. Its doctest passed. Both package and dry run require qrt-core on the registry first. |
 | YalqunDB crates.io | Blocked | cargo package verified the local crate. The existing publish=false setting blocks the dry run. Resolve licensing and establish the minimum Rust version before changing that guard. |
 
 The crates.io sparse index returned HTTP 404 for both desired names. The registry API returned 403. Availability is unconfirmed and neither name is reserved. Rust 1.85 was tested. Heyit declares this version. YalqunDB has no verified lower bound. The existing feature model keeps Python bindings separate from ordinary Rust use.

@@ -11,8 +11,8 @@ name = "qrtd"
 path = "src/bin/qrtd.rs"
 
 [dependencies]
-qrt-core = { path = "../qrt-core" }
-qrt-engine = { path = "../qrt-engine" }
+qrt-core = { path = "../qrt-core", version = "=0.1.1" }
+qrt-engine = { path = "../qrt-engine", version = "=0.1.1" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

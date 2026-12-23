@@ -55,3 +55,49 @@ with TemporaryDirectory(prefix="Bell ölçüm ") as folder:
         for row in (rid, other):
             np.testing.assert_allclose(db.expected_value("read", row, "state", "value"), 15)
         print("Reopened both states. Conditional mean = 15.")
+
+
+# The imaginary GHZ component and the sign of the second record have
+# identical Z probabilities. Compare amplitudes after reopening as well.
+ghz = Circuit(3).h(0).cx(0, 1).cx(1, 2)
+cases = [
+    (ghz.s(2), [1, 0, 0, 0, 0, 0, 0, 1j]),
+    (ghz.z(1), [1, 0, 0, 0, 0, 0, 0, -1]),
+    (Circuit(3).x(2).h(0).s(0), [0, 0, 0, 0, 1, 1j, 0, 0]),
+]
+schema3 = """table R {
+    stored state: statevector<3>
+    stored conditional value: i64 {
+        when q[2] == 0 => 10
+        when q[2] == 1 => 20
+    }
+}
+query add(v:statevector<3>) => R.insert(state:v)
+query read() => R when true select @rid,value
+"""
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "phase.ydb"
+    expected = {}
+    with Database.open(path) as db:
+        db.register(schema3)
+        for circuit, amplitudes in cases:
+            reference = np.array(amplitudes, np.complex128) / np.sqrt(2)
+            vector = np.asarray(circuit.statevector(), dtype=np.complex128)
+            np.testing.assert_allclose(vector, reference, atol=1e-14)
+            row = db.execute_in("global", "add", v=vector)
+            expected[row] = reference
+            vector[:] = 0
+
+    assert len(expected) == 3
+    with Database.open(path) as db:
+        for row, reference in expected.items():
+            np.testing.assert_allclose(db.state(row, "state"), reference, atol=1e-14)
+            weights = np.abs(reference) ** 2
+            for axis in range(3):
+                probability = weights[(np.arange(8) >> axis) & 1 == 1].sum()
+                actual = db.probability(row, "state", [axis], "Z", 1)
+                np.testing.assert_allclose(actual, probability, atol=1e-12)
+            mean = db.expected_value("read", row, "state", "value")
+            np.testing.assert_allclose(mean, weights @ ([10] * 4 + [20] * 4))
+        assert [r["value"] for r in db.execute_in("100", "read")] == [20] * 3
+        print("GHZ phases, qubit ordering and three persistent records verified.")

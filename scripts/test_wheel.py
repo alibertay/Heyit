@@ -8,7 +8,8 @@ import venv
 
 name = "heyit"
 wheel_dir = Path(sys.argv[1]).resolve()
-previous = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
+joint = Path(sys.argv[3]).resolve() if sys.argv[2:3] == ["--joint"] else None
+previous = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 and not joint else None
 with tempfile.TemporaryDirectory(prefix="wheel ölçüm ") as folder:
     venv.EnvBuilder(with_pip=True).create(folder)
     binary = Path(folder) / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -37,3 +38,9 @@ with tempfile.TemporaryDirectory(prefix="wheel ölçüm ") as folder:
     pip("install", "--no-index", "--only-binary=:all:", "--find-links", str(wheel_dir), name)
     pip("check")
     run("-c", "import " + name)
+    if joint:
+        pip("install", "--only-binary=:all:", "numpy>=1.24")
+        companion = "yalqun" if name == "heyit" else "heyit"
+        pip("install", "--no-index", "--only-binary=:all:", "--find-links", str(joint), companion)
+        pip("check")
+        run(str(Path(__file__).resolve().with_name("verify_release.py")), "--installed", "--joint")

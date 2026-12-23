@@ -36,7 +36,7 @@ jobs:
       - run: python -m pip check
       - name: Offline bindings and provider fixture
         run: |
-          python -m pip install qiskit==2.6.2 qiskit-ibm-runtime==0.52.1
+          python -m pip install qiskit==2.6.2 qiskit-aer==0.18.4 qiskit-ibm-runtime==0.52.1
           QRT_PROVIDER_PYTHON="$(which python)" python tests/sdk/sdk_checks.py
       - uses: actions/upload-artifact@v4
         with:
@@ -74,6 +74,31 @@ jobs:
           unzip -q 'rc-dist/*.whl' -d extracted
           find extracted -name '*.so' -exec otool -L {} +
       - run: python scripts/test_wheel.py rc-dist
+      - name: Check native macOS workspace
+        if: runner.os == 'macOS' && matrix.python == '3.13'
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --component clippy,rustfmt
+          cargo +1.85.0 fmt --all -- --check
+          cargo +1.85.0 clippy --locked --workspace --all-targets
+          cargo +1.85.0 test --workspace --locked
+      - uses: actions/checkout@v4
+        if: matrix.python == '3.13'
+        with:
+          repository: alibertay/YalqunDB
+          ref: b83efa56fd92fbb13f462394fe47f1136c26a495
+          path: companion
+          persist-credentials: false
+      - uses: PyO3/maturin-action@v1
+        if: matrix.python == '3.13'
+        with:
+          working-directory: companion/python
+          command: build
+          manylinux: '2_28'
+          rust-toolchain: '1.85.0'
+          args: --release --locked --out ../../joint-dist -i ${{ runner.os == 'Linux' && matrix.python || 'python' }}
+      - name: Install both wheels outside the checkout
+        if: matrix.python == '3.13'
+        run: python scripts/test_wheel.py rc-dist --joint joint-dist
       - uses: actions/upload-artifact@v4
         with:
           name: candidate-${{ matrix.os }}-${{ matrix.python }}
