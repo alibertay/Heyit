@@ -556,13 +556,17 @@ impl Coordinator {
                 .saturating_add(self.config.heartbeat_ms * 2)
                 .max(500),
         );
+        let (reader, mut writer) = tokio::io::split(stream);
+        let read_next =
+            |reader| crate::protocol::next_frame(reader, self.config.max_frame_bytes, idle_timeout);
+        let mut frame = Box::pin(read_next(reader));
         loop {
             tokio::select! {
                 _ = &mut shutdown_rx => break,
                 outgoing = rx.recv() => {
                     match outgoing {
                         Some(message) => {
-                            if let Err(error) = write_message(&mut stream, &message, self.config.max_frame_bytes).await {
+                            if let Err(error) = write_message(&mut writer, &message, self.config.max_frame_bytes).await {
                                 self.log.event("worker_write_failed", &[("node_id", node_id.clone()), ("kind", format!("{:?}", error.kind))]);
                                 break;
                             }
@@ -570,7 +574,7 @@ impl Coordinator {
                         None => break,
                     }
                 }
-                incoming = tokio::time::timeout(idle_timeout, read_message(&mut stream, self.config.max_frame_bytes)) => {
+                (reader, incoming) = &mut frame => {
                     let incoming = match incoming {
                         Ok(Ok(message)) => message,
                         Ok(Err(error)) => {
@@ -582,9 +586,10 @@ impl Coordinator {
                             break;
                         }
                     };
+                    frame.set(read_next(reader));
                     match self.handle_worker_message(&node_id, connection_id, incoming).await {
                         Ok(Some(reply)) => {
-                            if let Err(error) = write_message(&mut stream, &reply, self.config.max_frame_bytes).await {
+                            if let Err(error) = write_message(&mut writer, &reply, self.config.max_frame_bytes).await {
                                 self.log.event("worker_write_failed", &[("node_id", node_id.clone()), ("kind", format!("{:?}", error.kind))]);
                                 break;
                             }
@@ -592,7 +597,7 @@ impl Coordinator {
                         Ok(None) => {}
                         Err(error) => {
                             let _ = write_message(
-                                &mut stream,
+                                &mut writer,
                                 &Message::Error(ProtocolError { error: error.clone() }),
                                 self.config.max_frame_bytes,
                             ).await;

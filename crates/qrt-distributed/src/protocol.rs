@@ -327,6 +327,18 @@ impl Message {
     }
 }
 
+/// Retain the reader and its partially consumed frame across select! branches.
+/// The caller pins one future per frame so unrelated writes cannot cancel
+/// read_exact or extend the idle deadline.
+pub(crate) async fn next_frame<R: AsyncRead + Unpin>(
+    mut reader: R,
+    max_frame_bytes: usize,
+    idle: std::time::Duration,
+) -> (R, Result<DistResult<Message>, tokio::time::error::Elapsed>) {
+    let result = tokio::time::timeout(idle, read_message(&mut reader, max_frame_bytes)).await;
+    (reader, result)
+}
+
 pub async fn read_message<R: AsyncRead + Unpin>(
     reader: &mut R,
     max_frame_bytes: usize,
@@ -508,6 +520,34 @@ mod tests {
         hello.nonce = new_nonce();
         hello.node_id = Some("../escape".to_string());
         assert!(validate_hello(&hello).is_err());
+    }
+
+    #[tokio::test]
+    async fn outgoing_work_preserves_partial_header_and_body() {
+        let mut bytes = Vec::new();
+        write_message(&mut bytes, &Message::Health, 1024)
+            .await
+            .unwrap();
+        let (mut tx, rx) = tokio::io::duplex(1024);
+        let mut frame = Box::pin(next_frame(rx, 1024, std::time::Duration::from_secs(5)));
+        for chunk in [&bytes[..2], &bytes[2..6]] {
+            tx.write_all(chunk).await.unwrap();
+            tokio::select! {
+                biased;
+                _ = &mut frame => panic!("incomplete frame resolved early"),
+                _ = std::future::ready(()) => {}
+            }
+        }
+        tx.write_all(&bytes[6..]).await.unwrap();
+        write_message(&mut tx, &Message::Metrics, 1024)
+            .await
+            .unwrap();
+        let (mut reader, result) = frame.await;
+        assert_eq!(result.unwrap().unwrap(), Message::Health);
+        assert_eq!(
+            read_message(&mut reader, 1024).await.unwrap(),
+            Message::Metrics
+        );
     }
 
     #[tokio::test]

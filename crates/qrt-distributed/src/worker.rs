@@ -310,11 +310,15 @@ async fn run_session(
             .max(500),
     );
     let mut shutdown_signal = Box::pin(tokio::signal::ctrl_c());
+    let (reader, mut writer) = tokio::io::split(stream);
+    let read_next =
+        |reader| crate::protocol::next_frame(reader, crate::protocol::MAX_FRAME_BYTES, idle);
+    let mut frame = Box::pin(read_next(reader));
     loop {
         tokio::select! {
             _ = &mut shutdown_signal => {
                 cancel_all(&shared);
-                let _ = write_message(&mut stream, &Message::Shutdown(ShutdownNotice { reason: "signal".to_string() }), crate::protocol::MAX_FRAME_BYTES).await;
+                let _ = write_message(&mut writer, &Message::Shutdown(ShutdownNotice { reason: "signal".to_string() }), crate::protocol::MAX_FRAME_BYTES).await;
                 return Ok(SessionEnd::Shutdown);
             }
             _ = heartbeat.tick() => {
@@ -332,7 +336,7 @@ async fn run_session(
                     capabilities: Some(capabilities.clone()),
                     active,
                 });
-                if write_message(&mut stream, &message, crate::protocol::MAX_FRAME_BYTES).await.is_err() {
+                if write_message(&mut writer, &message, crate::protocol::MAX_FRAME_BYTES).await.is_err() {
                     cancel_all(&shared);
                     return Ok(SessionEnd::Disconnected);
                 }
@@ -340,7 +344,7 @@ async fn run_session(
             outgoing = outbound_rx.recv() => {
                 match outgoing {
                     Some(message) => {
-                        if write_message(&mut stream, &message, crate::protocol::MAX_FRAME_BYTES).await.is_err() {
+                        if write_message(&mut writer, &message, crate::protocol::MAX_FRAME_BYTES).await.is_err() {
                             cancel_all(&shared);
                             return Ok(SessionEnd::Disconnected);
                         }
@@ -351,7 +355,7 @@ async fn run_session(
                     }
                 }
             }
-            incoming = tokio::time::timeout(idle, read_message(&mut stream, crate::protocol::MAX_FRAME_BYTES)) => {
+            (reader, incoming) = &mut frame => {
                 let incoming = match incoming {
                     Ok(Ok(message)) => message,
                     Ok(Err(_)) => {
@@ -363,6 +367,7 @@ async fn run_session(
                         return Ok(SessionEnd::Disconnected);
                     }
                 };
+                frame.set(read_next(reader));
                 match incoming {
                     Message::Assign(assignment) => {
                         handle_assignment(

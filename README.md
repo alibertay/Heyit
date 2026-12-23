@@ -17,7 +17,7 @@ python -m pip install --only-binary=:all: heyit
 | --- | --- |
 | PyPI 0.1.0 | Windows x86-64, CPython 3.13 |
 | Local 0.1.1 candidate | See [tested files and platforms](PLATFORM_SUPPORT.md) |
-| Planned native CI | Linux ARM64, macOS Intel and Apple Silicon |
+| [Native CI](https://github.com/alibertay/Heyit/actions/runs/51442284633) | Linux ARM64 passed on CPython 3.9–3.13. macOS validation is incomplete. |
 
 Binary installation requires a matching wheel. Source builds need Rust, Cargo and a native compiler. The legacy import name qrt remains supported.
 
