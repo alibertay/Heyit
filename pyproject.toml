@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 readme = "PYPI.md"
 name = "heyit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Heyit - Smart Quantum Runtime Python SDK"
 requires-python = ">=3.9,<3.14"
 license = "Apache-2.0"

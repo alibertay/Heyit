@@ -8,6 +8,6 @@ edition.workspace = true
 description = "Local quantum circuits and execution with the Heyit runtime"
 
 [dependencies]
-qrt-core = { path = "../qrt-core", version = "=0.1.1" }
-qrt-engine = { path = "../qrt-engine", version = "=0.1.1" }
-qrt-sim = { path = "../qrt-sim", version = "=0.1.1" }
+qrt-core = { path = "../qrt-core", version = "=0.1.2" }
+qrt-engine = { path = "../qrt-engine", version = "=0.1.2" }
+qrt-sim = { path = "../qrt-sim", version = "=0.1.2" }

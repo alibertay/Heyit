@@ -246,6 +246,7 @@ struct GateDef {
 }
 
 struct Parser<'a> {
+    legacy: bool,
     tokens: Vec<Token>,
     pos: usize,
     limits: &'a Limits,
@@ -267,6 +268,53 @@ pub fn parse_qasm(source: &str) -> Result<Circuit> {
 }
 
 pub fn parse_qasm_with_limits(source: &str, limits: &Limits) -> Result<Circuit> {
+    parse_dialect(source, limits, false)
+}
+
+pub fn parse_qasm2(source: &str, limits: &Limits) -> Result<Circuit> {
+    parse_dialect(source, limits, true)
+}
+
+pub fn export_qasm2(c: &Circuit) -> Result<String> {
+    c.validate(&Limits::default())?;
+    if !c.is_fully_bound() || !c.parameters.is_empty() {
+        return Err(RuntimeError::unsupported(
+            "bind parameters before QASM 2 export",
+        ));
+    }
+    let mut s = format!(
+        "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[{}];\n",
+        c.qubits
+    );
+    if c.clbits > 0 {
+        s.push_str(&format!("creg c[{}];\n", c.clbits))
+    }
+    for i in &c.instructions {
+        let line = match &i.op {
+            Op::Measure { qubit, clbit } => format!("measure q[{qubit}] -> c[{clbit}];"),
+            Op::If { .. } => {
+                return Err(RuntimeError::unsupported(
+                    "QASM 2 requires whole-register conditions",
+                ))
+            }
+            Op::Gate { gate: Gate::Cp, .. } => render_op(&i.op).replacen("cp(", "cu1(", 1),
+            Op::Gate {
+                gate: Gate::Swap,
+                targets,
+                ..
+            } => format!(
+                "cx q[{0}], q[{1}];\ncx q[{1}], q[{0}];\ncx q[{0}], q[{1}];",
+                targets[0], targets[1]
+            ),
+            _ => render_op(&i.op),
+        };
+        s.push_str(&line);
+        s.push('\n');
+    }
+    Ok(s)
+}
+
+fn parse_dialect(source: &str, limits: &Limits, legacy: bool) -> Result<Circuit> {
     if source.len() > limits.max_source_bytes {
         return Err(RuntimeError::budget(format!(
             "QASM source is {} bytes; limit is {}",
@@ -276,6 +324,7 @@ pub fn parse_qasm_with_limits(source: &str, limits: &Limits) -> Result<Circuit> 
     }
     let tokens = lex(source)?;
     let mut parser = Parser {
+        legacy,
         tokens,
         pos: 0,
         limits,
@@ -378,7 +427,11 @@ impl Parser<'_> {
         let version_tok = self.bump();
         match version_tok.kind {
             TokKind::Number(v) => {
-                if v != 3.0 {
+                if self.legacy && v != 2.0 {
+                    return Err(RuntimeError::unsupported("expected OpenQASM version 2.0")
+                        .with_span(version_tok.span));
+                }
+                if !self.legacy && v != 3.0 {
                     return Err(RuntimeError::unsupported(format!(
                         "OpenQASM version {v} is not supported; only 3.0 is supported"
                     ))
@@ -419,13 +472,24 @@ impl Parser<'_> {
             "include" => {
                 self.bump();
                 let path = self.parse_string()?;
-                if path != "stdgates.inc" {
+                if self.legacy && path != "qelib1.inc" {
+                    return Err(RuntimeError::unsupported("only qelib1.inc is allowed")
+                        .with_span(token.span));
+                }
+                if !self.legacy && path != "stdgates.inc" {
                     return Err(RuntimeError::unsupported(format!(
                         "include '{path}' is not supported; only 'stdgates.inc' may be included"
                     ))
                     .with_span(token.span));
                 }
                 self.expect_punct(';')
+            }
+            "qreg" if self.legacy => self.parse_declaration(RegKind::Qubit),
+            "creg" if self.legacy => self.parse_declaration(RegKind::Clbit),
+            "cu1" | "CX" if self.legacy => self.parse_gate_statement(),
+            "input" | "bit" | "qubit" | "for" | "if" if self.legacy => {
+                Err(RuntimeError::unsupported("outside supported QASM 2 subset")
+                    .with_span(token.span))
             }
             "input" => self.parse_input(),
             "qubit" => self.parse_declaration(RegKind::Qubit),
@@ -519,6 +583,7 @@ impl Parser<'_> {
         self.pos = body_end + 1;
 
         let mut body_parser = Parser {
+            legacy: self.legacy,
             tokens: body_tokens,
             pos: 0,
             limits: self.limits,
@@ -737,6 +802,15 @@ impl Parser<'_> {
 
     fn parse_declaration(&mut self, kind: RegKind) -> Result<()> {
         let start = self.bump().span;
+        let legacy_name = if self.legacy {
+            let n = self.expect_ident()?;
+            if !self.peek_is_punct('[') {
+                return Err(RuntimeError::invalid("expected register width").with_span(start));
+            }
+            Some(n)
+        } else {
+            None
+        };
         let width = if self.peek_is_punct('[') {
             self.bump();
             let width = match self.bump().kind {
@@ -755,7 +829,11 @@ impl Parser<'_> {
         } else {
             1
         };
-        let name = self.expect_ident()?;
+        let name = if let Some(n) = legacy_name {
+            n
+        } else {
+            self.expect_ident()?
+        };
         if !is_identifier(&name) {
             return Err(
                 RuntimeError::invalid(format!("invalid register name '{name}'")).with_span(start),
@@ -812,6 +890,11 @@ impl Parser<'_> {
         if let Some(gate_def) = self.gate_defs.get(&name).cloned() {
             return self.parse_custom_gate_call(&name, &gate_def, start);
         }
+        let name = match (self.legacy, name.as_str()) {
+            (true, "cu1") => "cp".to_string(),
+            (true, "CX") => "cx".to_string(),
+            _ => name,
+        };
         let gate = Gate::parse(&name).ok_or_else(|| {
             RuntimeError::unsupported(format!("gate '{name}' is not supported")).with_span(start)
         })?;
@@ -904,7 +987,13 @@ impl Parser<'_> {
         let bindings: BTreeMap<String, Expr> = gate_def
             .formal_params
             .iter()
-            .cloned()
+            .map(|name| {
+                if self.legacy {
+                    format!("formal_{name}")
+                } else {
+                    name.clone()
+                }
+            })
             .zip(params.iter().cloned())
             .collect();
         for instance in 0..width {
@@ -1407,7 +1496,12 @@ impl Parser<'_> {
                     return Expr::constant(*value as f64).map_err(|e| e.with_span(token.span));
                 }
                 if self.formal_params.contains(&name) {
-                    return Expr::param(name).map_err(|e| e.with_span(token.span));
+                    let internal = if self.legacy {
+                        format!("formal_{name}")
+                    } else {
+                        name
+                    };
+                    return Expr::param(internal).map_err(|e| e.with_span(token.span));
                 }
                 if self.parameters.contains_key(&name) {
                     return Expr::param(name).map_err(|e| e.with_span(token.span));

@@ -374,7 +374,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "heyit"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "qrt-core",
  "qrt-engine",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "clap",
  "qrt-core",
@@ -669,7 +669,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -678,7 +678,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-distributed"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "clap",
  "qrt-core",
@@ -698,7 +698,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-engine"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "qrt-core",
  "qrt-sim",
@@ -710,7 +710,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-python"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "pyo3",
  "qrt-core",
@@ -721,7 +721,7 @@ dependencies = [
 
 [[package]]
 name = "qrt-sim"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "qrt-core",
  "serde",

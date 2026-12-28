@@ -27,3 +27,5 @@ pub use statevector::{
     ThreadOverrideStatus, ThreadSettings, PARALLEL_MIN_AMPLITUDES_1Q, PARALLEL_MIN_AMPLITUDES_2Q,
     SIM_THREADS_ENV,
 };
+
+pub mod checkpoint;

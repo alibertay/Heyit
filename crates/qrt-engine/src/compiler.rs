@@ -19,6 +19,85 @@ pub struct Compiled {
 /// measurement, reset, barrier, or classical control, and no transformation
 /// discards per-branch phase.
 pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
+    optimize_impl(circuit, limits, true, true, None)
+}
+
+#[derive(Debug, Serialize)]
+pub struct OptimizationReport {
+    pub before: crate::analyze::Analysis,
+    pub after: crate::analyze::Analysis,
+    pub profile: String,
+    pub steps: Vec<String>,
+    pub logical_to_physical: Vec<usize>,
+    pub output_sources: Vec<Vec<usize>>,
+    pub removed: Vec<usize>,
+}
+/// Index-preserving peephole report. Target routing remains a separate pass.
+pub fn optimize_report(
+    c: &Circuit,
+    limits: &Limits,
+    profile: &str,
+    custom: Option<(bool, bool)>,
+) -> Result<(Circuit, OptimizationReport)> {
+    let before = crate::analyze::analyze(c, limits)?;
+    let mut sources = Vec::new();
+    let compiled = match profile {
+        "disabled" => {
+            sources = (0..c.instructions.len()).map(|i| vec![i]).collect();
+            Compiled {
+                circuit: c.clone(),
+                steps: Vec::new(),
+            }
+        }
+        "basic" | "standard" | "adaptive" | "advanced" | "custom" => {
+            let (cancel, merge) = if profile == "custom" {
+                custom.ok_or_else(|| {
+                    RuntimeError::invalid("specify cancellation and rotation merging")
+                })?
+            } else {
+                (true, profile != "basic")
+            };
+            let mut result = optimize_impl(c, limits, cancel, merge, Some(&mut sources))?;
+            if profile == "advanced" {
+                let mut again = Vec::new();
+                let second = optimize_impl(&result.circuit, limits, true, true, Some(&mut again))?;
+                sources = again
+                    .iter()
+                    .map(|v| v.iter().flat_map(|&i| sources[i].iter().copied()).collect())
+                    .collect();
+                result.steps.extend(second.steps);
+                result.circuit = second.circuit;
+            }
+            result
+        }
+        _ => return Err(RuntimeError::invalid("unknown compiler profile")),
+    };
+    let mut used = vec![false; c.instructions.len()];
+    for &id in sources.iter().flatten() {
+        used[id] = true
+    }
+    let removed = (0..used.len()).filter(|&i| !used[i]).collect();
+    let after = crate::analyze::analyze(&compiled.circuit, limits)?;
+    Ok((
+        compiled.circuit,
+        OptimizationReport {
+            before,
+            after,
+            profile: profile.into(),
+            steps: compiled.steps,
+            logical_to_physical: (0..c.qubits).collect(),
+            output_sources: sources,
+            removed,
+        },
+    ))
+}
+fn optimize_impl(
+    circuit: &Circuit,
+    limits: &Limits,
+    cancel: bool,
+    merge: bool,
+    mut sources: Option<&mut Vec<Vec<usize>>>,
+) -> Result<Compiled> {
     circuit.validate(limits)?;
     let mut out: Vec<Instruction> = Vec::with_capacity(circuit.instructions.len());
     let mut steps = Vec::new();
@@ -27,7 +106,7 @@ pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
     let mut fused_pairs = 0usize;
     let mut removed_conditionals = 0usize;
 
-    for instruction in &circuit.instructions {
+    for (index, instruction) in circuit.instructions.iter().enumerate() {
         if is_noop_op(&instruction.op) {
             removed_noops += 1;
             continue;
@@ -39,7 +118,18 @@ pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
             }
         }
         if let Some(previous) = out.last() {
-            if let Some(fused) = fuse_pair(&previous.op, &instruction.op)? {
+            if let Some(fused) = if merge {
+                fuse_pair(&previous.op, &instruction.op)?
+            } else {
+                None
+            } {
+                if let Some(ref mut ids) = sources {
+                    if is_noop_op(&fused) {
+                        ids.pop();
+                    } else if let Some(v) = ids.last_mut() {
+                        v.push(index);
+                    }
+                }
                 out.pop();
                 fused_pairs += 1;
                 if is_noop_op(&fused) {
@@ -52,11 +142,17 @@ pub fn optimize(circuit: &Circuit, limits: &Limits) -> Result<Compiled> {
                 }
                 continue;
             }
-            if are_inverses(&previous.op, &instruction.op) {
+            if cancel && are_inverses(&previous.op, &instruction.op) {
+                if let Some(ref mut ids) = sources {
+                    ids.pop();
+                }
                 out.pop();
                 cancelled_pairs += 1;
                 continue;
             }
+        }
+        if let Some(ref mut ids) = sources {
+            ids.push(vec![index]);
         }
         out.push(instruction.clone());
     }

@@ -193,6 +193,97 @@ impl PyCircuit {
             .collect())
     }
 
+    /// Binary little-endian complex128 state plus validated continuation metadata.
+    #[pyo3(signature=(stop=None,metadata=None,state=None,initial=None,max_bytes=67108864))]
+    fn checkpoint<'py>(
+        &self,
+        py: Python<'py>,
+        stop: Option<usize>,
+        metadata: Option<&str>,
+        state: Option<&[u8]>,
+        initial: Option<&[u8]>,
+        max_bytes: u64,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        if metadata.is_some() != state.is_some() {
+            return Err(QrtInvalidInput::new_err("supply both metadata and state"));
+        }
+        let limits = Limits {
+            max_state_bytes: max_bytes.min(67108864),
+            ..Limits::default()
+        };
+        let cp = py
+            .allow_threads(|| {
+                qrt_sim::checkpoint::checkpoint(
+                    &self.inner,
+                    stop.unwrap_or(self.inner.instructions.len()),
+                    metadata.zip(state),
+                    initial,
+                    &limits,
+                    &qrt_core::CancelToken::new(),
+                )
+            })
+            .map_err(to_py_err)?;
+        let out = PyDict::new(py);
+        out.set_item("metadata", cp.metadata)?;
+        out.set_item("state", pyo3::types::PyBytes::new(py, &cp.state))?;
+        out.set_item("executed", cp.executed)?;
+        out.set_item("restored", cp.restored)?;
+        Ok(out)
+    }
+
+    #[staticmethod]
+    fn from_qasm2(source: &str) -> PyResult<Self> {
+        Ok(Self {
+            inner: qrt_core::qasm::parse_qasm2(source, &Limits::default()).map_err(to_py_err)?,
+        })
+    }
+    fn to_qasm2(&self) -> PyResult<String> {
+        qrt_core::qasm::export_qasm2(&self.inner).map_err(to_py_err)
+    }
+    #[pyo3(signature=(profile="adaptive",cancel=true,merge=true))]
+    fn optimize<'py>(
+        &self,
+        py: Python<'py>,
+        profile: &str,
+        cancel: bool,
+        merge: bool,
+    ) -> PyResult<(Self, Bound<'py, PyDict>)> {
+        let (inner, report) = py
+            .allow_threads(|| {
+                qrt_engine::compiler::optimize_report(
+                    &self.inner,
+                    &Limits::default(),
+                    profile,
+                    Some((cancel, merge)),
+                )
+            })
+            .map_err(to_py_err)?;
+        Ok((
+            Self { inner },
+            json_to_dict(py, &serde_json::json!(report))?,
+        ))
+    }
+    #[pyo3(signature=(target="line"))]
+    fn lower<'py>(&self, py: Python<'py>, target: &str) -> PyResult<(Self, Bound<'py, PyDict>)> {
+        use qrt_engine::capabilities::Connectivity;
+        let topology = match target {
+            "line" => Connectivity::Line,
+            "directional" => Connectivity::LineDirectional,
+            "full" => Connectivity::Full,
+            _ => {
+                return Err(QrtInvalidInput::new_err(
+                    "expected full, line or directional",
+                ))
+            }
+        };
+        let out = py
+            .allow_threads(|| {
+                qrt_engine::compiler::compile_for_target(&self.inner, topology, &Limits::default())
+            })
+            .map_err(to_py_err)?;
+        let report = serde_json::json!({"logical_to_physical":out.logical_to_physical,"physical_to_logical":out.physical_to_logical,"steps":out.steps});
+        Ok((Self { inner: out.circuit }, json_to_dict(py, &report)?))
+    }
     fn to_qasm(&self) -> PyResult<String> {
         qrt_core::qasm::export_qasm(&self.inner).map_err(to_py_err)
     }
