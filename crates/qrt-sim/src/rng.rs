@@ -12,6 +12,12 @@ pub struct Rng {
 pub const RNG_ALGORITHM: &str = "qrt-xoshiro256starstar-splitmix64-v1";
 
 impl Rng {
+    pub(crate) fn snapshot(&self) -> [u64; 4] {
+        self.state
+    }
+    pub(crate) fn restore(state: [u64; 4]) -> Option<Self> {
+        (state != [0; 4]).then_some(Self { state })
+    }
     pub fn from_seed(seed: u64) -> Self {
         let mut sm = seed;
         let mut next = || {

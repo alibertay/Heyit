@@ -12,7 +12,16 @@ use crate::expr::Expr;
 const MAGIC: &[u8] = b"QRT-CANONICAL-IR\x00\x01";
 
 pub fn canonical_bytes(circuit: &Circuit) -> Vec<u8> {
-    let mut out = Vec::with_capacity(256 + circuit.instructions.len() * 24);
+    encode_prefix(circuit, circuit.instructions.len())
+}
+
+/// Hash only the requested prefix using the same canonical encoding as a full circuit.
+pub fn hash_prefix(circuit: &Circuit, stop: usize) -> Option<String> {
+    (stop <= circuit.instructions.len()).then(|| hash_bytes(&encode_prefix(circuit, stop)))
+}
+
+fn encode_prefix(circuit: &Circuit, stop: usize) -> Vec<u8> {
+    let mut out = Vec::with_capacity(256 + stop * 24);
     out.extend_from_slice(MAGIC);
     put_u32(&mut out, circuit.version);
     put_u64(&mut out, circuit.qubits as u64);
@@ -28,8 +37,8 @@ pub fn canonical_bytes(circuit: &Circuit) -> Vec<u8> {
             None => out.push(0),
         }
     }
-    put_u64(&mut out, circuit.instructions.len() as u64);
-    for instruction in &circuit.instructions {
+    put_u64(&mut out, stop as u64);
+    for instruction in &circuit.instructions[..stop] {
         encode_op(&mut out, &instruction.op);
     }
     out

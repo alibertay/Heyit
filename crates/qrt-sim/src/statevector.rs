@@ -1004,13 +1004,13 @@ impl StateVector {
             // The measured branch has the qubit in |1>; move that amplitude to
             // the corresponding index with the qubit cleared (the reset result).
             let scale = 1.0 / p1.sqrt();
-            let mut mirrored = vec![C64::ZERO; self.data.len()];
-            for (index, amp) in self.data.iter().enumerate() {
-                if index & mask != 0 {
-                    mirrored[index & !mask] = amp.scale(scale);
+            for pair in self.data.chunks_exact_mut(mask * 2) {
+                let (zeros, ones) = pair.split_at_mut(mask);
+                for (zero, one) in zeros.iter_mut().zip(ones) {
+                    *zero = one.scale(scale);
+                    *one = C64::ZERO;
                 }
             }
-            self.data = mirrored;
         }
         Ok(())
     }

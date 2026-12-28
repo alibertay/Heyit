@@ -194,7 +194,8 @@ impl PyCircuit {
     }
 
     /// Binary little-endian complex128 state plus validated continuation metadata.
-    #[pyo3(signature=(stop=None,metadata=None,state=None,initial=None,max_bytes=67108864))]
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature=(stop=None,metadata=None,state=None,initial=None,max_bytes=67108864,*,seed=None,noise=None))]
     fn checkpoint<'py>(
         &self,
         py: Python<'py>,
@@ -203,29 +204,57 @@ impl PyCircuit {
         state: Option<&[u8]>,
         initial: Option<&[u8]>,
         max_bytes: u64,
+        seed: Option<u64>,
+        noise: Option<(usize, String, f64)>,
     ) -> PyResult<Bound<'py, PyDict>> {
         if metadata.is_some() != state.is_some() {
             return Err(QrtInvalidInput::new_err("supply both metadata and state"));
         }
+        if !(65536..=4294967296).contains(&max_bytes) || (noise.is_some() && seed.is_none()) {
+            return Err(QrtInvalidInput::new_err(
+                "budget must be 64 KiB to 4 GiB, noise requires an explicit seed",
+            ));
+        }
+        let noise = noise.map(|(wire, model, probability)| qrt_sim::trajectory::Noise {
+            wire,
+            model,
+            probability,
+        });
         let limits = Limits {
-            max_state_bytes: max_bytes.min(67108864),
+            max_state_bytes: max_bytes,
             ..Limits::default()
         };
         let cp = py
             .allow_threads(|| {
-                qrt_sim::checkpoint::checkpoint(
+                qrt_sim::checkpoint::continue_cpu(
                     &self.inner,
                     stop.unwrap_or(self.inner.instructions.len()),
                     metadata.zip(state),
                     initial,
                     &limits,
                     &qrt_core::CancelToken::new(),
+                    seed.map(|s| (s, noise)),
                 )
             })
             .map_err(to_py_err)?;
         let out = PyDict::new(py);
         out.set_item("metadata", cp.metadata)?;
+        let copy = std::time::Instant::now();
         out.set_item("state", pyo3::types::PyBytes::new(py, &cp.state))?;
+        let copy_ns = copy.elapsed().as_nanos();
+        let timing = PyDict::new(py);
+        for (key, value) in ["validate", "load", "execute", "export", "header"]
+            .into_iter()
+            .zip(cp.timing_ns)
+        {
+            timing.set_item(key, value)?;
+        }
+        timing.set_item("python_copy", copy_ns)?;
+        out.set_item("timing_ns", timing)?;
+        out.set_item(
+            "estimated_bytes",
+            limits.state_vector_bytes(self.inner.qubits),
+        )?;
         out.set_item("executed", cp.executed)?;
         out.set_item("restored", cp.restored)?;
         Ok(out)

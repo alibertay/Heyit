@@ -29,3 +29,4 @@ pub use statevector::{
 };
 
 pub mod checkpoint;
+pub mod trajectory;

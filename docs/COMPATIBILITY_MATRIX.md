@@ -10,3 +10,7 @@
 | Persistence | opaque header, typed state bytes | Cross-version restore requires explicit migration |
 
 The package stays independent of the database and desktop.
+
+## Studio 0.5 and SDK 0.1.3
+
+Format 1 from 0.1.2 is explicitly supported for exact CPU continuation. Format 2 requires the same trajectory settings, runtime, initial state, seed and prefix. Seeded conditional, measurement and reset operations plus Pauli errors are supported by the SDK. Studio executes exact CPU checkpoints only. See CHECKPOINT_FORMAT.md. QASM subsets, routing authorization and hardware exclusions above still apply. Checked compilation covers up to six logical wires.
